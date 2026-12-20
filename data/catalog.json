@@ -1,0 +1,3020 @@
+{
+  "schema": 7,
+  "title": "拳过九渡 · 鄂城篇",
+  "notes": "数值从所附游戏源码读取。耗时为基础秒数，base 是启动段参数。近身、跳高、后续多段与心法实际生效值看 GDD。",
+  "initial": {
+    "schema": 7,
+    "playhouse": {
+      "wok": 0,
+      "film": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sessions": 0
+    },
+    "master": [
+      0,
+      0,
+      0
+    ],
+    "inner": -1,
+    "topChain": 0,
+    "combos": 0,
+    "ranks": {},
+    "builds": [
+      null,
+      null,
+      null
+    ],
+    "stamps": [],
+    "lifetime": {
+      "in": 0,
+      "out": 0,
+      "seal": 0,
+      "paid": 0,
+      "study": 0,
+      "hero": 0
+    },
+    "cashbook": [],
+    "carry": 0,
+    "challenge": 0,
+    "showLevel": 0,
+    "issue": -1,
+    "coverArt": 5,
+    "trainingWins": [
+      0,
+      0,
+      0
+    ],
+    "bento": 0,
+    "toneDown": false,
+    "guidance": false,
+    "fxVolume": 1,
+    "dayChoice": 0,
+    "styleTrials": [
+      0,
+      0,
+      0
+    ],
+    "savesV7": true,
+    "precise": 0,
+    "repeatMask": 0,
+    "traces": [],
+    "level": 1,
+    "xp": 0,
+    "coins": 46,
+    "points": 3,
+    "stat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "known": [],
+    "slots": [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "extra": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tasted": [],
+    "lesson": -1,
+    "practice": [
+      0,
+      0,
+      0
+    ],
+    "owned": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "hung": 0,
+    "medals": 0,
+    "flags": [],
+    "acc": [
+      0,
+      2
+    ],
+    "food": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "pages": 0,
+    "victory": false,
+    "secret": false,
+    "feather": false,
+    "record": 0,
+    "seen": false,
+    "storyKill": 0,
+    "visits": [],
+    "menus": [],
+    "order": null,
+    "delivered": 0,
+    "jumped": [],
+    "times": [
+      null,
+      null,
+      null
+    ],
+    "scores": [],
+    "fullBest": 0,
+    "qinBest": 0,
+    "inkBest": 0,
+    "place": "street",
+    "streetCount": 0,
+    "hintSeen": false,
+    "streetKills": 0,
+    "reunited": false,
+    "reply": null
+  },
+  "levels": [
+    {
+      "current": 1,
+      "cumulative": 0,
+      "required": 45,
+      "points": 3
+    },
+    {
+      "current": 2,
+      "cumulative": 45,
+      "required": 70,
+      "points": 6
+    },
+    {
+      "current": 3,
+      "cumulative": 115,
+      "required": 95,
+      "points": 9
+    },
+    {
+      "current": 4,
+      "cumulative": 210,
+      "required": 120,
+      "points": 12
+    },
+    {
+      "current": 5,
+      "cumulative": 330,
+      "required": 145,
+      "points": 15
+    },
+    {
+      "current": 6,
+      "cumulative": 475,
+      "required": 180,
+      "points": 18
+    },
+    {
+      "current": 7,
+      "cumulative": 655,
+      "required": 223,
+      "points": 21
+    },
+    {
+      "current": 8,
+      "cumulative": 878,
+      "required": 274,
+      "points": 24
+    },
+    {
+      "current": 9,
+      "cumulative": 1152,
+      "required": 333,
+      "points": 27
+    },
+    {
+      "current": 10,
+      "cumulative": 1485,
+      "required": 400,
+      "points": 30
+    },
+    {
+      "current": 11,
+      "cumulative": 1885,
+      "required": 475,
+      "points": 33
+    },
+    {
+      "current": 12,
+      "cumulative": 2360,
+      "required": 0,
+      "points": 36
+    }
+  ],
+  "attributes": [
+    [
+      "拳力",
+      "拳系伤害 +6%"
+    ],
+    [
+      "腿力",
+      "腿系伤害 +6%"
+    ],
+    [
+      "体魄",
+      "生命上限 +10"
+    ],
+    [
+      "筋骨",
+      "受伤降低 3%"
+    ],
+    [
+      "内息",
+      "回气 +5% · 远程威力 +6%"
+    ],
+    [
+      "轻功",
+      "移速 +5% · 攻速 +4% · 起跳速度 +2.5%"
+    ]
+  ],
+  "skills": [
+    {
+      "key": "drive",
+      "s": 0,
+      "j": 0,
+      "slotName": "地拳",
+      "keys": "L + J",
+      "name": "破浪冲拳",
+      "title": "潮头立",
+      "source": "初始",
+      "description": "向前冲撞，击退沿途的敌人。",
+      "initial": true,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.095,
+      "duration": 0.44,
+      "reach": 113,
+      "depth": 42,
+      "base": 39,
+      "element": "fire"
+    },
+    {
+      "key": "wave",
+      "s": 0,
+      "j": 1,
+      "slotName": "地拳",
+      "keys": "L + J",
+      "name": "长江一线",
+      "title": "一线过江",
+      "source": "漫画屋",
+      "description": "消耗必杀气，打出贯穿掌风。",
+      "initial": false,
+      "selected": false,
+      "price": 18,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.135,
+      "duration": 0.49,
+      "reach": 0,
+      "depth": 43,
+      "base": 33,
+      "element": "water"
+    },
+    {
+      "key": "elbow",
+      "s": 0,
+      "j": 2,
+      "slotName": "地拳",
+      "keys": "L + J",
+      "name": "八极 · 顶心肘",
+      "title": "近身八法",
+      "source": "录像 · 八极拳 · 短劲",
+      "description": "肘击破势。贴身时威力更强，适合对付首领。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.065,
+      "duration": 0.36,
+      "reach": 75,
+      "depth": 38,
+      "base": 39,
+      "element": "bolt"
+    },
+    {
+      "key": "shoulder",
+      "s": 0,
+      "j": 3,
+      "slotName": "地拳",
+      "keys": "L + J",
+      "name": "八极 · 贴山靠",
+      "title": "铁肩担月",
+      "source": "漫画屋",
+      "description": "沉肩撞入敌群，撞倒前方一整片。首学筋骨 +1。",
+      "initial": false,
+      "selected": false,
+      "price": 32,
+      "bonus": "筋骨",
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.12,
+      "duration": 0.53,
+      "reach": 107,
+      "depth": 58,
+      "base": 48,
+      "element": "fire"
+    },
+    {
+      "key": "staff",
+      "s": 0,
+      "j": 4,
+      "slotName": "地拳",
+      "keys": "L + J",
+      "name": "桥头拦江棍",
+      "title": "半篙横江",
+      "source": "汉阳桥埠",
+      "description": "竹棍平刺后下劈，击飞前方的敌人。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.11,
+      "duration": 0.61,
+      "reach": 143,
+      "depth": 45,
+      "base": 24,
+      "element": "iron"
+    },
+    {
+      "key": "forge",
+      "s": 0,
+      "j": 5,
+      "slotName": "地拳",
+      "keys": "L + J",
+      "name": "炉火升龙拳",
+      "title": "一炉过早",
+      "source": "初始",
+      "description": "蓄劲挑飞一排，跟身跃起。打中后可接空中拳腿。",
+      "initial": true,
+      "selected": true,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.116,
+      "duration": 0.49,
+      "reach": 110,
+      "depth": 43,
+      "base": 41,
+      "element": "fire"
+    },
+    {
+      "key": "point",
+      "s": 0,
+      "j": 6,
+      "slotName": "地拳",
+      "keys": "L + J",
+      "name": "一指禅 · 定江心",
+      "title": "一寸留白",
+      "source": "漫画屋",
+      "description": "点中最先接触的一人，断蓄力、定住普通敌人。对首领也可破势。",
+      "initial": false,
+      "selected": false,
+      "price": 30,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.075,
+      "duration": 0.39,
+      "reach": 129,
+      "depth": 31,
+      "base": 49,
+      "element": "bolt"
+    },
+    {
+      "key": "gate",
+      "s": 0,
+      "j": 7,
+      "slotName": "地拳",
+      "keys": "L + J",
+      "name": "八极 · 开门炮",
+      "title": "两扇门",
+      "source": "拳法 · 命中 18 招",
+      "description": "短肘开门，踏地进肩。第二段可把对手震到墙上。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.071,
+      "duration": 0.495,
+      "reach": 88,
+      "depth": 41,
+      "base": 22,
+      "element": "fire"
+    },
+    {
+      "key": "spin",
+      "s": 1,
+      "j": 0,
+      "slotName": "地腿",
+      "keys": "L + K",
+      "name": "回潮旋腿",
+      "title": "回潮记",
+      "source": "初始",
+      "description": "以自身为中心扫倒周围敌人。",
+      "initial": true,
+      "selected": true,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.102,
+      "duration": 0.52,
+      "reach": 127,
+      "depth": 59,
+      "base": 32,
+      "element": "bolt"
+    },
+    {
+      "key": "twist",
+      "s": 1,
+      "j": 1,
+      "slotName": "地腿",
+      "keys": "L + K",
+      "name": "旋风踢",
+      "title": "卷云客",
+      "source": "漫画屋",
+      "description": "双腿卷起旋风，大范围挑飞，随后可以追击。",
+      "initial": false,
+      "selected": false,
+      "price": 20,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.14,
+      "duration": 0.47,
+      "reach": 110,
+      "depth": 76,
+      "base": 27,
+      "element": "bolt"
+    },
+    {
+      "key": "storm",
+      "s": 1,
+      "j": 2,
+      "slotName": "地腿",
+      "keys": "L + K",
+      "name": "奔雷连环脚",
+      "title": "雨打长街",
+      "source": "漫画屋",
+      "description": "两段突进。第一脚带人走，第二脚送走前方一排。",
+      "initial": false,
+      "selected": false,
+      "price": 28,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.084,
+      "duration": 0.51,
+      "reach": 107,
+      "depth": 43,
+      "base": 20,
+      "element": "bolt"
+    },
+    {
+      "key": "swallow",
+      "s": 1,
+      "j": 3,
+      "slotName": "地腿",
+      "keys": "L + K",
+      "name": "燕子翻身剪",
+      "title": "檐下燕",
+      "source": "腿法 · 命中 18 招",
+      "description": "踢退身后强敌，回身再剪一脚。前半身法可避击。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.07,
+      "duration": 0.55,
+      "reach": 112,
+      "depth": 54,
+      "base": 19,
+      "element": "bolt"
+    },
+    {
+      "key": "craneKick",
+      "s": 1,
+      "j": 4,
+      "slotName": "地腿",
+      "keys": "L + K",
+      "name": "九渡归鹤",
+      "title": "一台好戏",
+      "source": "户部巷 · 戏台复演",
+      "description": "耗两格气。连踢三段，先带起身侧目标，再借白鹤之势扫飞。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 200,
+      "sp": 0,
+      "windup": 0.1,
+      "duration": 0.77,
+      "reach": 165,
+      "depth": 69,
+      "base": 21,
+      "element": "water"
+    },
+    {
+      "key": "slam",
+      "s": 2,
+      "j": 0,
+      "slotName": "空拳",
+      "keys": "跳后 L + J",
+      "name": "沉江锤",
+      "title": "江底钟",
+      "source": "初始",
+      "description": "从空中砸落，震倒落点附近的敌人。",
+      "initial": true,
+      "selected": true,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.1,
+      "duration": 0.55,
+      "reach": 117,
+      "depth": 60,
+      "base": 44,
+      "element": "bolt"
+    },
+    {
+      "key": "meteor",
+      "s": 2,
+      "j": 1,
+      "slotName": "空拳",
+      "keys": "跳后 L + J",
+      "name": "流星赶月",
+      "title": "流星夜",
+      "source": "漫画屋",
+      "description": "向前俯冲砸地，扩大落点的横向范围。",
+      "initial": false,
+      "selected": false,
+      "price": 14,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.08,
+      "duration": 0.54,
+      "reach": 145,
+      "depth": 54,
+      "base": 38,
+      "element": "fire"
+    },
+    {
+      "key": "thunder",
+      "s": 2,
+      "j": 2,
+      "slotName": "空拳",
+      "keys": "跳后 L + J",
+      "name": "惊雷坠",
+      "title": "云中鼓",
+      "source": "漫画屋",
+      "description": "快速坠地，落雷震翻两侧。起跳越高，伤害越大。",
+      "initial": false,
+      "selected": false,
+      "price": 24,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.079,
+      "duration": 0.54,
+      "reach": 149,
+      "depth": 67,
+      "base": 31,
+      "element": "bolt"
+    },
+    {
+      "key": "fly",
+      "s": 3,
+      "j": 0,
+      "slotName": "空腿",
+      "keys": "跳后 L + K",
+      "name": "掠水飞踢",
+      "title": "水上飞",
+      "source": "初始",
+      "description": "向斜下方突进，把敌人踢出人群。",
+      "initial": true,
+      "selected": true,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.038,
+      "duration": 0.43,
+      "reach": 108,
+      "depth": 39,
+      "base": 34,
+      "element": "fire"
+    },
+    {
+      "key": "wheel",
+      "s": 3,
+      "j": 1,
+      "slotName": "空腿",
+      "keys": "跳后 L + K",
+      "name": "燕回旋",
+      "title": "双燕归",
+      "source": "漫画屋",
+      "description": "在空中回旋扫腿，能击中身后和浮空目标。",
+      "initial": false,
+      "selected": false,
+      "price": 16,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.06,
+      "duration": 0.51,
+      "reach": 126,
+      "depth": 69,
+      "base": 32,
+      "element": "water"
+    },
+    {
+      "key": "rider",
+      "s": 3,
+      "j": 2,
+      "slotName": "空腿",
+      "keys": "跳后 L + K",
+      "name": "莱德尔踢",
+      "title": "云外一脚",
+      "source": "录像 · 天台飞脚",
+      "description": "空中斜向急坠。出脚越高，伤害越大。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.045,
+      "duration": 0.49,
+      "reach": 117,
+      "depth": 50,
+      "base": 30,
+      "element": "fire"
+    },
+    {
+      "key": "twin",
+      "s": 3,
+      "j": 3,
+      "slotName": "空腿",
+      "keys": "跳后 L + K",
+      "name": "过江双飞腿",
+      "title": "趁热走",
+      "source": "周记送面",
+      "description": "凌空连踢两次，第一脚追人，第二脚击退。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.055,
+      "duration": 0.52,
+      "reach": 126,
+      "depth": 58,
+      "base": 24,
+      "element": "bolt"
+    },
+    {
+      "key": "wheelFire",
+      "s": 3,
+      "j": 4,
+      "slotName": "空腿",
+      "keys": "跳后 L + K",
+      "name": "赤轮穿云腿",
+      "title": "半空一盏灯",
+      "source": "户部巷 · 补灯",
+      "description": "悬空卷回两侧目标，再以火轮横扫击退。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 100,
+      "sp": 0,
+      "windup": 0.058,
+      "duration": 0.54,
+      "reach": 127,
+      "depth": 61,
+      "base": 19,
+      "element": "fire"
+    },
+    {
+      "key": "dodge",
+      "s": 4,
+      "j": 0,
+      "slotName": "特殊",
+      "keys": "U",
+      "name": "闪身",
+      "title": "穿巷",
+      "source": "初始",
+      "description": "顺方向穿过人群，短暂无敌。迎近身攻击最后一瞬闪身可「借风」，再按拳或腿回击。",
+      "initial": true,
+      "selected": true,
+      "price": 0,
+      "bonus": null,
+      "qi": 0,
+      "sp": 0,
+      "windup": 0,
+      "duration": 0.295,
+      "reach": 0,
+      "depth": 0,
+      "base": 0,
+      "element": "iron"
+    },
+    {
+      "key": "parry",
+      "s": 4,
+      "j": 1,
+      "slotName": "特殊",
+      "keys": "U",
+      "name": "听劲防反",
+      "title": "听劲",
+      "source": "漫画屋",
+      "description": "摆架约半秒，接下近身攻击并震退周围敌人。",
+      "initial": false,
+      "selected": false,
+      "price": 12,
+      "bonus": null,
+      "qi": 0,
+      "sp": 0,
+      "windup": 0,
+      "duration": 0.64,
+      "reach": 0,
+      "depth": 0,
+      "base": 0,
+      "element": "iron"
+    },
+    {
+      "key": "grab",
+      "s": 4,
+      "j": 2,
+      "slotName": "特殊",
+      "keys": "U",
+      "name": "擒首摔",
+      "title": "解围手",
+      "source": "漫画屋",
+      "description": "抓住面前的普通敌人过肩摔，砸倒身后敌人。",
+      "initial": false,
+      "selected": false,
+      "price": 12,
+      "bonus": null,
+      "qi": 0,
+      "sp": 0,
+      "windup": 0.065,
+      "duration": 0.55,
+      "reach": 73,
+      "depth": 30,
+      "base": 27,
+      "element": "iron"
+    },
+    {
+      "key": "blink",
+      "s": 4,
+      "j": 3,
+      "slotName": "特殊",
+      "keys": "U",
+      "name": "穿巷步",
+      "title": "一线香",
+      "source": "送面佳绩",
+      "description": "向前穿身闪避，短无敌，可在空中再踏一步。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 0,
+      "sp": 0,
+      "windup": 0,
+      "duration": 0.212,
+      "reach": 0,
+      "depth": 0,
+      "base": 0,
+      "element": "water"
+    },
+    {
+      "key": "still",
+      "s": 4,
+      "j": 4,
+      "slotName": "特殊",
+      "keys": "U",
+      "name": "截脉手",
+      "title": "钟停一拍",
+      "source": "江汉关 · 问钟",
+      "description": "贴身截住普通敌人 1.3 秒，可截断首领当前招式。冷却 1.45 秒。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 0,
+      "sp": 0,
+      "windup": 0.057,
+      "duration": 0.32,
+      "reach": 84,
+      "depth": 30,
+      "base": 8,
+      "element": "bolt"
+    },
+    {
+      "key": "mirror",
+      "s": 4,
+      "j": 5,
+      "slotName": "特殊",
+      "keys": "U",
+      "name": "照影回身",
+      "title": "镜背三日",
+      "source": "古琴台 · 月湖回声",
+      "description": "后撤半步，留下的倒影从原地打出上一记普通拳或腿的架势。短暂无敌，冷却 1.6 秒。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 0,
+      "sp": 0,
+      "windup": 0.206,
+      "duration": 0.443,
+      "reach": 124,
+      "depth": 41,
+      "base": 28,
+      "element": "water"
+    },
+    {
+      "key": "orb",
+      "s": 5,
+      "j": 0,
+      "slotName": "远程",
+      "keys": "I",
+      "name": "气功弹",
+      "title": "掌心一点",
+      "source": "初始",
+      "description": "消耗 24 灵气。单发快弹，命中首个敌人。",
+      "initial": true,
+      "selected": true,
+      "price": 0,
+      "bonus": null,
+      "qi": 0,
+      "sp": 24,
+      "windup": 0.065,
+      "duration": 0.29,
+      "reach": 0,
+      "depth": 28,
+      "base": 18,
+      "element": "water"
+    },
+    {
+      "key": "beam",
+      "s": 5,
+      "j": 1,
+      "slotName": "远程",
+      "keys": "I",
+      "name": "气功波",
+      "title": "大江千尺",
+      "source": "漫画屋",
+      "description": "消耗 55 灵气。宽阔贯穿波，可放倒整排敌人。",
+      "initial": false,
+      "selected": false,
+      "price": 26,
+      "bonus": null,
+      "qi": 0,
+      "sp": 55,
+      "windup": 0.14,
+      "duration": 0.49,
+      "reach": 0,
+      "depth": 52,
+      "base": 35,
+      "element": "water"
+    },
+    {
+      "key": "triple",
+      "s": 5,
+      "j": 2,
+      "slotName": "远程",
+      "keys": "I",
+      "name": "三叠浪",
+      "title": "三镇潮生",
+      "source": "录像 · 江上三声",
+      "description": "消耗 42 灵气。扇面三弹，封锁上中下三路。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 0,
+      "sp": 42,
+      "windup": 0.11,
+      "duration": 0.4,
+      "reach": 0,
+      "depth": 23,
+      "base": 15,
+      "element": "water"
+    },
+    {
+      "key": "chord",
+      "s": 5,
+      "j": 3,
+      "slotName": "远程",
+      "keys": "I",
+      "name": "知音破阵曲",
+      "title": "高山流水",
+      "source": "古琴台合奏",
+      "description": "琴弦三震，远距离逐次掀起敌人，耗 38 灵气。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 0,
+      "sp": 38,
+      "windup": 0.1,
+      "duration": 0.47,
+      "reach": 0,
+      "depth": 45,
+      "base": 12,
+      "element": "water"
+    },
+    {
+      "key": "sun",
+      "s": 5,
+      "j": 4,
+      "slotName": "远程",
+      "keys": "I",
+      "name": "烈阳指",
+      "title": "单骑落日",
+      "source": "漫画屋",
+      "description": "耗 30 灵气。高速指劲命中后炸开，波及同排敌人。",
+      "initial": false,
+      "selected": false,
+      "price": 18,
+      "bonus": null,
+      "qi": 0,
+      "sp": 30,
+      "windup": 0.084,
+      "duration": 0.32,
+      "reach": 0,
+      "depth": 24,
+      "base": 23,
+      "element": "fire"
+    },
+    {
+      "key": "sixRay",
+      "s": 5,
+      "j": 5,
+      "slotName": "远程",
+      "keys": "I",
+      "name": "六路剑气",
+      "title": "无字第六卷",
+      "source": "黄鹤楼 · 还名",
+      "description": "耗 66 灵气。分两轮发出六道剑气，每轮三路，可穿透。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 0,
+      "sp": 66,
+      "windup": 0.128,
+      "duration": 0.57,
+      "reach": 0,
+      "depth": 20,
+      "base": 17,
+      "element": "bolt"
+    },
+    {
+      "key": "returning",
+      "s": 5,
+      "j": 6,
+      "slotName": "远程",
+      "keys": "I",
+      "name": "回雁灯",
+      "title": "灯回旧渡",
+      "source": "气劲 · 命中 18 招",
+      "description": "耗 42 灵气。灯轮穿行一段后折返，接住可回少许灵气。",
+      "initial": false,
+      "selected": false,
+      "price": 0,
+      "bonus": null,
+      "qi": 0,
+      "sp": 42,
+      "windup": 0.094,
+      "duration": 0.412,
+      "reach": 0,
+      "depth": 34,
+      "base": 20,
+      "element": "water"
+    },
+    {
+      "key": "jab",
+      "s": 6,
+      "j": 0,
+      "slotName": "普拳",
+      "keys": "J",
+      "name": "连环直拳",
+      "title": "少年拳谱",
+      "source": "初始",
+      "description": "连续按拳快速出击，第二拳后可接腿挑空。",
+      "initial": true,
+      "selected": true,
+      "price": 0,
+      "bonus": null,
+      "qi": 0,
+      "sp": 0,
+      "windup": 0.065,
+      "duration": 0.255,
+      "reach": 71,
+      "depth": 26,
+      "base": 10,
+      "element": "iron"
+    },
+    {
+      "key": "round",
+      "s": 6,
+      "j": 1,
+      "slotName": "普拳",
+      "keys": "J",
+      "name": "回环拳",
+      "title": "回马灯",
+      "source": "漫画屋",
+      "description": "第二拳回身横扫，可打中背后，攻击面更宽。",
+      "initial": false,
+      "selected": false,
+      "price": 16,
+      "bonus": "拳力",
+      "qi": 0,
+      "sp": 0,
+      "windup": 0.1,
+      "duration": 0.32,
+      "reach": 77,
+      "depth": 39,
+      "base": 14,
+      "element": "iron"
+    },
+    {
+      "key": "hammer",
+      "s": 6,
+      "j": 2,
+      "slotName": "普拳",
+      "keys": "J",
+      "name": "八极 · 撑锤",
+      "title": "一步一锤",
+      "source": "漫画屋",
+      "description": "起手重拳，进半步抢身，第二拳仍可接挑空。",
+      "initial": false,
+      "selected": false,
+      "price": 22,
+      "bonus": null,
+      "qi": 0,
+      "sp": 0,
+      "windup": 0.09,
+      "duration": 0.33,
+      "reach": 93,
+      "depth": 31,
+      "base": 16,
+      "element": "iron"
+    },
+    {
+      "key": "kick",
+      "s": 7,
+      "j": 0,
+      "slotName": "普腿",
+      "keys": "K",
+      "name": "长踢",
+      "title": "码头长腿",
+      "source": "初始",
+      "description": "前方直踢，两拳后接腿可挑空。",
+      "initial": true,
+      "selected": true,
+      "price": 0,
+      "bonus": null,
+      "qi": 0,
+      "sp": 0,
+      "windup": 0.103,
+      "duration": 0.332,
+      "reach": 99,
+      "depth": 29,
+      "base": 16,
+      "element": "iron"
+    },
+    {
+      "key": "backheel",
+      "s": 7,
+      "j": 1,
+      "slotName": "普腿",
+      "keys": "K",
+      "name": "回身踢",
+      "title": "回风巷",
+      "source": "漫画屋",
+      "description": "转身踢开身后和面前的敌人，防止夹击。",
+      "initial": false,
+      "selected": false,
+      "price": 14,
+      "bonus": "腿力",
+      "qi": 0,
+      "sp": 0,
+      "windup": 0.125,
+      "duration": 0.39,
+      "reach": 98,
+      "depth": 39,
+      "base": 17,
+      "element": "iron"
+    },
+    {
+      "key": "sweepkick",
+      "s": 7,
+      "j": 2,
+      "slotName": "普腿",
+      "keys": "K",
+      "name": "扫堂腿",
+      "title": "扫秋叶",
+      "source": "漫画屋",
+      "description": "扫倒正前方普通敌人，出脚稍慢。",
+      "initial": false,
+      "selected": false,
+      "price": 22,
+      "bonus": null,
+      "qi": 0,
+      "sp": 0,
+      "windup": 0.17,
+      "duration": 0.5,
+      "reach": 109,
+      "depth": 35,
+      "base": 14,
+      "element": "iron"
+    }
+  ],
+  "attacks": {
+    "staff": [
+      0.11,
+      0.61,
+      143,
+      45,
+      24
+    ],
+    "twin": [
+      0.055,
+      0.52,
+      126,
+      58,
+      24
+    ],
+    "blink": [
+      0,
+      0.212,
+      0,
+      0,
+      0
+    ],
+    "chord": [
+      0.1,
+      0.47,
+      0,
+      45,
+      12
+    ],
+    "elbow": [
+      0.065,
+      0.36,
+      75,
+      38,
+      39
+    ],
+    "shoulder": [
+      0.12,
+      0.53,
+      107,
+      58,
+      48
+    ],
+    "rider": [
+      0.045,
+      0.49,
+      117,
+      50,
+      30
+    ],
+    "hammer": [
+      0.09,
+      0.33,
+      93,
+      31,
+      16
+    ],
+    "round": [
+      0.1,
+      0.32,
+      77,
+      39,
+      14
+    ],
+    "backheel": [
+      0.125,
+      0.39,
+      98,
+      39,
+      17
+    ],
+    "sweepkick": [
+      0.17,
+      0.5,
+      109,
+      35,
+      14
+    ],
+    "orb": [
+      0.065,
+      0.29,
+      0,
+      28,
+      18
+    ],
+    "beam": [
+      0.14,
+      0.49,
+      0,
+      52,
+      35
+    ],
+    "triple": [
+      0.11,
+      0.4,
+      0,
+      23,
+      15
+    ],
+    "jab": [
+      0.065,
+      0.255,
+      71,
+      26,
+      10
+    ],
+    "jab2": [
+      0.077,
+      0.265,
+      81,
+      27,
+      12
+    ],
+    "kick": [
+      0.103,
+      0.332,
+      99,
+      29,
+      16
+    ],
+    "launch": [
+      0.089,
+      0.37,
+      97,
+      32,
+      14
+    ],
+    "airJ": [
+      0.055,
+      0.265,
+      81,
+      28,
+      13
+    ],
+    "airK": [
+      0.062,
+      0.313,
+      105,
+      34,
+      17
+    ],
+    "drive": [
+      0.095,
+      0.44,
+      113,
+      42,
+      39
+    ],
+    "wave": [
+      0.135,
+      0.49,
+      0,
+      43,
+      33
+    ],
+    "spin": [
+      0.102,
+      0.52,
+      127,
+      59,
+      32
+    ],
+    "twist": [
+      0.14,
+      0.47,
+      110,
+      76,
+      27
+    ],
+    "slam": [
+      0.1,
+      0.55,
+      117,
+      60,
+      44
+    ],
+    "meteor": [
+      0.08,
+      0.54,
+      145,
+      54,
+      38
+    ],
+    "fly": [
+      0.038,
+      0.43,
+      108,
+      39,
+      34
+    ],
+    "wheel": [
+      0.06,
+      0.51,
+      126,
+      69,
+      32
+    ],
+    "dodge": [
+      0,
+      0.295,
+      0,
+      0,
+      0
+    ],
+    "parry": [
+      0,
+      0.64,
+      0,
+      0,
+      0
+    ],
+    "riposte": [
+      0.02,
+      0.37,
+      122,
+      61,
+      38
+    ],
+    "grab": [
+      0.065,
+      0.55,
+      73,
+      30,
+      27
+    ],
+    "forge": [
+      0.116,
+      0.49,
+      110,
+      43,
+      41
+    ],
+    "point": [
+      0.075,
+      0.39,
+      129,
+      31,
+      49
+    ],
+    "storm": [
+      0.084,
+      0.51,
+      107,
+      43,
+      20
+    ],
+    "thunder": [
+      0.079,
+      0.54,
+      149,
+      67,
+      31
+    ],
+    "wheelFire": [
+      0.058,
+      0.54,
+      127,
+      61,
+      19
+    ],
+    "still": [
+      0.057,
+      0.32,
+      84,
+      30,
+      8
+    ],
+    "sun": [
+      0.084,
+      0.32,
+      0,
+      24,
+      23
+    ],
+    "sixRay": [
+      0.128,
+      0.57,
+      0,
+      20,
+      17
+    ],
+    "gate": [
+      0.071,
+      0.495,
+      88,
+      41,
+      22
+    ],
+    "swallow": [
+      0.07,
+      0.55,
+      112,
+      54,
+      19
+    ],
+    "returning": [
+      0.094,
+      0.412,
+      0,
+      34,
+      20
+    ],
+    "mirror": [
+      0.206,
+      0.443,
+      124,
+      41,
+      28
+    ],
+    "craneKick": [
+      0.1,
+      0.77,
+      165,
+      69,
+      21
+    ]
+  },
+  "accessories": [
+    {
+      "id": 0,
+      "name": "燕子佩",
+      "description": "跳跃高度增加约 45%。",
+      "source": "初始",
+      "equipped": true,
+      "gold": 0,
+      "seals": 0,
+      "up1": "",
+      "up2": ""
+    },
+    {
+      "id": 1,
+      "name": "踏云屐",
+      "description": "从上方落到街边木箱可站稳，再跳一次。",
+      "source": "初始",
+      "equipped": false,
+      "gold": 0,
+      "seals": 0,
+      "up1": "",
+      "up2": ""
+    },
+    {
+      "id": 2,
+      "name": "平安扣",
+      "description": "受伤后无敌从 0.75 秒延长至 1.35 秒。",
+      "source": "初始",
+      "equipped": true,
+      "gold": 0,
+      "seals": 0,
+      "up1": "受击保护再延长 0.15 秒",
+      "up2": "再延长 0.15 秒，合计 1.65 秒"
+    },
+    {
+      "id": 3,
+      "name": "铜钱结",
+      "description": "击败普通敌人额外获得 2 金币。",
+      "source": "初始",
+      "equipped": false,
+      "gold": 0,
+      "seals": 0,
+      "up1": "每名普通敌人的额外金币增至 3",
+      "up2": "每名普通敌人的额外金币增至 4"
+    },
+    {
+      "id": 4,
+      "name": "鹤羽",
+      "description": "释放必杀返 15 气。黄鹤楼奖励。",
+      "source": "画中夜擂",
+      "equipped": false,
+      "gold": 0,
+      "seals": 0,
+      "up1": "必杀返气增至 20",
+      "up2": "必杀返气增至 25"
+    },
+    {
+      "id": 5,
+      "name": "汉水珠",
+      "description": "灵气自然恢复速度加倍。",
+      "source": "司门口饰品摊",
+      "equipped": false,
+      "gold": 28,
+      "seals": 0,
+      "up1": "灵气每秒恢复增至 14",
+      "up2": "灵气每秒恢复增至 16"
+    },
+    {
+      "id": 6,
+      "name": "麒麟扣",
+      "description": "每击败一个敌人回复 3 生命。",
+      "source": "司门口饰品摊",
+      "equipped": false,
+      "gold": 38,
+      "seals": 0,
+      "up1": "亲手击败敌人恢复 5 生命",
+      "up2": "亲手击败敌人恢复 7 生命"
+    },
+    {
+      "id": 7,
+      "name": "旧拳缠",
+      "description": "每次命中普通拳额外获得 5 气。",
+      "source": "司门口饰品摊",
+      "equipped": false,
+      "gold": 0,
+      "seals": 2,
+      "up1": "普通拳额外回 7 气",
+      "up2": "普通拳额外回 9 气"
+    },
+    {
+      "id": 8,
+      "name": "铜铃绳",
+      "description": "送餐免跑腿费，送达还快 3 秒。",
+      "source": "还铜铃",
+      "equipped": false,
+      "gold": 0,
+      "seals": 0,
+      "up1": "",
+      "up2": ""
+    },
+    {
+      "id": 9,
+      "name": "汉口车票",
+      "description": "被车撞到的伤害减半。",
+      "source": "轻功过四种车",
+      "equipped": false,
+      "gold": 0,
+      "seals": 0,
+      "up1": "",
+      "up2": ""
+    },
+    {
+      "id": 10,
+      "name": "定影镜",
+      "description": "连击判定延长 0.5 秒，来自照相馆的第一卷底片。",
+      "source": "照相馆第一卷",
+      "equipped": false,
+      "gold": 0,
+      "seals": 0,
+      "up1": "连击窗口增至 2.25 秒",
+      "up2": "连击窗口增至 2.40 秒"
+    },
+    {
+      "id": 11,
+      "name": "莲灯芯",
+      "description": "受击时额外获得 5 气，生命低于一半时再加 5。",
+      "source": "司门口饰品摊",
+      "equipped": false,
+      "gold": 26,
+      "seals": 1,
+      "up1": "",
+      "up2": ""
+    },
+    {
+      "id": 12,
+      "name": "引潮环",
+      "description": "普通近战命中额外获得 4 灵气。",
+      "source": "司门口饰品摊",
+      "equipped": false,
+      "gold": 36,
+      "seals": 2,
+      "up1": "普攻额外回 6 灵气",
+      "up2": "普攻额外回 8 灵气"
+    },
+    {
+      "id": 13,
+      "name": "青石印",
+      "description": "每第五次亲手击败敌人，回 12 生命和 20 灵气。",
+      "source": "司门口饰品摊",
+      "equipped": false,
+      "gold": 54,
+      "seals": 3,
+      "up1": "",
+      "up2": ""
+    }
+  ],
+  "food": [
+    {
+      "id": 0,
+      "name": "热干面",
+      "price": 8,
+      "hp": 30,
+      "qi": 0,
+      "first": "体魄",
+      "store": "周记热干面"
+    },
+    {
+      "id": 1,
+      "name": "面窝",
+      "price": 4,
+      "hp": 15,
+      "qi": 0,
+      "first": "轻功",
+      "store": "周记热干面"
+    },
+    {
+      "id": 2,
+      "name": "冰豆浆",
+      "price": 6,
+      "hp": 0,
+      "qi": 30,
+      "first": "内息",
+      "store": "周记热干面"
+    },
+    {
+      "id": 3,
+      "name": "三鲜豆皮",
+      "price": 12,
+      "hp": 24,
+      "qi": 0,
+      "first": "拳力",
+      "store": "桂嫂藕汤"
+    },
+    {
+      "id": 4,
+      "name": "糯米鸡",
+      "price": 12,
+      "hp": 25,
+      "qi": 0,
+      "first": "腿力",
+      "store": "桂嫂藕汤"
+    },
+    {
+      "id": 5,
+      "name": "排骨藕汤",
+      "price": 14,
+      "hp": 38,
+      "qi": 0,
+      "first": "筋骨",
+      "store": "桂嫂藕汤"
+    }
+  ],
+  "rewardTable": [
+    {
+      "id": 0,
+      "name": "过早要趁热",
+      "task": "在周记拌出一碗合格热干面，亲自送一趟面。",
+      "goal": 2,
+      "g": 12,
+      "e": 25,
+      "m": 1
+    },
+    {
+      "id": 1,
+      "name": "不是摆拍",
+      "task": "拼好江边的第一张样片，再去黄鹤楼看合照。",
+      "goal": 2,
+      "g": 14,
+      "e": 28,
+      "m": 1
+    },
+    {
+      "id": 2,
+      "name": "走街串巷",
+      "task": "去过两家饭馆拿到菜单，接住一份外卖。",
+      "goal": 3,
+      "g": 12,
+      "e": 24,
+      "m": 0
+    },
+    {
+      "id": 3,
+      "name": "拳不离手",
+      "task": "三路各命中至少 6 招。",
+      "goal": 3,
+      "g": 20,
+      "e": 32,
+      "m": 2
+    },
+    {
+      "id": 4,
+      "name": "有来有往",
+      "task": "实战打出一组 6 连，找齐三折琴谱。",
+      "goal": 4,
+      "g": 22,
+      "e": 45,
+      "m": 1
+    },
+    {
+      "id": 5,
+      "name": "街坊擂主",
+      "task": "首次击退裁纸客，并踏平画中夜擂。",
+      "goal": 2,
+      "g": 35,
+      "e": 60,
+      "m": 3
+    },
+    {
+      "id": 6,
+      "name": "听见江声",
+      "task": "把九个人的工钱凭据交给小满。",
+      "goal": 1,
+      "g": 16,
+      "e": 25,
+      "m": 1
+    },
+    {
+      "id": 7,
+      "name": "老街靠得住",
+      "task": "在加练或风雷难度下亲手击退 12 个敌人。",
+      "goal": 12,
+      "g": 32,
+      "e": 46,
+      "m": 2
+    },
+    {
+      "id": 8,
+      "name": "一卷四景",
+      "task": "复原照相馆的四卷底片。邱师傅会从展览收入中分一份给你。",
+      "goal": 4,
+      "g": 24,
+      "e": 20,
+      "m": 0
+    }
+  ],
+  "zones": [
+    {
+      "id": "street",
+      "name": "过早街",
+      "width": 1170,
+      "min": 314,
+      "spawn": 0.5,
+      "fight": true,
+      "road": true,
+      "left": "red",
+      "right": "market",
+      "down": "pier",
+      "downX": 0.495,
+      "doors": [
+        {
+          "label": "周记热干面",
+          "x": 274,
+          "y": 324,
+          "to": "noodle",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "晒衣巷",
+          "x": 581,
+          "y": 324,
+          "to": "alley",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "翻页漫画屋",
+          "x": 1026,
+          "y": 324,
+          "to": "comic",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "阿旗",
+          "x": 796,
+          "y": 324,
+          "to": "riderTalk",
+          "action": "E",
+          "npc": 11
+        }
+      ]
+    },
+    {
+      "id": "alley",
+      "name": "晒衣巷",
+      "width": 1160,
+      "min": 329,
+      "spawn": 0.46,
+      "fight": true,
+      "road": false,
+      "left": "red",
+      "right": "pier",
+      "down": "street",
+      "downX": 0.466,
+      "doors": [
+        {
+          "label": "查印铺",
+          "x": 190,
+          "y": 339,
+          "to": "print",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "穿门 · 黎黄陂路",
+          "x": 357,
+          "y": 339,
+          "to": "red",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "过早街",
+          "x": 541,
+          "y": 339,
+          "to": "street",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "墙头橘猫",
+          "x": 783,
+          "y": 339,
+          "to": "cat",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "木人桩",
+          "x": 1028,
+          "y": 339,
+          "to": "post",
+          "action": "E",
+          "npc": null
+        }
+      ]
+    },
+    {
+      "id": "pier",
+      "name": "江汉关",
+      "width": 1290,
+      "min": 308,
+      "spawn": 0.5,
+      "fight": true,
+      "road": true,
+      "left": "red",
+      "right": "street",
+      "down": "street",
+      "downX": 0.506,
+      "doors": [
+        {
+          "label": "查票根",
+          "x": 245,
+          "y": 318,
+          "to": "ticket",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "乘车 · 古琴台",
+          "x": 501,
+          "y": 318,
+          "to": "qin",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "小满",
+          "x": 818,
+          "y": 318,
+          "to": "man",
+          "action": "E",
+          "npc": 2
+        },
+        {
+          "label": "驳船 · 汉阳",
+          "x": 1161,
+          "y": 318,
+          "to": "wharf",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "陶二响",
+          "x": 657,
+          "y": 318,
+          "to": "watch",
+          "action": "E",
+          "npc": 8
+        }
+      ]
+    },
+    {
+      "id": "qin",
+      "name": "古琴台",
+      "width": 1110,
+      "min": 318,
+      "spawn": 0.51,
+      "fight": false,
+      "road": false,
+      "left": "pier",
+      "right": "wharf",
+      "down": "pier",
+      "downX": 0.495,
+      "doors": [
+        {
+          "label": "江汉关",
+          "x": 132,
+          "y": 328,
+          "to": "pier",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "老许",
+          "x": 468,
+          "y": 328,
+          "to": "xu",
+          "action": "E",
+          "npc": 3
+        },
+        {
+          "label": "抚琴 · 听江",
+          "x": 798,
+          "y": 328,
+          "to": "strings",
+          "action": "E",
+          "npc": null
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "name": "司门口",
+      "width": 1250,
+      "min": 315,
+      "spawn": 0.534,
+      "fight": true,
+      "road": true,
+      "left": "street",
+      "right": "foodlane",
+      "down": "street",
+      "downX": 0.556,
+      "doors": [
+        {
+          "label": "桂嫂藕汤",
+          "x": 198,
+          "y": 325,
+          "to": "soup",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "穿巷 · 户部巷",
+          "x": 443,
+          "y": 325,
+          "to": "foodlane",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "登楼 · 黄鹤楼",
+          "x": 681,
+          "y": 325,
+          "to": "tower",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "饰品摊",
+          "x": 1075,
+          "y": 325,
+          "to": "store",
+          "action": "E",
+          "npc": 6
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "name": "黄鹤楼",
+      "width": 1120,
+      "min": 323,
+      "spawn": 0.44,
+      "fight": false,
+      "road": false,
+      "left": "foodlane",
+      "right": "market",
+      "down": "market",
+      "downX": 0.512,
+      "doors": [
+        {
+          "label": "下山 · 司门口",
+          "x": 118,
+          "y": 333,
+          "to": "market",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "踏墨寻鹤",
+          "x": 410,
+          "y": 333,
+          "to": "tiles",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "工友合照",
+          "x": 664,
+          "y": 333,
+          "to": "photo",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "画中夜擂",
+          "x": 924,
+          "y": 333,
+          "to": "seal",
+          "action": "E",
+          "npc": null
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "name": "黎黄陂路",
+      "width": 1230,
+      "min": 311,
+      "spawn": 0.52,
+      "fight": true,
+      "road": true,
+      "left": "pier",
+      "right": "street",
+      "down": "pier",
+      "downX": 0.498,
+      "doors": [
+        {
+          "label": "邱师傅的照相馆",
+          "x": 242,
+          "y": 321,
+          "to": "studio",
+          "action": "E",
+          "npc": 10
+        },
+        {
+          "label": "穿门 · 晒衣巷",
+          "x": 611,
+          "y": 321,
+          "to": "alley",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "唱片摊 · 访谱",
+          "x": 1058,
+          "y": 321,
+          "to": "disc",
+          "action": "E",
+          "npc": null
+        }
+      ]
+    },
+    {
+      "id": "wharf",
+      "name": "汉阳桥埠",
+      "width": 1190,
+      "min": 302,
+      "spawn": 0.47,
+      "fight": true,
+      "road": false,
+      "left": "qin",
+      "right": "foodlane",
+      "down": "pier",
+      "downX": 0.624,
+      "doors": [
+        {
+          "label": "货仓 · 竹棍",
+          "x": 168,
+          "y": 312,
+          "to": "staff",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "听船号 · 访谱",
+          "x": 514,
+          "y": 312,
+          "to": "boat",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "渡口 · 江汉关",
+          "x": 740,
+          "y": 312,
+          "to": "pier",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "拾级 · 古琴台",
+          "x": 1083,
+          "y": 312,
+          "to": "qin",
+          "action": "W",
+          "npc": null
+        }
+      ]
+    },
+    {
+      "id": "foodlane",
+      "name": "户部巷",
+      "width": 1210,
+      "min": 320,
+      "spawn": 0.472,
+      "fight": true,
+      "road": false,
+      "left": "market",
+      "right": "tower",
+      "down": "market",
+      "downX": 0.456,
+      "doors": [
+        {
+          "label": "笼屉铺",
+          "x": 175,
+          "y": 330,
+          "to": "steam",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "司门口",
+          "x": 560,
+          "y": 330,
+          "to": "market",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "桥下 · 汉阳",
+          "x": 854,
+          "y": 330,
+          "to": "wharf",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "戏台 · 访谱",
+          "x": 1076,
+          "y": 330,
+          "to": "stage",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "曲小灯",
+          "x": 351,
+          "y": 330,
+          "to": "lantern",
+          "action": "E",
+          "npc": 9
+        }
+      ]
+    },
+    {
+      "id": "noodle",
+      "name": "周记热干面",
+      "width": 960,
+      "min": 371,
+      "spawn": 0.52,
+      "fight": false,
+      "road": false,
+      "left": "street",
+      "right": "street",
+      "down": "street",
+      "downX": null,
+      "doors": [
+        {
+          "label": "回到街上",
+          "x": 151,
+          "y": 381,
+          "to": "street",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "看赊账簿",
+          "x": 401,
+          "y": 381,
+          "to": "ledger",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "周姨 · 看菜单",
+          "x": 721,
+          "y": 381,
+          "to": "food",
+          "action": "E",
+          "npc": 0
+        }
+      ]
+    },
+    {
+      "id": "comic",
+      "name": "翻页漫画屋",
+      "width": 960,
+      "min": 369,
+      "spawn": 0.47,
+      "fight": false,
+      "road": false,
+      "left": "street",
+      "right": "street",
+      "down": "street",
+      "downX": null,
+      "doors": [
+        {
+          "label": "回到街上",
+          "x": 84,
+          "y": 379,
+          "to": "street",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "阿梨 · 学招",
+          "x": 329,
+          "y": 379,
+          "to": "book",
+          "action": "E",
+          "npc": 1
+        },
+        {
+          "label": "归还铜铃",
+          "x": 597,
+          "y": 379,
+          "to": "bell",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "上楼 · 录像厅",
+          "x": 841,
+          "y": 379,
+          "to": "video",
+          "action": "W",
+          "npc": null
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "name": "楼上录像厅",
+      "width": 960,
+      "min": 360,
+      "spawn": 0.36,
+      "fight": false,
+      "road": false,
+      "left": "comic",
+      "right": "comic",
+      "down": "comic",
+      "downX": null,
+      "doors": [
+        {
+          "label": "下楼 · 漫画屋",
+          "x": 108,
+          "y": 370,
+          "to": "comic",
+          "action": "W",
+          "npc": null
+        },
+        {
+          "label": "阿南 · 借带",
+          "x": 503,
+          "y": 370,
+          "to": "tape",
+          "action": "E",
+          "npc": 4
+        },
+        {
+          "label": "倒带看片尾",
+          "x": 821,
+          "y": 370,
+          "to": "reel",
+          "action": "E",
+          "npc": null
+        }
+      ]
+    },
+    {
+      "id": "soup",
+      "name": "桂嫂藕汤",
+      "width": 960,
+      "min": 355,
+      "spawn": 0.51,
+      "fight": false,
+      "road": false,
+      "left": "market",
+      "right": "market",
+      "down": "market",
+      "downX": null,
+      "doors": [
+        {
+          "label": "桂嫂 · 看菜单",
+          "x": 287,
+          "y": 365,
+          "to": "food",
+          "action": "E",
+          "npc": 5
+        },
+        {
+          "label": "听一段往事",
+          "x": 564,
+          "y": 365,
+          "to": "soupStory",
+          "action": "E",
+          "npc": null
+        },
+        {
+          "label": "回到夜市",
+          "x": 835,
+          "y": 365,
+          "to": "market",
+          "action": "W",
+          "npc": null
+        }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "name": "出租车",
+      "w": 183,
+      "v": 461,
+      "damage": 14,
+      "clear": 46,
+      "lane": 26,
+      "warn": 1.6,
+      "tone": 381
+    },
+    {
+      "name": "公交车",
+      "w": 326,
+      "v": 337,
+      "damage": 23,
+      "clear": 72,
+      "lane": 32,
+      "warn": 2.1,
+      "tone": 196
+    },
+    {
+      "name": "警车",
+      "w": 195,
+      "v": 575,
+      "damage": 17,
+      "clear": 51,
+      "lane": 26,
+      "warn": 1.7,
+      "tone": 710
+    },
+    {
+      "name": "外卖骑手",
+      "w": 106,
+      "v": 378,
+      "damage": 9,
+      "clear": 32,
+      "lane": 21,
+      "warn": 1.4,
+      "tone": 624
+    }
+  ],
+  "travelRuns": [
+    {
+      "who": "照相的邱师傅",
+      "where": "黎黄陂路 · 照相馆",
+      "target": "studio",
+      "zone": "red",
+      "s": 7,
+      "a": 12,
+      "limit": 23,
+      "route": "过早街向左走，或进晒衣巷穿红砖门。黎黄陂路左侧交给邱师傅。",
+      "line": "“照相得等光，面不能等。”　师傅按下快门。洗出来的相片里，你的两只脚都没沾地。",
+      "firstPay": [
+        24,
+        16,
+        9
+      ],
+      "repeatPay": [
+        8,
+        5,
+        3
+      ]
+    },
+    {
+      "who": "守仓的石师傅",
+      "where": "汉阳桥埠 · 货仓",
+      "target": "staff",
+      "zone": "wharf",
+      "s": 13,
+      "a": 21,
+      "limit": 34,
+      "route": "过早街路面写着“往江汉关”，沿字向下走。到江汉关右边坐汉阳渡，走到桥埠左侧货仓。",
+      "line": "“扛包不靠蛮力，脚下要留活口。”　师傅把筷子往碗沿一搭，示范了两步。",
+      "firstPay": [
+        24,
+        16,
+        9
+      ],
+      "repeatPay": [
+        12,
+        8,
+        5
+      ]
+    },
+    {
+      "who": "开锣的小师姐",
+      "where": "户部巷 · 戏台",
+      "target": "stage",
+      "zone": "foodlane",
+      "s": 11,
+      "a": 18,
+      "limit": 30,
+      "route": "过早街右行至司门口，穿巷进户部巷，在最右边的戏台交面。",
+      "line": "“我还没把前奏拉完，你就到了！”　她揭开盖子，芝麻酱还是香的。",
+      "firstPay": [
+        24,
+        16,
+        9
+      ],
+      "repeatPay": [
+        11,
+        7,
+        4
+      ]
+    }
+  ],
+  "school": [
+    {
+      "path": "拳法",
+      "talent": "寸劲",
+      "effect": "普拳命中额外回 5 气。命中一次算一次，可叠加旧拳缠。",
+      "mastery": "gate",
+      "perk": "拳力"
+    },
+    {
+      "path": "腿法",
+      "talent": "飞燕",
+      "effect": "普通空中拳脚威力 +20%。追空前两击略微多停留一瞬。",
+      "mastery": "swallow",
+      "perk": "腿力"
+    },
+    {
+      "path": "气劲",
+      "talent": "回澜",
+      "effect": "远程命中后 3 秒内，下一次普通拳脚命中额外回 14 灵气和 6 气。",
+      "mastery": "returning",
+      "perk": "内息"
+    }
+  ],
+  "stage": [
+    [
+      "挂灯",
+      "给户部巷挂一排手绘灯，演出伙食会为每份煨汤便当多留两口。",
+      42,
+      0
+    ],
+    [
+      "开锣",
+      "换一面裂掉的铜锣。实战换招六连第一次响锣时，额外回 8 灵气。",
+      88,
+      1
+    ],
+    [
+      "复演",
+      "把旧鹤头缝回竹篾上。习得两格气的地腿绝学「九渡归鹤」。",
+      144,
+      2
+    ]
+  ],
+  "receipts": [
+    {
+      "title": "八极近身",
+      "stats": "拳力、内息",
+      "description": " J 连打两拳，再用 L + J 贴山靠。配旧拳缠与铜钱结，练满六招后运起寸劲。平常想练闪身，U 留给闪身。",
+      "rows": [
+        {
+          "name": "回环拳",
+          "where": "翻页漫画屋 · 普拳",
+          "g": 16,
+          "m": 0,
+          "done": false,
+          "zone": "street",
+          "icon": 10
+        },
+        {
+          "name": "八极 · 贴山靠",
+          "where": "翻页漫画屋 · 地拳",
+          "g": 32,
+          "m": 0,
+          "done": false,
+          "zone": "street",
+          "icon": 10
+        },
+        {
+          "name": "旧拳缠",
+          "where": "司门口 · 饰品摊",
+          "g": 0,
+          "m": 2,
+          "done": false,
+          "zone": "market",
+          "icon": 27
+        },
+        {
+          "name": "旧拳缠 +1",
+          "where": "司门口 · 精修",
+          "g": 34,
+          "m": 1,
+          "done": false,
+          "zone": "market",
+          "icon": 27
+        },
+        {
+          "name": "铜钱结 +1",
+          "where": "司门口 · 精修",
+          "g": 34,
+          "m": 1,
+          "done": false,
+          "zone": "market",
+          "icon": 23
+        },
+        {
+          "name": "旧拳缠 +2",
+          "where": "司门口 · 精修",
+          "g": 72,
+          "m": 2,
+          "done": false,
+          "zone": "market",
+          "icon": 27
+        },
+        {
+          "name": "铜钱结 +2",
+          "where": "司门口 · 精修",
+          "g": 72,
+          "m": 2,
+          "done": false,
+          "zone": "market",
+          "icon": 23
+        }
+      ],
+      "total": [
+        260,
+        8
+      ]
+    },
+    {
+      "title": "轻功追空",
+      "stats": "腿力、轻功",
+      "description": "L + K 旋风踢挑空，跳起后接拳腿。再攒一格气可以惊雷坠收招。配平安扣、麒麟扣，换飞燕练空中三段。",
+      "rows": [
+        {
+          "name": "回身踢",
+          "where": "翻页漫画屋 · 普腿",
+          "g": 14,
+          "m": 0,
+          "done": false,
+          "zone": "street",
+          "icon": 10
+        },
+        {
+          "name": "旋风踢",
+          "where": "翻页漫画屋 · 地腿",
+          "g": 20,
+          "m": 0,
+          "done": false,
+          "zone": "street",
+          "icon": 10
+        },
+        {
+          "name": "惊雷坠",
+          "where": "翻页漫画屋 · 空拳",
+          "g": 24,
+          "m": 0,
+          "done": false,
+          "zone": "street",
+          "icon": 10
+        },
+        {
+          "name": "麒麟扣",
+          "where": "司门口 · 饰品摊",
+          "g": 38,
+          "m": 0,
+          "done": false,
+          "zone": "market",
+          "icon": 26
+        },
+        {
+          "name": "麒麟扣 +1",
+          "where": "司门口 · 精修",
+          "g": 34,
+          "m": 1,
+          "done": false,
+          "zone": "market",
+          "icon": 26
+        },
+        {
+          "name": "平安扣 +1",
+          "where": "司门口 · 精修",
+          "g": 34,
+          "m": 1,
+          "done": false,
+          "zone": "market",
+          "icon": 22
+        },
+        {
+          "name": "麒麟扣 +2",
+          "where": "司门口 · 精修",
+          "g": 72,
+          "m": 2,
+          "done": false,
+          "zone": "market",
+          "icon": 26
+        },
+        {
+          "name": "平安扣 +2",
+          "where": "司门口 · 精修",
+          "g": 72,
+          "m": 2,
+          "done": false,
+          "zone": "market",
+          "icon": 22
+        }
+      ],
+      "total": [
+        308,
+        6
+      ]
+    },
+    {
+      "title": "拳气交替",
+      "stats": "内息、体魄",
+      "description": "用烈阳指起手，跟一拳回灵气。面对整排对手时换气功波。两招共用 I 槽，二选一上场。配汉水珠、引潮环与回澜。",
+      "rows": [
+        {
+          "name": "烈阳指",
+          "where": "翻页漫画屋 · 远程",
+          "g": 18,
+          "m": 0,
+          "done": false,
+          "zone": "street",
+          "icon": 10
+        },
+        {
+          "name": "汉水珠",
+          "where": "司门口 · 饰品摊",
+          "g": 28,
+          "m": 0,
+          "done": false,
+          "zone": "market",
+          "icon": 25
+        },
+        {
+          "name": "引潮环",
+          "where": "司门口 · 饰品摊",
+          "g": 36,
+          "m": 2,
+          "done": false,
+          "zone": "market",
+          "icon": 32
+        },
+        {
+          "name": "气功波",
+          "where": "翻页漫画屋 · 远程",
+          "g": 26,
+          "m": 0,
+          "done": false,
+          "zone": "street",
+          "icon": 10
+        },
+        {
+          "name": "汉水珠 +1",
+          "where": "司门口 · 精修",
+          "g": 34,
+          "m": 1,
+          "done": false,
+          "zone": "market",
+          "icon": 25
+        },
+        {
+          "name": "引潮环 +1",
+          "where": "司门口 · 精修",
+          "g": 34,
+          "m": 1,
+          "done": false,
+          "zone": "market",
+          "icon": 32
+        },
+        {
+          "name": "汉水珠 +2",
+          "where": "司门口 · 精修",
+          "g": 72,
+          "m": 2,
+          "done": false,
+          "zone": "market",
+          "icon": 25
+        },
+        {
+          "name": "引潮环 +2",
+          "where": "司门口 · 精修",
+          "g": 72,
+          "m": 2,
+          "done": false,
+          "zone": "market",
+          "icon": 32
+        }
+      ],
+      "total": [
+        320,
+        8
+      ]
+    },
+    {
+      "title": "九人戏台",
+      "stats": "走访、委托",
+      "description": "去户部巷最右边的戏台听锣鼓，答对后可参与复演。先领街坊委托再掏钱，记得留三枚鹤纹币。",
+      "rows": [
+        {
+          "name": "挂灯",
+          "where": "户部巷 · 戏台",
+          "g": 42,
+          "m": 0,
+          "done": false,
+          "zone": "foodlane",
+          "icon": 34
+        },
+        {
+          "name": "开锣",
+          "where": "户部巷 · 戏台",
+          "g": 88,
+          "m": 1,
+          "done": false,
+          "zone": "foodlane",
+          "icon": 34
+        },
+        {
+          "name": "复演",
+          "where": "户部巷 · 戏台",
+          "g": 144,
+          "m": 2,
+          "done": false,
+          "zone": "foodlane",
+          "icon": 8
+        }
+      ],
+      "total": [
+        274,
+        3
+      ]
+    }
+  ],
+  "records": [
+    [
+      "八极拳 · 短劲",
+      "普通拳近身命中 5 次",
+      5,
+      0,
+      2,
+      0,
+      "老许把镜头对准师父的鞋。脚先落地，肘才到。"
+    ],
+    [
+      "天台飞脚",
+      "普通空中攻击命中 3 次",
+      3,
+      3,
+      2,
+      5,
+      "屋顶的少年跳了七次才踢准晾衣绳上的红布。第八次，他先看落脚的地方。"
+    ],
+    [
+      "江上三声",
+      "用 I 键远程命中 4 次",
+      4,
+      5,
+      2,
+      4,
+      "老许说，先听江面上的回声。第二声是桥下的，第三声是对岸有人在应。"
+    ]
+  ],
+  "fragments": [
+    {
+      "id": "disc",
+      "title": "高山",
+      "where": "黎黄陂路 · 唱片摊",
+      "prompt": "唱针卡在同一道沟里。摊主说，最沉的一声，就像山门被推开。该从哪枚音开始？",
+      "options": [
+        "清亮的高音",
+        "低沉的散音",
+        "急促的鼓点"
+      ],
+      "answer": 1,
+      "reply": "唱针轻轻落下。旧唱片的封套里夹着一张减字谱，背面画着一座山。"
+    },
+    {
+      "id": "boat",
+      "title": "流水",
+      "where": "汉阳桥埠 · 驳船",
+      "prompt": "江面上传来一长两短的船号。船工说，照着应一声，他就把旧谱递过来。",
+      "options": [
+        "长 · 短 · 短",
+        "短 · 长 · 短",
+        "短 · 短 · 长"
+      ],
+      "answer": 0,
+      "reply": "船工扔来一个用油纸包好的小卷。“琴弦就跟缆绳一样，绷得太紧可不成。”"
+    },
+    {
+      "id": "stage",
+      "title": "知音",
+      "where": "户部巷 · 戏台",
+      "prompt": "台上鼓点停了一拍。小师姐抬手示意，台下还有一声回音。最后一拍，怎么接？",
+      "options": [
+        "替她敲满",
+        "从头再来",
+        "等回音落下再接"
+      ],
+      "answer": 2,
+      "reply": "“对了，先听别人。”　她从鼓皮下抽出最后一行谱。末尾空着两拍。"
+    }
+  ],
+  "prints": [
+    [
+      "散场前七分钟",
+      "negative",
+      "上方是屋檐和飞鸟。红带子从椅背落到画外。"
+    ],
+    [
+      "江汉关的黄昏",
+      "pier",
+      "从天际线和地砖下手，再找钟楼的影子。"
+    ],
+    [
+      "雨里的桥埠",
+      "wharf",
+      "顺着桥梁和岸线，拼好江边的旧仓库。"
+    ],
+    [
+      "月下的鹤楼",
+      "tower",
+      "从檐角、灯笼和台阶上找线索。"
+    ]
+  ],
+  "editions": [
+    [
+      "过早一拳",
+      "street",
+      "拼好第一卷底片",
+      0,
+      0,
+      "#862e1e",
+      "#ffc16a",
+      "过早街",
+      "先吃一碗面。打抱不平，等碗放稳了再讲。"
+    ],
+    [
+      "借风过江",
+      "wharf",
+      "实战换招六连，或一招三倒",
+      76,
+      1,
+      "#204a5b",
+      "#a7dfef",
+      "汉阳桥埠",
+      "借人一把力，替人挡一阵风。"
+    ],
+    [
+      "月湖听弦",
+      "qin",
+      "在古琴台合奏《高山流水》",
+      96,
+      2,
+      "#125049",
+      "#abecd3",
+      "古琴台",
+      "这一声空拍，是留给对面的人。"
+    ],
+    [
+      "白鹤归街",
+      "foodlane",
+      "户部巷戏台完成第三折",
+      168,
+      4,
+      "#7b2a28",
+      "#ffd688",
+      "户部巷",
+      "白鹤落在街心，抬它的人都上了台。"
+    ]
+  ],
+  "stations": [
+    [
+      "掸面",
+      "抖开，别叫面粘到一块。"
+    ],
+    [
+      "焯水",
+      "一滚就捞，外软里头弹。"
+    ],
+    [
+      "淋油",
+      "顺着碗壁来，香味才留得住。"
+    ],
+    [
+      "拌酱",
+      "腕子一翻，把底下的酱带上来。"
+    ],
+    [
+      "撒葱",
+      "最后这一下，手要松。"
+    ]
+  ],
+  "crew": [
+    [
+      "余小满",
+      "木工",
+      "只要收工时间写对，我自己去谈钱。"
+    ],
+    [
+      "许长河",
+      "场务",
+      "夜里收掉最后一根麻绳。"
+    ],
+    [
+      "曲小灯",
+      "灯工",
+      "总有人把我的名写成“小丁”。"
+    ],
+    [
+      "马奔",
+      "装卸",
+      "那一份加牛肉的热干面给我过生日。"
+    ],
+    [
+      "叶春",
+      "服装",
+      "替九个人的袖口缝过暗扣。"
+    ],
+    [
+      "贺松",
+      "电工",
+      "电闸是我关的，灯笼还亮着。"
+    ],
+    [
+      "刘燕",
+      "绘景",
+      "黄鹤楼那片云彩，里头藏了只橘猫。"
+    ],
+    [
+      "丁九",
+      "道具",
+      "姓丁的在这里，可我不会扎灯。"
+    ],
+    [
+      "胡来喜",
+      "鼓师",
+      "我最后那一槌谁都没听见。台子太响了。"
+    ]
+  ]
+}

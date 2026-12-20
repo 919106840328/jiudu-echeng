@@ -1,0 +1,272 @@
+function handle(a) {
+  wake();
+  const [v, s] = a.split(':'),
+    i = Number(s),
+    p = player;
+  if (pressAction(v, i) || leafAction(v, i)) return;
+  if (lakeAction(v) || theatreAction(v, s)) return;
+  if (v === 'lesson' && dojo) {
+    switchLesson();
+    return;
+  }
+  if (v === 'full') {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+    return;
+  }
+  if (v === 'sound') {
+    sound = !sound;
+    if (sound) tone(630);
+    if (panel === 'pause' && mode === 'menu') pause();
+    else setupTools();
+    return;
+  }
+  if (v === 'motion') {
+    softMotion = !softMotion;
+    db.toneDown = softMotion;
+    return pause();
+  }
+  if (v === 'title') {
+    write();
+    title();
+    return;
+  }
+  if (v === 'guide') return guide();
+  if (v === 'begin' || v === 'opener') {
+    let intro = !db.seen || v === 'opener';
+    db.seen = true;
+    travel(intro ? 'street' : db.place, 0, true);
+    if (intro) talk('opening', resume);
+    return;
+  }
+  if (v === 'next' && dialog) {
+    dialog.i++;
+    say();
+    return;
+  }
+  if (v === 'skip' && dialog) {
+    let cb = dialog.cb;
+    dialog = null;
+    cb();
+    return;
+  }
+  if (v === 'pause') return pause();
+  if (v === 'music') {
+    music = !music;
+    if (music) sound = true;
+    return pause();
+  }
+  if (v === 'erase') {
+    panel = 'erase';
+    return modal(
+      '是否重置本机进度',
+      '<p class="info">清除本版的武学、金币、成长、任务、订单和挑战记录。旧版进度不变。</p>' +
+        btn('保留进度', 'pause', 'primary') +
+        ' ' +
+        btn('确认重置', 'clear'),
+      'pause',
+      '取消'
+    );
+  }
+  if (v === 'clear' && panel === 'erase') {
+    db = blank();
+    write();
+    title();
+    return;
+  }
+  if (v === 'back') {
+    if (panel === 'confirmSave') return transferPage();
+    if (panel === 'transfer') return openedFromTitle ? title() : pause();
+    if (panel === 'lost' || (panel === 'guide' && guideStart)) return title();
+    if (panel === 'erase') return pause();
+    return resume();
+  }
+  if (v === 'retry' || v === 'restart') {
+    travel(v === 'retry' ? zone : 'street', 0, true);
+    return;
+  }
+  if (v === 'door') return walkDoor(i);
+  if (v === 'edge') {
+    const target = scene.edges[i],
+      edge = i ? 1 : -1;
+    walkTo = { edge, target, x: i ? scene.width - 24 : 24, y: player.y - 2, name: world[target].name };
+    tipUntil = 0;
+    return;
+  }
+  if (v === 'map') return mapPage();
+  if (v === 'phone') return phone();
+  if (v === 'order') return orderFood(i);
+  if (v === 'strings' || v === 'tiles') return miniGuide(v);
+  if (v === 'playMini') return miniStart(s);
+  if (v === 'continueMini' && mini) {
+    mini.last = performance.now();
+    show('mini', '', '');
+    return;
+  }
+  if (v === 'quitMini') return resume();
+  if (
+    planningAction(v, i) ||
+    festivalAction(v, i) ||
+    workshopAction(v, i, s) ||
+    growthAction(v, i, s) ||
+    chapterAction(v, i, s) ||
+    transferAction(v) ||
+    plotAction(v) ||
+    streetAction(v, i, s)
+  )
+    return;
+  inventoryAction(v, i, p);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]');
+  if (b && !b.disabled) {
+    b.blur();
+    handle(b.dataset.do);
+  }
+});
+function key(k) {
+  if (mode !== 'play') return;
+  if (k === 'Escape') return pause();
+  if (k === 'KeyP') return phone();
+  if (k === 'KeyG') return mapPage();
+  if (k === 'KeyN') return inventory('quest');
+  if (k === 'KeyB') return inventory('stats');
+  if (k === 'KeyM') return inventory('load');
+  if (k === 'KeyT' && dojo) return switchLesson();
+  if (k === 'KeyR' && dojo) return setPair();
+  if (k === 'KeyE') {
+    if (lake) {
+      handle('leaveMoon');
+      return;
+    }
+    let a = near();
+    if (a && !world[a.target]) return interact(a);
+    note(a ? '朝招牌方向向上走就能进去。' : '靠近人物或物件可交谈、调查。', 1.6);
+    return;
+  }
+  if (['Space', 'KeyJ', 'KeyK', 'KeyU', 'KeyI'].includes(k)) {
+    walkTo = null;
+    moves.push({ k, t: clock, qi: !!(down.KeyL || heldQi) });
+  }
+}
+window.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  const k = e.code;
+  if (k === 'Tab' || (k === 'Enter' && document.activeElement?.tagName === 'BUTTON')) return;
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Escape'].includes(k)) e.preventDefault();
+  if (e.repeat) return;
+  wake();
+  if (mode === 'filmstrip') {
+    theatreKey(k);
+    return;
+  }
+  if (mode === 'start') {
+    if (k === 'Enter' || k === 'Space') handle('begin');
+    return;
+  }
+  if (mode === 'dialog') {
+    if (['KeyJ', 'Enter', 'Space', 'KeyE'].includes(k)) handle('next');
+    if (k === 'Escape') handle('skip');
+    return;
+  }
+  if (mode === 'menu') {
+    if (['Escape', 'KeyB', 'KeyM', 'KeyP', 'KeyG', 'KeyN'].includes(k)) handle('back');
+    else if (k === 'KeyK') handle('back');
+    else menuKey(k);
+    return;
+  }
+  if (mode === 'mini') {
+    if (k === 'Escape') resume();
+    else if (isWorkshop()) workshopPress(k);
+    else {
+      let i = miniKeys.indexOf(k);
+      if (i >= 0) miniTap(i);
+    }
+    return;
+  }
+  down[k] = true;
+  key(k);
+});
+window.addEventListener('keyup', (e) => {
+  down[e.code] = false;
+});
+function blurPause() {
+  clearKeys();
+  if (mode === 'play') pause();
+  else if (mode === 'mini') pauseMini();
+}
+window.addEventListener('blur', blurPause);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) blurPause();
+});
+window.addEventListener('pagehide', write);
+cv.addEventListener('pointerdown', (e) => {
+  let r = cv.getBoundingClientRect(),
+    x = ((e.clientX - r.left) / r.width) * 960,
+    y = ((e.clientY - r.top) / r.height) * 540;
+  if (mode === 'mini') {
+    if (isWorkshop()) workshopPress('touch', x, y);
+    else if (mini.kind === 'tiles') {
+      if (x >= 279 && x <= 679 && y >= 352 && y < 434) miniTap(Math.floor((x - 279) / 100));
+    } else if (x >= 254 && x < 706) miniTap(Math.floor((x - 254) / 113));
+  } else if (mode === 'play' && y > 185 && y < scene.min + 28) {
+    let h = doors.find((d) => abs(proj(d.x, d.y) - x) < 52);
+    if (h) walkDoor(h.index);
+  }
+});
+for (let [k, label, x, y] of [
+  ['KeyJ', '拳', 23, 4],
+  ['KeyK', '腿', 12, 3],
+  ['Space', '跳', 2, 10],
+  ['KeyU', '特', 11, 19],
+  ['KeyI', '弹', 2, 34],
+  ['KeyL', '气', 22, 20]
+]) {
+  let b = document.createElement('button');
+  b.innerText = label;
+  b.style.right = x + '%';
+  b.style.bottom = y + '%';
+  b.id = k === 'KeyL' ? 'tL' : k === 'KeyI' ? 'tI' : 't' + k;
+  $('touch').append(b);
+  b.onpointerdown = (e) => {
+    e.preventDefault();
+    b.setPointerCapture(e.pointerId);
+    wake();
+    if (k === 'KeyL') {
+      heldQi = !heldQi;
+      b.classList.toggle('active', heldQi);
+      return;
+    }
+    down[k] = true;
+    b.classList.add('active');
+    key(k);
+  };
+  b.onpointerup = b.onpointercancel = () => {
+    if (k !== 'KeyL') {
+      down[k] = false;
+      b.classList.remove('active');
+    }
+  };
+}
+let st = $('stick');
+function drag(e) {
+  let z = st.getBoundingClientRect(),
+    r = z.width * 0.33,
+    x = e.clientX - z.x - z.width / 2,
+    y = e.clientY - z.y - z.width / 2,
+    d = Math.max(r, Math.hypot(x, y));
+  ax = x / d;
+  ay = y / d;
+  $('nub').style.transform = 'translate(' + ax * r + 'px,' + ay * r + 'px)';
+}
+st.onpointerdown = (e) => {
+  st.setPointerCapture(e.pointerId);
+  drag(e);
+};
+st.onpointermove = (e) => {
+  if (st.hasPointerCapture(e.pointerId)) drag(e);
+};
+st.onpointerup = st.onpointercancel = () => {
+  ax = ay = 0;
+  $('nub').style.transform = '';
+};

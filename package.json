@@ -1,0 +1,18 @@
+{
+  "name": "jiudu-echeng",
+  "version": "0.7.0",
+  "description": "拳过九渡 · 鄂城篇｜可离线运行的像素街头动作 RPG",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "dev": "node build.cjs --quick",
+    "test": "node tests/run.cjs",
+    "catalog": "node tools/catalog.cjs",
+    "build:png": "node build.cjs --png",
+    "qa:browser": "node tests/live.cjs dist/echeng-v07.html && node tests/touch.cjs dist/echeng-v07.html && node tests/advanced.cjs dist/echeng-v07.html && node tests/books.cjs dist/echeng-v07.html && node tests/posters.cjs dist/echeng-v07.html && node tests/atlas.cjs",
+    "guide": "node tools/atlas.cjs"
+  }
+}

@@ -1,0 +1,107 @@
+# 拳过九渡 · 工程移交与继续开发
+
+街坊版 v0.7.0　｜　Grok Build、Cursor、普通本地编辑器均可从这个目录接手
+
+## 最短接手路径
+
+1. 解压 echeng-v07-source.zip，进入同时含有 README.md、package.json、modules.cjs、build.cjs、src、art、pack、data、tests 的目录。保留完整目录结构。直接打开 index.html 就能试玩原图版。
+2. 如果想直接发给朋友本机试玩，使用独立的 echeng-v07.html。此文件已内嵌游戏和素材。单独拷走源码中的 index.html 会缺少图片。
+3. 以所选开发工具打开项目根目录。先阅读 AGENTS.md、README.md、docs/GVD.md 和 docs/GDD.md。需要处理剧情时再读 docs/Story.md 及 data/finale.json。当前接手包不假定已有远程仓库、API 密钥、模型订阅或云端构建。
+4. 使用 Node.js 18 或更新版本运行下列命令，初次打开也可直接运行测试。测试不向外发送数据。编辑脚本后重新构建并刷新网页。
+
+~~~sh
+node tests/run.cjs
+node build.cjs
+node tools/atlas.cjs
+~~~
+
+默认生成 index.html、guide.html、dist/echeng-v07.html 和 dist/echeng-v07-atlas.html。开发时只重做原图入口可用 node build.cjs --quick。只用 PNG 的独立版本用 node build.cjs --png，得到 dist/echeng-v07-original.html。需要修改数值、增加地点或改对白时，先改对应源文件，再执行下列顺序。
+
+~~~sh
+node tools/catalog.cjs
+node tests/run.cjs --details
+node build.cjs
+node tools/atlas.cjs
+~~~
+
+## 两种编辑环境怎样接手
+
+**Grok Build。** 选择一个能读取完整目录的项目工作区。若你使用的入口要求仓库，可将目录导入自己的仓库。项目指令在根层 AGENTS.md，不同入口支持的工作区规则可以对照 [Grok Build 项目规则](https://docs.grok.com/build/features/project-rules) 和 [Agents 工作区规则](https://docs.grok.com/build/agents-window/rules)。给助手的第一条任务可直接复制本页最后一节。
+
+**Cursor。** 打开包含 package.json 的整个文件夹，在项目对话显式附上 AGENTS.md 与 GDD，再让它先运行测试。规则机制可参阅 [Cursor 项目规则](https://cursor.com/docs/context/rules)。如果工作区未自动加入根层指令，直接选中这几个文本文件加入会话即可。无需重写游戏工程或迁移存档格式。
+
+两种入口只需要能查看、修改项目文件并在需要时运行 Node。发布、插件及第三方账户登录由实际使用环境决定。本包在本地核验，未上传至任何外部账户。
+
+## 目录定位
+
+| 文件 | 接手的人大概会改什么 |
+|---|---|
+| modules.cjs、build.cjs | 浏览器脚本拼装次序、数据注入、原图与轻量版打包 |
+| src/page.html、ui.css | Canvas 舞台、手机摇杆、横竖屏、标题页与对话 |
+| src/base.js | 初始进度、原始武学和物品、属性、存储读写、音频 |
+| src/combat.js、powers.js | 动作时序、取消、受击、抛射物、敌人、武学扩展 |
+| src/wind.js、lake.js | 借风和练习课、月湖回声、照影回身 |
+| src/world.js、traffic.js、streets.js | 出入口、刷怪、车道、送餐与试招 |
+| src/economy.js、craft.js、planner.js | 经验、双币、熟练、精修、委托、衣装和预算 |
+| src/press.js | 侠报制版、街头画架与本机 PNG 下载。依赖同一套演武姿态，持久化 issue、coverArt 与 edition0 至 edition3 |
+| src/strip.js、readshop.js | 漫画预览和对照。data/motions.json 由 tests/flipframes.js 通过正式战斗逻辑录制。武学与物理改动后重建 |
+| guide、tools/atlas.cjs | 离线行脚册、动画、试算与 Markdown 排版。guide.html 指向 index.html，dist 中的两份 HTML 并排放置 |
+| src/inventory.js、menus.js | 学招、消费、行囊、地图、电话、暂停菜单 |
+| src/story.js、chapters.js、stage.js | 鄂城两回、角色分支、戏班复演和归鹤三段攻击 |
+| src/mini.js、workshop.js | 琴台、踏墨、掌勺和底片 |
+| src/sprites.js、effects.js、signs.js、hud.js、render.js | 贴图索引、脚点、打击表现、标牌、生命条和景深 |
+| src/progress.js、theatre.js | 存档导入、终章试映及后续车票 |
+| src/input.js、loop.js、boot.js | 键盘触控、60 Hz 固定步、图集加载后启动 |
+| data/finale.json | 试映与城市车票的运行源。可改台词，保留分支键 |
+| data/catalog.json、dialogue.json、budget.json、七张 CSV | 导出快照，供策划查询。修改运行值要回到对应 JS。budget-before.json 是迭代对照样例 |
+| tests、tools | 独立断言、玩法数据导出、GDD 表格刷新、离线图鉴打包 |
+| guide | 图鉴前端。与游戏分开运行，可以查阅、试算、阅读剧情 |
+| art、pack | 29 份 PNG 原图和发行用缓存。art-notes.md 记录图集规格及制作提示 |
+
+## 五个容易踩坑的地方
+
+1. 游戏脚本共享一个作用域，测试也走 modules.cjs 的同一顺序。运行时的函数可引用后面才声明的常量，顶层初始化不能提前读尚未创建的绑定。新功能出现跨文件依赖时，先查初始化顺序。
+2. 装备索引是存档协议。给既有槽位追加，不重排已有书本、饰品与录像编号。若要改顺序，先写迁移映射和回归测试。U 的技能增加时同步冷却、可否空中、是否消耗绿气、碰撞、动画、默认试招和指南。
+3. 走路、伤害和技能时序均在 tick 更新。渲染层按 x、y、z 排姿势和前后。不要在 draw 里发金币、推进任务或靠刷新率重复判伤。单招奖励用同一动作对象，跨段清 hit，保留 falls 与 given。
+4. 收款用 settle，付款用 charge，永久奖励用 boost 或 grant。给不同来源的奖加一次性标记，操作后持久化。开局的盘缠不计入赚取金额。旧档的历史流水不会凭空补写。
+5. 修改 art 下原图时打包器会验证缓存是否仍匹配，过期则自动改用那张 PNG。重新生成全部轻量缓存可在另有 sharp 的 Node 环境运行 node tools/compress.cjs。本次缓存用 sharp 0.35.6。核心构建与测试无需安装它。
+
+## 存档复用
+
+新文件键名为 jiudu.echeng.07。尝试顺序为本版、jiudu.echeng.06、jiudu.jiangcheng.05、jiudu.hankou.03。读取旧存储会经过 normalizeSave 检查，旧文件是否能共享本地存储由浏览器决定。最可靠的办法是在旧版存档菜单导出 JSON，进入新网页标题上的“存档”或暂停菜单的“存档迁移”，先预览，再选确认。替换本机进度前可先导出当前版本。
+
+- 导出格式为 game、revision、state 三层，游戏 ID 为 jiudu.echeng。接收有效修订号 5、6、7 的包装数据，兼容结构符合要求的旧原始进度。未提供的字段从新版初始状态补齐。没有 JSON 导出功能的早期版本可保留原网页和浏览器资料，待有可读旧存档时再交接。
+- 保留等级、余额、技能编号、属性、支线、精修、心法、配装方案、菜单、订单、街坊回礼、上次地点和三次镜影记录。临时动画、街斗现场、练习课堂、夜擂或月湖进行中的拍数不转存。
+- 输入文件限制 128 KiB，先解析、检查、预览，再应用。拒绝错误修订号、超范围数量、无效的地点或技能编号。未知字段忽略。已配装的技能需已学，饰品需已取得，心法需解锁。
+- 离线同一存储区的多个标签页互不协调。只开一个正在游玩的版本，避免后保存的标签页盖过另一个标签页的进度。无痕浏览器退出时可能清理数据，重要进度请留本地 JSON 备份。
+
+## 验收清单
+
+| 验收环节 | 可复现操作 |
+|---|---|
+| 核心逻辑 | node tests/run.cjs。15 组场景和快照检查（含 40 招书页重录），单独复测用 node tests/sim.cjs wind.js 等 |
+| 漫画 | node tests/books.cjs。逐招播放 2,000 格，试读不扣钱不写成长。检查购买、装备、余额不足、返回位置和对照 |
+| 平衡 | node tests/sim.cjs balance.js。比较九行预算，检查末段余额和关卡进度，注意它是固定行为样例 |
+| 地图 | node tests/sim.cjs walk.js。方向键步进走过 61 个出入口与三条送餐路线，含路面捷径 |
+| 抽查战斗 | 木人桩六连，再 T 练借风。回街上看同招三倒、进店安全、原敌人仍在 |
+| 读档 | 重载后金钱与装备仍在。旧档导入、畸形文件、改主意取消均要复测 |
+| 画面 | 核对 16:9 游戏比例、长屏手机、竖屏字幕、中文字体。门口没有发亮图钉，车辆预警可读 |
+| 叙事 | 保留三份首稿路径，测补录、重读、未做支线和全部回声，试映结束前后比较存档字节 |
+
+额外浏览器测试需要能被 Node 找到的 Playwright 和可用的 Chromium 系浏览器。可把 BROWSER_PATH 设置到选择的浏览器可执行文件。Windows 默认尝试 Edge。没有这些依赖时，仍能构建并执行全部核心测试。网页运行本身没有 Playwright 或 Node 依赖。
+
+~~~sh
+node tests/live.cjs dist/echeng-v07.html
+node tests/touch.cjs dist/echeng-v07.html
+node tests/advanced.cjs dist/echeng-v07.html
+node tests/screens.cjs dist/echeng-v07.html
+node tests/atlas.cjs
+node tests/books.cjs dist/echeng-v07.html
+node tests/posters.cjs dist/echeng-v07.html
+~~~
+
+浏览器测试使用独立页面和脚本预设，不读玩家现有浏览器资料。生成截图及示例存档留在本地 qa。tests/web.cjs 另需先同时构建轻量版和 --png 版本。网页版优先验收近期 Edge 和 Chrome。真机 iOS、低功耗安卓及长期账户间同步未验证。
+
+## 给下一位开发助手的首条任务
+
+> 请先阅读根目录 AGENTS.md、README.md、docs/GVD.md、docs/GDD.md 和 docs/Story.md。运行 node tests/run.cjs 并记下失败项。先保留鄂城旧档、方向进门和双气槽。对照 GVD 的 P0 测试，复现一个真实卡点，写能捕捉它的回归场景，再改最少的模块。修改后运行 node tools/catalog.cjs、node tests/run.cjs、node build.cjs、node tools/atlas.cjs。把改动、可玩范围、数值变化、尚未验证的设备、存档兼容性、GVD、GDD、剧情稿、试玩页和源码一起交付。

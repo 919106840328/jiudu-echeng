@@ -1,0 +1,60 @@
+'use strict';
+reset('red');
+still();
+db.coins = 340;
+db.medals = 7;
+const start = JSON.stringify(db);
+assert.equal(canPlate(0), false);
+assert.equal(issueEdition(0, 5, true), false);
+assert.equal(issueEdition(3, 5, true), false);
+assert.equal(issueEdition(1, 3, true), false);
+assert.equal(JSON.stringify(db), start);
+db.playhouse.film[0] = 11;
+db.combos = 1;
+mark('fullWin');
+db.showLevel = 3;
+assert(issueEdition(0, 5, false));
+assert(plateOwned(0));
+assert.equal(db.coins, 340);
+assert(!issueEdition(1, 5, false));
+assert(!issueEdition(1, 3, true)); // unknown shoulder
+for (let i of [1, 2, 3]) {
+  const g = db.coins,
+    m = db.medals;
+  db.medals = 0;
+  assert(!issueEdition(i, 5, true));
+  db.medals = m;
+  assert.equal(db.coins, g);
+  assert(issueEdition(i, 5, true));
+  assert.equal(db.issue, i);
+  assert.equal(issueEdition(i, 5, true), false);
+  const normalized = normalizeSave({ game: saveTag, revision: 7, state: JSON.parse(JSON.stringify(db)) });
+  assert.equal(normalized.issue, i);
+  assert.equal(normalized.coverArt, 5);
+  assert.equal(normalized.coins, g - editions[i][3]);
+  assert.equal(normalized.medals, m - editions[i][4]);
+}
+assert.equal(db.coins, 0);
+assert.equal(db.medals, 0);
+assert.equal(db.lifetime.out, 340);
+assert.equal(db.lifetime.paid, 7);
+assert.equal(normalizeSave({ ...db, coverArt: 3 }).issue, -1);
+assert.throws(() => normalizeSave({ ...db, issue: 4 }));
+const old = blank();
+delete old.issue;
+delete old.coverArt;
+assert.equal(normalizeSave(old).issue, -1);
+assert.equal(pressMoves().length, 9);
+// Changing the presentation should not change attacks, price or XP.
+const base = JSON.stringify(db.slots);
+workshopGuide('film');
+handle('pressShop');
+handle('pressAfter');
+handle('pressHang');
+assert.notEqual(db.coverArt, 5);
+assert.equal(JSON.stringify(db.slots), base);
+handle('pressHang');
+assert.equal(db.issue, -1);
+handle('back');
+assert.equal(panel, 'workshop');
+console.log('Four optional plates: gate, one-time payment, both currencies, save migration and display control OK');

@@ -1,0 +1,144 @@
+// Regression tests. No network, storage or browser is needed for this file.
+reset('street');
+sim(2.1);
+assert.ok(foes.length > 1);
+player.x = doors[1].x;
+player.y = scene.min;
+down.KeyW = true;
+sim(0.28);
+assert.equal(zone, 'alley');
+sim(0.5);
+player.x = 28;
+down.KeyA = true;
+sim(0.07);
+assert.equal(zone, 'red');
+travel('street');
+assert.ok(foes.length > 0);
+reset('alley');
+still();
+db.pages = 3;
+plotAction('cutter');
+assert.equal(phase, 'boss');
+let cutter = foes[0];
+cutter.hp = 145;
+travel('qin');
+travel('alley');
+assert.equal(foes[0].hp, 145);
+assert.equal(phase, 'boss');
+foes[0].hp = 0;
+kill(foes[0]);
+sim(0.2);
+assert.ok(db.victory);
+assert.equal(dialog.name, 'win');
+handle('skip');
+console.log('Open transitions and optional boss progress OK');
+for (let k of ['cutter', 'crane']) {
+  reset(k === 'cutter' ? 'alley' : 'tower');
+  still();
+  let p = player;
+  let f = spawn(k, p.x + 249, p.y);
+  f.cd = 0;
+  sim(0.23);
+  assert.ok(f.a.long);
+  assert.equal(f.a.fan, k === 'crane');
+  sim(1.5);
+  assert.ok(p.hp < maxHp(), k + ' should hit in same lane');
+}
+console.log('Different boss attacks OK');
+for (let i = 0; i < 4; i++) {
+  reset('street');
+  still();
+  let p = player;
+  p.y = 474;
+  arrive(i, 474, 1);
+  let v = vehicle;
+  v.t = 0;
+  v.x = p.x - v.w / 2 - 9 - v.v * 0.35;
+  assert.ok(approaching(v).jump);
+  act('Space');
+  sim(1.31);
+  assert.ok(db.jumped.includes(i));
+  assert.equal(p.hp, maxHp());
+}
+reset('street');
+still();
+let p = player;
+p.y = 390;
+for (let i = 0; i < 4; i++) {
+  p.y = 390;
+  arrive(i, 390, 1);
+  let v = vehicle;
+  v.t = 0;
+  v.x = p.x - v.w / 2 - 9 - v.v * 0.32;
+  act('Space');
+  sim(1.3);
+}
+assert.equal(db.jumped.length, 4);
+assert.ok(db.owned.includes(9));
+assert.equal(db.medals, 1);
+console.log('Full traffic quest OK');
+reset('noodle');
+startRun(0);
+tickRun(30);
+assert.equal(race, null);
+assert.equal(db.coins, 46);
+assert.equal(db.times[0], null);
+startRun(1);
+goTo('tower');
+assert.ok(race && mode === 'menu');
+handle('back');
+assert.ok(race);
+goTo('tower');
+handle('dropGo:tower');
+assert.ok(!race && zone === 'tower');
+reset('qin');
+miniStart('full');
+assert.equal(panel, 'scores');
+handle('back');
+miniStart('strings');
+sim(20);
+assert.equal(db.qinBest, 0);
+assert.equal(tune(4), 0);
+for (let tr = 0; tr < 2; tr++) {
+  handle('playMini:strings');
+  for (const n of mini.notes) {
+    sim(n.time - mini.elapsed);
+    miniTap(n.lane);
+  }
+  sim(1.55);
+  assert.equal(tune(4), 1);
+}
+assert.equal(db.coins, 58);
+handle('back');
+reset('tower');
+miniStart('tiles');
+for (let i = 0; i < 8; i++) {
+  miniTap((mini.tiles[mini.hits] + 1) % 4);
+}
+assert.equal(panel, 'result');
+assert.equal(db.inkBest, 0);
+assert.ok(!flag('inkWin'));
+reset('red');
+door('disc');
+handle('respond:0');
+assert.equal(db.scores.length, 0);
+handle('respond:1');
+assert.equal(db.scores.length, 1);
+handle('back');
+door('disc');
+assert.equal(db.scores.length, 1);
+console.log('Timeout, abandon, quiz, rhythm and one-off rewards OK');
+reset('street');
+still();
+let before = player.qi;
+hurtP(7, player.x - 8);
+assert.equal(player.qi - before, 14);
+player.sp = 30;
+sim(1);
+assert.ok(player.sp >= 35.9);
+freshF('paper', 44);
+strike('KeyJ');
+sim(0.13);
+assert.ok(player.sp >= 44);
+assert.ok(player.qi >= 26);
+console.log('Both energy types OK');

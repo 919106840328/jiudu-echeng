@@ -1,0 +1,797 @@
+function gain(n) {
+  let p = player;
+  if (Math.floor(p.qi / 100) < Math.floor(Math.min(200, p.qi + n) / 100)) {
+    tone(990, 0.32);
+    note('气满一格 · 按住 L 再按拳或腿', 1.65);
+  }
+  p.qi = Math.min(200, p.qi + n);
+}
+function reward(a) {
+  if (!a || a.given || a.falls.size < 3) return;
+  a.given = true;
+  let n = a.falls.size,
+    k = n >= 5 ? 2 : 1,
+    coins = 10 * Math.min(3, n - 2);
+  db.food[n === 3 ? 1 : 0] += k;
+  db.food[2] += k;
+  settle('一招' + n + '倒', coins, 8 + 2 * n, 1);
+  db.record = Math.max(db.record, n);
+  chime();
+  freeze = Math.max(0.095, freeze);
+  burst(player.x, player.y - 70, '#ffd56c', 32, 220);
+  note(
+    '一招 ' +
+      n +
+      ' 倒！  ' +
+      (n === 3 ? '面窝' : '热干面') +
+      ' + 冰豆浆 ×' +
+      k +
+      '  /  金币 +' +
+      coins +
+      '  鹤纹币 +1',
+    3.8
+  );
+  write();
+}
+function xp(f) {
+  heroDefeat(f);
+}
+function kill(f, byTraffic = false) {
+  f.dying = f.boss ? 0.96 : 0.72;
+  f.a = null;
+  dead++;
+  // Keep knockout physics alive past the contact frame. Never count a landing as a second hit.
+  if (f.z < 1 && f.vz < 18) {
+    f.vz = f.boss ? 156 : 194;
+    f.z = 0.1;
+  }
+  if (abs(f.vx) < 100) f.vx = (f.recoil || sign(f.x - player.x) || player.dir) * (f.boss ? 118 : 220);
+  f.knock = f.dying;
+  f.lastBody = true;
+  burst(f.x, f.y - 43, '#ffecb7', 18);
+  if (!byTraffic) xp(f);
+  if (isTower()) {
+    tKills++;
+    if (f.kind === 'crane') {
+      db.feather = true;
+      own(4);
+      phase = 'quiet';
+      pending = 'heaven';
+    }
+  } else if (f.kind === 'cutter') {
+    db.victory = true;
+    phase = 'street';
+    pending = 'win';
+  } else if (!byTraffic) {
+    db.streetKills++;
+    db.storyKill++;
+    if (db.storyKill % 3 === 0) givePage();
+  }
+  write();
+}
+function hurtF(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
+  if (f.dying || f.hp <= 0) return;
+  const airHit = f.z > 8 || up > 300;
+  if (a) {
+    dmg = Math.round(dmg * traitDamage(a));
+    onMasterHit(a, f);
+    windImpact(f, a, dx);
+  }
+  if (a) impact(f, a, dx, airHit);
+  if (f.spar) {
+    f.hp = f.max;
+    dojoHit(a, dmg);
+  }
+  f.hp = Math.max(0, f.hp - dmg);
+  f.glow = 0.105;
+  let armor = f.boss && f.a;
+  f.recoil = dx;
+  if (!armor) {
+    f.a = null;
+    f.stun = f.boss ? 0.105 : kd ? 0.57 : 0.27;
+    f.vx = dx * force * (f.boss ? 0.15 : 1);
+    f.cd = Math.max(f.cd, 0.33);
+    if (!f.boss && up) {
+      f.vz = up;
+      f.z += 0.1;
+    }
+    if (kd && !f.boss) {
+      f.knock = 0.5;
+      f.fallSound = true;
+      f.wallKick = !!a && force >= 350;
+      f.fallDir = dx;
+    }
+  }
+  hitFigures(f, a, dmg);
+  burst(f.x, f.y - 47 - f.z, a?.qi ? '#ffce78' : '#fff1c1', 10);
+  tone(a?.qi ? 154 : 128, 0.15, 'triangle', 0.38, 34);
+  tone(460, 0.075, 'sawtooth', 0.09, 80);
+  if (a?.ranged && !a.tapePaid && !dojo) {
+    train(2);
+    a.tapePaid = true;
+  }
+  if (a) {
+    chain = chainTime > 0 ? chain + 1 : 1;
+    chainTime = linkTime();
+    onChainHit(a, f);
+    shake = Math.max(shake, a.qi ? 5 : 2);
+    freeze = Math.max(freeze, a.qi ? 0.065 : 0.03);
+    if (airHit && a.normal && !f.boss) {
+      a.linked = true;
+      if (a.kind === 'airJ' || a.kind === 'airK') {
+        player.airUsed = player.airCount >= 3;
+        player.vz = player.airCount < 3 ? (db.inner === 1 ? 139 : 112) : Math.min(player.vz, -54);
+        labels = labels.filter((l) => !String(l.s).startsWith('追空 ×'));
+        flash(
+          f.x + player.dir * 42,
+          f.y - f.z - 132,
+          player.airCount >= 3 ? '落雁' : '追空 ×' + player.airCount,
+          jade,
+          14
+        );
+      }
+    }
+    if (!a.paid && a.normal) {
+      a.paid = true;
+      if (!dojo)
+        gain(Math.round((a.leg ? 16 : 12) * (1 + 0.05 * tune(4))) + (!a.leg && has(7) ? 5 + markRank(7) * 2 : 0));
+      player.sp = Math.min(100, player.sp + 9);
+      if (!dojo) {
+        if (['airJ', 'airK'].includes(a.kind)) train(1);
+        else if (!a.leg && abs(f.x - player.x) < 64) train(0);
+      }
+    }
+    if (!f.hp || (kd && !f.boss)) a.falls.add(f.id);
+  }
+  if (!f.hp) {
+    if (a) {
+      f.recoil = dx;
+      f.wallKick = force >= 350;
+      f.fallDir = dx;
+    }
+    kill(f, !a);
+  }
+}
+// Single-attack totals replace old ticks over the same target. Detailed mode preserves each number.
+function hitFigures(f, a, dmg) {
+  let total = dmg;
+  const prior = !db.guidance && a && labels.find((l) => l.target === f.id && l.source === a);
+  if (prior) {
+    total += prior.sum;
+    labels.splice(labels.indexOf(prior), 1);
+  }
+  const body = f.boss ? 149 : 105;
+  flash(f.x + rand(-6, 6), f.y - f.z - body, '−' + total, a?.qi ? '#ffda82' : '#fff4cd', a?.qi ? 19 : 15);
+  Object.assign(labels.at(-1), { target: f.id, source: a, sum: total });
+}
+function hurtP(raw, from, car = false, tier = 0) {
+  let p = player;
+  if (p.hp <= 0 || p.guard > 0) return;
+  if (p.a?.kind === 'parry' && !car && p.a.t < 0.51) {
+    attack('riposte');
+    p.guard = 0.55;
+    gain(22);
+    note('听劲 · 借力反击  +22 气', 1.2);
+    chime();
+    return;
+  }
+  let dmg = Math.min(p.hp, Math.max(1, Math.round(raw * [1, 1.1, 1.22][tier] * (1 - 0.03 * tune(3)))));
+  p.hp -= dmg;
+  p.wind = null;
+  if (race) {
+    race.t += 1.5;
+    flash(p.x, p.y - 143, '面凉了些　+1.5 秒', gold, 14);
+  }
+  gain(Math.min(20, dmg * 2) + (has(lensID + 1) ? (p.hp < maxHp() / 2 ? 10 : 5) : 0));
+  p.guard = has(2) ? 1.35 + 0.15 * markRank(2) : 0.75;
+  p.stun = 0.21;
+  p.glow = 0.13;
+  p.vx = sign(p.x - from || 1) * 210;
+  if (p.a && !p.a.ranged && p.a.kind !== 'wave') reward(p.a);
+  p.a = null;
+  p.combo = 0;
+  chainTime = 0;
+  shake = 5;
+  kickCam(sign(p.x - from) || 1, 4, 0.11);
+  noiseLayer(0.12, 725, 0.19);
+  tone(161, 0.21, 'sawtooth', 0.18, 49);
+  flash(p.x, p.y - 106, '−' + dmg, '#ff907a', 21);
+  burst(p.x, p.y - 44, '#ff7755');
+  if (!p.hp) {
+    pending = null;
+    lose();
+  }
+}
+function act(k, buffered = false) {
+  let p = player;
+  if (mode !== 'play' || !p.hp || p.stun > 0) return false;
+  let a = p.a,
+    air = p.z > 0 && !p.stand;
+  const counter = hasWind(p) && ['KeyJ', 'KeyK'].includes(k) && !(buffered || down.KeyL || heldQi);
+  if (counter && (!a || (a.evasion && a.t >= 0.14)) && windFollow(p, k)) return true;
+  const hitCancel =
+    a?.hit.size &&
+    ((a.kind === 'forge' && a.t * a.rate >= 0.229 && air && ['KeyJ', 'KeyK'].includes(k)) ||
+      (a.kind === 'twist' && a.t * a.rate >= 0.23 && k === 'Space') ||
+      (a.kind === 'launch' && k === 'Space' && a.t >= a.wind + 0.018));
+  let can = hitCancel || (a && a.normal && (a.t >= a.wind + 0.046 || (a.hit.size && a.t >= a.wind + 0.022)));
+  if (a && !can && !(a.kind === 'forge' && a.hit.size && a.t * a.rate > 0.205 && air && ['KeyJ', 'KeyK'].includes(k)))
+    return false;
+  if (p.wind) p.wind = null;
+  if (a?.kind === 'forge') reward(a);
+  if (can && a) reward(a);
+  if (k === 'Space') {
+    if (a?.kind === 'twist' && hitCancel && p.z < 30) {
+      air = false;
+      p.z = 0;
+    }
+    if (air) return true;
+    p.stand = null;
+    dust(p.x, p.y, p.dir, '#eec28b', 6);
+    p.vz = jumpSpeed();
+    if (dojo && dojo.stage === 3 && foes[0]?.z > 0) dojo.stage = 4;
+    p.airCount = 0;
+    p.airStep = false;
+    p.z += 0.1;
+    p.a = null;
+    p.airUsed = false;
+    tone(220, 0.15, 'triangle', 0.1, 540);
+    return true;
+  }
+  if (k === 'KeyI') {
+    if (p.ranged > 0) return true;
+    let j = equippedIndex(5);
+    if (!dojo && p.sp < costs[j]) {
+      note('灵气不足 · 普通近战命中 +9，等待也会恢复', 1.35);
+      return true;
+    }
+    if (air && p.airUsed) return true;
+    if (air) p.airUsed = true;
+    if (!dojo) p.sp -= costs[j];
+    p.ranged = [0.37, 0.76, 0.69, 0.79, 0.49, 0.92, 0.71][j];
+    attack(moveKeys[5][j]);
+    tone(650, 0.32, 'triangle', 0.19, 125);
+    return true;
+  }
+  if (k === 'KeyU') {
+    if (p.skill > 0 || (air && (equippedIndex(4) !== 3 || p.airStep))) return true;
+    let n = equippedIndex(4);
+    p.skill = [0.8, 1.15, 0.82, 0.52, 1.45, 1.6][n];
+    lastSpecial = books[4][2][n][0];
+    if (n === 3 && air) {
+      p.vz = 231;
+      p.airStep = true;
+      p.airUsed = false;
+    }
+    attack(moveKeys[4][n]);
+    return true;
+  }
+  if (air && p.airUsed) return true;
+  let leg = k === 'KeyK',
+    use = buffered || down.KeyL || heldQi;
+  let s = (air ? 2 : 0) + (leg ? 1 : 0);
+  if (air) {
+    p.airUsed = true;
+    p.airCount = (p.airCount || 0) + 1;
+  }
+  const need = moveKeys[s][equippedIndex(s)] === 'craneKick' ? 200 : 100;
+  if (use && (dojo || p.qi >= need)) {
+    let n = equippedIndex(s);
+    if (!dojo) p.qi -= qiBill() + need - 100;
+    attack(moveKeys[s][n]);
+    p.combo = 0;
+  } else {
+    if (use) note(need === 200 ? '九渡归鹤需要两格气　·　这次用普通腿法' : '气不足 100，改用普通拳脚', 1.15);
+    if (clock - p.last > 0.72) p.combo = 0;
+    let name = air
+      ? leg
+        ? 'airK'
+        : 'airJ'
+      : leg
+        ? p.combo === 2
+          ? 'launch'
+          : 'kick'
+        : p.combo === 1
+          ? 'jab2'
+          : 'jab';
+    p.combo = name === 'jab' ? 1 : name === 'jab2' ? 2 : 0;
+    p.last = clock;
+    if (name === 'jab2' && equippedIndex(6) === 1) name = 'round';
+    if (name === 'jab' && equippedIndex(6) === 2) name = 'hammer';
+    if (name === 'kick') name = ['kick', 'backheel', 'sweepkick'][equippedIndex(7)];
+    attack(name);
+  }
+  heldQi = false;
+  $('tL')?.classList.remove('active');
+  return true;
+}
+const data = {
+  staff: [0.11, 0.61, 143, 45, 24],
+  twin: [0.055, 0.52, 126, 58, 24],
+  blink: [0, 0.212, 0, 0, 0],
+  chord: [0.1, 0.47, 0, 45, 12],
+  elbow: [0.065, 0.36, 75, 38, 39],
+  shoulder: [0.12, 0.53, 107, 58, 48],
+  rider: [0.045, 0.49, 117, 50, 30],
+  hammer: [0.09, 0.33, 93, 31, 16],
+  round: [0.1, 0.32, 77, 39, 14],
+  backheel: [0.125, 0.39, 98, 39, 17],
+  sweepkick: [0.17, 0.5, 109, 35, 14],
+  orb: [0.065, 0.29, 0, 28, 18],
+  beam: [0.14, 0.49, 0, 52, 35],
+  triple: [0.11, 0.4, 0, 23, 15],
+  jab: [0.065, 0.255, 71, 26, 10],
+  jab2: [0.077, 0.265, 81, 27, 12],
+  kick: [0.103, 0.332, 99, 29, 16],
+  launch: [0.089, 0.37, 97, 32, 14],
+  airJ: [0.055, 0.265, 81, 28, 13],
+  airK: [0.062, 0.313, 105, 34, 17],
+  drive: [0.095, 0.44, 113, 42, 39],
+  wave: [0.135, 0.49, 0, 43, 33],
+  spin: [0.102, 0.52, 127, 59, 32],
+  twist: [0.14, 0.47, 110, 76, 27],
+  slam: [0.1, 0.55, 117, 60, 44],
+  meteor: [0.08, 0.54, 145, 54, 38],
+  fly: [0.038, 0.43, 108, 39, 34],
+  wheel: [0.06, 0.51, 126, 69, 32],
+  dodge: [0, 0.295, 0, 0, 0],
+  parry: [0, 0.64, 0, 0, 0],
+  riposte: [0.02, 0.37, 122, 61, 38],
+  grab: [0.065, 0.55, 73, 30, 27]
+};
+const legSet = ['twin', 'rider', 'backheel', 'sweepkick', 'kick', 'launch', 'airK', 'spin', 'twist', 'fly', 'wheel'],
+  normals = ['hammer', 'round', 'backheel', 'sweepkick', 'jab', 'jab2', 'kick', 'launch', 'airJ', 'airK'],
+  sweep = ['round', 'backheel', 'spin', 'twist', 'wheel', 'slam', 'meteor', 'riposte'];
+function attack(kind) {
+  let p = player,
+    [wind, dur, reach, width, base] = data[kind],
+    leg = legSet.includes(kind),
+    normal = normals.includes(kind),
+    ranged = moveKeys[5].includes(kind),
+    qi = !ranged && !normal && !['blink', 'dodge', 'parry', 'riposte', 'grab', 'still', 'mirror'].includes(kind),
+    rate = normal || qi ? speed() : 1;
+  if (kind === 'airJ' || kind === 'airK') {
+    const prey = foes.find(
+      (f) => !f.boss && !f.dying && f.z > 2 && abs(f.y - p.y) < 36 && (f.x - p.x) * p.dir >= 0 && abs(f.x - p.x) < 121
+    );
+    if (prey) {
+      p.x += p.dir * clamp(abs(prey.x - p.x) - 48, 0, 24);
+      p.y += clamp(prey.y - p.y, -9, 9);
+    }
+  }
+  if (kind === 'thunder') base += Math.round(p.z * 0.19);
+  if (kind === 'rider') base += Math.round(p.z * 0.43);
+  p.a = {
+    kind,
+    ranged,
+    wind: wind / rate,
+    dur: dur / rate,
+    t: 0,
+    reach,
+    width,
+    base,
+    normal,
+    qi,
+    leg,
+    hit: new Set(),
+    falls: new Set(),
+    dir: p.dir,
+    paid: false,
+    rate
+  };
+  if (normal && !dojo && !lake) {
+    db.traces.push(kind);
+    if (db.traces.length > 3) db.traces.shift();
+  }
+  if (kind === 'mirror') {
+    const k = db.traces.at(-1) || 'jab';
+    p.a.leg = legSet.includes(k);
+    p.a.origin = { x: p.x, y: p.y, d: p.dir, k };
+    p.guard = Math.max(0.245, p.guard);
+    skillSeal('照影回身', kind);
+    pluck(329.63);
+  }
+  attackSound(p.a);
+  if (kind === 'dodge' || kind === 'blink') readWind(p, p.a);
+  if (kind === 'blink') {
+    p.guard = Math.max(p.guard, 0.29);
+    tone(219, 0.23, 'triangle', 0.16, 886);
+  }
+  if (kind === 'dodge') {
+    p.guard = Math.max(p.guard, 0.31);
+    tone(380, 0.23, 'triangle', 0.13, 65);
+  }
+  if (qi) {
+    tone(115, 0.3, 'sawtooth', 0.12, 610);
+    p.guard = Math.max(p.guard, 0.21);
+    let s = moveKeys.findIndex((keys) => keys.includes(kind));
+    skillSeal(books[s][2][moveKeys[s].indexOf(kind)][0], kind);
+  } else if (['still', 'sixRay', 'sun'].includes(kind)) {
+    let s = kind === 'still' ? 4 : 5;
+    skillSeal(books[s][2][moveKeys[s].indexOf(kind)][0], kind);
+  }
+}
+
+function combat(p, a, dt) {
+  let k = a.kind,
+    t = (a.t += dt),
+    d = a.dir;
+  if (k === 'mirror') return castMirror(p, a, dt);
+  if (k === 'craneKick') craneStep(p, a, dt);
+  powerMove(p, a, dt);
+  trainedMotion(p, a, dt);
+  if (a.evasion) windStep(p, a);
+  else if (k === 'blink') {
+    p.x += d * 826 * dt;
+    trail(p, '#68eed6');
+  }
+  if (k === 'twin') {
+    if (t < 0.29 / a.rate) p.vz = 0;
+    let step = t < 0.28 / a.rate ? 377 : 186;
+    if (a.caught && !a.again) step = clamp(((a.caught.x - p.x) * d - 42) * 9, 0, 338);
+    p.x += d * dt * step * a.rate;
+    trail(p, '#ffd779');
+  }
+  if (k === 'staff' && !a.caught && t >= a.wind && t < 0.21 / a.rate) p.x += d * dt * 231 * a.rate;
+  if ((k === 'staff' || k === 'twin') && t >= (k === 'staff' ? 0.315 : 0.23) / a.rate && !a.again) {
+    a.again = true;
+    a.hit.clear();
+    a.base += 6;
+    if (k === 'staff') {
+      a.reach = 153;
+      tone(220, 0.22, 'sawtooth', 0.095, 51);
+      burst(p.x + 112 * d, p.y - 21, '#ffcf82', 15, 200);
+    }
+  }
+  if (
+    (k === 'blink' || k === 'dodge' || k === 'twin' || k === 'rider' || k === 'shoulder' || k === 'drive') &&
+    (!a.ghost || t - a.ghost > 0.042)
+  ) {
+    a.ghost = t;
+    effects.push({ type: 'ghost', t: 0, life: 0.145, x: p.x, y: p.y, z: p.z, pose: pose(p), d });
+  }
+  if (k === 'dodge' && !a.evasion) {
+    p.x += d * 495 * dt;
+    trail(p, '#8fdcdd');
+  }
+  if ((k === 'slam' || k === 'meteor') && p.z > 0) {
+    p.vz = -640;
+    if (k === 'meteor' && t >= a.wind) p.x += d * 600 * dt;
+  }
+  if (k === 'shoulder' && t >= a.wind && t < 0.36 / a.rate) p.x += d * 535 * dt * a.rate;
+  if (k === 'hammer' && t >= a.wind && t < 0.18) p.x += d * 146 * dt;
+  if (k === 'rider') {
+    p.vz = -390;
+    if (t >= a.wind) p.x += d * 480 * dt;
+    trail(p, '#ffb74a');
+  }
+  if (k === 'fly') {
+    p.vz = -250;
+    if (t >= a.wind) p.x += d * 410 * dt;
+  }
+  if (k === 'wheel' && t < 0.27) {
+    p.vz = 0;
+    p.z = Math.max(p.z, 28);
+  }
+  if (k === 'drive' && t >= a.wind && t < 0.3 / a.rate) p.x += d * 430 * dt * a.rate;
+  if (k === 'twist' && t > 0.13 && t < 0.26) p.z += 125 * dt;
+  if (k === 'grab' && a.grabbed) {
+    let f = a.grabbed,
+      q = clamp((t - a.wind) / 0.31, 0, 1);
+    if (q < 1) {
+      f.x = p.x + Math.cos(q * Math.PI) * 43 * d;
+      f.z = 36 + Math.sin(q * Math.PI) * 56;
+      f.stun = 0.38;
+      f.vz = 0;
+    } else if (!a.slammed) {
+      a.slammed = true;
+      f.z = 0;
+      f.stand = null;
+      hurtF(f, Math.round(a.base * (1 + 0.06 * tune(0))), a, 350, 195, true, -d);
+      for (let u of foes)
+        if (u !== f && abs(u.x - f.x) < 93 && abs(u.y - f.y) < 46) hurtF(u, 20, a, 280, 130, true, -d);
+      reward(a);
+    }
+  }
+  let active = t >= a.wind && t < a.wind + (a.qi ? 0.255 : 0.109) / a.rate;
+  if (['staff', 'twin', 'storm', 'wheelFire', 'gate', 'swallow'].includes(k))
+    active = t >= a.wind && t < 0.444 / a.rate;
+  if (k === 'craneKick') active = t >= a.wind && t < 0.598 / a.rate;
+  if (k === 'slam' || k === 'meteor' || k === 'thunder') active = t >= a.wind && p.z <= 0 && t < a.dur - 0.05;
+  if (active && a.base > 0) {
+    if (k === 'wave' || a.ranged) {
+      if (!a.sent) {
+        a.sent = true;
+        launchShots(p, a, d);
+      }
+    } else {
+      if (a.qi || k === 'riposte')
+        trail(p, school(k) === 'fire' ? '#ffb637' : school(k) === 'bolt' ? '#73daf5' : '#8beaca');
+      if (k !== 'grab') checkRider(p.x, p.y, p.z, d, a.reach, a.width, sweep.includes(k), a);
+      for (let f of foes) {
+        if (f.dying || a.hit.has(f.id) || abs(f.y - p.y) > a.width) continue;
+        if ((k === 'point' || k === 'still') && a.hit.size) break;
+        let diff = f.x - p.x;
+        if (
+          abs(diff) > a.reach ||
+          (!sweep.includes(k) &&
+            diff * d < (k === 'rider' || k === 'fly' || k === 'twin' || k === 'staff' ? -32 : -14))
+        )
+          continue;
+        if (!a.qi && abs(f.z - p.z) > (k === 'airJ' ? 101 : 76) && k !== 'airK') continue;
+        if (k === 'grab') {
+          if (f.boss || a.grabbed) continue;
+          a.grabbed = f;
+          f.a = null;
+          f.stun = 0.5;
+          a.hit.add(f.id);
+          f.y = p.y;
+          break;
+        }
+        let launch = k === 'launch' || k === 'twist' || k === 'forge',
+          airLink = (k === 'airJ' || k === 'airK') && f.z > 0 && p.airCount < 3;
+        let double = ['twin', 'staff', 'storm', 'wheelFire', 'gate', 'swallow', 'craneKick'].includes(k) && !a.again;
+        if (double && !a.caught) a.caught = f;
+        let kd =
+          (!double && a.qi && k !== 'point') || k === 'riposte' || k === 'sweepkick' || (k === 'airK' && !airLink);
+        a.hit.add(f.id);
+        hurtF(
+          f,
+          Math.round((a.base + (k === 'elbow' && abs(diff) <= 50 ? 27 : 0)) * (1 + 0.06 * tune(a.leg ? 1 : 0))),
+          a,
+          k === 'craneKick' && a.again
+            ? 655
+            : k === 'gate' && a.again
+              ? 835
+              : k === 'swallow' && a.again
+                ? 495
+                : k === 'drive'
+                  ? 730
+                  : k === 'forge'
+                    ? 88
+                    : double || airLink
+                      ? 30
+                      : kd
+                        ? 370
+                        : launch
+                          ? 45
+                          : 61,
+          k === 'craneKick' && a.again
+            ? 307
+            : k === 'forge'
+              ? 492
+              : launch
+                ? 467
+                : airLink
+                  ? 199
+                  : double
+                    ? 132
+                    : kd
+                      ? 160
+                      : 0,
+          kd,
+          sweep.includes(k) ? sign(diff) || d : d
+        );
+        if (!f.dying && (k === 'point' || k === 'still')) tapMeridian(f, k);
+      }
+    }
+  }
+  if (t >= a.dur) {
+    if (k !== 'wave' && !a.ranged) reward(a);
+    if (k === 'grab' && !a.grabbed) note('抓头摔要贴近普通敌人，首领无法被抓', 1.45);
+    p.a = null;
+  }
+}
+function trail(p, color) {
+  bits.push({
+    x: p.x + rand(-19, 19),
+    y: p.y - p.z - rand(6, 74),
+    vx: -p.dir * 55,
+    vy: rand(-66, 12),
+    color,
+    t: 0.17,
+    size: rand(2, 7)
+  });
+}
+function physics(f, dt) {
+  let x = f.x;
+  f.landed -= dt;
+  f.stun -= dt;
+  f.glow -= dt;
+  f.guard -= dt;
+  f.knock -= dt;
+  f.cd -= dt;
+  f.skill -= dt;
+  f.walking = false;
+  f.x += f.vx * dt;
+  f.vx *= Math.exp(-7 * dt);
+  if (f.stand && (!has(1) || abs(f.x - f.stand.x) > 26 || abs(f.y - f.stand.y) > 18)) {
+    f.stand = null;
+    f.vz = 0;
+  }
+  if (f.stand) {
+    f.z = 34;
+    return;
+  }
+  if (f.z > 0 || f.vz) {
+    let prev = f.z;
+    f.vz -= 1260 * dt;
+    f.z += f.vz * dt;
+    if (f === player && has(1) && prev >= 34 && f.z <= 34 && f.vz < 0 && !isTower()) {
+      for (let box of boxes)
+        if (abs(f.x - box.x) < 28 && abs(f.y - box.y) < 20) {
+          f.stand = box;
+          f.z = 34;
+          f.vz = 0;
+          f.airUsed = false;
+          gain(10);
+          note('踏云屐 · 登箱借力  +10 气，可再跳', 1.1);
+          break;
+        }
+    }
+    if (f.z <= 0) {
+      if (f !== player && (f.fallSound || f.lastBody) && f.vz < -112) {
+        const heavy = f.lastBody || f.boss;
+        dust(f.x, f.y, f.fallDir || -f.dir, '#cfaa7a', heavy ? 13 : 8);
+        if (!dojo && (!lastGround || clock - lastGround > 0.084)) {
+          tone(heavy ? 112 : 135, 0.16, 'triangle', heavy ? 0.23 : 0.14, 42);
+          noiseLayer(0.121, 562, 0.117);
+          if (heavy) kickCam(f.fallDir || 1, 2, 0.083);
+          lastGround = clock;
+        }
+        f.fallSound = f.lastBody = false;
+        if (f.dying > 0.16) {
+          f.z = 0.1;
+          f.vz = clamp(-f.vz * 0.19, 37, 90);
+          f.vx *= 0.5;
+          return;
+        }
+      }
+      f.z = f.vz = 0;
+      f.airUsed = false;
+      f.airStep = false;
+      f.airCount = 0;
+      f.landed = 0.084;
+      if (f === player) {
+        dust(f.x, f.y, f.dir, '#d8be99', 5);
+      }
+    }
+  }
+}
+let lastGround = 0;
+function enemy(f, p, dt) {
+  physics(f, dt);
+  const hitWall = f.x < 26 || f.x > scene.width - 26;
+  f.x = clamp(f.x, 26, scene.width - 26);
+  f.y = clamp(f.y, scene.min, 502);
+  if (hitWall && f.wallKick) {
+    f.wallKick = false;
+    const dir = f.x > scene.width * 0.5 ? -1 : 1;
+    f.vx = dir * Math.max(112, abs(f.vx) * 0.42);
+    f.stun = Math.max(f.stun, 0.345);
+    f.vz = 199;
+    f.z = Math.max(0.1, f.z);
+    f.fallSound = true;
+    freeze = Math.max(freeze, 0.048);
+    kickCam(-dir, 4, 0.122);
+    shake = Math.max(shake, 3.3);
+    tone(82, 0.173, 'triangle', 0.24, 40);
+    noiseLayer(0.082, 882, 0.16);
+    burst(f.x, f.y - f.z - 46, '#ffda84', 14, 212);
+    effects.push({ type: 'ring', t: 0, life: 0.21, x: f.x, y: f.y, z: f.z + 54, color: '#ffc562' });
+  }
+  if (f.stun <= 0 && f.z === 0) f.wallKick = false;
+  if (f.dying) {
+    f.dying -= dt;
+    if (f.dying <= 0) f.gone = true;
+    return;
+  }
+  if (f.spar || f.stun > 0 || f.z > 0) return;
+  let dx = p.x - f.x,
+    dy = p.y - f.y;
+  let pole = f.kind === 'stick',
+    bird = f.kind === 'shade',
+    range = f.boss ? 112 : pole ? 98 : bird ? 168 : 62;
+  if (f.a) {
+    let a = f.a;
+    a.t += dt;
+    if (a.long && a.did && !a.fan && a.t < a.wind + 0.32) {
+      f.x = clamp(f.x + f.dir * dt * 730, 33, scene.width - 33);
+      if (!a.connected && abs(p.x - f.x) < 75 && abs(dy) < 34 && p.z < 67) {
+        hurtP(18, f.x, false, f.streetTier);
+        a.connected = true;
+      }
+      if (!a.streak || a.t - a.streak > 0.052) {
+        effects.push({ type: 'ghost', pose: pose(f), x: f.x, y: f.y, z: 0, d: f.dir, t: 0, life: 0.164 });
+        a.streak = a.t;
+      }
+    }
+    if (a.t >= a.wind && !a.did) {
+      a.did = true;
+      tone(179, 0.12, 'triangle', 0.11, 65);
+      if (a.long) {
+        if (a.fan) {
+          for (let slope of [-0.24, 0, 0.24])
+            effects.push({
+              type: 'feather',
+              tier: f.streetTier,
+              t: 0,
+              life: 1.42,
+              x: f.x + f.dir * 21,
+              y: f.y,
+              z: 55,
+              d: f.dir,
+              slope
+            });
+          tone(850, 0.32, 'triangle', 0.16, 343);
+          burst(f.x, f.y - 50, '#d7fff4', 14);
+        } else {
+          tone(153, 0.35, 'sawtooth', 0.135, 51);
+          burst(f.x, f.y - 4, '#ffa861', 13, 193);
+        }
+        return;
+      }
+      if (bird && !a.ring) {
+        f.x = clamp(f.x + f.dir * Math.min(abs(dx) * 0.76, 105), 30, scene.width - 30);
+        burst(f.x, f.y - 48, '#b3eeda', 8);
+      }
+      if (a.ring) {
+        shake = 5;
+        burst(f.x, f.y - 14, '#ffb86e', 27);
+        if (abs(dx) < 156 && abs(dy) < 67 && p.z < 38) hurtP(19, f.x, false, f.streetTier);
+      } else {
+        if (abs(dx) < range + 14 && abs(dy) < (f.boss ? 40 : 26) && dx * f.dir >= -16 && p.z < 59)
+          hurtP(f.boss ? 16 : pole ? 10 : bird ? 9 : 7, f.x, false, f.streetTier);
+        f.x += f.dir * 11;
+      }
+    }
+    if (a.t > a.dur) {
+      f.a = null;
+      f.cd = rand(0.64, 1.3);
+    }
+    return;
+  }
+  f.dir = sign(dx) || 1;
+  if (
+    f.boss &&
+    f.cd <= 0 &&
+    abs(dy) < 48 &&
+    abs(dx) > 138 &&
+    abs(dx) < (f.kind === 'crane' ? 540 : 343) &&
+    clock >= (f.specialAfter || 0)
+  ) {
+    const fan = f.kind === 'crane';
+    f.specialAfter = clock + 5.4;
+    f.a = { long: true, fan, wind: fan ? 0.77 : 0.66, t: 0, dur: 1.51, kind: fan ? 'feather' : 'dash' };
+    flash(f.x, f.y - 178, fan ? '鹤羽三叠' : '裁纸冲', fan ? '#89eed6' : '#ffbd7d', 15);
+    return;
+  }
+  if (abs(dx) < range - 5 && abs(dy) < 21) {
+    if (f.cd <= 0 && foes.filter((g) => g.a && !g.dying).length < 2) {
+      let ring = f.boss && f.focus++ % 2 === 1,
+        wind = ring ? 0.83 : f.boss ? 0.53 : pole ? 0.65 : bird ? 0.68 : 0.48;
+      f.a = { t: 0, wind, dur: wind + (f.boss ? 0.52 : 0.32), ring, kind: ring ? 'spin' : pole ? 'kick' : 'jab' };
+    }
+  } else {
+    let v = (f.boss ? 91 : pole ? 59 : bird ? 66 : 74) + Math.min(live * 0.16, 24);
+    let sx = abs(dx) > range - 10 ? sign(dx) : 0,
+      sy = abs(dy) > 7 ? sign(dy) : 0;
+    f.x += sx * v * dt;
+    f.y += sy * v * 0.79 * dt;
+    f.walk += dt * 10;
+    f.walking = true;
+  }
+}
+function featherStep(dt) {
+  for (let e of effects)
+    if (e.type === 'feather' && !e.spent) {
+      e.x += e.d * dt * 344;
+      e.y += e.slope * dt * 344;
+      if (abs(e.x - player.x) <= 23 && abs(e.y - player.y) <= 21 && player.z < 59) {
+        e.spent = true;
+        e.life = 0;
+        hurtP(12, e.x, false, e.tier);
+        burst(e.x, e.y - 49, '#fffcca', 8);
+      }
+    }
+}

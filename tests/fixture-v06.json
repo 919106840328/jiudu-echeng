@@ -1,0 +1,92 @@
+{
+  "game": "jiudu.echeng",
+  "revision": 6,
+  "state": {
+    "level": 1,
+    "xp": 0,
+    "coins": 46,
+    "points": 3,
+    "stat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "known": [],
+    "slots": [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "extra": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tasted": [],
+    "lesson": -1,
+    "practice": [
+      0,
+      0,
+      0
+    ],
+    "owned": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "hung": 0,
+    "medals": 0,
+    "flags": [],
+    "acc": [
+      0,
+      2
+    ],
+    "food": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "pages": 0,
+    "victory": false,
+    "secret": false,
+    "feather": false,
+    "record": 0,
+    "seen": false,
+    "storyKill": 0,
+    "visits": [],
+    "menus": [],
+    "order": null,
+    "delivered": 0,
+    "jumped": [],
+    "times": [
+      null,
+      null,
+      null
+    ],
+    "scores": [],
+    "fullBest": 0,
+    "qinBest": 0,
+    "inkBest": 0,
+    "place": "street",
+    "streetCount": 0,
+    "hintSeen": false,
+    "streetKills": 0,
+    "reunited": false,
+    "reply": null
+  }
+}

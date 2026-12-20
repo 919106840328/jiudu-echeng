@@ -1,0 +1,327 @@
+// Directional movement, combat, NPC routes, save portability. Runs in tests/sim.cjs.
+for (const [name, scene0] of Object.entries(world)) {
+  for (const [x, label, target] of scene0.doors) {
+    if (!Object.hasOwn(world, target)) continue;
+    for (const up of ['KeyW', 'ArrowUp']) {
+      reset(name);
+      still();
+      player.x = Math.round(x * scene.width);
+      player.y = scene.min + 36;
+      lock = 0;
+      key('KeyE');
+      assert.equal(zone, name, 'E must not transport');
+      assert.equal(mode, 'play');
+      down[up] = true;
+      sim(0.53);
+      assert.equal(zone, target, 'W from ' + name + ' to ' + target);
+    }
+  }
+  for (const [k, dir] of [
+    ['KeyA', 0],
+    ['ArrowRight', 1],
+    ['KeyD', 1],
+    ['ArrowLeft', 0]
+  ]) {
+    reset(name);
+    still();
+    lock = 0;
+    player.x = dir ? scene.width - 43 : 43;
+    down[k] = true;
+    sim(0.2);
+    assert.equal(zone, scene0.edges[dir], name + ' side ' + k);
+  }
+  reset(name);
+  still();
+  lock = 0;
+  player.y = 472;
+  player.x = scene0.room != null ? 155 : foreground[name][0] * scene.width;
+  down.ArrowDown = true;
+  sim(0.51);
+  assert.equal(zone, scene0.room != null ? scene0.edges[0] : foreground[name][1], 'down exit ' + name);
+  if (scene0.room == null) {
+    reset(name);
+    still();
+    lock = 0;
+    player.x = 129;
+    player.y = 483;
+    down.KeyS = true;
+    sim(0.6);
+    assert.equal(zone, name, 'ordinary dodge stays in zone');
+  }
+}
+console.log('No E gate. All W/arrow, A/D and foreground exits work.');
+reset();
+still();
+let p = player;
+p.y = 390;
+arrive(0, 390, 1);
+let cab = vehicle;
+cab.t = 0;
+cab.x = p.x - 267;
+sim(0.61);
+assert.equal(cab.brake, 'wait');
+const stopX = cab.x;
+sim(0.43);
+assert.equal(cab.x, stopX);
+assert.equal(p.hp, maxHp());
+p.y = 341;
+sim(1.27);
+assert.equal(cab.brake, 'go');
+assert.ok(cab.x > stopX);
+assert.equal(p.hp, maxHp());
+reset();
+still();
+p = player;
+p.y = 344;
+const f = freshF('stick', 40);
+f.y = 390;
+f.stun = 4;
+arrive(0, 390, 1);
+cab = vehicle;
+cab.t = 0;
+cab.x = f.x - 277;
+sim(0.61);
+assert.equal(cab.brake, 'wait');
+sim(1.8);
+assert.ok(f.hp < 1000);
+reset();
+still();
+p = player;
+p.y = 390;
+arrive(1, 390, 1);
+let express = vehicle;
+express.t = 0;
+express.x = p.x - 281;
+sim(0.54);
+assert.equal(express.brake, 'cruise');
+assert.ok(p.hp < maxHp());
+reset();
+still();
+p = player;
+p.y = 340;
+arrive(2, 390, 1);
+sim(5);
+assert.ok(!vehicle);
+assert.equal(db.coins, 46);
+assert.equal(p.hp, maxHp());
+reset();
+still();
+p = player;
+p.y = 390;
+for (let j = 0; j < 2; j++) {
+  arrive(3, 390, -1);
+  vehicle.x = p.x + 99;
+  vehicle.t = 0;
+  p.dir = 1;
+  strike('KeyJ');
+  sim(0.45);
+  assert.ok(vehicle.flustered);
+  assert.equal(db.food[2], 2);
+  assert.equal(db.coins, 51);
+  write();
+  read();
+}
+assert.ok(flag('riderBag'));
+door('riderTalk');
+handle('bagPay');
+assert.equal(db.coins, 46);
+assert.ok(flag('bagPaid'));
+handle('skip');
+db.menus = ['noodle'];
+db.times[0] = 5.66;
+orderFood(0);
+sim(9.58);
+assert.ok(courier && parcel && parcel.z > 112);
+const copy = normalizeSave(JSON.parse(exportState()));
+assert.ok(copy.order);
+const stock = db.food[0];
+travel('qin');
+sim(0.72);
+assert.equal(db.food[0], stock + 1);
+assert.equal(db.delivered, 1);
+sim(3);
+assert.equal(db.food[0], stock + 1);
+travel('street');
+still();
+door('riderTalk');
+handle('skip');
+assert.ok(flag('riderFriend'));
+assert.equal(db.extra[5], 1);
+console.log(
+  'Taxi waits for hero and enemy. Bus, police, rider, mid-flight transition, one payout and optional restitution OK.'
+);
+reset('alley');
+still();
+startDojo();
+const before = JSON.stringify(db.slots);
+inventory('load');
+handle('slot:5');
+handle('trial:5');
+handle('back');
+strike('KeyI');
+assert.equal(shots.length, 0);
+sim(0.15);
+assert.equal(shots.length, 6);
+assert.equal(db.known.includes('5-5'), false);
+stopDojo();
+assert.equal(equippedIndex(5), 0);
+assert.equal(JSON.stringify(db.slots), before);
+reset();
+still();
+let target = freshF();
+player.qi = 100;
+strike('KeyJ', true);
+sim(0.29);
+assert.ok(player.z > 4 && target.z > 4);
+strike('KeyJ');
+sim(0.18);
+assert.ok(chain >= 2);
+reset();
+still();
+target = freshF('cutter', 54);
+target.a = { wind: 0.88, dur: 2, t: 0, kind: 'jab' };
+player.qi = 100;
+db.slots[0] = 6;
+strike('KeyJ', true);
+sim(0.17);
+assert.ok(!target.a && target.stun > 0);
+reset();
+still();
+db.slots[5] = 4;
+let m = freshF('stick', 112),
+  n = freshF('stick', 181);
+strike('KeyI');
+sim(0.46);
+assert.equal(m.hp, 977);
+assert.equal(n.hp, 985);
+reset();
+still();
+for (const offset of [-36, 0, 36]) {
+  let g = freshF('stick', 140);
+  g.y = player.y + offset;
+  g.stun = 2;
+}
+db.slots[5] = 5;
+strike('KeyI');
+assert.equal(player.sp, 34);
+const tBlue = live;
+sim(0.95);
+for (const g of foes) assert.equal(g.hp, 966);
+assert.equal(player.qi, 100);
+assert.ok(Math.abs(player.sp - 34 - 6 * (live - tBlue)) < 0.001);
+console.log('Trial loadout isolation. Rising launcher, interrupt, exploding shot and six swords OK.');
+reset('pier');
+still();
+door('watch');
+handle('skip');
+assert.equal(panel, 'watch');
+handle('beat:2');
+assert.equal(known(4, 4), false);
+handle('beat:3');
+assert.ok(known(4, 4));
+handle('skip');
+travel('alley');
+still();
+door('print');
+handle('skip');
+travel('foodlane');
+still();
+door('stage');
+handle('respond:2');
+handle('back');
+door('lantern');
+handle('skip');
+assert.ok(known(3, 4));
+reset('comic');
+still();
+door('book');
+handle('slot:5');
+handle('buy:4');
+assert.equal(db.coins, 28);
+assert.ok(known(5, 4));
+handle('buy:4');
+assert.equal(db.coins, 28);
+console.log('Watch and lantern story unlocks. Comic purchase is unique.');
+for (const answer of [0, 1, 2]) {
+  reset('noodle');
+  still();
+  function visit(z, t) {
+    travel(z);
+    still();
+    door(t);
+    if (t === 'studio') handle('askPhotographer');
+    assert.equal(mode, 'dialog', 'dialog at ' + t);
+    handle('skip');
+  }
+  visit('noodle', 'ledger');
+  visit('alley', 'print');
+  visit('pier', 'ticket');
+  visit('qin', 'xu');
+  visit('pier', 'man');
+  assert.ok(db.reunited);
+  if (answer !== 0) {
+    door('man');
+    handle('giveVoice');
+    handle('skip');
+    assert.equal(panel, 'voice');
+    handle('voice:0');
+    assert.equal(db.reply, null);
+    handle('voice:' + answer);
+    handle('skip');
+    assert.ok(db.reply);
+    assert.ok(!flag('daylight'));
+    db = normalizeSave(JSON.parse(exportState()));
+  }
+  visit('red', 'studio');
+  visit('video', 'reel');
+  visit('tower', 'photo');
+  assert.ok(flag('reverse'));
+  travel('pier');
+  still();
+  door('man');
+  if (answer === 0) {
+    handle('giveVoice');
+    handle('skip');
+    handle('voice:0');
+  } else {
+    handle('mend');
+    handle('skip');
+  }
+  assert.equal(dialog.name, 'inkWitness');
+  handle('skip');
+  assert.equal(dialog.name, 'daylight');
+  handle('skip');
+  assert.equal(db.reply, Object.keys(replyTitles)[answer]);
+  assert.ok(known(5, 5));
+  assert.equal(db.medals, 3);
+  const prev = exportState();
+  db = normalizeSave(JSON.parse(prev));
+  assert.equal(exportState(), prev);
+  door('man');
+  handle('review:daylight');
+  handle('skip');
+  assert.equal(db.medals, 3);
+  assert.ok(flag('daylight'));
+  assert.equal(db.streetKills, 0);
+}
+console.log('All three recording paths, early departure, tape repair, credits and save reload OK.');
+for (const bad of [
+  { slots: [92, 0, 0, 0, 0, 0, 0, 0] },
+  { order: { item: 9, remain: 100 } },
+  { visits: ['invalid'] },
+  { reply: 'error' },
+  { stat: [1, 2, 3] },
+  { flags: ['<tag>'] },
+  { place: 'constructor' }
+]) {
+  assert.throws(() => normalizeSave({ ...blank(), ...bad }));
+}
+const old = blank();
+old.slots = Array(8).fill(0);
+delete old.reply;
+old.seen = true;
+old.coins = 93;
+assert.equal(normalizeSave(old).coins, 93);
+assert.equal(normalizeSave(old).slots[0], 0);
+assert.equal(normalizeSave(old).reply, null);
+console.log('JSON checks and previous save format OK.');

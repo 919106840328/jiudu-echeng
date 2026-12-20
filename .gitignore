@@ -1,0 +1,11 @@
+# Build and local QA
+dist/
+qa/
+program-error.txt
+
+# Dependencies and editor leftovers
+node_modules/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log

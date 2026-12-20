@@ -1,0 +1,292 @@
+{
+  "alley": {
+    "png": "97dcf6d393eb01a3c09a13e688a5f3c522451b7d92c55b34a653e9e728b4e32c",
+    "webp": "6dbba57a0366d45d755254648a13ccebfc72f9561a71a2e3f8263aed394daa6d",
+    "pngBytes": 3392492,
+    "webpBytes": 784408,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 2.759
+  },
+  "boxing": {
+    "png": "790e613b53d41b7edb59e03c68f054e8051d26196e7cb30723cb8e50c1e12c96",
+    "webp": "645deb2f264683bdad0fc02fd55dfbfa1f0a6f55319dc4352bfe34e6c567919e",
+    "pngBytes": 1806909,
+    "webpBytes": 649858,
+    "width": 1254,
+    "height": 1254,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.836
+  },
+  "cast": {
+    "png": "7805f1134229acd6924e95004058493dc9c31364aaf1ce8cd9ea9d3d724a7af3",
+    "webp": "dd09c03ae4851ec6a3d5832c3330620897ee7dd83d26d6ce45ae52a1224759f8",
+    "pngBytes": 2068399,
+    "webpBytes": 674348,
+    "width": 1774,
+    "height": 887,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.667
+  },
+  "charms": {
+    "png": "20c010402b77c26225d5f8610644f5b3d2ac1df07f86307bd495f724bc1e8d71",
+    "webp": "abb7153b0228d0855e0f1ea880c0768fd3f40d7ea4f860d84acce72b322928a9",
+    "pngBytes": 1674568,
+    "webpBytes": 614448,
+    "width": 1254,
+    "height": 1254,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.657
+  },
+  "cover": {
+    "png": "fd1dd0047f774aa1a9e8f8adf7a02589d491370be0aeb848bf159a3242bb224f",
+    "webp": "6b7806b4aeb94ddb4815380d2fa2daa2a1615696cb7229f457975c18656a6b47",
+    "pngBytes": 2719319,
+    "webpBytes": 606330,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 2.98
+  },
+  "dawn": {
+    "png": "6d66cb51fe8261cfb16c60324676dfd2932ef99e3cb1efd3270010fe0c171f81",
+    "webp": "cce4cd56af8cf13fbd02808695ac886be11d3404c6056989fae17d53f37e5a6f",
+    "pngBytes": 3244431,
+    "webpBytes": 772802,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 3.07
+  },
+  "duel": {
+    "png": "8a816acd7882e3f447f6bbe9d9b88c7589890294917bca9022e3e1db8cb0b86f",
+    "webp": "09c0e0e7c330e1c53840308535504112c838214e348d2f545fd66132567dea4f",
+    "pngBytes": 2147742,
+    "webpBytes": 763934,
+    "width": 1254,
+    "height": 1254,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.817
+  },
+  "embers": {
+    "png": "724380b63d3497a9b9df92fd2bf7a410176838aacbb23974f6ab5ac15e32c71e",
+    "webp": "bd3f87b02ca8edccc3133bc05d22856361281091175c67147af3bdb9d032a509",
+    "pngBytes": 1197304,
+    "webpBytes": 647668,
+    "width": 1774,
+    "height": 887,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.802
+  },
+  "foodlane": {
+    "png": "1bce223f7b29ff8d027d163588bee72b6c941f09072c85b246ecc7975714dcb3",
+    "webp": "36c7314c50b8ab1c76c97c433e81022961748827b8ad2b64207181b59e24c229",
+    "pngBytes": 3168992,
+    "webpBytes": 748254,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 3.189
+  },
+  "hero": {
+    "png": "e055387aee227d2de794273e7b6f88fbe40ec6919c9eb00058b78bff8729029a",
+    "webp": "ad76fd78e808866d9766cf37b46416eb732bf27b6684bad4280de786cf94b083",
+    "pngBytes": 1548200,
+    "webpBytes": 593748,
+    "width": 1254,
+    "height": 1254,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.72
+  },
+  "items": {
+    "png": "478b0d20c702c17c635a7ebbef0507f5970e64a82ebacdf4c30c59f332f15558",
+    "webp": "19c71c334b8f9ff3eea0d57d25141c667fb7e33f7914318a5999ade2a672d389",
+    "pngBytes": 2126090,
+    "webpBytes": 626460,
+    "width": 1448,
+    "height": 1086,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.943
+  },
+  "loopend": {
+    "png": "85840ea27fdd1d8dcb0e8cedd7d6998525eca48168dbab86f1ed117d381715ff",
+    "webp": "d75f8b184415f9b833c9ea94674bdca34ac82b2e694ee6ede100d2eb00e41155",
+    "pngBytes": 3824794,
+    "webpBytes": 978290,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 4.076
+  },
+  "market": {
+    "png": "95157243fa2170d7151b1daffc1fe98a50d1861c1064c16f01bd43df2a9f41b4",
+    "webp": "795a94dacc833646298a6fea624014bb74b19452af84f14af9ad1e069b762c5b",
+    "pngBytes": 3123589,
+    "webpBytes": 714220,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 3.07
+  },
+  "masks": {
+    "png": "05d8a057aa430dde84835cb51d31130e37e532c193e8f6f601a45d19abf642fa",
+    "webp": "5038ba5df004d0583741e52d02b5280855804a7a913cba7f36913e8b9b4406a6",
+    "pngBytes": 1976065,
+    "webpBytes": 762018,
+    "width": 1230,
+    "height": 1278,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.694
+  },
+  "motion": {
+    "png": "ed1201681fc8bc48ecea2f799373f15d1036fe7fa6e1b91c55029e4bb3be0d0a",
+    "webp": "c593ad47d9c2422757ef949d5e301ccbc3b265fc9f4c2d447f19481680c4a5bb",
+    "pngBytes": 1682543,
+    "webpBytes": 613724,
+    "width": 1254,
+    "height": 1254,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.863
+  },
+  "negative": {
+    "png": "aefd7743b794ba988498b7ddc20f680c53ae3cb3def3cc4fba6b2cbc6a6793e6",
+    "webp": "28d50cfbc60891c228d6c81fdf2af6cf308cf9ea228a4942e788b17ff611fa5c",
+    "pngBytes": 2622832,
+    "webpBytes": 629246,
+    "width": 1254,
+    "height": 1254,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 3.103
+  },
+  "neighbors": {
+    "png": "b7e3065abf845e890c95c41314171fd1857b6e627ecc5bf24a51f266346e0adc",
+    "webp": "09d549d44271b198e8a3d79f7edf86180f59e834505319d831fc4e2663815176",
+    "pngBytes": 1333872,
+    "webpBytes": 451676,
+    "width": 1774,
+    "height": 887,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.627
+  },
+  "next": {
+    "png": "6b888c5ac6794af297605450b433b88584332699e1153c6f2315a07ba10dea15",
+    "webp": "10d34f42b677194bfa546ec8156e99ca18e6956c5cdc4359e151ebe6c212c915",
+    "pngBytes": 3616602,
+    "webpBytes": 904718,
+    "width": 1774,
+    "height": 887,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 3.815
+  },
+  "pier": {
+    "png": "7714aa4ad134db0c2127d89ac3b48f92a079bb9b25a3fd493b021ffc8035fce5",
+    "webp": "a5075458c56d8c1740524eb63bdeec7ba2ce8782f67c97f30f56e9044b2e9f3f",
+    "pngBytes": 3054854,
+    "webpBytes": 721454,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 3.506
+  },
+  "qin": {
+    "png": "510290b3d4526c09075214873942a2c861e2442b3e51fca53033a94e5436040d",
+    "webp": "d248289899c8fec33b3935fd86c7ba178b4f3d6a00657933a0d6c88287b71c83",
+    "pngBytes": 3179735,
+    "webpBytes": 718480,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 2.307
+  },
+  "red": {
+    "png": "b632b4df1f7bf1f775e448582fce95c4a419da717d0b10237f7fce6a5f7e6292",
+    "webp": "fcc9249a233a6125de5cfe4baa4e9542f26fac40bb4ea74b93c78ff989e1d259",
+    "pngBytes": 3103383,
+    "webpBytes": 690372,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 2.466
+  },
+  "rooms": {
+    "png": "f41ea36894ee485983b6b3bfa4de953daa00966a7f7bf8579c6ef457a20c2a1a",
+    "webp": "df0d557eb0c14058f0509ce349f9b9a5640e0f5f65dd58fd87faf29036a52bfa",
+    "pngBytes": 2858328,
+    "webpBytes": 672422,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 2.965
+  },
+  "sesame": {
+    "png": "8b6a86b5ef764b872ddd4034bdd7c4eee8e5db85323f23282208181bac2695b9",
+    "webp": "e66d27fd9ec86f009b40760f9b1a83b5711f535cb720c152b5470e98150f95ed",
+    "pngBytes": 2322788,
+    "webpBytes": 455732,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 1.887
+  },
+  "street": {
+    "png": "e638fe2e7c193672d2f86561f0e761854fb756ef167c967ba9f95835771468c8",
+    "webp": "94c82bf49f16b4288677e8df858a3a3d5d1e469f76acd7105dfce85b313e2e1b",
+    "pngBytes": 3141822,
+    "webpBytes": 743910,
+    "width": 1671,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 2.486
+  },
+  "tech": {
+    "png": "156d2c0de8aa6cfd51179588ae79ebc906684dadc19c13e4ceba0a48f8d1e1f5",
+    "webp": "e75f2b13f67cde34e9934faf6d27b340a9afa09d4cf3a34351d45f38e2131765",
+    "pngBytes": 2197274,
+    "webpBytes": 486098,
+    "width": 1536,
+    "height": 1024,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.363
+  },
+  "tower": {
+    "png": "698f445f8bf9b7bddaf32a06d27dfca506771a9d18b6d829b1f294bd591d8ca6",
+    "webp": "4b24b4eceeda82e1a2e5bd4671b234483dbe240bf087a821da5ae36040019c63",
+    "pngBytes": 2919249,
+    "webpBytes": 623684,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 2.108
+  },
+  "traffic": {
+    "png": "0685fb90c30222801eaf30f4cb894a714b7b6f964ae6f1c86318db31f7ebeebd",
+    "webp": "d81f18b1d8226931ca4923b894875dd16a8165dcbfe3edb73f4c9ffcb4508a9e",
+    "pngBytes": 1075562,
+    "webpBytes": 335826,
+    "width": 1254,
+    "height": 1254,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.084
+  },
+  "wharf": {
+    "png": "723b3de8d41522dc28f235a7a299e1bb0050a3035ef6f2853dba6c6fb0f6f7d2",
+    "webp": "18fc224232c1a57740955d45286d0cad98c09f44b2377f7c24189eb8f43eacf9",
+    "pngBytes": 3088731,
+    "webpBytes": 644196,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 1.973
+  },
+  "wing": {
+    "png": "2c561ffe9f76bc75d6990f3766c1dcfa34ec7448d92ffe3fa09c72dc0332d698",
+    "webp": "dce895608a58b721fe16276900078d1a2f31382d08d358991faa3fca442b0c7f",
+    "pngBytes": 1369629,
+    "webpBytes": 523316,
+    "width": 1254,
+    "height": 1254,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 3.365
+  }
+}
