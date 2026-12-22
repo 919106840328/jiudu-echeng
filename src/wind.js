@@ -23,7 +23,7 @@ function readWind(p, a) {
   p.dir = direction;
   if (!dojo) {
     gain(16);
-    p.sp = Math.min(100, p.sp + 10);
+    gain(10);
     db.precise++;
     write();
   }
@@ -111,10 +111,10 @@ function windGlow(p) {
 function switchLesson() {
   if (mode !== 'play' || !dojo) return;
   const practice = dojo.lesson !== 'wind';
-  if (practice) dojo.savedSpecial = dojo.trial[4];
+  if (practice) dojo.savedSpecial = dojo.trial[5];
   dojo.lesson = practice ? 'wind' : 'chain';
-  dojo.trial[4] = practice ? 0 : dojo.savedSpecial;
-  if (!practice && dojo.savedSpecial === undefined) delete dojo.trial[4];
+  dojo.trial[5] = practice ? moveKeys[5].indexOf('dodge') : dojo.savedSpecial;
+  if (!practice && dojo.savedSpecial === undefined) delete dojo.trial[5];
   setPair();
   setupTools();
   tipUntil = 0;
@@ -146,7 +146,7 @@ function windClass(dt) {
     f.vx = 0;
     player.dir = dir;
     f.a = { practice: true, wind: 0.86, t: 0, dur: 1.23, kind: 'kick' };
-    d.result = touchHints ? '棍头一亮点「特」，再点拳或腿。' : '看准棍头。亮起时按 U，随后接 J 或 K。';
+    d.result = touchHints ? '棍头一亮点「气」，再点拳或腿。' : '看准棍头。亮起时按住气，随后接 J 或 K。';
     d.wait = 2.13;
   }
 }

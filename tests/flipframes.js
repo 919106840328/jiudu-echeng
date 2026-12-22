@@ -12,13 +12,7 @@ for (const [s, [slotName, keys, rows]] of books.entries())
     moves = [];
     uid = 0;
     ambient = 0;
-    const k =
-      s < 6
-        ? moveKeys[s][i]
-        : [
-            ['jab', 'round', 'hammer'],
-            ['kick', 'backheel', 'sweepkick']
-          ][s - 6][i];
+    const k = moveKeys[s][i];
     db.known.push(priceKey(s, i));
     db.slots[s] = i;
     db.traces = ['jab'];
@@ -26,10 +20,10 @@ for (const [s, [slotName, keys, rows]] of books.entries())
     player.dir = 1;
     player.x = 438;
     player.y = 432;
-    const air = s === 2 || s === 3,
-      code = ['KeyJ', 'KeyK', 'KeyJ', 'KeyK', 'KeyU', 'KeyI', 'KeyJ', 'KeyK'][s];
+    const air = s === 4,
+      code = s === 0 ? 'KeyJ' : s === 1 ? 'KeyK' : s === 2 ? 'KeyJ' : s === 3 ? 'KeyK' : 'KeyL';
     const distance =
-      s === 5 || k === 'wave'
+      qiCost[k] || k === 'wave'
         ? 218
         : ({
             grab: 34,
@@ -57,14 +51,22 @@ for (const [s, [slotName, keys, rows]] of books.entries())
     for (let t = 0; t < 100; t++) {
       if (air && t === 6) act('Space');
       if (t === fire) {
-        act(code, s < 4);
-        assert.equal(player.a?.kind, k === 'round' ? 'jab' : k, k + ' requires a matching input');
+        if (qiCost[k] || k === 'parry') {
+          down.KeyL = true;
+          heldQi = true;
+          act('KeyL');
+        } else act(code, s === 2 || s === 3);
         started = true;
       }
-      if (s === 6 && t === 24) {
-        act('KeyJ');
-        assert.equal(player.a.kind, k === 'round' ? 'round' : 'jab2');
-      }
+      if (qiCost[k] && t === fire + 6) {
+        down.KeyL = false;
+        heldQi = false;
+        tickQiHold(player, 0);
+        assert.equal(player.a?.kind, k, k + ' requires a matching input');
+      } else if (k === 'parry' && t === fire + 18) {
+        down.KeyL = false;
+        heldQi = false;
+      } else if (t === fire && !qiCost[k]) assert.equal(player.a?.kind, k, k + ' requires a matching input');
       sim(1 / 60);
       ambient += 1 / 60;
       if (t % 2) continue;
@@ -97,10 +99,10 @@ for (const [s, [slotName, keys, rows]] of books.entries())
       s,
       i,
       name,
-      keys: s === 6 ? 'J → J' : keys,
+      keys: s === 0 && k === 'jab' ? 'J → J' : keys,
       wind: Math.round(data[k][0] * 1000),
       base: data[k][4],
-      energy: s < 4 ? (k === 'craneKick' ? 200 : 100) : s === 5 ? costs[i] : 0
+      energy: s >= 2 && s <= 4 ? (k === 'craneKick' ? 200 : 100) : qiCost[k] || 0
     };
   }
 assert.equal(Object.keys(motionProof).length, 40);

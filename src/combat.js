@@ -135,7 +135,7 @@ function hurtF(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
       a.paid = true;
       if (!dojo)
         gain(Math.round((a.leg ? 16 : 12) * (1 + 0.05 * tune(4))) + (!a.leg && has(7) ? 5 + markRank(7) * 2 : 0));
-      player.sp = Math.min(100, player.sp + 9);
+      if (!dojo) gain(9);
       if (!dojo) {
         if (['airJ', 'airK'].includes(a.kind)) train(1);
         else if (!a.leg && abs(f.x - player.x) < 64) train(0);
@@ -207,7 +207,11 @@ function act(k, buffered = false) {
   if (mode !== 'play' || !p.hp || p.stun > 0) return false;
   let a = p.a,
     air = p.z > 0 && !p.stand;
-  const counter = hasWind(p) && ['KeyJ', 'KeyK'].includes(k) && !(buffered || down.KeyL || heldQi);
+  if (p.qiHold && ['KeyJ', 'KeyK'].includes(k) && (!a || a.kind === 'parry' || p.qiHold.charge)) {
+    if (a?.kind === 'parry') p.a = a = null;
+    if (p.qiHold.charge) endQiHold(p);
+  }
+  const counter = hasWind(p) && ['KeyJ', 'KeyK'].includes(k) && !(buffered || down.KeyL || heldQi || p.qiHold);
   if (counter && (!a || (a.evasion && a.t >= 0.14)) && windFollow(p, k)) return true;
   const hitCancel =
     a?.hit.size &&
@@ -238,50 +242,25 @@ function act(k, buffered = false) {
     tone(220, 0.15, 'triangle', 0.1, 540);
     return true;
   }
-  if (k === 'KeyI') {
-    if (p.ranged > 0) return true;
-    let j = equippedIndex(5);
-    if (!dojo && p.sp < costs[j]) {
-      note('灵气不足 · 普通近战命中 +9，等待也会恢复', 1.35);
-      return true;
-    }
-    if (air && p.airUsed) return true;
-    if (air) p.airUsed = true;
-    if (!dojo) p.sp -= costs[j];
-    p.ranged = [0.37, 0.76, 0.69, 0.79, 0.49, 0.92, 0.71][j];
-    attack(moveKeys[5][j]);
-    tone(650, 0.32, 'triangle', 0.19, 125);
-    return true;
-  }
-  if (k === 'KeyU') {
-    if (p.skill > 0 || (air && (equippedIndex(4) !== 3 || p.airStep))) return true;
-    let n = equippedIndex(4);
-    p.skill = [0.8, 1.15, 0.82, 0.52, 1.45, 1.6][n];
-    lastSpecial = books[4][2][n][0];
-    if (n === 3 && air) {
-      p.vz = 231;
-      p.airStep = true;
-      p.airUsed = false;
-    }
-    attack(moveKeys[4][n]);
-    return true;
-  }
+  if (k === 'KeyL') return startQiKey();
+  if (k === 'KeyI' || k === 'KeyU') return true;
   if (air && p.airUsed) return true;
   let leg = k === 'KeyK',
-    use = buffered || down.KeyL || heldQi;
-  let s = (air ? 2 : 0) + (leg ? 1 : 0);
+    use = buffered || down.KeyL || heldQi || !!p.qiHold;
   if (air) {
     p.airUsed = true;
     p.airCount = (p.airCount || 0) + 1;
   }
+  const s = leg ? 3 : 2;
   const need = moveKeys[s][equippedIndex(s)] === 'craneKick' ? 200 : 100;
-  if (use && (dojo || p.qi >= need)) {
+  if (use && !air && (dojo || p.qi >= need)) {
     let n = equippedIndex(s);
     if (!dojo) p.qi -= qiBill() + need - 100;
     attack(moveKeys[s][n]);
     p.combo = 0;
+    endQiHold(p);
   } else {
-    if (use) note(need === 200 ? '九渡归鹤需要两格气　·　这次用普通腿法' : '气不足 100，改用普通拳脚', 1.15);
+    if (use && !air) note(need === 200 ? '九渡归鹤需要两格气　·　这次用普通腿法' : '气不足 100，改用普通拳脚', 1.15);
     if (clock - p.last > 0.72) p.combo = 0;
     let name = air
       ? leg
@@ -296,14 +275,102 @@ function act(k, buffered = false) {
           : 'jab';
     p.combo = name === 'jab' ? 1 : name === 'jab2' ? 2 : 0;
     p.last = clock;
-    if (name === 'jab2' && equippedIndex(6) === 1) name = 'round';
-    if (name === 'jab' && equippedIndex(6) === 2) name = 'hammer';
-    if (name === 'kick') name = ['kick', 'backheel', 'sweepkick'][equippedIndex(7)];
+    if (name === 'jab' && equippedIndex(0) === 1) name = 'hammer';
+    if (name === 'kick' && equippedIndex(1) === 1) name = 'backheel';
     attack(name);
   }
+  return true;
+}
+const holdSkillCd = { dodge: 0.8, parry: 1.15, grab: 0.82, blink: 0.52, still: 1.45, mirror: 1.6 };
+const shotCd = { orb: 0.37, beam: 0.76, triple: 0.69, sun: 0.49, chord: 0.79, sixRay: 0.92, returning: 0.71 };
+function startQiKey() {
+  let p = player;
+  if (mode !== 'play' || !p.hp || p.stun > 0) return false;
+  const air = p.z > 0 && !p.stand;
+  if (air) {
+    if (p.airUsed) return true;
+    const n = equippedIndex(4),
+      kind = moveKeys[4][n],
+      need = 100;
+    if (!dojo && p.qi < need) {
+      note('气不足 100，空中改用普通拳脚', 1.15);
+      return true;
+    }
+    if (!dojo) p.qi -= qiBill();
+    p.airUsed = true;
+    attack(kind);
+    return true;
+  }
+  const kind = moveKeys[5][equippedIndex(5)];
+  if (p.qiHold) return true;
+  if (qiCost[kind]) {
+    if (p.ranged > 0) return true;
+    if (!dojo && p.qi < qiCost[kind]) {
+      note('气不足 · 普通近战命中会回气，等待也会恢复', 1.35);
+      return true;
+    }
+    p.qiHold = { t: 0, charge: true, kind };
+    return true;
+  }
+  if (kind === 'parry') {
+    if (p.skill > 0) return true;
+    p.skill = holdSkillCd.parry;
+    lastSpecial = books[5][2][equippedIndex(5)][0];
+    p.qiHold = { t: 0, parry: true };
+    attack('parry');
+    return true;
+  }
+  if (p.skill > 0 || (kind === 'blink' && air && p.airStep)) return true;
+  p.skill = holdSkillCd[kind] || 0.8;
+  lastSpecial = books[5][2][equippedIndex(5)][0];
+  if (kind === 'blink' && p.z > 0 && !p.stand) {
+    p.vz = 231;
+    p.airStep = true;
+    p.airUsed = false;
+  }
+  attack(kind);
+  return true;
+}
+function fireCharge(p) {
+  const kind = p.qiHold?.kind;
+  const held = p.qiHold?.t || 0;
+  endQiHold(p);
+  if (!kind) return;
+  if (!dojo && p.qi < qiCost[kind]) {
+    note('气不足，这一发没有打出去', 1.2);
+    return;
+  }
+  if (!dojo) p.qi -= qiCost[kind];
+  p.ranged = shotCd[kind] || 0.37;
+  attack(kind);
+  if (player.a) player.a.base = Math.round(player.a.base * (1 + Math.min(1.2, Math.max(0, held - 0.12)) * 0.45));
+  tone(650, 0.32, 'triangle', 0.19, 125);
+}
+function endQiHold(p = player) {
+  if (!p) return;
+  if (p.a?.kind === 'parry') p.a = null;
+  p.qiHold = null;
   heldQi = false;
   $('tL')?.classList.remove('active');
-  return true;
+}
+function tickQiHold(p, dt) {
+  if (!p?.qiHold) return;
+  if (!dojo) p.qi = Math.max(0, p.qi - QI_DRAIN * dt);
+  p.qiHold.t += dt;
+  const holding = !!(down.KeyL || heldQi);
+  if (p.qi <= 0 && !dojo) {
+    if (p.qiHold.charge) note('气不够，蓄力散了', 1.1);
+    endQiHold(p);
+    return;
+  }
+  if (p.qiHold.charge) {
+    if (!holding) fireCharge(p);
+    return;
+  }
+  if (p.qiHold.parry) {
+    if (p.a?.kind === 'parry') p.a.dur = Math.max(p.a.dur, p.a.t + 0.08);
+    if (!holding || p.qiHold.t >= QI_HOLD) endQiHold(p);
+  }
 }
 const data = {
   staff: [0.11, 0.61, 143, 45, 24],
@@ -340,15 +407,18 @@ const data = {
   grab: [0.065, 0.55, 73, 30, 27]
 };
 const legSet = ['twin', 'rider', 'backheel', 'sweepkick', 'kick', 'launch', 'airK', 'spin', 'twist', 'fly', 'wheel'],
-  normals = ['hammer', 'round', 'backheel', 'sweepkick', 'jab', 'jab2', 'kick', 'launch', 'airJ', 'airK'],
+  normals = ['hammer', 'backheel', 'jab', 'jab2', 'kick', 'launch', 'airJ', 'airK'],
   sweep = ['round', 'backheel', 'spin', 'twist', 'wheel', 'slam', 'meteor', 'riposte'];
 function attack(kind) {
   let p = player,
     [wind, dur, reach, width, base] = data[kind],
     leg = legSet.includes(kind),
     normal = normals.includes(kind),
-    ranged = moveKeys[5].includes(kind),
-    qi = !ranged && !normal && !['blink', 'dodge', 'parry', 'riposte', 'grab', 'still', 'mirror'].includes(kind),
+    ranged = rangedKeys.includes(kind),
+    qi =
+      !ranged &&
+      !normal &&
+      !['blink', 'dodge', 'parry', 'riposte', 'grab', 'still', 'mirror'].includes(kind),
     rate = normal || qi ? speed() : 1;
   if (kind === 'airJ' || kind === 'airK') {
     const prey = foes.find(
@@ -407,7 +477,7 @@ function attack(kind) {
     let s = moveKeys.findIndex((keys) => keys.includes(kind));
     skillSeal(books[s][2][moveKeys[s].indexOf(kind)][0], kind);
   } else if (['still', 'sixRay', 'sun'].includes(kind)) {
-    let s = kind === 'still' ? 4 : 5;
+    let s = moveKeys.findIndex((keys) => keys.includes(kind));
     skillSeal(books[s][2][moveKeys[s].indexOf(kind)][0], kind);
   }
 }

@@ -323,7 +323,6 @@ function placePlayer(dest, from, edge, reset) {
   if (!reset && old) {
     player.hp = clamp(old.hp, 1, maxHp());
     player.qi = old.qi;
-    player.sp = old.sp;
     player.ranged = Math.max(0, old.ranged);
     player.skill = Math.max(0, old.skill);
   }

@@ -66,7 +66,7 @@ function runScenario(i, short = false) {
   assert.equal(panel, 'runResult');
   assert.ok(db.times[i]);
   assert.ok(db.times[i] <= jobs[i].a, 'delivery achievable on foot');
-  assert(known(3, 3));
+  assert(known(4, moveKeys[4].indexOf('twin')));
   return db.times[i];
 }
 let walking = [0, 1, 2].map((_, i) => Array.from({ length: 7 }, () => Number(runScenario(i).toFixed(2))));

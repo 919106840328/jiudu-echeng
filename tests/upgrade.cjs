@@ -15,7 +15,7 @@ require('./browser-core.cjs')(async ({ page, assert, ev, click, press, base, out
     await ev('[db.level, db.coins, db.medals, db.known, db.slots, db.extra]'),
     ['level', 'coins', 'medals', 'known', 'slots', 'extra'].map((k) => old.state[k])
   );
-  assert.deepEqual(await ev('[db.issue,db.coverArt,db.playhouse.film.length,db.master.length]'), [-1, 5, 4, 3]);
+  assert.deepEqual(await ev('[db.issue,db.coverArt,db.playhouse.film.length,db.master.length]'), [-1, 33, 4, 3]);
   if (await ev("mode==='dialog'")) await press('Escape');
   await press('Escape');
   await click('transfer');

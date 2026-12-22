@@ -8,20 +8,32 @@ for (let [s, keys] of moveKeys.entries()) {
     let t = freshF('stick', 52, 500);
     db.slots[s] = i;
     player.qi = 200;
-    if (s === 2 || s === 3) {
+    if (s === 4) {
       strike('Space');
       sim(0.125);
     }
-    const prev = player.sp;
-    strike(s === 4 ? 'KeyU' : s === 5 ? 'KeyI' : s % 2 ? 'KeyK' : 'KeyJ', s <= 3);
-    assert.equal(player.a?.kind, k);
+    const prev = player.qi;
     if (k === 'parry') {
-      sim(0.1);
+      /* started below while holding qi */
+    } else if (s === 2) strike('KeyJ', true);
+    else if (s === 3) strike('KeyK', true);
+    else if (s === 4) strike('KeyL');
+    else if (s === 5 && qiCost[k]) holdShot(0.1);
+    else if (s === 5) strike('KeyL');
+    else strike(s === 1 ? 'KeyK' : 'KeyJ');
+    if (k === 'parry') {
+      down.KeyL = true;
+      heldQi = true;
+      act('KeyL');
+      sim(0.12);
       hurtP(10, t.x);
+      down.KeyL = false;
+      heldQi = false;
+      tickQiHold(player, 0);
       assert.equal(player.a?.kind, 'riposte');
-    }
-    if (s < 4) assert.equal(player.qi, k === 'craneKick' ? 0 : 100);
-    if (s === 5) assert.ok(player.sp < prev - 20);
+    } else assert.equal(player.a?.kind, k);
+    if (s >= 2 && s <= 4) assert.equal(player.qi, k === 'craneKick' ? 0 : 100);
+    if (qiCost[k]) assert.ok(player.qi < prev - 20);
     for (let j = 0; j < 66; j++) {
       sim(1 / 60);
       draw();
@@ -36,6 +48,7 @@ for (let n = 3; n <= 6; n++) {
   reset();
   still();
   player.qi = 100;
+  db.slots[3] = moveKeys[3].indexOf('spin');
   for (let i = 0; i < n; i++) freshF('stick', i % 2 ? 45 : -45, 88);
   strike('KeyK', true);
   sim(1);
@@ -165,6 +178,6 @@ for (let i = 0; i < 5; i++) {
   strike('KeyJ');
   sim(0.4);
 }
-assert.ok(known(0, 2));
+assert.ok(known(2, 4));
 assert.equal(db.extra[0], 1);
 console.log('Growth, quests, phone and reload OK');

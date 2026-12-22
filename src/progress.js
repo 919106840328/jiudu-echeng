@@ -1,22 +1,100 @@
 // Save exchange deliberately carries no page scripts, account IDs, local paths or art.
 // New keys default from blank(). Unknown keys are ignored, unsafe strings rejected.
 const saveTag = 'jiudu.echeng',
-  saveRevision = 7;
+  saveRevision = 8;
+const oldMoveKeys = [
+  ['drive', 'wave', 'elbow', 'shoulder', 'staff', 'forge', 'point', 'gate'],
+  ['spin', 'twist', 'storm', 'swallow', 'craneKick'],
+  ['slam', 'meteor', 'thunder'],
+  ['fly', 'wheel', 'rider', 'twin', 'wheelFire'],
+  ['dodge', 'parry', 'grab', 'blink', 'still', 'mirror'],
+  ['orb', 'beam', 'triple', 'chord', 'sun', 'sixRay', 'returning'],
+  ['jab', 'round', 'hammer'],
+  ['kick', 'backheel', 'sweepkick']
+];
+const oldFree = [
+  [0, 5],
+  [0],
+  [0],
+  [0],
+  [0],
+  [0],
+  [0],
+  [0]
+];
+function locateMove(key) {
+  for (let s = 0; s < moveKeys.length; s++) {
+    const i = moveKeys[s].indexOf(key);
+    if (i >= 0) return [s, i];
+  }
+  return [0, 0];
+}
+function migrateLegacy(raw) {
+  if (!Array.isArray(raw.slots) || raw.slots.length !== 8) return raw;
+  const knownKeys = new Set();
+  for (let s = 0; s < 8; s++)
+    for (const i of oldFree[s]) knownKeys.add(oldMoveKeys[s][i]);
+  for (const token of raw.known || []) {
+    const [s, i] = String(token).split('-').map(Number);
+    if (oldMoveKeys[s]?.[i]) knownKeys.add(oldMoveKeys[s][i]);
+  }
+  const pick = (s, fallback) => oldMoveKeys[s][raw.slots[s]] || fallback;
+  const punch = pick(6, 'jab'),
+    kick = pick(7, 'kick'),
+    hold = pick(4, 'dodge'),
+    shot = pick(5, 'orb');
+  const nextSlots = [
+    locateMove(punch === 'hammer' ? 'hammer' : 'jab')[1],
+    locateMove(kick === 'backheel' ? 'backheel' : 'kick')[1],
+    locateMove(punch === 'round' ? 'round' : pick(0, 'round'))[1],
+    locateMove(kick === 'sweepkick' ? 'sweepkick' : pick(1, 'sweepkick'))[1],
+    locateMove(pick(2, 'slam') !== 'slam' ? pick(2, 'slam') : pick(3, 'fly') !== 'fly' ? pick(3, 'fly') : 'slam')[1],
+    locateMove(hold !== 'dodge' ? hold : shot !== 'orb' ? shot : 'parry')[1]
+  ];
+  if (pick(6, 'jab') === 'round') knownKeys.add('round');
+  if (pick(7, 'kick') === 'sweepkick') knownKeys.add('sweepkick');
+  knownKeys.add('parry');
+  knownKeys.add('round');
+  knownKeys.add('sweepkick');
+  const known = [...knownKeys]
+    .map((key) => {
+      const [s, i] = locateMove(key);
+      return books[s][2][i][1] === 0 ? null : priceKey(s, i);
+    })
+    .filter(Boolean);
+  let coverArt = raw.coverArt;
+  if (Number.isInteger(coverArt)) {
+    const os = Math.floor(coverArt / 16),
+      oi = coverArt % 16,
+      key = oldMoveKeys[os]?.[oi];
+    if (key) {
+      const [s, i] = locateMove(key);
+      coverArt = s * 16 + i;
+    }
+  }
+  const builds = Array.isArray(raw.builds)
+    ? raw.builds.map((b) => {
+        if (!b || !Array.isArray(b.s) || b.s.length !== 8) return b;
+        return { ...b, s: migrateLegacy({ ...raw, slots: b.s, known: raw.known, builds: [] }).slots };
+      })
+    : raw.builds;
+  return { ...raw, slots: nextSlots, known, coverArt, builds, schema: 8 };
+}
 function normalizeSave(raw) {
   const fail = () => {
     throw new Error('存档内容不完整，或版本暂不支持。');
   };
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) fail();
   if (raw.game != null) {
-    if (raw.game !== saveTag || ![5, 6, 7].includes(raw.revision) || !raw.state) fail();
+    if (raw.game !== saveTag || ![5, 6, 7, 8].includes(raw.revision) || !raw.state) fail();
     raw = raw.state;
   }
+  raw = migrateLegacy(raw);
   if (
     !Array.isArray(raw.stat) ||
     raw.stat.length !== 6 ||
     !Array.isArray(raw.slots) ||
-    raw.slots.length < 6 ||
-    raw.slots.length > 8 ||
+    raw.slots.length !== 6 ||
     !Array.isArray(raw.food) ||
     raw.food.length < 3 ||
     raw.food.length > 6
@@ -49,7 +127,7 @@ function normalizeSave(raw) {
         coverArt: [0, 127],
         repeatMask: [0, 6],
         dayChoice: [0, itineraries.length - 1],
-        schema: [7, 7],
+        schema: [7, 8],
         carry: [0, 159],
         inner: [-1, 2],
         challenge: [0, 2],
@@ -108,9 +186,10 @@ function normalizeSave(raw) {
       if (arr(v, 3).length !== 3) fail();
       out[k] = v.map((t) => {
         if (t === null) return null;
-        if (!t || arr(t.s, 8).length !== 8) fail();
+        if (!t || arr(t.s, 8).length < 6) fail();
+        const migrated = t.s.length === 8 ? migrateLegacy({ slots: t.s, known: raw.known || [], builds: [] }) : t;
         return {
-          s: t.s.map((n, j) => num(n, 0, books[j][2].length - 1)),
+          s: migrated.s.map((n, j) => num(n, 0, books[j][2].length - 1)),
           a: [...new Set(arr(t.a, 2).map((n) => num(n, 0, charms.length - 1)))],
           h: num(t.h, -1, 2)
         };
@@ -185,11 +264,12 @@ function normalizeSave(raw) {
   const cover = plateMove(out.coverArt)?.[1];
   if (
     !cover ||
+    !books[cover.s]?.[2][cover.i] ||
     !out.flags.includes('edition' + out.issue) ||
     (books[cover.s][2][cover.i][1] !== 0 && !out.known.includes(priceKey(cover.s, cover.i)))
   ) {
     out.issue = -1;
-    out.coverArt = 5;
+    out.coverArt = 33;
   }
   if (out.level === 12) {
     out.xp = 0;

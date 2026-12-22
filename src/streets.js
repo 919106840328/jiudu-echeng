@@ -396,7 +396,7 @@ function startDojo() {
     lesson: 'chain',
     windHits: 0,
     passed: 0,
-    oldBars: [player.qi, player.sp],
+    oldBars: [player.qi],
     localFoes: foes,
     phase,
     countdown: nextSpawn - live,
@@ -408,7 +408,7 @@ function startDojo() {
   phase = 'practice';
   setPair();
   resume();
-  note('无限气与灵气　·　按 M 免费试用全部武学，离场恢复配装', 3.4);
+  note('无限气　·　按 M 免费试用全部武学，离场恢复配装', 3.4);
 }
 function setPair() {
   if (!dojo) return;
@@ -460,7 +460,7 @@ function stopDojo(traveling = false) {
   nextSpawn = live + Math.max(0.75, d.countdown);
   player.guard = 1.05;
   player.wind = null;
-  [player.qi, player.sp] = d.oldBars;
+  player.qi = d.oldBars[0];
   shots = [];
   effects = [];
   bits = [];

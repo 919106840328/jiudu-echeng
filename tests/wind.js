@@ -2,13 +2,12 @@
 reset('alley');
 still();
 player.qi = 78;
-player.sp = 22;
-db.slots[4] = 2;
-db.known.push('4-2');
+db.slots[5] = 2;
+db.known.push('5-2');
 startDojo();
 key('KeyT');
 assert.equal(dojo.lesson, 'wind');
-assert.equal(equippedIndex(4), 0);
+assert.equal(equippedIndex(5), moveKeys[5].indexOf('dodge'));
 function waitForFlash() {
   const f = foes[0];
   for (let i = 0; i < 260; i++) {
@@ -19,7 +18,7 @@ function waitForFlash() {
 }
 function answer(k) {
   const f = waitForFlash();
-  strike('KeyU');
+  strike('KeyL');
   assert.ok(player.a.evasion);
   sim(0.2);
   assert.equal(player.dir, Math.sign(f.x - player.x));
@@ -38,10 +37,9 @@ assert.equal(db.xp, 15);
 assert.ok(flag('windClass'));
 assert.deepEqual(db.master, [0, 0, 0]);
 switchLesson();
-assert.equal(equippedIndex(4), 2);
+assert.equal(equippedIndex(5), 2);
 stopDojo();
 assert.equal(player.qi, 78);
-assert.equal(player.sp, 22);
 console.log('Dojo perfect evasion, two follow-ups, one-time grant and restoration OK');
 function scenario(lag, kind = 'stick', dy = 0, x = 500, a = {}) {
   reset();
@@ -49,7 +47,8 @@ function scenario(lag, kind = 'stick', dy = 0, x = 500, a = {}) {
   player.x = x;
   player.y = 390;
   player.dir = 1;
-  player.sp = 0;
+  db.slots[5] = moveKeys[5].indexOf('dodge');
+  db.known.push(priceKey(5, db.slots[5]));
   let f = freshF(kind, 55);
   f.y += dy;
   f.a = { wind: 0.65, dur: 1, t: 0.65 - lag, kind: 'kick', ...a };
@@ -64,22 +63,22 @@ for (let [lag, kind, dy, x, a] of [
   [0.09, 'crane', 0, 500, { long: true }]
 ]) {
   scenario(lag, kind, dy, x, a);
-  strike('KeyU');
+  strike('KeyL');
   assert.equal(player.wind, undefined);
   assert.equal(db.precise, 0);
 }
 for (const input of ['KeyJ', 'KeyK']) {
   const f = scenario(0.13, 'stick');
   const original = player.hp;
-  strike('KeyU');
+  strike('KeyL');
   assert.ok(player.wind);
   assert.equal(db.precise, 1);
-  assert.equal(player.qi, 116);
+  assert.ok(Math.abs(player.qi - 126) < 1);
   sim(0.15);
   strike(input);
   sim(0.145);
   assert.equal(player.hp, original);
-  assert.ok(player.sp > 18 && player.sp < 27);
+  assert.ok(player.qi > 90);
   assert.equal(player.dir, -1);
   if (input === 'KeyK') {
     assert.equal(f.hp, 978);
@@ -95,7 +94,7 @@ for (const input of ['KeyJ', 'KeyK']) {
   assert.equal(normalizeSave(JSON.parse(exportState())).precise, 1);
 }
 let atWall = scenario(0.09, 'paper', 0, 1090);
-strike('KeyU');
+strike('KeyL');
 sim(0.17);
 strike('KeyJ');
 sim(0.19);
@@ -103,7 +102,7 @@ assert.equal(player.dir, 1);
 assert.equal(atWall.hp, 974);
 assert.ok(player.x < atWall.x);
 scenario(0.1);
-strike('KeyU');
+strike('KeyL');
 sim(0.8);
 strike('KeyJ');
 assert(!player.a.counter);

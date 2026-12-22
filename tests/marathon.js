@@ -17,7 +17,7 @@ const proof = () => {
   }
   assert(player.hp >= 0 && player.hp <= maxHp());
   assert(player.qi >= 0 && player.qi <= 200);
-  assert(player.sp >= 0 && player.sp <= 100);
+  assert(player.qi >= 0 && player.qi <= 200);
   assert(db.coins === 46 + db.lifetime.in - db.lifetime.out, JSON.stringify([zone, db.coins, db.lifetime]));
   assert(db.medals === db.lifetime.seal - db.lifetime.paid);
   assert(db.cashbook.length <= 26 && db.traces.length <= 3);
@@ -61,7 +61,7 @@ for (let i = 0; i < 60 * 60 * 30; i++) {
     };
     if (i % 11 === 0) {
       down.KeyL = p.qi >= 100 && Math.random() < 0.66;
-      const move = pick(['KeyJ', 'KeyJ', 'KeyK', 'KeyJ', 'KeyK', 'KeyU', 'KeyI', 'Space']);
+      const move = pick(['KeyJ', 'KeyJ', 'KeyK', 'KeyJ', 'KeyK', 'KeyL', 'Space']);
       key(move);
       inputs++;
     }

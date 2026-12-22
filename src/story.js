@@ -193,7 +193,7 @@ function visitPoint(k) {
 }
 
 function objective() {
-  if (dojo) return '试招　·　气与灵气不限';
+  if (dojo) return '试招　·　气不限';
   if (phase === 'boss') return '晒衣巷　·　裁纸客';
   if (phase === 'test' || phase === 'last')
     return '画中夜擂　·　' + (phase === 'last' ? '守楼鹤影' : '纸影 ' + tSpawn + ' / 2');

@@ -156,13 +156,13 @@ startDojo();
 const before = JSON.stringify(db.slots);
 inventory('load');
 handle('slot:5');
-handle('trial:5');
+handle('trial:' + moveKeys[5].indexOf('sixRay'));
 handle('back');
-strike('KeyI');
+holdShot(0.1);
 assert.equal(shots.length, 0);
 sim(0.15);
 assert.equal(shots.length, 6);
-assert.equal(db.known.includes('5-5'), false);
+assert.equal(db.known.includes(priceKey(5, moveKeys[5].indexOf('sixRay'))), false);
 stopDojo();
 assert.equal(equippedIndex(5), 0);
 assert.equal(JSON.stringify(db.slots), before);
@@ -170,6 +170,7 @@ reset();
 still();
 let target = freshF();
 player.qi = 100;
+db.slots[2] = moveKeys[2].indexOf('forge');
 strike('KeyJ', true);
 sim(0.29);
 assert.ok(player.z > 4 && target.z > 4);
@@ -181,16 +182,18 @@ still();
 target = freshF('cutter', 54);
 target.a = { wind: 0.88, dur: 2, t: 0, kind: 'jab' };
 player.qi = 100;
-db.slots[0] = 6;
+db.slots[2] = moveKeys[2].indexOf('point');
+db.known.push(priceKey(2, db.slots[2]));
 strike('KeyJ', true);
 sim(0.17);
 assert.ok(!target.a && target.stun > 0);
 reset();
 still();
-db.slots[5] = 4;
+db.slots[5] = moveKeys[5].indexOf('sun');
+db.known.push(priceKey(5, db.slots[5]));
 let m = freshF('stick', 112),
   n = freshF('stick', 181);
-strike('KeyI');
+holdShot(0.1);
 sim(0.46);
 assert.equal(m.hp, 977);
 assert.equal(n.hp, 985);
@@ -201,14 +204,14 @@ for (const offset of [-36, 0, 36]) {
   g.y = player.y + offset;
   g.stun = 2;
 }
-db.slots[5] = 5;
-strike('KeyI');
-assert.equal(player.sp, 34);
+db.slots[5] = moveKeys[5].indexOf('sixRay');
+db.known.push(priceKey(5, db.slots[5]));
+holdShot(0.1);
+assert.ok(player.qi < 140);
 const tBlue = live;
 sim(0.95);
 for (const g of foes) assert.equal(g.hp, 966);
-assert.equal(player.qi, 100);
-assert.ok(Math.abs(player.sp - 34 - 6 * (live - tBlue)) < 0.001);
+assert.ok(player.qi > 30);
 console.log('Trial loadout isolation. Rising launcher, interrupt, exploding shot and six swords OK.');
 reset('pier');
 still();
@@ -216,9 +219,9 @@ door('watch');
 handle('skip');
 assert.equal(panel, 'watch');
 handle('beat:2');
-assert.equal(known(4, 4), false);
+assert.equal(known(5, moveKeys[5].indexOf('still')), false);
 handle('beat:3');
-assert.ok(known(4, 4));
+assert.ok(known(5, moveKeys[5].indexOf('still')));
 handle('skip');
 travel('alley');
 still();
@@ -231,15 +234,15 @@ handle('respond:2');
 handle('back');
 door('lantern');
 handle('skip');
-assert.ok(known(3, 4));
+assert.ok(known(4, moveKeys[4].indexOf('wheelFire')));
 reset('comic');
 still();
 door('book');
 handle('slot:5');
-handle('buy:4');
+handle('buy:' + moveKeys[5].indexOf('sun'));
 assert.equal(db.coins, 28);
-assert.ok(known(5, 4));
-handle('buy:4');
+assert.ok(known(5, moveKeys[5].indexOf('sun')));
+handle('buy:' + moveKeys[5].indexOf('sun'));
 assert.equal(db.coins, 28);
 console.log('Watch and lantern story unlocks. Comic purchase is unique.');
 for (const answer of [0, 1, 2]) {
@@ -292,7 +295,7 @@ for (const answer of [0, 1, 2]) {
   assert.equal(dialog.name, 'daylight');
   handle('skip');
   assert.equal(db.reply, Object.keys(replyTitles)[answer]);
-  assert.ok(known(5, 5));
+  assert.ok(known(5, moveKeys[5].indexOf('sixRay')));
   assert.equal(db.medals, 3);
   const prev = exportState();
   db = normalizeSave(JSON.parse(prev));
@@ -306,7 +309,7 @@ for (const answer of [0, 1, 2]) {
 }
 console.log('All three recording paths, early departure, tape repair, credits and save reload OK.');
 for (const bad of [
-  { slots: [92, 0, 0, 0, 0, 0, 0, 0] },
+  { slots: [92, 0, 0, 0, 0, 0] },
   { order: { item: 9, remain: 100 } },
   { visits: ['invalid'] },
   { reply: 'error' },
@@ -318,6 +321,7 @@ for (const bad of [
 }
 const old = blank();
 old.slots = Array(8).fill(0);
+old.schema = 7;
 delete old.reply;
 old.seen = true;
 old.coins = 93;

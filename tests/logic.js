@@ -42,7 +42,7 @@ for (let id = 0; id < 3; id++) {
   }
   console.log('delivery', id, zone, mode, panel, db.times[id], gradeRun(jobs[id], db.times[id]), race, player.hp);
   assert.ok(db.times[id]);
-  assert.ok(known(3, 3));
+  assert.ok(known(4, moveKeys[4].indexOf('twin')));
 }
 reset();
 still();
@@ -75,16 +75,16 @@ t = freshF('stick', 91);
 grant('twin');
 strike('Space');
 sim(0.16);
-strike('KeyK', true);
+strike('KeyL');
 sim(0.75);
 console.log('twin', t.hp, player.qi);
 reset();
 still();
 t = freshF('stick', 120);
 grant('chord');
-strike('KeyI');
+holdShot(0.1);
 sim(0.95);
-console.log('chord', t.hp, player.sp);
+console.log('chord', t.hp, player.qi);
 reset('street');
 sim(2.3);
 let firstID = foes[0].id;
@@ -156,6 +156,6 @@ for (const kind of ['strings', 'full', 'tiles']) {
   console.log(kind, db.fullBest, db.qinBest, db.inkBest, mode, panel);
   handle('back');
 }
-assert.ok(known(5, 3));
+assert.ok(known(5, moveKeys[5].indexOf('chord')));
 assert.equal(db.inkBest, 18);
 console.log('Minigame scores OK');

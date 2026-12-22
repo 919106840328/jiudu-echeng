@@ -65,19 +65,19 @@ function inventory(which, msg = '') {
       '</div><p class="note">' +
       row[1] +
       '　·　' +
-      (slot === 4
-        ? '特殊技独立冷却，不耗气。'
+      (slot < 2
+        ? '普通拳腿可更换，仍可两拳接腿挑空。'
         : slot === 5
-          ? '消耗独立蓝槽。自然恢复，普通近战命中 +9。'
-          : slot > 5
-            ? '普通拳腿可更换，仍可两拳接腿挑空。'
-            : '必杀耗 100 气，九渡归鹤耗 200。空中招先离地。') +
+          ? '按住气使用当前这一招。同一时间只装一种。蓄力招松手发出。'
+          : slot === 4
+            ? '跳起后按气。耗 100 气。'
+            : '按住气再按拳或腿。耗 100 气，九渡归鹤耗 200。') +
       '</p><div class="grid one">';
     s +=
       row[2]
         .map(([n, price, d], i) => {
           let bonus = bonusBooks[priceKey(slot, i)],
-            desc = d + (bonus !== undefined && slot !== 0 ? ' 初读' + attrs[bonus][0] + ' +1。' : '');
+            desc = d + (bonus !== undefined ? ' 初读' + attrs[bonus][0] + ' +1。' : '');
           let tag =
             equipped === i
               ? '<span class="mint small">已装备</span>'

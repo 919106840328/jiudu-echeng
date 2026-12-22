@@ -26,12 +26,12 @@ const tables = {
         .join('、') || '无'
     ])
   ),
-  moves: Array.from({ length: 8 }, (_, s) => {
+  moves: Array.from({ length: 6 }, (_, s) => {
     const set = x.skills.filter((m) => m.s === s);
     const rows = set.map((m) => [
       m.name + (m.selected ? ' ★' : ''),
       m.price ? '《' + m.title + '》 ' + m.price + ' 金' : m.source,
-      m.qi ? m.qi + ' 气' : m.sp ? m.sp + ' 灵' : '无',
+      m.qi ? m.qi + ' 气' : m.sp ? m.sp + ' 气' : '无',
       Math.round(m.windup * 1000) + ' / ' + Math.round(m.duration * 1000),
       m.reach + ' / ' + m.depth,
       m.base,

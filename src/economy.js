@@ -2,7 +2,7 @@
 // Keep this module DOM-free apart from level feedback and explicit menu actions.
 function freshGrowth() {
   return {
-    schema: 7,
+    schema: 8,
     playhouse: { wok: 0, film: [0, 0, 0, 0], sessions: 0 },
     master: [0, 0, 0],
     inner: -1,
@@ -17,7 +17,7 @@ function freshGrowth() {
     challenge: 0,
     showLevel: 0,
     issue: -1,
-    coverArt: 5,
+    coverArt: 33,
     trainingWins: [0, 0, 0],
     bento: 0,
     toneDown: false,
@@ -35,15 +35,15 @@ const lensID = charms.length;
 charms.push(
   ['定影镜', '连击判定延长 0.5 秒，来自照相馆的第一卷底片。'],
   ['莲灯芯', '受击时额外获得 5 气，生命低于一半时再加 5。'],
-  ['引潮环', '普通近战命中额外获得 4 灵气。'],
-  ['青石印', '每第五次亲手击败敌人，回 12 生命和 20 灵气。']
+  ['引潮环', '普通近战命中额外获得 4 气。'],
+  ['青石印', '每第五次亲手击败敌人，回 12 生命和 20 气。']
 );
 const ledgerStats = ['拳法', '腿法', '气劲'];
 const talentNames = ['寸劲', '飞燕', '回澜'];
 const talentDescriptions = [
   '普拳命中额外回 5 气。命中一次算一次，可叠加旧拳缠。',
   '普通空中拳脚威力 +20%。追空前两击略微多停留一瞬。',
-  '远程命中后 3 秒内，下一次普通拳脚命中额外回 14 灵气和 6 气。'
+  '远程命中后 3 秒内，下一次普通拳脚命中额外回 20 气。'
 ];
 const masterArts = ['gate', 'swallow', 'returning'];
 const perks = [0, 1, 4];
@@ -53,11 +53,11 @@ const charmUps = [
   [2, '受击保护再延长 0.15 秒', '再延长 0.15 秒，合计 1.65 秒'],
   [3, '每名普通敌人的额外金币增至 3', '每名普通敌人的额外金币增至 4'],
   [4, '必杀返气增至 20', '必杀返气增至 25'],
-  [5, '灵气每秒恢复增至 14', '灵气每秒恢复增至 16'],
+  [5, '气每秒恢复增至 14', '气每秒恢复增至 16'],
   [6, '亲手击败敌人恢复 5 生命', '亲手击败敌人恢复 7 生命'],
   [7, '普通拳额外回 7 气', '普通拳额外回 9 气'],
   [lensID, '连击窗口增至 2.25 秒', '连击窗口增至 2.40 秒'],
-  [lensID + 2, '普攻额外回 6 灵气', '普攻额外回 8 灵气']
+  [lensID + 2, '普攻额外回 6 气', '普攻额外回 8 气']
 ];
 const stockV7 = [
   [5, 28, 0],
@@ -181,7 +181,7 @@ function heroDefeat(f) {
   let health = has(6) ? 3 + 2 * markRank(6) : 0;
   if (has(lensID + 3) && db.lifetime.hero % 5 === 0) {
     health += 12;
-    player.sp = Math.min(100, player.sp + 20);
+    gain(20);
     flash(player.x, player.y - 90, '青石印 · 回春', jade, 13);
   }
   if (db.bento > 0) {
@@ -198,11 +198,10 @@ function onMasterHit(a, f) {
   if (db.inner === 2 && a.ranged) player.tideUntil = clock + 3;
   if (a.normal) {
     if (db.inner === 0 && !a.leg) gain(5);
-    if (has(lensID + 2)) player.sp = Math.min(100, player.sp + 4 + 2 * markRank(lensID + 2));
+    if (has(lensID + 2)) gain(4 + 2 * markRank(lensID + 2));
     if (db.inner === 2 && player.tideUntil > clock) {
       player.tideUntil = 0;
-      player.sp = Math.min(100, player.sp + 14);
-      gain(6);
+      gain(20);
       flash(player.x, player.y - 102, '回澜', jade, 13);
     }
   }
@@ -252,7 +251,7 @@ function onChainHit(a, f) {
   settle(level === 1 ? '六连 · 换招' : '十二连 · 破阵', coins, level === 1 ? 6 : 12);
   gain(level === 1 ? 8 : 15);
   if (level === 1 && db.showLevel >= 2) {
-    player.sp = Math.min(100, player.sp + 8);
+    gain(8);
     tone(376, 0.42, 'sine', 0.16, 305);
     tone(721, 0.32, 'triangle', 0.08, 629);
   }

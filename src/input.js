@@ -144,7 +144,7 @@ function key(k) {
     note(a ? '朝招牌方向向上走就能进去。' : '靠近人物或物件可交谈、调查。', 1.6);
     return;
   }
-  if (['Space', 'KeyJ', 'KeyK', 'KeyU', 'KeyI'].includes(k)) {
+  if (['Space', 'KeyJ', 'KeyK', 'KeyL'].includes(k)) {
     walkTo = null;
     moves.push({ k, t: clock, qi: !!(down.KeyL || heldQi) });
   }
@@ -189,6 +189,7 @@ window.addEventListener('keydown', (e) => {
 });
 window.addEventListener('keyup', (e) => {
   down[e.code] = false;
+  if (e.code === 'KeyL' && mode === 'play') tickQiHold(player, 0);
 });
 function blurPause() {
   clearKeys();
@@ -218,33 +219,29 @@ for (let [k, label, x, y] of [
   ['KeyJ', '拳', 23, 4],
   ['KeyK', '腿', 12, 3],
   ['Space', '跳', 2, 10],
-  ['KeyU', '特', 11, 19],
-  ['KeyI', '弹', 2, 34],
   ['KeyL', '气', 22, 20]
 ]) {
   let b = document.createElement('button');
   b.innerText = label;
   b.style.right = x + '%';
   b.style.bottom = y + '%';
-  b.id = k === 'KeyL' ? 'tL' : k === 'KeyI' ? 'tI' : 't' + k;
+  b.id = k === 'KeyL' ? 'tL' : 't' + k;
   $('touch').append(b);
   b.onpointerdown = (e) => {
     e.preventDefault();
     b.setPointerCapture(e.pointerId);
     wake();
-    if (k === 'KeyL') {
-      heldQi = !heldQi;
-      b.classList.toggle('active', heldQi);
-      return;
-    }
     down[k] = true;
     b.classList.add('active');
+    if (k === 'KeyL') heldQi = true;
     key(k);
   };
   b.onpointerup = b.onpointercancel = () => {
-    if (k !== 'KeyL') {
-      down[k] = false;
-      b.classList.remove('active');
+    down[k] = false;
+    b.classList.remove('active');
+    if (k === 'KeyL') {
+      heldQi = false;
+      if (mode === 'play') tickQiHold(player, 0);
     }
   };
 }

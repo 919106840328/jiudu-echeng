@@ -233,9 +233,9 @@ for (const [index, k] of [
       resume();
     }
     if (i === 17) {
-      let s = [0, 1, 5][index];
+      let s = [2, 3, 5][index];
       assert.ok(known(s, moveKeys[s].indexOf(masterArts[index])));
-      assert.equal(db.slots[s], [5, 0, 0][index]);
+      assert.equal(db.slots[s], 0);
     }
   }
 }
@@ -301,5 +301,5 @@ const prior = blank();
 for (const id of Object.keys(freshGrowth())) delete prior[id];
 const oldSave = normalizeSave({ game: saveTag, revision: 6, state: prior });
 assert.ok(!oldSave.playhouse.film[0]);
-assert.equal(oldSave.schema, 7);
+assert.equal(oldSave.schema, 8);
 console.log('Lv cap overflow, street tier fixed at spawn, save format migration and validation OK');

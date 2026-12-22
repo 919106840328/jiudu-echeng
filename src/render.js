@@ -251,7 +251,7 @@ function hud() {
     word(480, 111, runHint(), 13, cream, 'center');
   }
   if (db.guidance && !p.a && p.skill > 0)
-    word(proj(p.x, p.y), sightY(p.y) + 20, 'U ' + p.skill.toFixed(1), 12, jade, 'center');
+    word(proj(p.x, p.y), sightY(p.y) + 20, '气 ' + p.skill.toFixed(1), 12, jade, 'center');
   drawSeal();
   trafficLabel();
   if (lake) drawLake();

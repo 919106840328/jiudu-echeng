@@ -1,8 +1,8 @@
-// New rows append to the end of each old save slot. Never reorder existing rows.
+// Move rows now live in the six qi-era slots. Extra arts still register their timing here.
 // slot, id, name, title, price, description, world source, [windup,s,reach,depth,damage], blue cost
 const powerRows = [
   [
-    0,
+    2,
     'forge',
     '炉火升龙拳',
     '一炉过早',
@@ -12,7 +12,7 @@ const powerRows = [
     [0.116, 0.49, 110, 43, 41]
   ],
   [
-    0,
+    2,
     'point',
     '一指禅 · 定江心',
     '一寸留白',
@@ -22,7 +22,7 @@ const powerRows = [
     [0.075, 0.39, 129, 31, 49]
   ],
   [
-    1,
+    3,
     'storm',
     '奔雷连环脚',
     '雨打长街',
@@ -32,7 +32,7 @@ const powerRows = [
     [0.084, 0.51, 107, 43, 20]
   ],
   [
-    2,
+    4,
     'thunder',
     '惊雷坠',
     '云中鼓',
@@ -42,7 +42,7 @@ const powerRows = [
     [0.079, 0.54, 149, 67, 31]
   ],
   [
-    3,
+    4,
     'wheelFire',
     '赤轮穿云腿',
     '半空一盏灯',
@@ -52,7 +52,7 @@ const powerRows = [
     [0.058, 0.54, 127, 61, 19]
   ],
   [
-    4,
+    5,
     'still',
     '截脉手',
     '钟停一拍',
@@ -67,7 +67,7 @@ const powerRows = [
     '烈阳指',
     '单骑落日',
     18,
-    '耗 30 灵气。高速指劲命中后炸开，波及同排敌人。',
+    '耗 30 气。高速指劲命中后炸开，波及同排敌人。',
     '',
     [0.084, 0.32, 0, 24, 23],
     30
@@ -78,13 +78,13 @@ const powerRows = [
     '六路剑气',
     '无字第六卷',
     -2,
-    '耗 66 灵气。分两轮发出六道剑气，每轮三路，可穿透。',
+    '耗 66 气。分两轮发出六道剑气，每轮三路，可穿透。',
     '黄鹤楼 · 还名',
     [0.128, 0.57, 0, 20, 17],
     66
   ],
   [
-    0,
+    2,
     'gate',
     '八极 · 开门炮',
     '两扇门',
@@ -94,7 +94,7 @@ const powerRows = [
     [0.071, 0.495, 88, 41, 22]
   ],
   [
-    1,
+    3,
     'swallow',
     '燕子翻身剪',
     '檐下燕',
@@ -109,13 +109,13 @@ const powerRows = [
     '回雁灯',
     '灯回旧渡',
     -2,
-    '耗 42 灵气。灯轮穿行一段后折返，接住可回少许灵气。',
+    '耗 42 气。灯轮穿行一段后折返，接住可回少许气。',
     '气劲 · 命中 18 招',
     [0.094, 0.412, 0, 34, 20],
     42
   ],
   [
-    4,
+    5,
     'mirror',
     '照影回身',
     '镜背三日',
@@ -125,7 +125,7 @@ const powerRows = [
     [0.206, 0.443, 124, 41, 28]
   ],
   [
-    1,
+    3,
     'craneKick',
     '九渡归鹤',
     '一台好戏',
@@ -136,14 +136,17 @@ const powerRows = [
   ]
 ];
 for (const [s, key, n, title, price, desc, src, dmg, sp] of powerRows) {
-  const index = books[s][2].length;
-  if (price === -2) manuals.push([s, key, n, title, desc, src]);
-  moveKeys[s].push(key);
-  bookNames[s].push(title);
-  books[s][2].push([n, price, desc]);
-  if (s === 5) costs[index] = sp;
+  if (!moveKeys[s].includes(key)) {
+    const index = books[s][2].length;
+    if (price === -2) manuals.push([s, key, n, title, desc, src]);
+    moveKeys[s].push(key);
+    bookNames[s].push(title);
+    books[s][2].push([n, price, desc]);
+    if (s === 5) costs[index] = sp;
+  }
   data[key] = dmg;
-  if (s === 1 || s === 3) legSet.push(key);
+  if ((s === 1 || s === 3 || ['fly', 'wheel', 'rider', 'twin', 'wheelFire'].includes(key)) && !legSet.includes(key))
+    legSet.push(key);
 }
 sweep.push('wheelFire', 'thunder', 'swallow', 'craneKick');
 const equippedIndex = (s) => dojo?.trial?.[s] ?? db.slots[s];
@@ -378,8 +381,8 @@ function returnTurn(sh, p) {
   if (abs(sh.x - p.x) < 18 && abs(sh.y - p.y) < 31) {
     sh.t = 0;
     if (!dojo && sh.a.practised) {
-      p.sp = Math.min(100, p.sp + 9);
-      flash(p.x, p.y - p.z - 89, '接灯　+9 灵', jade, 14);
+      gain(9);
+      flash(p.x, p.y - p.z - 89, '接灯　+9 气', jade, 14);
     }
     tone(679, 0.21, 'triangle', 0.12, 1310);
   }

@@ -390,7 +390,7 @@ function chapterAction(v, i, s) {
     if (i === 3) {
       mark('watchWon');
       grant('still');
-      afterStory('watchWon', '习得截脉手　·　按 U 贴身打断');
+      afterStory('watchWon', '习得截脉手　·　换到按住气后贴身打断');
     } else watchQuiz(true);
     return true;
   }

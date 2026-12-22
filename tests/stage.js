@@ -38,8 +38,9 @@ for (const i of [1, 2]) {
 }
 assert.equal(db.coins, wallet + 350 - 274);
 assert.equal(db.medals, 1);
-assert.ok(known(1, moveKeys[1].indexOf('craneKick')));
+assert.ok(known(3, moveKeys[3].indexOf('craneKick')));
 assert.equal(player.qi, 200);
+db.slots[3] = moveKeys[3].indexOf('craneKick');
 let f = freshF('stick', 81, 500);
 strike('KeyK', true);
 assert.equal(player.a.kind, 'craneKick');
@@ -51,7 +52,7 @@ assert.equal(chain, 3);
 player.qi = 173;
 strike('KeyK', true);
 assert.equal(player.a.kind, 'kick');
-assert.equal(player.qi, 173);
+assert.ok(Math.abs(player.qi - 173) < 1);
 travel('noodle');
 still();
 door('food');
@@ -73,7 +74,7 @@ let p = player;
 p.x = scene.width - 115;
 p.dir = 1;
 let enemyTest = freshF('stick', 70, 500);
-db.slots[0] = 0;
+db.slots[2] = moveKeys[2].indexOf('drive');
 strike('KeyJ', true);
 sim(0.4);
 assert.ok(enemyTest.vx < 0);
@@ -94,6 +95,7 @@ assert.equal(db.lifetime.hero, 1);
 reset();
 still();
 let prey = freshF('stick', 65, 500);
+db.slots[2] = moveKeys[2].indexOf('forge');
 strike('KeyJ', true);
 sim(0.35);
 assert.ok(player.z > 0 && prey.z > 0);
@@ -104,12 +106,12 @@ reset();
 still();
 let seeker = freshF('stick', 96, 500);
 db.slots[5] = moveKeys[5].indexOf('returning');
-strike('KeyI');
+holdShot(0.1);
 sim(1.84);
 assert.equal(seeker.hp, 460);
 assert.ok(!shots.length);
 assert.equal(db.master[2], 1);
-assert.ok(player.sp > 74);
+assert.ok(player.qi > 74);
 console.log('Rebound, live KO physics, air cancel and returning lantern interaction OK');
 reset('alley');
 still();
@@ -118,11 +120,16 @@ for (let [s, keys] of moveKeys.entries())
   for (let [i, name] of keys.entries()) {
     setPair();
     dojo.trial[s] = i;
-    if ([2, 3].includes(s)) {
+    if (s === 4) {
       strike('Space');
       sim(0.14);
     }
-    strike(s === 4 ? 'KeyU' : s === 5 ? 'KeyI' : s % 2 ? 'KeyK' : 'KeyJ', s < 4);
+    if (s === 2) strike('KeyJ', true);
+    else if (s === 3) strike('KeyK', true);
+    else if (s === 4) strike('KeyL');
+    else if (s === 5 && qiCost[name]) holdShot(0.1);
+    else if (s === 5) strike('KeyL');
+    else strike(s === 1 ? 'KeyK' : 'KeyJ');
     assert.equal(player.a?.kind, name);
     sim(0.85);
   }

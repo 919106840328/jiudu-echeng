@@ -58,7 +58,7 @@ function printScene(surface, id, code, assets = images) {
   const [title, bg, , , , red, accent, spot, motto] = editions[id],
     ctx = surface.getContext('2d'),
     im = assets[bg];
-  const [k, m] = plateMove(code) || plateMove(5);
+  const [k, m] = plateMove(code) || plateMove(33);
   const W = 1080,
     H = 1500,
     cream = '#f9edce',
@@ -407,7 +407,7 @@ function pressAction(v, i) {
   } else if (v === 'pressHang' && plateOwned(id)) {
     if (db.issue === id && db.coverArt === pose) {
       db.issue = -1;
-      db.coverArt = 5;
+      db.coverArt = 33;
     } else {
       db.issue = id;
       db.coverArt = pose;

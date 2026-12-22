@@ -3,7 +3,7 @@
 let bookStrip = null;
 const motionAt = (s, i) => Object.keys(motionData).find((k) => motionData[k].s === s && motionData[k].i === i);
 function previewLine(m) {
-  const e = m.energy ? m.energy + (m.s === 5 ? ' 灵气' : ' 气') : '不耗气';
+  const e = m.energy ? m.energy + ' 气' : '不耗气';
   return `${m.wind} 毫秒起手　·　${e}`;
 }
 function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTop || 0) {

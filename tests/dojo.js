@@ -22,7 +22,7 @@ assert.equal(db.medals, 1);
 assert.equal(foes[0].spar, true);
 sim(2);
 strike('KeyK', true);
-assert.equal(player.a.kind, 'spin');
+assert.equal(player.a.kind, 'sweepkick');
 sim(1);
 assert.equal(player.qi, initialQi);
 stopDojo();

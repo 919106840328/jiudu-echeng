@@ -98,6 +98,7 @@ function sim(s){for(let i=0;i<Math.round(s*60);i++){advance(1/60);if(mode==='pla
 function reset(where='street'){db=blank();db.seen=true;title();travel(where,0,true);sim(.1)}
 function still(){nextCar=nextSpawn=Infinity;foes=[];vehicle=null;player.guard=0}
 function strike(code,qi=false){down.KeyL=qi;key(code);sim(.02);down.KeyL=false}
+function holdShot(sec=.08){down.KeyL=true;heldQi=true;key('KeyL');sim(sec);down.KeyL=false;heldQi=false;tickQiHold(player,0)}
 function door(t){let d=doors.find(x=>x.target===t);assert.ok(d,zone+' door '+t);walkDoor(d.index);for(let j=0;j<600&&walkTo;j++)sim(1/60)}
 function edge(d){handle('edge:'+d);for(let j=0;j<600&&walkTo;j++)sim(1/60)}
 function freshF(kind='stick',dist=48,hp=1000){let f=spawn(kind,player.x+dist,player.y);f.max=f.hp=hp;f.cd=20;return f}

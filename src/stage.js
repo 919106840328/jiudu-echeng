@@ -1,7 +1,7 @@
 // Reopen a neighbourhood show. The wage dispute never depends on the player's wallet.
 const playBills = [
   ['挂灯', '给户部巷挂一排手绘灯，演出伙食会为每份煨汤便当多留两口。', 42, 0],
-  ['开锣', '换一面裂掉的铜锣。实战换招六连第一次响锣时，额外回 8 灵气。', 88, 1],
+  ['开锣', '换一面裂掉的铜锣。实战换招六连第一次响锣时，额外回 8 气。', 88, 1],
   ['复演', '把旧鹤头缝回竹篾上。习得两格气的地腿绝学「九渡归鹤」。', 144, 2]
 ];
 const showLines = [

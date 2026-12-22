@@ -188,7 +188,7 @@ for (const r of ['走访', '混合', '街斗']) {
     runTo(0, 'a');
   }
   if (!explore) streetClear(mixed ? 7 : 20, true);
-  buyBook(5, 4);
+  buyBook(5, moveKeys[5].indexOf('sun'));
   claim();
   line(r, 5);
   if (explore || mixed) {
@@ -204,7 +204,7 @@ for (const r of ['走访', '混合', '街斗']) {
     scoreQuests();
   }
   if (!explore) streetClear(mixed ? 18 : 40, true);
-  buyBook(1, 2);
+  buyBook(3, moveKeys[3].indexOf('storm'));
   claim();
   invest();
   line(r, 15);

@@ -67,12 +67,11 @@ function smallStatus(p) {
   word(24, 49, 'Lv.' + db.level, 11, gold, 'center');
   for (const [i, v, m, col] of [
     [0, p.hp, maxHp(), p.hp / maxHp() < 0.27 ? '#f9502d' : '#ed6350'],
-    [1, p.qi, 200, '#6ae0ae'],
-    [2, p.sp, 100, '#6bbdea']
+    [1, p.qi, 200, '#6ae0ae']
   ]) {
-    const w = [127, 121, 116][i],
-      h = i === 0 ? 9 : 6,
-      yy = [9, 26, 40][i];
+    const w = [127, 121][i],
+      h = i === 0 ? 9 : 8,
+      yy = [9, 30][i];
     meter(62, yy, w, h, dojo && i > 0 ? 1 : v / m, col);
     if (i === 1) {
       rect(62 + w / 2, yy - 1, 2, h + 2, '#0e2125');
@@ -81,8 +80,7 @@ function smallStatus(p) {
       }
     }
     if (i === 0) word(62 + w / 2, yy + 5, p.hp + ' / ' + m, 10, '#fff7db', 'center');
-    if (db.guidance && i !== 0)
-      word(157, yy + 3, (i === 1 ? '气 ' : '灵 ') + (dojo ? '∞' : Math.floor(v)), 10, cream, 'right');
+    if (db.guidance && i !== 0) word(157, yy + 4, '气 ' + (dojo ? '∞' : Math.floor(v)), 10, cream, 'right');
   }
   if (db.guidance) {
     rect(3, 57, 196, 21, '#0b1922ca');

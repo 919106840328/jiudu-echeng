@@ -21,7 +21,7 @@ assert.equal(db.coins, 46);
 handle('back');
 travel('comic');
 door('book');
-handle('slot:7');
+handle('slot:1');
 handle('buy:1');
 let newPlan = planBudget();
 assert.equal(old.rest[0] - newPlan.rest[0], 14);

@@ -123,7 +123,7 @@ function search() {
       .map(
         (
           m
-        ) => `<article class="card"><div class="spread"><span class="pill">${m.keys}　${m.slotName}</span><b class="dash">${m.qi ? m.qi + ' 气' : m.sp ? m.sp + ' 灵气' : '无耗气'}</b></div>
+        ) => `<article class="card"><div class="spread"><span class="pill">${m.keys}　${m.slotName}</span><b class="dash">${m.qi ? m.qi + ' 气' : m.sp ? m.sp + ' 气' : '无耗气'}</b></div>
  <div class="row" style="margin:16px 0 8px;flex-wrap:nowrap">${icon('boxing', glyph[m.s])}<div><h3>${m.name}</h3><small>《${m.title}》</small></div></div>
  <div class="dash">起手 ${Math.round(m.windup * 1000)} 毫秒　·　${m.base ? `首段 ${m.base}` : '身法'}</div>
  <p>${m.description}</p><div class="accent">${m.source}${m.price ? '　' + m.price + ' 金' : ''}${m.bonus ? '　' + m.bonus + ' +1' : ''}</div><div style="margin-top:1em">${btn('翻看动作', 'show:' + m.key)}</div></article>`
@@ -179,7 +179,7 @@ function rebuild() {
   $('#liveRead').innerHTML = `<h3>参考动作</h3><div class="ledger"><table><tbody>
  <tr><td>升龙 / 长踢</td><td>${Math.round(41 * (1 + 0.06 * punch))} / ${Math.round(16 * (1 + 0.06 * kick))} 基础目标伤害</td></tr>
  <tr><td>拳 / 腿回气</td><td>${Math.round(12 * (1 + 0.05 * air))} / ${Math.round(16 * (1 + 0.05 * air))}，普通命中</td></tr>
- <tr><td>气功弹</td><td>${Math.round(18 * (1 + 0.06 * air))} 伤害，耗 24 灵气</td></tr>
+ <tr><td>气功弹</td><td>${Math.round(18 * (1 + 0.06 * air))} 伤害，耗 24 气</td></tr>
  <tr><td>动作速率</td><td>普通和必杀 ×${(1 + light * 0.04).toFixed(2)}</td></tr>
  <tr><td>估算跳高</td><td>约 ${Math.round((speed * speed) / 2520)}，公交车头需 72</td></tr>
  </tbody></table></div><p><small>高度按连续抛物线估算，实战受固定步长、起跳时机及车头位置影响。</small></p>${btn(plan.shoe ? '卸下燕子佩' : '戴上燕子佩', 'shoe')}`;
@@ -495,7 +495,7 @@ async function screenStrip(k) {
     stamp = ++opening;
   if (!f || !m) return;
   popup.innerHTML = `<div class="pad"><div class="spread"><div><div class="overline">${m.slotName}　·　${f.keys}　／　《${m.title}》</div><h2 id="motionName">${m.name}</h2></div>${btn('合上　×', 'shut')}</div>
-  <canvas width="672" height="376" aria-label="实战动作分解"></canvas><div class="row">${btn('原速', 'fast')}${btn('慢放', 'slow')}${btn(f.hits ? '命中' : '借风', 'freeze')}${btn('前一格', 'prev')}${btn('后一格', 'next')}</div><p class="accent">${f.wind} 毫秒起手　·　${f.energy ? f.energy + (f.s === 5 ? ' 灵气' : ' 气') : '无耗气'}　·　${f.hits ? '本页共 ' + f.hits + ' 点' : '借风闪过来棍'}</p>
+  <canvas width="672" height="376" aria-label="实战动作分解"></canvas><div class="row">${btn('原速', 'fast')}${btn('慢放', 'slow')}${btn(f.hits ? '命中' : '借风', 'freeze')}${btn('前一格', 'prev')}${btn('后一格', 'next')}</div><p class="accent">${f.wind} 毫秒起手　·　${f.energy ? f.energy + ' 气' : '无耗气'}　·　${f.hits ? '本页共 ' + f.hits + ' 点' : '借风闪过来棍'}</p>
   <p>${m.description}　${m.source}${m.price ? ' · ' + m.price + ' 金' : ''}</p>
   <small>同一棍手，初始加点和装备，招式采用合适的示范距离。普拳连出两下，空招已起跳。实际伤害随命中段数、距离和养成变化。</small></div>`;
   popup.showModal();

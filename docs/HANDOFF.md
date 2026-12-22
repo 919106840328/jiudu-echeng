@@ -70,7 +70,7 @@ node tools/atlas.cjs
 
 新文件键名为 jiudu.echeng.07。尝试顺序为本版、jiudu.echeng.06、jiudu.jiangcheng.05、jiudu.hankou.03。读取旧存储会经过 normalizeSave 检查，旧文件是否能共享本地存储由浏览器决定。最可靠的办法是在旧版存档菜单导出 JSON，进入新网页标题上的“存档”或暂停菜单的“存档迁移”，先预览，再选确认。替换本机进度前可先导出当前版本。
 
-- 导出格式为 game、revision、state 三层，游戏 ID 为 jiudu.echeng。接收有效修订号 5、6、7 的包装数据，兼容结构符合要求的旧原始进度。未提供的字段从新版初始状态补齐。没有 JSON 导出功能的早期版本可保留原网页和浏览器资料，待有可读旧存档时再交接。
+- 导出格式为 game、revision、state 三层，游戏 ID 为 jiudu.echeng。接收有效修订号 5、6、7、8 的包装数据，兼容结构符合要求的旧原始进度。八槽旧档会迁到现在的六槽。未提供的字段从新版初始状态补齐。没有 JSON 导出功能的早期版本可保留原网页和浏览器资料，待有可读旧存档时再交接。
 - 保留等级、余额、技能编号、属性、支线、精修、心法、配装方案、菜单、订单、街坊回礼、上次地点和三次镜影记录。临时动画、街斗现场、练习课堂、夜擂或月湖进行中的拍数不转存。
 - 输入文件限制 128 KiB，先解析、检查、预览，再应用。拒绝错误修订号、超范围数量、无效的地点或技能编号。未知字段忽略。已配装的技能需已学，饰品需已取得，心法需解锁。
 - 离线同一存储区的多个标签页互不协调。只开一个正在游玩的版本，避免后保存的标签页盖过另一个标签页的进度。无痕浏览器退出时可能清理数据，重要进度请留本地 JSON 备份。
@@ -104,4 +104,4 @@ node tests/posters.cjs dist/echeng-v07.html
 
 ## 给下一位开发助手的首条任务
 
-> 请先阅读根目录 AGENTS.md、README.md、docs/GVD.md、docs/GDD.md 和 docs/Story.md。运行 node tests/run.cjs 并记下失败项。先保留鄂城旧档、方向进门和双气槽。对照 GVD 的 P0 测试，复现一个真实卡点，写能捕捉它的回归场景，再改最少的模块。修改后运行 node tools/catalog.cjs、node tests/run.cjs、node build.cjs、node tools/atlas.cjs。把改动、可玩范围、数值变化、尚未验证的设备、存档兼容性、GVD、GDD、剧情稿、试玩页和源码一起交付。
+> 请先阅读根目录 AGENTS.md、README.md、docs/GVD.md、docs/GDD.md 和 docs/Story.md。运行 node tests/run.cjs 并记下失败项。先保留鄂城旧档、方向进门和一条气。对照 GVD 的 P0 测试，复现一个真实卡点，写能捕捉它的回归场景，再改最少的模块。修改后运行 node tools/catalog.cjs、node tests/run.cjs、node build.cjs、node tools/atlas.cjs。把改动、可玩范围、数值变化、尚未验证的设备、存档兼容性、GVD、GDD、剧情稿、试玩页和源码一起交付。

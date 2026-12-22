@@ -14,7 +14,8 @@ function tick(dt) {
   let p = player;
   physics(p, dt);
   p.ranged -= dt;
-  p.sp = Math.min(100, p.sp + dt * blueRegen());
+  if (!dojo) p.qi = Math.min(200, p.qi + dt * blueRegen());
+  tickQiHold(p, dt);
   let dx = +(down.KeyD || down.ArrowRight || false) - +(down.KeyA || down.ArrowLeft || false) + ax,
     dy = +(down.KeyS || down.ArrowDown || false) - +(down.KeyW || down.ArrowUp || false) + ay;
   lock -= dt;

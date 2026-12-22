@@ -4,13 +4,7 @@ still();
 const skills = [];
 for (const [s, [slotName, keys, rows]] of books.entries())
   for (const [j, [name, price, description]] of rows.entries()) {
-    const key =
-      s < 6
-        ? moveKeys[s][j]
-        : [
-            ['jab', 'round', 'hammer'],
-            ['kick', 'backheel', 'sweepkick']
-          ][s - 6][j];
+    const key = moveKeys[s][j];
     const manual = manuals.find((m) => m[1] === key),
       tape = tapes.find((t) => t[3] === s && t[4] === j);
     const bonus = bonusBooks[priceKey(s, j)],
@@ -33,8 +27,8 @@ for (const [s, [slotName, keys, rows]] of books.entries())
       selected: db.slots[s] === j,
       price: Math.max(0, price),
       bonus: bonus === undefined ? null : attrs[bonus][0],
-      qi: s <= 3 ? (key === 'craneKick' ? 200 : 100) : 0,
-      sp: s === 5 ? costs[j] : 0,
+      qi: s >= 2 && s <= 4 ? (key === 'craneKick' ? 200 : 100) : 0,
+      sp: qiCost[key] || 0,
       windup,
       duration,
       reach,
