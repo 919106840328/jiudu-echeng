@@ -1,0 +1,19 @@
+{
+  "zone": "street",
+  "coins": 50,
+  "player": {
+    "x": 612.3472746666666,
+    "y": 432
+  },
+  "drop": null,
+  "pickup": [
+    {
+      "size": "small",
+      "before": 46,
+      "after": 50,
+      "yuan": 4
+    }
+  ],
+  "size": "small",
+  "phase": "pickup"
+}

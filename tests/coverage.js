@@ -52,10 +52,11 @@ for (let n = 3; n <= 6; n++) {
   for (let i = 0; i < n; i++) freshF('stick', i % 2 ? 45 : -45, 88);
   strike('KeyK', true);
   sim(1);
+  gather();
   let k = n >= 5 ? 2 : 1;
-  assert.equal(db.medals, 1);
+  assert.equal(db.medals, 0);
   assert.equal(db.record, n);
-  assert.equal(db.coins, 46 + 10 * Math.min(3, n - 2));
+  assert.equal(db.coins, 46 + 10 * Math.min(3, n - 2) + 16);
   assert.equal(db.food[2], 1 + k);
   assert.equal(db.food[n === 3 ? 1 : 0], k + 1);
 }
@@ -122,7 +123,8 @@ for (let i = 0; i < 3; i++) {
   handle('share');
 }
 assert.equal(db.hung, 3);
-assert.equal(db.medals, 1);
+assert.equal(db.medals, 0);
+assert.ok(db.coins >= 16);
 handle('back');
 travel('soup');
 assert.ok(!db.menus.includes('soup'));

@@ -307,13 +307,13 @@ function openPress(id, pose = 5, confirm = false, receipt = '') {
     else if (!canAfford(g, m)) controls = '<span class="gold">' + shortfall(g, m) + '</span>';
     else controls = btn(g ? '请师傅制版' : '收下赠刊', g ? 'pressAsk' : 'pressPay', 'primary');
   }
-  const tips = confirm ? '制版后还剩 ' + (db.coins - g) + ' 金、' + (db.medals - m) + ' 鹤纹币。' : receipt || motto;
+  const tips = confirm ? '制版后还剩 ' + (db.coins - yuanPrice(g, m)) + ' 元宝。' : receipt || motto;
   let ui = `<section class="pressbook"><canvas width="1080" height="1500" id="proof" aria-label="${name}封面样张"></canvas>
     <div class="presscopy"><div class="editionlist">${editions.map(([t], j) => btn((plateOwned(j) ? '已印 · ' : '') + t, 'pressNo:' + j, id === j ? 'chosen' : '')).join('')}</div>
     <p class="mint">沈砚　·　${spot}　／　${plateMove(pose)[1].name}</p>
     <div class="row">${btn('上一招', 'pressBefore')}${btn('下一招', 'pressAfter')}${btn('看大图', 'pressZoom')}</div>
     <div class="printquote">${tips}</div>
-    <div class="note">在手 ${db.coins} 金、${db.medals} 鹤纹币。${line}</div>
+    <div class="note">在手 ${db.coins} 元宝。${line}</div>
     <div class="row">${controls}</div>
     <div class="note" id="noticePress">仅供留念，制版后自动展出。存图只有本机下载，数字取当前成绩。</div></div></section>`;
   modal('南光照相馆 · 鄂城侠报', ui, 'pressClose', '回照相馆');

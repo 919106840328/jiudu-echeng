@@ -17,7 +17,7 @@ function miniGuide(k) {
       '<p class="info">“你来做伯牙，我来当一回子期。”　老许往湖边挪了挪。桌上有四道弦影，音符落到金线时，按 <b>D　F　J　K</b> 或点对应琴弦。听准再按，错按会扣分。</p><div class="grid one">' +
         card(
           '听江 · 练习　' + db.qinBest + ' / 20',
-          '二十音里奏准十二音，首次得内息 +1、12 金币。',
+          '二十音里奏准十二音，首次得内息 +1、12 元宝。',
           btn('试琴', 'playMini:strings', 'primary')
         ) +
         card(
@@ -35,7 +35,7 @@ function miniGuide(k) {
   } else {
     modal(
       '黄鹤楼 · 踏墨寻鹤',
-      '<p class="info">石阶上的墨迹连成一条鹤径。在 <b>16 秒</b>内，沿金框那排踏上写有「鹤」的墨瓦。每步只按对应的 <b>D　F　J　K</b>，或直接点墨瓦。踩到白瓦扣 2 秒。第一步开始计时。</p><p class="info">踏过 14 阶即合格，18 阶为圆满。首次合格轻功 +1、12 金币。<br>最高　' +
+      '<p class="info">石阶上的墨迹连成一条鹤径。在 <b>16 秒</b>内，沿金框那排踏上写有「鹤」的墨瓦。每步只按对应的 <b>D　F　J　K</b>，或直接点墨瓦。踩到白瓦扣 2 秒。第一步开始计时。</p><p class="info">踏过 14 阶即合格，18 阶为圆满。首次合格轻功 +1、12 元宝。<br>最高　' +
         db.inkBest +
         ' / 18</p>' +
         btn('登阶', 'playMini:tiles', 'primary')
@@ -215,7 +215,7 @@ function miniEnd() {
   } else if (pass && best) {
     desc = '刷新纪录　·　' + settle('艺业精进', 4, 5, 0, true);
     chime();
-  } else if (pass) desc = '已达标。刷新纪录还可再获 4 金币。';
+  } else if (pass) desc = '已达标。刷新纪录还可再获 4 元宝。';
   else
     desc = '还差 ' + (goal - score) + (ink ? ' 阶。先看清金框里哪一格有墨。' : ' 音。等音符落进金线，按一次就松。');
   write();

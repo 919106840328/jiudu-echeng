@@ -18,7 +18,8 @@ for (let [n, d] of [
   console.log(n, player.a?.kind, foes[0].x - player.x, dojo.stage, dojo.damage, player.qi);
 }
 assert.equal(dojo.stage, 7);
-assert.equal(db.medals, 1);
+assert.equal(db.coins, 46 + 16);
+assert.equal(db.medals, 0);
 assert.equal(foes[0].spar, true);
 sim(2);
 strike('KeyK', true);

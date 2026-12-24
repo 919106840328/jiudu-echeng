@@ -36,8 +36,8 @@ for (const i of [1, 2]) {
     handle('house');
   }
 }
-assert.equal(db.coins, wallet + 350 - 274);
-assert.equal(db.medals, 1);
+assert.equal(db.coins, wallet + 350 + 64 - (42 + 104 + 176));
+assert.equal(db.medals, 0);
 assert.ok(known(3, moveKeys[3].indexOf('craneKick')));
 assert.equal(player.qi, 200);
 db.slots[3] = moveKeys[3].indexOf('craneKick');

@@ -75,7 +75,7 @@ for (let i = 0; i < 4; i++) {
 }
 assert.equal(db.jumped.length, 4);
 assert.ok(db.owned.includes(9));
-assert.equal(db.medals, 1);
+assert.equal(db.medals, 0);
 console.log('Full traffic quest OK');
 reset('noodle');
 startRun(0);

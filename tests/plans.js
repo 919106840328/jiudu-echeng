@@ -34,6 +34,7 @@ for (let i = 0; i < 3; i++) {
   still();
   db.dayChoice = i;
   settle('预算测试', 1000, 0, 50);
+  foldPurse();
   const initial = planBudget();
   for (let [kind, k, j] of itineraries[i][3]) {
     if (kind === 'book') {
@@ -53,7 +54,7 @@ for (let i = 0; i < 3; i++) {
     handle('back');
   }
   assert.deepEqual(planBudget().rest, [0, 0]);
-  assert.equal(db.coins, 1046 - initial.total[0]);
-  assert.equal(db.medals, 50 - initial.total[1]);
+  assert.equal(db.coins, 46 + 1000 + 800 - initial.total[0] - initial.total[1] * 16);
+  assert.equal(db.medals, 0);
 }
 console.log('Four live budgets, discounts for owned goods and exact shop deductions OK');

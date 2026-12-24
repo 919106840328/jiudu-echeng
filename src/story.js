@@ -136,7 +136,7 @@ function visitPoint(k) {
       mark(k);
       settle('街坊的回谢', 10, 16);
     }
-    return afterStory(k, first ? '阿南退回押金 10 金币　·　去黄鹤楼看看合照' : '那只手还在。');
+    return afterStory(k, first ? '阿南退回押金 10 元宝　·　去黄鹤楼看看合照' : '那只手还在。');
   }
   if (k === 'xu') {
     if (!flag('record')) {
@@ -160,7 +160,7 @@ function visitPoint(k) {
       db.reunited = true;
       settle('后半句话', 26, 56, 1);
       chime();
-      return afterStory('done', '第一回 · 后半句话　完成　／　26 金币、1 鹤纹币　·　去黎黄陂路取底片');
+      return afterStory('done', '第一回 · 后半句话　完成　／　26 元宝、1 元宝　·　去黎黄陂路取底片');
     }
     return simple(
       '小满 · 九个人的名字',
@@ -244,7 +244,7 @@ function journal() {
     ) +
     card(
       '连云六式',
-      '晒衣巷木人桩选「试招」，两拳一腿接跳跃，再追三击，首次获一枚鹤纹币。',
+      '晒衣巷木人桩选「试招」，两拳一腿接跳跃，再追三击，首次获16 元宝。',
       tag('练招', flag('six'))
     ) +
     card('金面人', '三张凭据到手后，在晒衣巷的木人桩约战裁纸客。', tag('支线', db.victory)) +
@@ -255,7 +255,7 @@ function journal() {
     ) +
     card(
       '三碗挂面　' + db.hung + ' / 3',
-      '在周记看菜单，替晚归的工友挂三碗面，得一枚鹤纹币。',
+      '在周记看菜单，替晚归的工友挂三碗面，得16 元宝。',
       tag('周记', db.hung === 3)
     ) +
     card(
@@ -265,7 +265,7 @@ function journal() {
     ) +
     card(
       '留灯的人',
-      '进司门口桂嫂藕汤看菜单。手机订一份排骨藕汤，留在行囊，听完原带后再找老许。回礼为 18 金币和筋骨 +1。',
+      '进司门口桂嫂藕汤看菜单。手机订一份排骨藕汤，留在行囊，听完原带后再找老许。回礼为 18 元宝和筋骨 +1。',
       tag('送汤', flag('feed'))
     ) +
     card(
@@ -300,7 +300,7 @@ function journal() {
     card(
       '凌波过街　' + db.jumped.length + ' / 4',
       vehicles.map((v, i) => (db.jumped.includes(i) ? '✓ ' : '') + v.name).join('　') +
-        '。全部跳过可得汉口车票和 1 枚鹤纹币。',
+        '。全部跳过可得汉口车票和 16 元宝。',
       tag('试身手', db.jumped.length === 4)
     ) +
     '</div><p class="note">已到访 ' +
@@ -367,7 +367,7 @@ function plotAction(v) {
     mark('feed');
     boost(3);
     chime();
-    afterStory('feed', '受老许指点　·　筋骨 +1　／　回礼 18 金币');
+    afterStory('feed', '受老许指点　·　筋骨 +1　／　回礼 18 元宝');
     return true;
   }
   if (v === 'cutter' && zone === 'alley' && phase !== 'boss' && db.pages >= 3) {

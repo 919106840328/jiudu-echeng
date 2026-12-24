@@ -47,7 +47,7 @@ const itineraries = [
   [
     '九人戏台',
     '走访、委托',
-    '去户部巷最右边的戏台听锣鼓，答对后可参与复演。先领街坊委托再掏钱，记得留三枚鹤纹币。',
+    '去户部巷最右边的戏台听锣鼓，答对后可参与复演。先领街坊委托再掏钱，记得留48 元宝。',
     [
       ['show', 0],
       ['show', 1],
@@ -122,7 +122,7 @@ function budgetPage() {
         priceLabel(...remaining) +
         '　·　' +
         (ok
-          ? '可全部备齐，余 ' + (db.coins - remaining[0]) + ' 金、' + (db.medals - remaining[1]) + ' 枚。'
+          ? '可全部备齐，余 ' + (db.coins - remaining[0]) + ' 元宝、' + (db.medals - remaining[1]) + ' 枚。'
           : shortfall(...remaining));
   const count = a.rows.length - a.wanted.length;
   const list = a.rows
@@ -145,16 +145,16 @@ function budgetPage() {
     : stampsDue()
       ? '还有 ' + stampsDue() + ' 份委托可领，先看看哪些街坊给你留了酬金。'
       : db.medals < remaining[1]
-        ? '缺鹤纹币可练一招三倒，也可在照相馆挑战每卷八步、在周记挑战满分。'
-        : '缺金币时，周记拌面、送面、照相馆拼图和实战换招都能攒钱。';
+        ? '缺元宝可练一招三倒，也可在照相馆挑战每卷八步、在周记挑战满分。'
+        : '缺元宝时，周记拌面、送面、照相馆拼图和实战换招都能攒钱。';
   modal(
     '周姨的算盘　·　配装预算',
     buttons +
       '<div class="readout"><div class="spread"><b>在手 ' +
       db.coins +
-      ' 金、' +
+      ' 元宝、' +
       db.medals +
-      ' 鹤纹币</b><span>原价 ' +
+      ' 元宝</b><span>原价 ' +
       priceLabel(...a.total) +
       '　·　已备 ' +
       count +

@@ -63,7 +63,7 @@ function road(dt) {
             own(9);
             settle('凌波过街', 0, 32, 1);
             chime();
-            note('轻功越过四种来车　·　获得汉口车票、鹤纹币 × 1', 3.7);
+            note('轻功越过四种来车　·　获得汉口车票、元宝 × 1', 3.7);
           } else note('凌波过街　' + db.jumped.length + ' / 4　·　跃过' + r.name, 1.8);
           write();
         }
@@ -95,7 +95,7 @@ const sourceShop = (i) => (i < 3 ? 'noodle' : 'soup');
 function orderFood(i) {
   if (db.order || !menuFood[i] || !db.menus.includes(sourceShop(i))) return phone('请先到店看菜单，或等上一单送达。');
   const cost = fee() + menuFood[i][1];
-  if (db.coins < cost) return phone('还差 ' + (cost - db.coins) + ' 金币。');
+  if (db.coins < cost) return phone('还差 ' + (cost - db.coins) + ' 元宝。');
   charge('外卖 · ' + menuFood[i][0], cost);
   db.order = { item: i, remain: deliveryTime() };
   courier = null;
@@ -153,7 +153,7 @@ function checkRider(x, y, z, d, reach, width, both, a) {
     db.food[2]++;
     write();
     flash(r.x, r.y - 129, '补给袋', gold, 17);
-    note('骑手掉下唯一一份补给　·　5 金币、冰豆浆 × 1', 3.1);
+    note('骑手掉下唯一一份补给　·　5 元宝、冰豆浆 × 1', 3.1);
   } else note('骑手绕开了，车筐里没有多余的补给。', 1.5);
 }
 let parcel = null;
@@ -223,7 +223,7 @@ function deliver(dt) {
   if (i === 5) mark('freshSoup');
   if (!dojo && player.z > 35 && !player.stand) {
     settle('凌空接餐', 2, 4);
-    flash(player.x, player.y - player.z - 97, '凌空接餐　+2 金', gold, 15);
+    flash(player.x, player.y - player.z - 97, '凌空接餐　+2 元宝', gold, 15);
   }
   chime();
   flash(player.x, player.y - 129, menuFood[i][0] + ' +1', gold, 16);

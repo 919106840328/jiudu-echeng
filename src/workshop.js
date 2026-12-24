@@ -28,7 +28,7 @@ function workshopGuide(kind) {
           false,
           0
         ) +
-        '<p class="note">初次合格得 16 金、32 经验、热干面一碗，永久学会「添头」——生命类小吃额外恢复 5 点。首次满分另有 1 枚鹤纹币。重做合格也有工钱，菜单暂停不扣时间。</p>' +
+        '<p class="note">初次合格得 16 元宝、32 经验、热干面一碗，永久学会「添头」——生命类小吃额外恢复 5 点。首次满分另有 16 元宝。重做合格也有工钱，菜单暂停不扣时间。</p>' +
         '<div class="row bar">' +
         btn('接过竹筷', 'kitchen', 'primary') +
         btn('慢一点 · 同奖励', 'kitchen:slow') +
@@ -59,7 +59,7 @@ function workshopGuide(kind) {
             );
           })
           .join('') +
-        '</div><p class="note">点两格交换，或 WASD 移动，J 选定，再按 J 交换。不限时。拼齐四卷可领 24 金、20 经验。第一卷首次复原得 22 金、40 经验和饰品「定影镜」。每卷第一次 8 步内完成，另得 1 枚鹤纹币。</p>' +
+        '</div><p class="note">点两格交换，或 WASD 移动，J 选定，再按 J 交换。不限时。拼齐四卷可领 24 元宝、20 经验。第一卷首次复原得 22 元宝、40 经验和饰品「定影镜」。每卷第一次 8 步内完成，另得 16 元宝。</p>' +
         '<div class="note">拼图是照相馆的临时工，取主线底片只要和邱师傅说话。</div>',
       'back',
       '离开'
@@ -217,7 +217,7 @@ function workshopEnd(m) {
   } else {
     w.film[m.id] = Math.min(m.turns, w.film[m.id] || 1e6);
     if (first && w.film.every(Boolean))
-      detail = '四卷都修好了！去鄂城志的街坊委托，领取「一卷四景」的 24 金和 20 经验。';
+      detail = '四卷都修好了！去鄂城志的街坊委托，领取「一卷四景」的 24 元宝和 20 经验。';
     if (first && !m.id) {
       own(lensID);
       detail = '获得饰品「定影镜」。佩戴后，连击判定多留半秒。红带子旁边那把空椅，原来在等拍照的人。';

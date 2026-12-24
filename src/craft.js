@@ -20,7 +20,7 @@ function artPath() {
           value < 6
             ? '6 次得心法'
             : value < 18
-              ? '18 次习得 ' + art[2] + '，奖 1 鹤纹币'
+              ? '18 次习得 ' + art[2] + '，奖 1 元宝'
               : value < 42
                 ? '42 次永久 ' + attrs[perks[i]][0] + ' +1'
                 : '修至圆满';
@@ -52,7 +52,7 @@ function artPath() {
     db.topChain +
     ' 连　·　借风 ' +
     db.precise +
-    ' 次　·　六连换两招，十二连换三招，另奖金币和气。</div></div>'
+    ' 次　·　六连换两招，十二连换三招，另奖元宝和气。</div></div>'
   );
 }
 function growthAtAGlance() {
@@ -118,9 +118,9 @@ function salePage() {
     '</div>' +
     '<div class="grid one">' +
     card(
-      '鹤纹币换零',
-      '用 1 枚换 16 金币，换出后不能反向兑换。精修也要用鹤纹币。',
-      btn('换 16 金', 'coinAsk', '', !db.medals ? 'disabled' : '')
+      '元宝',
+      '旧鹤纹币已按 1 枚 16 元宝并进钱包。精修和特殊饰品也用元宝。',
+      btn('已并入', 'buyCharms', '', 'disabled')
     ) +
     '</div>' +
     '<p class="note">饰品可同时戴两件。鹤羽来自黄鹤楼，定影镜来自照相馆，铜铃绳交给漫画屋的阿梨领取。</p>'
@@ -257,8 +257,8 @@ function wardrobePage() {
 function challengePage() {
   const options = [
     ['游街', '初来鄂城。保持原有体力和攻击。'],
-    ['加练', '新对手生命 +28%，伤害 +10%，每名多 1 金、3 经验。'],
-    ['风雷', '新对手生命 +60%，伤害 +22%，每名多 2 金、6 经验。']
+    ['加练', '新对手生命 +28%，伤害 +10%，每名多 1 元宝、3 经验。'],
+    ['风雷', '新对手生命 +60%，伤害 +22%，每名多 2 元宝、6 经验。']
   ];
   panel = 'challenge';
   modal(
@@ -356,15 +356,15 @@ function growthAction(v, i, s) {
   if (v === 'coinAsk' && db.medals) {
     panel = 'exchange';
     modal(
-      '兑一枚鹤纹币',
+      '兑16 元宝',
       '<p class="info">兑换后将剩下 ' +
         (db.medals - 1) +
-        ' 枚鹤纹币、' +
+        ' 枚元宝、' +
         (db.coins + 16) +
-        ' 金币。鹤纹币还可买特殊饰品和精修，金币不能换回鹤纹币。</p>' +
+        ' 元宝。元宝还可买特殊饰品和精修，元宝不能换回元宝。</p>' +
         btn('留着', 'buyCharms') +
         ' ' +
-        btn('换 16 金', 'exchange', 'primary'),
+        btn('换 16 元宝', 'exchange', 'primary'),
       'buyCharms'
     );
     return true;
@@ -372,7 +372,7 @@ function growthAction(v, i, s) {
   if (v === 'exchange' && panel === 'exchange' && charge('鹤纹换零', 0, 1)) {
     settle('鹤纹换零', 16);
     write();
-    inventory('store', '换得 16 金，现有 ' + db.coins + ' 金。');
+    inventory('store', '换得 16 元宝，现有 ' + db.coins + ' 元宝。');
     return true;
   }
   if (v === 'up' && panel === 'refine') {

@@ -60,7 +60,7 @@ function handle(a) {
     panel = 'erase';
     return modal(
       '是否重置本机进度',
-      '<p class="info">清除本版的武学、金币、成长、任务、订单和挑战记录。旧版进度不变。</p>' +
+      '<p class="info">清除本版的武学、元宝、成长、任务、订单和挑战记录。旧版进度不变。</p>' +
         btn('保留进度', 'pause', 'primary') +
         ' ' +
         btn('确认重置', 'clear'),

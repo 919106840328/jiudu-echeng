@@ -12,6 +12,12 @@
   --fog: #b1bfbe;
   --br: #bc965155;
   --red: #c34229;
+  --sheet: #f3ead6;
+  --sheet-deep: #e7dcc4;
+  --ink-text: #241c16;
+  --ink-soft: #5c4632;
+  --sheet-edge: #6a5340;
+  --sheet-title: #6d2c1d;
   color-scheme: dark;
 }
 body {
@@ -488,7 +494,7 @@ b {
 }
 .shelf {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.4em;
   margin: 0.6em 0;
 }
@@ -1464,6 +1470,270 @@ b {
     flex: 1;
   }
 }
+/* Paper-and-ink surfaces: dialogue, street hint, martial arts shelves. HUD stays dark. */
+.dialog {
+  background: linear-gradient(180deg, #f3ead6f4, #e7dcc4f2);
+  color: var(--ink-text);
+  border: 1px solid var(--sheet-edge);
+  box-shadow:
+    0 10px 28px #2a1c1466,
+    inset 0 0 0 1px #fff6e3aa;
+}
+.dialog h2 {
+  color: var(--sheet-title);
+}
+.dialog p,
+.dialog .dialogBody {
+  color: var(--ink-text);
+}
+.dialog .note {
+  color: var(--ink-soft);
+}
+.dialog button.small {
+  background: #ead9b8;
+  color: var(--ink-text);
+  border: 1px solid var(--sheet-edge);
+}
+#face {
+  border-color: #6a5340aa;
+  background: radial-gradient(circle at 50% 70%, #d7b48a, #6d5a48);
+}
+#hint {
+  background: linear-gradient(90deg, #f3ead600, #efe4ccee 10%, #efe4ccee 90%, #f3ead600);
+  color: var(--ink-text);
+  border-color: transparent;
+}
+.panel.paper {
+  background: linear-gradient(180deg, #f6eedcf7, #eadfc8f4);
+  color: var(--ink-text);
+  border: 1px solid var(--sheet-edge);
+  box-shadow:
+    0 16px 48px #2a1c1466,
+    inset 0 0 0 0.4em #f8f1e2,
+    inset 0 0 0 calc(0.4em + 1px) #6a534055;
+  scrollbar-color: #8a6a45 transparent;
+}
+.panel.paper h2 {
+  color: var(--sheet-title);
+}
+.panel.paper .note,
+.panel.paper .info,
+.panel.paper .smallCap {
+  color: var(--ink-soft);
+}
+.panel.paper .card {
+  border-color: #6a534044;
+  background: #fff8ea99;
+}
+.panel.paper .card.on {
+  border-color: #6d2c1d88;
+  background: #f0e0c4;
+}
+.panel.paper .card h3,
+.panel.paper b {
+  color: var(--ink-text);
+}
+.panel.paper .mint {
+  color: #1f6a56;
+}
+.panel.paper button {
+  background: #ead9b8;
+  color: var(--ink-text);
+  border-color: #6a534088;
+}
+.panel.paper button:hover,
+.panel.paper button:focus-visible {
+  background: #f4e6c8;
+  color: var(--ink-text);
+  border-color: var(--sheet-title);
+}
+.panel.paper .chosen {
+  color: #18272e;
+  background: var(--gold);
+}
+.panel.paper .primary {
+  color: #302116;
+}
+.panel.paper .bind.leaf {
+  background: #f6ead0;
+  color: #6d2c1d;
+}
+.panel.paper .stripinfo h3,
+.panel.paper .gold {
+  color: var(--ink-text);
+}
+
+/* Silk martial-arts menu: fullscreen ink stage, horizontal-axis slots. */
+#overlay.silkMenu {
+  place-items: stretch;
+  background:
+    radial-gradient(ellipse at 18% 20%, #3a3126 0%, transparent 42%),
+    radial-gradient(ellipse at 82% 78%, #241c16 0%, transparent 46%),
+    linear-gradient(160deg, #221c16, #100e0c 70%);
+}
+.panel.silk {
+  width: 100%;
+  max-height: 100%;
+  height: 100%;
+  padding: 0.9em 1.2em 1em;
+  color: #efe4cc;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: auto;
+}
+.panel.silk h2,
+.panel.silk h3 {
+  color: #f0e2c4;
+  font-family: STKaiti, KaiTi, 楷体, serif;
+}
+.panel.silk .note,
+.panel.silk .info,
+.panel.silk .smallCap {
+  color: #b7a78a;
+}
+.silkBody {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 1em;
+  min-height: calc(100% - 3.2em);
+}
+.silkHero {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.silkHero img {
+  width: 100%;
+  flex: 1;
+  min-height: 12em;
+  object-fit: cover;
+  object-position: 92% 6%;
+  background: #1a120e;
+  clip-path: polygon(0 4%, 8% 0, 100% 3%, 97% 96%, 90% 100%, 0 97%);
+}
+.silkHero .who { padding: 0.45em 0.15em 0.15em; }
+.silkHero .who h3 {
+  margin: 0;
+  font-size: 1.55em;
+  letter-spacing: 0.18em;
+}
+.silkHero .who p { margin: 0.1em 0 0; color: #b7a78a; }
+.silkHero .vitals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3em 0.7em;
+  margin: 0.25em 0 0;
+}
+.silkHero .vitals div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #6d5a4055;
+}
+.silkHero .vitals dt { color: #b7a78a; }
+.silkHero .vitals dd { margin: 0; }
+.panel.silk .tabs button {
+  background: #2b241c;
+  color: #d8c7a4;
+  border-color: #6a534088;
+}
+.panel.silk .tabs .chosen {
+  color: #2a1a12;
+  background: #e2c48a;
+}
+.shelf.silkSlots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7em 0.65em;
+  margin: 0.55em 0 0.7em;
+}
+.shelf.silkSlots .slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1em;
+  min-height: 4.4em;
+  padding: 0.75em 0.9em 0.8em;
+  border: 0;
+  color: #2a2118;
+  text-align: left;
+  overflow: visible;
+  background:
+    linear-gradient(115deg, #f4ead4cc 0%, #0000 28%, #fff6e355 52%, #0000 74%),
+    repeating-linear-gradient(90deg, #d8c49a 0 1px, #e7d7b2 1px 3px),
+    repeating-linear-gradient(0deg, #d2be9488 0 1px, #eadcb8 1px 3px),
+    #e4d3ae;
+  box-shadow:
+    inset 0 0 0 1px #f7eed8aa,
+    inset 0 0 18px #cbb48a66,
+    0 8px 16px #0005;
+}
+.shelf.silkSlots .slot small {
+  color: #6a4a32;
+  letter-spacing: 0.1em;
+  font-family: STFangsong, FangSong, 仿宋, serif;
+}
+.shelf.silkSlots .slot b {
+  color: #2c1810;
+  font: 700 1.15em/1.2 STKaiti, KaiTi, 楷体, serif;
+  letter-spacing: 0.08em;
+}
+.shelf.silkSlots .slot.on {
+  color: #f6ead4;
+  background:
+    linear-gradient(115deg, #8a3a2acc 0%, #0000 30%, #c45a3a44 55%, #0000 78%),
+    repeating-linear-gradient(90deg, #5a241c 0 1px, #6e2e22 1px 3px),
+    repeating-linear-gradient(0deg, #4a1e1888 0 1px, #6a2a1e 1px 3px),
+    #5c241c;
+}
+.shelf.silkSlots .slot.on small { color: #e7c2a4; }
+.shelf.silkSlots .slot.on b { color: #f6ead4; }
+.shelf.silkSlots .n1 {
+  transform: rotate(-1.4deg);
+  clip-path: polygon(0 8%, 5% 0, 100% 2%, 97% 100%, 3% 96%);
+}
+.shelf.silkSlots .n2 {
+  transform: rotate(0.4deg);
+  clip-path: polygon(1% 0, 99% 0, 100% 90%, 95% 100%, 5% 100%, 0 90%);
+}
+.shelf.silkSlots .n3 {
+  transform: rotate(1.4deg);
+  clip-path: polygon(0 2%, 95% 0, 100% 8%, 97% 96%, 3% 100%);
+}
+.shelf.silkSlots .n4 {
+  transform: rotate(1.4deg);
+  clip-path: polygon(3% 0, 97% 4%, 100% 100%, 5% 96%, 0 92%);
+}
+.shelf.silkSlots .n5 {
+  transform: rotate(-0.4deg);
+  clip-path: polygon(5% 0, 95% 0, 100% 10%, 99% 100%, 1% 100%, 0 10%);
+}
+.shelf.silkSlots .n6 {
+  transform: rotate(-1.4deg);
+  clip-path: polygon(3% 4%, 100% 0, 97% 92%, 95% 100%, 0 96%);
+}
+.panel.silk .card {
+  border-color: #6a534044;
+  background: #e7d7b4cc;
+  color: #241c16;
+}
+.panel.silk .card.on {
+  border-color: #6d2c1d88;
+  background: #f0e0c4;
+}
+.panel.silk .card h3,
+.panel.silk .card b {
+  color: #241c16;
+}
+.panel.silk .card .note,
+.panel.silk .card .smallCap {
+  color: #5c4632;
+}
+.panel.silk button:not(.slot):not(.chosen) {
+  background: #ead9b8;
+  color: #241c16;
+  border-color: #6a534088;
+}
 </style></head>
 <body><main><div id="stage">
 <canvas id="view" width="1536" height="864" aria-label="鄂城横版动作角色扮演游戏，按 Enter 开始"></canvas>
@@ -1653,7 +1923,7 @@ const charms = [
   ['燕子佩', '跳跃高度增加约 45%。'],
   ['踏云屐', '从上方落到街边木箱可站稳，再跳一次。'],
   ['平安扣', '受伤后无敌从 0.75 秒延长至 1.35 秒。'],
-  ['铜钱结', '击败普通敌人额外获得 2 金币。'],
+  ['铜钱结', '击败普通敌人额外获得 2 元宝。'],
   ['鹤羽', '释放必杀返 15 气。黄鹤楼奖励。'],
   ['汉水珠', '气的自然恢复速度加倍。'],
   ['麒麟扣', '每击败一个敌人回复 3 生命。'],
@@ -1744,6 +2014,7 @@ function grant(key) {
 let db = blank(),
   player,
   foes = [],
+  drops = [],
   bits = [],
   labels = [],
   shots = [],
@@ -1792,7 +2063,9 @@ let db = blank(),
   dojo = null,
   effects = [],
   frames = 0,
-  ambient = 0;
+  ambient = 0,
+  lootPickup = 'touch',
+  rewardBanner = 'old';
 const isTower = () => zone === 'tower',
   has = (i) => db.acc.includes(i),
   maxHp = () => 110 + 10 * tune(2),
@@ -1975,23 +2248,21 @@ function reward(a) {
   let n = a.falls.size,
     k = n >= 5 ? 2 : 1,
     coins = 10 * Math.min(3, n - 2);
-  db.food[n === 3 ? 1 : 0] += k;
-  db.food[2] += k;
-  settle('一招' + n + '倒', coins, 8 + 2 * n, 1);
+  settle('一招' + n + '倒', 0, 8 + 2 * n, 0);
   db.record = Math.max(db.record, n);
+  spawnFoodDrop(player.x - 18, player.y, n === 3 ? 1 : 0, k);
+  spawnFoodDrop(player.x + 18, player.y, 2, k);
+  spawnYuanbao(player.x, player.y - 8, coins + SEAL_YUAN, 3);
   chime();
   freeze = Math.max(0.095, freeze);
   burst(player.x, player.y - 70, '#ffd56c', 32, 220);
   note(
-    '一招 ' +
-      n +
-      ' 倒！  ' +
+    (rewardBanner === 'short' ? '连倒！' : '一招 ' + n + ' 倒！') +
+      '  ' +
       (n === 3 ? '面窝' : '热干面') +
       ' + 冰豆浆 ×' +
       k +
-      '  /  金币 +' +
-      coins +
-      '  鹤纹币 +1',
+      ' 掉在地上',
     3.8
   );
   write();
@@ -3175,6 +3446,7 @@ function travel(dest, edge = 0, reset = false) {
   }
   if (!reset && player?.a) reward(player.a);
   for (const sh of shots) reward(sh.a);
+  gatherDrops();
   if (reset) {
     visits = {};
     dead = 0;
@@ -3402,7 +3674,7 @@ function road(dt) {
             own(9);
             settle('凌波过街', 0, 32, 1);
             chime();
-            note('轻功越过四种来车　·　获得汉口车票、鹤纹币 × 1', 3.7);
+            note('轻功越过四种来车　·　获得汉口车票、元宝 × 1', 3.7);
           } else note('凌波过街　' + db.jumped.length + ' / 4　·　跃过' + r.name, 1.8);
           write();
         }
@@ -3434,7 +3706,7 @@ const sourceShop = (i) => (i < 3 ? 'noodle' : 'soup');
 function orderFood(i) {
   if (db.order || !menuFood[i] || !db.menus.includes(sourceShop(i))) return phone('请先到店看菜单，或等上一单送达。');
   const cost = fee() + menuFood[i][1];
-  if (db.coins < cost) return phone('还差 ' + (cost - db.coins) + ' 金币。');
+  if (db.coins < cost) return phone('还差 ' + (cost - db.coins) + ' 元宝。');
   charge('外卖 · ' + menuFood[i][0], cost);
   db.order = { item: i, remain: deliveryTime() };
   courier = null;
@@ -3492,7 +3764,7 @@ function checkRider(x, y, z, d, reach, width, both, a) {
     db.food[2]++;
     write();
     flash(r.x, r.y - 129, '补给袋', gold, 17);
-    note('骑手掉下唯一一份补给　·　5 金币、冰豆浆 × 1', 3.1);
+    note('骑手掉下唯一一份补给　·　5 元宝、冰豆浆 × 1', 3.1);
   } else note('骑手绕开了，车筐里没有多余的补给。', 1.5);
 }
 let parcel = null;
@@ -3562,7 +3834,7 @@ function deliver(dt) {
   if (i === 5) mark('freshSoup');
   if (!dojo && player.z > 35 && !player.stand) {
     settle('凌空接餐', 2, 4);
-    flash(player.x, player.y - player.z - 97, '凌空接餐　+2 金', gold, 15);
+    flash(player.x, player.y - player.z - 97, '凌空接餐　+2 元宝', gold, 15);
   }
   chime();
   flash(player.x, player.y - 129, menuFood[i][0] + ' +1', gold, 16);
@@ -3728,7 +4000,7 @@ function visitPoint(k) {
       mark(k);
       settle('街坊的回谢', 10, 16);
     }
-    return afterStory(k, first ? '阿南退回押金 10 金币　·　去黄鹤楼看看合照' : '那只手还在。');
+    return afterStory(k, first ? '阿南退回押金 10 元宝　·　去黄鹤楼看看合照' : '那只手还在。');
   }
   if (k === 'xu') {
     if (!flag('record')) {
@@ -3752,7 +4024,7 @@ function visitPoint(k) {
       db.reunited = true;
       settle('后半句话', 26, 56, 1);
       chime();
-      return afterStory('done', '第一回 · 后半句话　完成　／　26 金币、1 鹤纹币　·　去黎黄陂路取底片');
+      return afterStory('done', '第一回 · 后半句话　完成　／　26 元宝、1 元宝　·　去黎黄陂路取底片');
     }
     return simple(
       '小满 · 九个人的名字',
@@ -3836,7 +4108,7 @@ function journal() {
     ) +
     card(
       '连云六式',
-      '晒衣巷木人桩选「试招」，两拳一腿接跳跃，再追三击，首次获一枚鹤纹币。',
+      '晒衣巷木人桩选「试招」，两拳一腿接跳跃，再追三击，首次获16 元宝。',
       tag('练招', flag('six'))
     ) +
     card('金面人', '三张凭据到手后，在晒衣巷的木人桩约战裁纸客。', tag('支线', db.victory)) +
@@ -3847,7 +4119,7 @@ function journal() {
     ) +
     card(
       '三碗挂面　' + db.hung + ' / 3',
-      '在周记看菜单，替晚归的工友挂三碗面，得一枚鹤纹币。',
+      '在周记看菜单，替晚归的工友挂三碗面，得16 元宝。',
       tag('周记', db.hung === 3)
     ) +
     card(
@@ -3857,7 +4129,7 @@ function journal() {
     ) +
     card(
       '留灯的人',
-      '进司门口桂嫂藕汤看菜单。手机订一份排骨藕汤，留在行囊，听完原带后再找老许。回礼为 18 金币和筋骨 +1。',
+      '进司门口桂嫂藕汤看菜单。手机订一份排骨藕汤，留在行囊，听完原带后再找老许。回礼为 18 元宝和筋骨 +1。',
       tag('送汤', flag('feed'))
     ) +
     card(
@@ -3892,7 +4164,7 @@ function journal() {
     card(
       '凌波过街　' + db.jumped.length + ' / 4',
       vehicles.map((v, i) => (db.jumped.includes(i) ? '✓ ' : '') + v.name).join('　') +
-        '。全部跳过可得汉口车票和 1 枚鹤纹币。',
+        '。全部跳过可得汉口车票和 16 元宝。',
       tag('试身手', db.jumped.length === 4)
     ) +
     '</div><p class="note">已到访 ' +
@@ -3959,7 +4231,7 @@ function plotAction(v) {
     mark('feed');
     boost(3);
     chime();
-    afterStory('feed', '受老许指点　·　筋骨 +1　／　回礼 18 金币');
+    afterStory('feed', '受老许指点　·　筋骨 +1　／　回礼 18 元宝');
     return true;
   }
   if (v === 'cutter' && zone === 'alley' && phase !== 'boss' && db.pages >= 3) {
@@ -4057,7 +4329,7 @@ function jobBoard() {
             '<br>甲 / 乙 / 丙　' +
             (db.times[i] ? '回头单 ' : '首单 ') +
             (db.times[i] ? replayPay[i] : firstPay).join(' / ') +
-            ' 金' +
+            ' 元宝' +
             (db.repeatMask & (1 << i) ? '　·　本轮已送' : ''),
           btn('送这碗', 'run:' + i, 'primary'),
           !!db.times[i],
@@ -4067,7 +4339,7 @@ function jobBoard() {
       .join('') +
     '</div>';
   s +=
-    '<p class="note">首次准时交付学「过江双飞腿」。任一甲等，或两条路线达到乙等以上，再学「穿巷步」。每次重跑都有工钱，提档补发差价。回头单送齐三个不同地点另奖 12 金和 1 枚鹤纹币（本轮 ' +
+    '<p class="note">首次准时交付学「过江双飞腿」。任一甲等，或两条路线达到乙等以上，再学「穿巷步」。每次重跑都有工钱，提档补发差价。回头单送齐三个不同地点另奖 12 元宝和 16 元宝（本轮 ' +
     countRoutes() +
     ' / 3）。超时无损失。</p>';
   if (race)
@@ -4123,10 +4395,10 @@ function finishRun() {
     extra =
       '<p class="note">回头单工钱 ' +
       base +
-      ' 金' +
-      (record ? '　／　提档补发 ' + record + ' 金' : '') +
+      ' 元宝' +
+      (record ? '　／　提档补发 ' + record + ' 元宝' : '') +
       '　／　' +
-      (round ? '三家送齐！另奖 12 金与 1 枚鹤纹币，已计进本次酬劳。' : '本轮已送 ' + countRoutes() + ' / 3 家。') +
+      (round ? '三家送齐！另奖 12 元宝与 16 元宝，已计进本次酬劳。' : '本轮已送 ' + countRoutes() + ' / 3 家。') +
       '</p>';
   if (first) {
     boost(1);
@@ -4144,7 +4416,7 @@ function finishRun() {
   if (db.times.every(Boolean) && !flag('allMeals')) {
     mark('allMeals');
     settle('三路送达', 0, 0, 2, true);
-    learn.push('三路全通 · 鹤纹币 +2');
+    learn.push('三路全通 · 元宝 +2');
   }
   write();
   chime();
@@ -4364,7 +4636,7 @@ function streetAction(v, i, s) {
         chime();
         scoreCard(
           index,
-          '获得「' + f.title + '」与 5 金币。' + (db.scores.length === 3 ? '三折齐了，回古琴台合奏。' : '')
+          '获得「' + f.title + '」与 5 元宝。' + (db.scores.length === 3 ? '三折齐了，回古琴台合奏。' : '')
         );
       }
     }
@@ -4478,7 +4750,7 @@ function dojoHit(a, dmg) {
     settle('连云六式', 0, 15, 1);
     write();
     chime();
-    note('连云六式　·　首次连成，鹤纹币 +1', 3);
+    note('连云六式　·　首次连成，元宝 +1', 3);
   }
 }
 function dojoTick(dt) {
@@ -4552,12 +4824,8 @@ function inventory(which, msg = '') {
   const money =
     '<span class="coin">' +
     itemIcon(34) +
-    '金币 ' +
+    '元宝 ' +
     db.coins +
-    '　' +
-    itemIcon(35) +
-    '鹤纹币 ' +
-    db.medals +
     '</span>';
   if (['book', 'food', 'tape', 'store', 'refine'].includes(which)) {
     s =
@@ -4568,7 +4836,7 @@ function inventory(which, msg = '') {
         ? touchHints
           ? '已开通手机外卖'
           : '已存入手机 · P 可点外卖'
-        : '同招三倒奖 1 鹤纹币，首领奖 2 枚') +
+        : '同招三倒奖 1 元宝，首领奖 2 枚') +
       '</span></div>';
   }
   if (which === 'load' || which === 'book') {
@@ -4576,9 +4844,25 @@ function inventory(which, msg = '') {
       row = books[slot],
       equipped = equippedIndex(slot);
     s +=
-      '<div class="shelf">' +
+      '<div class="shelf silkSlots">' +
       books
-        .map((v, i) => btn(v[0] + ' · ' + v[1].replace('跳后 ', ''), 'slot:' + i, i === slot ? 'chosen' : ''))
+        .map((v, i) => {
+          const eq = books[i][2][equippedIndex(i)][0];
+          return (
+            '<button class="slot n' +
+            (i + 1) +
+            (i === slot ? ' on chosen' : '') +
+            '" data-do="slot:' +
+            i +
+            '"><small>' +
+            v[0] +
+            ' · ' +
+            v[1].replace('跳后 ', '') +
+            '</small><b>' +
+            eq +
+            '</b></button>'
+          );
+        })
         .join('') +
       '</div><p class="note">' +
       row[1] +
@@ -4608,7 +4892,7 @@ function inventory(which, msg = '') {
                     : price < 0
                       ? btn('录像习得', 'vhs', 'small')
                       : buy
-                        ? btn('学并装备 · ' + price + ' 金', 'buy:' + i, 'primary')
+                        ? btn('学并装备 · ' + price + ' 元宝', 'buy:' + i, 'primary')
                         : '<span class="note">漫画屋可学</span>';
           return (
             '<div class="card ' +
@@ -4659,7 +4943,7 @@ function inventory(which, msg = '') {
                 ? '<span class="gold">练习中</span>'
                 : !got && zone !== 'video'
                   ? '<span class="note">漫画屋二楼借带</span>'
-                  : btn(got ? '继续练习' : rent ? '借带 · ' + rent + ' 金' : '免费试练', 'learn:' + i, 'primary'),
+                  : btn(got ? '继续练习' : rent ? '借带 · ' + rent + ' 元宝' : '免费试练', 'learn:' + i, 'primary'),
             db.lesson === i,
             11
           );
@@ -4739,7 +5023,7 @@ function inventory(which, msg = '') {
         '<div class="spread">' +
         btn('拌一碗 · 掌勺', 'wok', 'primary') +
         btn('替周姨送面', 'jobs') +
-        btn(db.bento ? '便当还剩 ' + db.bento + ' 次' : '煨汤便当 · 18 金', 'bento', '', db.bento ? 'disabled' : '') +
+        btn(db.bento ? '便当还剩 ' + db.bento + ' 次' : '煨汤便当 · 18 元宝', 'bento', '', db.bento ? 'disabled' : '') +
         '</div><div class="note">便当在接下来 ' +
         (db.showLevel ? 10 : 8) +
         ' 次亲手击退敌人时，每次回 4 生命。</div>';
@@ -4757,7 +5041,7 @@ function inventory(which, msg = '') {
       maxHp() +
       '　气 ' +
       player.qi +
-      '/200　金币 ' +
+      '/200　元宝 ' +
       db.coins +
       '</b></p><div class="grid one">';
     s +=
@@ -4771,7 +5055,7 @@ function inventory(which, msg = '') {
               (db.tasted.includes(i) ? '已尝' : '首尝永久 ' + attrs[foodPoint[i]][0] + ' +1') +
               (buy ? '' : '　·　' + world[sourceShop(i)].name),
             '<div class="row">' +
-              (buy ? btn('买入 · ' + cost + ' 金', 'get:' + i) : '') +
+              (buy ? btn('买入 · ' + cost + ' 元宝', 'get:' + i) : '') +
               btn('吃喝', 'eat:' + i, 'primary', db.food[i] ? '' : 'disabled') +
               '</div>',
             false,
@@ -4788,11 +5072,11 @@ function inventory(which, msg = '') {
         '<div class="spread bar"><span class="note">给没领到工钱的街坊留一碗面，三碗有回礼。 ' +
         db.hung +
         ' / 3</span>' +
-        btn(db.hung >= 3 ? '碗已留好' : '挂一碗 · 5 金', 'share', '', db.hung >= 3 ? 'disabled' : '') +
+        btn(db.hung >= 3 ? '碗已留好' : '挂一碗 · 5 元宝', 'share', '', db.hung >= 3 ? 'disabled' : '') +
         '</div>';
     else if (!buy)
       s +=
-        '<div class="spread bar"><span class="note">同招击倒至少 3 人，得早点、豆浆和金币。单招纪录 ' +
+        '<div class="spread bar"><span class="note">同招击倒至少 3 人，得早点、豆浆和元宝。单招纪录 ' +
         db.record +
         ' 人。</span>' +
         btn('手机点餐', 'phone') +
@@ -4865,7 +5149,7 @@ function inventoryAction(v, i, p) {
   if (v === 'learn' && (zone === 'video' || flag('t' + i)) && !known(tapes[i][3], tapes[i][4])) {
     let stamp = 't' + i,
       cost = i && !db.flags.includes(stamp) ? 10 : 0;
-    if (db.coins < cost) msg = '金币不足。';
+    if (db.coins < cost) msg = '元宝不足。';
     else {
       charge('借带 · ' + tapes[i][0], cost);
       db.lesson = i;
@@ -4875,14 +5159,14 @@ function inventoryAction(v, i, p) {
   }
   if (v === 'share' && zone === 'noodle') {
     if (db.hung >= 3) msg = '第三只碗底写着“能等人说完的，才叫知音。”';
-    else if (db.coins < 5) msg = '金币不足。';
+    else if (db.coins < 5) msg = '元宝不足。';
     else {
       db.hung++;
       charge('周记 · 挂面', 5);
       msg = [
         '周姨拿粉笔在墙上画了一只碗。“替谁留的？”',
         '“不晓得名字。”沈砚想了想，“留给今天没领着工钱的人。”',
-        '第三只碗下压着一枚鹤纹币，旁边写着“还你下车时借的那五毛。”'
+        '第三只碗下压着16 元宝，旁边写着“还你下车时借的那五毛。”'
       ][db.hung - 1];
       if (db.hung === 3) {
         settle('三只碗', 0, 14, 1);
@@ -4914,7 +5198,7 @@ function inventoryAction(v, i, p) {
       charge(item[0], item[1]);
       db.food[i]++;
       msg = '已放进行囊 · ' + item[0];
-    } else msg = '金币不够，击败敌人后再来吧。';
+    } else msg = '元宝不够，击败敌人后再来吧。';
   }
   if (v === 'eat' && db.food[i]) {
     let [n, , h, q] = menuFood[i],
@@ -5202,13 +5486,13 @@ function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTo
     detail =
       '书价 ' +
       cost +
-      ' 金，现有 ' +
+      ' 元宝，现有 ' +
       db.coins +
-      ' 金。' +
-      (more >= 0 ? '买后余 ' + more + ' 金。' : '还差 ' + -more + ' 金。') +
+      ' 元宝。' +
+      (more >= 0 ? '买后余 ' + more + ' 元宝。' : '还差 ' + -more + ' 元宝。') +
       (bonus !== undefined ? '初读 ' + attrs[bonus][0] + ' +1。' : '');
     if (from === 'book' && zone === 'comic' && more >= 0)
-      action = btn('学并装备 · ' + cost + ' 金', 'leafLearn', 'primary');
+      action = btn('学并装备 · ' + cost + ' 元宝', 'leafLearn', 'primary');
     if (from !== 'book') detail += '去过早街翻页漫画屋找阿梨。';
   } else if (cost === -1)
     detail = '借带 · ' + tapes.find((t) => t[3] === slot && t[4] === i)?.[0] + '。去漫画屋楼上找阿南。';
@@ -5575,13 +5859,13 @@ function openPress(id, pose = 5, confirm = false, receipt = '') {
     else if (!canAfford(g, m)) controls = '<span class="gold">' + shortfall(g, m) + '</span>';
     else controls = btn(g ? '请师傅制版' : '收下赠刊', g ? 'pressAsk' : 'pressPay', 'primary');
   }
-  const tips = confirm ? '制版后还剩 ' + (db.coins - g) + ' 金、' + (db.medals - m) + ' 鹤纹币。' : receipt || motto;
+  const tips = confirm ? '制版后还剩 ' + (db.coins - yuanPrice(g, m)) + ' 元宝。' : receipt || motto;
   let ui = `<section class="pressbook"><canvas width="1080" height="1500" id="proof" aria-label="${name}封面样张"></canvas>
     <div class="presscopy"><div class="editionlist">${editions.map(([t], j) => btn((plateOwned(j) ? '已印 · ' : '') + t, 'pressNo:' + j, id === j ? 'chosen' : '')).join('')}</div>
     <p class="mint">沈砚　·　${spot}　／　${plateMove(pose)[1].name}</p>
     <div class="row">${btn('上一招', 'pressBefore')}${btn('下一招', 'pressAfter')}${btn('看大图', 'pressZoom')}</div>
     <div class="printquote">${tips}</div>
-    <div class="note">在手 ${db.coins} 金、${db.medals} 鹤纹币。${line}</div>
+    <div class="note">在手 ${db.coins} 元宝。${line}</div>
     <div class="row">${controls}</div>
     <div class="note" id="noticePress">仅供留念，制版后自动展出。存图只有本机下载，数字取当前成绩。</div></div></section>`;
   modal('南光照相馆 · 鄂城侠报', ui, 'pressClose', '回照相馆');
@@ -5723,7 +6007,7 @@ function miniGuide(k) {
       '<p class="info">“你来做伯牙，我来当一回子期。”　老许往湖边挪了挪。桌上有四道弦影，音符落到金线时，按 <b>D　F　J　K</b> 或点对应琴弦。听准再按，错按会扣分。</p><div class="grid one">' +
         card(
           '听江 · 练习　' + db.qinBest + ' / 20',
-          '二十音里奏准十二音，首次得内息 +1、12 金币。',
+          '二十音里奏准十二音，首次得内息 +1、12 元宝。',
           btn('试琴', 'playMini:strings', 'primary')
         ) +
         card(
@@ -5741,7 +6025,7 @@ function miniGuide(k) {
   } else {
     modal(
       '黄鹤楼 · 踏墨寻鹤',
-      '<p class="info">石阶上的墨迹连成一条鹤径。在 <b>16 秒</b>内，沿金框那排踏上写有「鹤」的墨瓦。每步只按对应的 <b>D　F　J　K</b>，或直接点墨瓦。踩到白瓦扣 2 秒。第一步开始计时。</p><p class="info">踏过 14 阶即合格，18 阶为圆满。首次合格轻功 +1、12 金币。<br>最高　' +
+      '<p class="info">石阶上的墨迹连成一条鹤径。在 <b>16 秒</b>内，沿金框那排踏上写有「鹤」的墨瓦。每步只按对应的 <b>D　F　J　K</b>，或直接点墨瓦。踩到白瓦扣 2 秒。第一步开始计时。</p><p class="info">踏过 14 阶即合格，18 阶为圆满。首次合格轻功 +1、12 元宝。<br>最高　' +
         db.inkBest +
         ' / 18</p>' +
         btn('登阶', 'playMini:tiles', 'primary')
@@ -5921,7 +6205,7 @@ function miniEnd() {
   } else if (pass && best) {
     desc = '刷新纪录　·　' + settle('艺业精进', 4, 5, 0, true);
     chime();
-  } else if (pass) desc = '已达标。刷新纪录还可再获 4 金币。';
+  } else if (pass) desc = '已达标。刷新纪录还可再获 4 元宝。';
   else
     desc = '还差 ' + (goal - score) + (ink ? ' 阶。先看清金框里哪一格有墨。' : ' 音。等音符落进金线，按一次就松。');
   write();
@@ -7722,8 +8006,8 @@ function newVisitor(k) {
     if (flag('riderBag') && !flag('bagPaid')) {
       simple(
         '阿旗 · 车筐少了一袋',
-        '“阿砚，那天你动手的时候，我车上还有一碗别人的面。你晓得我骑回去换了几次？”<br>可以拿 5 金币赔补给，也可等赚到钱再来。',
-        btn('赔 5 金币并道歉', 'bagPay', 'primary', db.coins < 5 ? 'disabled' : '')
+        '“阿砚，那天你动手的时候，我车上还有一碗别人的面。你晓得我骑回去换了几次？”<br>可以拿 5 元宝赔补给，也可等赚到钱再来。',
+        btn('赔 5 元宝并道歉', 'bagPay', 'primary', db.coins < 5 ? 'disabled' : '')
       );
     } else if (flag('riderFriend'))
       simple('阿旗 · 叮叮两声', '“以后我喊你接餐，你可别再抱拳还礼了。两只手都是要用的！”', btn('手机点餐', 'phone'));
@@ -7731,7 +8015,7 @@ function newVisitor(k) {
       mark('riderFriend');
       settle('互换一班', 0, 28, 1);
       boost(5);
-      afterStory('riderFinish', '互换一班　·　轻功 +1、鹤纹币 +1');
+      afterStory('riderFinish', '互换一班　·　轻功 +1、元宝 +1');
     } else if (!flag('riderAsk')) {
       mark('riderAsk');
       afterStory('riderAsk', '亲自送一碗，手机收一份，再见阿旗。');
@@ -7864,7 +8148,7 @@ function finishTape() {
     settle('九份回单', 0, 72, 2);
     write();
   }
-  afterStory('daylight', '鄂城后记　·　六路剑气已装备，按 I 施展　／　鹤纹币 +2');
+  afterStory('daylight', '鄂城后记　·　六路剑气已装备，按 I 施展　／　元宝 +2');
 }
 function showCrew() {
   panel = 'names';
@@ -7904,7 +8188,7 @@ function chapterCards(tag) {
     card(
       '阿旗 · 互换一班',
       '过早街找骑手。亲自完成一次周记送面，再用手机收一次餐。' +
-        (flag('riderBag') && !flag('bagPaid') ? '先赔 5 金币并道歉。' : '回报轻功 +1 和鹤纹币。'),
+        (flag('riderBag') && !flag('bagPaid') ? '先赔 5 元宝并道歉。' : '回报轻功 +1 和元宝。'),
       tag('跑腿', flag('riderFriend'))
     )
   );
@@ -7978,7 +8262,7 @@ function chapterAction(v, i, s) {
   if (v === 'bagPay' && zone === 'street' && db.coins >= 5 && flag('riderBag') && !flag('bagPaid')) {
     charge('补给赔付', 5);
     mark('bagPaid');
-    afterStory('riderMakeup', '赔补给 5 金币。再和阿旗说说话。');
+    afterStory('riderMakeup', '赔补给 5 元宝。再和阿旗说说话。');
     return true;
   }
   if (zone !== 'pier' || !db.reunited) return false;
@@ -8305,7 +8589,7 @@ function smallStatus(p) {
   }
   if (db.guidance) {
     rect(3, 57, 196, 21, '#0b1922ca');
-    word(10, 68, '金币 ' + db.coins + '　鹤纹币 ' + db.medals + '　点 ' + db.points, 12, gold);
+    word(10, 68, '元宝 ' + db.coins + '　点 ' + db.points, 12, gold);
   }
   c.restore();
 }
@@ -8373,19 +8657,7 @@ function profit() {
   }
   c.restore();
 }
-function lootFlight(f) {
-  if (softMotion) return;
-  for (let i = 0; i < (f.boss ? 4 : 1); i++)
-    effects.push({
-      type: 'loot',
-      t: 0,
-      life: 0.64 + 0.06 * i,
-      x: f.x + (i - 1) * 13,
-      y: f.y,
-      z: Math.max(12, f.z) + 38,
-      i: f.boss && i === 3 ? 15 : 14
-    });
-}
+function lootFlight() {}
 function drawLoot(e) {
   const q = e.t / e.life,
     phase = clamp((q - 0.42) / 0.58, 0, 1) ** 2;
@@ -8721,6 +8993,7 @@ function draw() {
   if (vehicle) stack.push([vehicle.y + 7, () => drawCar(vehicle)]);
   if (courier) stack.push([courier.y, () => drawCar(courier)]);
   for (let sh of shots) stack.push([sh.y + 2, () => projectile(sh)]);
+  for (let d of drops) stack.push([d.y + 1, () => drawDrop(d)]);
   for (let fx of effects) stack.push([fx.y + (fx.type === 'ghost' ? -1 : 4), () => drawFx(fx)]);
   addReflection(stack);
   stack.sort((a, b) => a[0] - b[0]);
@@ -8884,23 +9157,47 @@ function say() {
   if (portrait != null) drawPortrait($('face'), portrait);
 }
 function modal(name, body, close = 'back', label = '返回') {
+  const silk = ['load', 'book', 'leaf', 'stats', 'path', 'charm', 'bag', 'vhs', 'till', 'quest'].includes(panel);
+  const paper = ['load', 'book', 'leaf'].includes(panel);
   show(
     'menu',
-    '',
-    '<article class="panel"><div class="spread"><h2>' +
-      name +
-      '</h2>' +
-      btn(label, close, 'small') +
-      '</div>' +
-      body +
-      '</article>'
+    silk ? 'silkMenu' : '',
+    silk
+      ? '<article class="panel silk"><div class="silkTop"><div class="spread"><h2>' +
+        name +
+        '</h2>' +
+        btn(label, close, 'small') +
+        '</div></div><div class="silkBody"><aside class="silkHero"><img id="silkFace" alt="沈砚"><div class="who"><h3>沈砚</h3><p>招贴画工　·　Lv.' +
+        db.level +
+        '</p></div><dl class="vitals"><div><dt>生命</dt><dd>' +
+        Math.ceil(player.hp) +
+        ' / ' +
+        maxHp() +
+        '</dd></div><div><dt>气</dt><dd>' +
+        Math.floor(player.qi) +
+        ' / 200</dd></div><div><dt>元宝</dt><dd>' +
+        db.coins +
+        '</dd></div></dl></aside><div class="silkSheet">' +
+        body +
+        '</div></div></article>'
+      : '<article class="panel' +
+        (paper ? ' paper' : '') +
+        '"><div class="spread"><h2>' +
+        name +
+        '</h2>' +
+        btn(label, close, 'small') +
+        '</div>' +
+        body +
+        '</article>'
   );
+  const face = $('silkFace');
+  if (face && images.cover) face.src = images.cover.src;
 }
 function phone(msg = '') {
   panel = 'phone';
   let state = db.order
     ? '配送中　' + menuFood[db.order.item][0] + '　·　还需 ' + Math.ceil(db.order.remain) + ' 秒'
-    : '收餐处　' + scene.name + '　·　' + (fee() ? '配送 2 金币' : '铜铃绳免配送费');
+    : '收餐处　' + scene.name + '　·　' + (fee() ? '配送 2 元宝' : '铜铃绳免配送费');
   let parts = Object.entries(shopItems)
     .map(([key, list]) => {
       let unlock = db.menus.includes(key),
@@ -8927,7 +9224,7 @@ function phone(msg = '') {
                   '</span><div class="note">' +
                   (db.tasted.includes(i) ? '尝过了' : '首尝 ' + attrs[foodPoint[i]][0] + ' +1') +
                   '</div></div>' +
-                  btn('下单 ' + (price + fee()) + ' 金', 'order:' + i, '', db.order ? 'disabled' : '') +
+                  btn('下单 ' + (price + fee()) + ' 元宝', 'order:' + i, '', db.order ? 'disabled' : '') +
                   '</div>'
                 );
               })
@@ -8944,7 +9241,7 @@ function phone(msg = '') {
     '掌上鄂城　·　外卖',
     '<div class="readout"><div class="spread"><b>▂▄▆　鄂城通</b><span>余额 ' +
       db.coins +
-      ' 金币</span></div><div>' +
+      ' 元宝</span></div><div>' +
       state +
       '</div></div><div class="eatGrid">' +
       parts +
@@ -9072,7 +9369,7 @@ function guide() {
         ['练招与成长', '食物首尝永久加点。漫画屋买招，二楼借录像练招，司门口买饰品。升一级可再分配 3 点。'],
         ['拳、腿、气劲修行', '命中 6 招可装一门心法，18 招悟出绝招，42 招再加永久属性。按 B 查看修行和收支。'],
         ['店里的小游戏', '向上走进周记，找周姨看菜单可以拌面。黎黄陂路的照相馆可以拼回底片。'],
-        ['六连和十二连', '六连至少用两种招，十二连至少用三种招，额外拿金币和气。一次击倒三人以上还有吃喝与鹤纹币。'],
+        ['六连和十二连', '六连至少用两种招，十二连至少用三种招，额外拿元宝和气。一次击倒三人以上还有吃喝与元宝。'],
         [
           '装备与收支',
           '在司门口饰品摊买饰品，精修两次。按 N 领街坊委托，B 进收支簿可按打法算配装预算。Esc 随时改提示或约拳难度。'
@@ -9368,6 +9665,7 @@ function normalizeSave(raw) {
   if (out.level === 12) {
     out.xp = 0;
   }
+  foldPurse(out);
   return out;
 }
 const exportState = () => JSON.stringify({ game: saveTag, revision: saveRevision, state: db }, null, 2);
@@ -9396,7 +9694,7 @@ function transferPage(message = '') {
       db.level +
       '　·　' +
       db.coins +
-      ' 金币　·　' +
+      ' 元宝　·　' +
       (db.reunited ? '第一回已交单' : '凭据 ' + db.pages + ' / 3') +
       '</p><p class="info">先导出 JSON，再到新浏览器或新版本导入。预览确认后才会覆盖本机的街坊版进度。武学、行囊、支线、录音与外卖保留。当前战斗和计时挑战不随存档迁移。</p><div class="row">' +
       btn('导出 JSON', 'saveFile', 'primary') +
@@ -9426,7 +9724,7 @@ function transferPage(message = '') {
             draft.level +
             '，' +
             draft.coins +
-            ' 金币，已到访 ' +
+            ' 元宝，已到访 ' +
             draft.visits.length +
             ' 处。<br>本机现有的街坊版存档将被覆盖。建议先导出现有进度。</p><div class="row">' +
             btn('导出现有进度', 'saveFile') +
@@ -9523,7 +9821,7 @@ const grindSteps = [6, 18, 42];
 const charmUps = [
   // index, first actual benefit, second actual benefit
   [2, '受击保护再延长 0.15 秒', '再延长 0.15 秒，合计 1.65 秒'],
-  [3, '每名普通敌人的额外金币增至 3', '每名普通敌人的额外金币增至 4'],
+  [3, '每名普通敌人的额外元宝增至 3', '每名普通敌人的额外元宝增至 4'],
   [4, '必杀返气增至 20', '必杀返气增至 25'],
   [5, '气每秒恢复增至 14', '气每秒恢复增至 16'],
   [6, '亲手击败敌人恢复 5 生命', '亲手击败敌人恢复 7 生命'],
@@ -9574,10 +9872,22 @@ function rememberMoney(name, g = 0, e = 0, m = 0) {
     if (book.length > 26) book.length = 26;
   }
 }
+const SEAL_YUAN = 16;
+function foldPurse(state = db) {
+  if (!state || !state.medals) return state;
+  state.coins += state.medals * SEAL_YUAN;
+  state.medals = 0;
+  return state;
+}
+function yuanPrice(g = 0, m = 0) {
+  return g + m * SEAL_YUAN;
+}
 function settle(name, goldPaid = 0, study = 0, seals = 0, quiet = false) {
   const old = db.level;
+  goldPaid += seals * SEAL_YUAN;
+  seals = 0;
   db.coins += goldPaid;
-  db.medals += seals;
+  db.medals = 0;
   db.xp += study;
   while (db.level < maxLevel && db.xp >= expGoal()) {
     db.xp -= expGoal();
@@ -9604,33 +9914,34 @@ function settle(name, goldPaid = 0, study = 0, seals = 0, quiet = false) {
   rememberMoney(name, goldPaid, study, seals);
   if (!quiet && mode === 'play' && !dojo && (goldPaid || study || seals)) incomePulse(goldPaid, study, seals, up);
   return [
-    goldPaid && '+' + goldPaid + ' 金',
+    goldPaid && '+' + goldPaid + ' 元宝',
     study && '+' + study + ' 经验',
-    seals && '+' + seals + ' 鹤纹币',
     up && '升至 ' + db.level + ' 级 · +' + up * 3 + ' 点'
   ]
     .filter(Boolean)
     .join('　');
 }
 function canAfford(g = 0, m = 0) {
-  return Number.isInteger(g) && Number.isInteger(m) && g >= 0 && m >= 0 && db.coins >= g && db.medals >= m;
+  foldPurse();
+  const need = yuanPrice(g, m);
+  return Number.isInteger(g) && Number.isInteger(m) && g >= 0 && m >= 0 && db.coins >= need;
 }
 function charge(name, g = 0, m = 0) {
   if (!canAfford(g, m)) return false;
-  db.coins -= g;
-  db.medals -= m;
-  rememberMoney(name, -g, 0, -m);
+  const need = yuanPrice(g, m);
+  db.coins -= need;
+  db.medals = 0;
+  rememberMoney(name, -need, 0, 0);
   return true;
 }
 function shortfall(g, m = 0) {
-  return (
-    '还差 ' +
-    [g > db.coins && g - db.coins + ' 金币', m > db.medals && m - db.medals + ' 鹤纹币'].filter(Boolean).join('、') +
-    '。'
-  );
+  foldPurse();
+  const need = yuanPrice(g, m);
+  return need > db.coins ? '还差 ' + (need - db.coins) + ' 元宝。' : '';
 }
 function priceLabel(g, m = 0) {
-  return [g ? g + ' 金' : '', m ? m + ' 鹤纹币' : ''].filter(Boolean).join(' + ');
+  const need = yuanPrice(g, m);
+  return need ? need + ' 元宝' : '';
 }
 function heroDefeat(f) {
   const boss = f.boss;
@@ -9642,14 +9953,16 @@ function heroDefeat(f) {
   db.trainingWins[extra]++;
   const finalGold = g + extra,
     finalExp = n + extra * 3;
+  const pay = dojo ? 0 : finalGold + (boss ? 2 * SEAL_YUAN : 0);
   settle(
     { paper: '击破纸影', stick: '击破棍客', shade: '击破夜行', cutter: '裁纸人', crane: '守楼人' }[f.kind] || '街斗',
-    finalGold,
-    finalExp,
-    boss ? 2 : 0
+    0,
+    dojo ? 0 : finalExp,
+    0
   );
+  if (!dojo && pay) spawnYuanbao(f.x, f.y, pay, f.boss ? 4 : 2);
   lootFlight(f);
-  if (db.guidance) flash(f.x, f.y - 34, '+' + finalGold + ' 金', gold, 13);
+  if (db.guidance && pay) flash(f.x, f.y - 34, '元宝掉落', gold, 13);
   let health = has(6) ? 3 + 2 * markRank(6) : 0;
   if (has(lensID + 3) && db.lifetime.hero % 5 === 0) {
     health += 12;
@@ -9727,7 +10040,7 @@ function onChainHit(a, f) {
     tone(376, 0.42, 'sine', 0.16, 305);
     tone(721, 0.32, 'triangle', 0.08, 629);
   }
-  flash(p.x, p.y - p.z - 135, level === 1 ? '换招　+4 金  +8 气' : '破阵　+8 金  +15 气', gold, 14);
+  flash(p.x, p.y - p.z - 135, level === 1 ? '换招　+4 元宝  +8 气' : '破阵　+8 元宝  +15 气', gold, 14);
   tone(level === 1 ? 659 : 880, 0.39, 'triangle', 0.16, 1318);
   write();
 }
@@ -9771,13 +10084,13 @@ function bookRows() {
   const sums =
     '在手 ' +
     db.coins +
-    ' 金 · ' +
+    ' 元宝 · ' +
     db.medals +
-    ' 鹤纹币　　累计收入 ' +
+    ' 元宝　　累计收入 ' +
     f.in +
-    ' 金，花费 ' +
+    ' 元宝，花费 ' +
     f.out +
-    ' 金，接过 ' +
+    ' 元宝，接过 ' +
     f.seal +
     ' 枚、用去 ' +
     f.paid +
@@ -9785,7 +10098,7 @@ function bookRows() {
   return (
     '<div class="readout">' +
     sums +
-    '</div><div class="account"><div><b>最近收支</b><span>金币</span><span>经验</span><span>鹤纹币</span><span>余额</span></div>' +
+    '</div><div class="account"><div><b>最近收支</b><span>元宝</span><span>经验</span><span>元宝</span><span>余额</span></div>' +
     db.cashbook
       .map(
         ([title, g, e, m, bal, n]) =>
@@ -9804,7 +10117,7 @@ function bookRows() {
           '</span></div>'
       )
       .join('') +
-    '</div><p class="note">记最近 26 笔，连续同类入账合并。启动盘缠及旧版余额不计收入。满 12 级后，每 160 经验折 6 金。</p>'
+    '</div><p class="note">记最近 26 笔，连续同类入账合并。启动盘缠及旧版余额不计收入。满 12 级后，每 160 经验折 6 元宝。</p>'
   );
 }
 function safeText(v) {
@@ -9812,6 +10125,174 @@ function safeText(v) {
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
+}
+const YUAN_MAP = [
+  '........................',
+  '........................',
+  '...##..............##...',
+  '..####............####..',
+  '.######...####...######.',
+  '.#######.######.#######.',
+  '########################',
+  '########################',
+  '.######################.',
+  '..####################..',
+  '...##################...',
+  '....################....',
+  '.....##############.....',
+  '......############......',
+  '........................'
+];
+const YUAN_W = 31.5;
+function paintYuanbao(ox, oy, scale) {
+  const h = YUAN_MAP.length,
+    w = YUAN_MAP[0].length,
+    s = scale;
+  c.fillStyle = '#2a1608';
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (YUAN_MAP[y][x] !== '#') continue;
+      c.fillRect(ox + (x - 1) * s, oy + y * s, s, s);
+      c.fillRect(ox + (x + 1) * s, oy + y * s, s, s);
+      c.fillRect(ox + x * s, oy + (y - 1) * s, s, s);
+      c.fillRect(ox + x * s, oy + (y + 1) * s, s, s);
+    }
+  }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (YUAN_MAP[y][x] !== '#') continue;
+      const top = y === 0 || YUAN_MAP[y - 1][x] !== '#';
+      const dome = y >= 4 && y <= 7 && x >= 9 && x <= 14;
+      c.fillStyle = top ? '#fff3b0' : dome ? '#ffe27a' : y > h * 0.62 ? '#b07810' : y > h * 0.48 ? '#e0a020' : '#f2c43a';
+      c.fillRect(ox + x * s, oy + y * s, s, s);
+    }
+  }
+}
+function duangYuan(strength) {
+  const s = Math.max(0.28, Math.min(1, strength));
+  if (typeof wake === 'function') wake();
+  tone(196, 0.11, 'square', 0.11 * s, 62);
+  tone(740, 0.08, 'triangle', 0.07 * s, 180);
+  tone(1180, 0.035, 'square', 0.035 * s, 420);
+}
+function spawnDrop(x, y, extra) {
+  drops.push({
+    x: x + rand(-16, 16),
+    y: clamp(y + rand(-10, 10), 40, 500),
+    z: 26,
+    vx: rand(-120, 120),
+    vy: rand(-50, 50),
+    vz: rand(170, 250),
+    rest: false,
+    got: false,
+    ...extra
+  });
+  const d = drops[drops.length - 1];
+  if (d.kind === 'yuan') {
+    d.z = Math.max(d.z, 36);
+    d.vz = Math.max(d.vz, 430);
+    d.squash = 0;
+  }
+}
+function spawnYuanbao(x, y, value, n = 2) {
+  const each = Math.max(1, Math.floor(value / n));
+  let left = value;
+  for (let i = 0; i < n; i++) {
+    const yuan = i === n - 1 ? left : each;
+    left -= yuan;
+    if (yuan > 0) spawnDrop(x, y, { kind: 'yuan', yuan });
+  }
+}
+function spawnFoodDrop(x, y, food, n) {
+  if (n > 0) spawnDrop(x, y, { kind: 'food', food, n });
+}
+function collectDrop(d) {
+  if (!d || d.got) return;
+  d.got = true;
+  if (d.kind === 'yuan' && d.yuan) settle('拾取元宝', d.yuan, 0, 0, true);
+  if (d.kind === 'food') db.food[d.food] = (db.food[d.food] || 0) + (d.n || 1);
+  tone(920, 0.07, 'triangle', 0.08);
+}
+function gatherDrops() {
+  for (const d of drops) collectDrop(d);
+  drops = [];
+}
+function tickDrops(dt) {
+  if (!player || !drops.length) return;
+  for (const d of drops) {
+    if (d.got) continue;
+    if (d.squash) d.squash--;
+    if (!d.rest) {
+      d.x = clamp(d.x + d.vx * dt, 24, (scene?.width || 960) - 24);
+      d.y = clamp(d.y + d.vy * dt, 36, 500);
+      d.z += d.vz * dt;
+      d.vz -= 780 * dt;
+      if (d.z <= 0) {
+        d.z = 0;
+        d.bounces = (d.bounces || 0) + 1;
+        if (d.kind === 'yuan') {
+          d.squash = 6;
+          if (d.vz < -70 && d.bounces < 4) {
+            d.vz *= -0.58;
+            d.vx *= 0.78;
+            d.vy *= 0.78;
+            duangYuan(1 - 0.16 * Math.min(3, d.bounces));
+          } else {
+            d.vz = 0;
+            d.vx = 0;
+            d.vy = 0;
+            d.rest = true;
+            duangYuan(0.62);
+          }
+        } else if (d.vz < -50 && d.bounces < 4) {
+          d.vz *= -0.38;
+          d.vx *= 0.72;
+          d.vy *= 0.72;
+        } else {
+          d.vz = 0;
+          d.vx = 0;
+          d.vy = 0;
+          d.rest = true;
+        }
+      }
+    } else if (lootPickup === 'magnet') {
+      const dx = player.x - d.x,
+        dy = player.y - d.y,
+        dist = Math.hypot(dx, dy) || 1;
+      if (dist < 120) {
+        d.x += (dx / dist) * 220 * dt;
+        d.y += (dy / dist) * 220 * dt;
+      }
+    }
+    if ((d.rest || lootPickup === 'magnet') && player.z < 22 && Math.hypot(player.x - d.x, player.y - d.y) < 28)
+      collectDrop(d);
+  }
+  drops = drops.filter((d) => !d.got);
+}
+function drawDrop(d) {
+  const x = proj(d.x, d.y),
+    y = sightY(d.y) - d.z;
+  c.save();
+  if (d.kind === 'food') {
+    moneySprite(d.food, x, y, 16);
+  } else {
+    const lift = Math.max(0, d.z);
+    c.save();
+    c.globalAlpha = Math.max(0.18, 0.42 - lift * 0.002);
+    c.fillStyle = '#1a120c';
+    c.beginPath();
+    c.ellipse(x, sightY(d.y) + 2, Math.max(6, YUAN_W * 0.34 - lift * 0.03), Math.max(2.5, YUAN_W * 0.1), 0, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+    const scale = YUAN_W / YUAN_MAP[0].length;
+    const w = YUAN_MAP[0].length * scale;
+    const h = YUAN_MAP.length * scale;
+    const squash = d.squash || 0;
+    c.translate(Math.round(x), Math.round(y));
+    c.scale(squash > 0 ? 1.16 : 1, squash > 0 ? 0.72 : 1);
+    paintYuanbao(-w / 2, -h / 2 + 2, scale);
+  }
+  c.restore();
 }
 
 
@@ -9838,7 +10319,7 @@ function artPath() {
           value < 6
             ? '6 次得心法'
             : value < 18
-              ? '18 次习得 ' + art[2] + '，奖 1 鹤纹币'
+              ? '18 次习得 ' + art[2] + '，奖 1 元宝'
               : value < 42
                 ? '42 次永久 ' + attrs[perks[i]][0] + ' +1'
                 : '修至圆满';
@@ -9870,7 +10351,7 @@ function artPath() {
     db.topChain +
     ' 连　·　借风 ' +
     db.precise +
-    ' 次　·　六连换两招，十二连换三招，另奖金币和气。</div></div>'
+    ' 次　·　六连换两招，十二连换三招，另奖元宝和气。</div></div>'
   );
 }
 function growthAtAGlance() {
@@ -9936,9 +10417,9 @@ function salePage() {
     '</div>' +
     '<div class="grid one">' +
     card(
-      '鹤纹币换零',
-      '用 1 枚换 16 金币，换出后不能反向兑换。精修也要用鹤纹币。',
-      btn('换 16 金', 'coinAsk', '', !db.medals ? 'disabled' : '')
+      '元宝',
+      '旧鹤纹币已按 1 枚 16 元宝并进钱包。精修和特殊饰品也用元宝。',
+      btn('已并入', 'buyCharms', '', 'disabled')
     ) +
     '</div>' +
     '<p class="note">饰品可同时戴两件。鹤羽来自黄鹤楼，定影镜来自照相馆，铜铃绳交给漫画屋的阿梨领取。</p>'
@@ -10075,8 +10556,8 @@ function wardrobePage() {
 function challengePage() {
   const options = [
     ['游街', '初来鄂城。保持原有体力和攻击。'],
-    ['加练', '新对手生命 +28%，伤害 +10%，每名多 1 金、3 经验。'],
-    ['风雷', '新对手生命 +60%，伤害 +22%，每名多 2 金、6 经验。']
+    ['加练', '新对手生命 +28%，伤害 +10%，每名多 1 元宝、3 经验。'],
+    ['风雷', '新对手生命 +60%，伤害 +22%，每名多 2 元宝、6 经验。']
   ];
   panel = 'challenge';
   modal(
@@ -10174,15 +10655,15 @@ function growthAction(v, i, s) {
   if (v === 'coinAsk' && db.medals) {
     panel = 'exchange';
     modal(
-      '兑一枚鹤纹币',
+      '兑16 元宝',
       '<p class="info">兑换后将剩下 ' +
         (db.medals - 1) +
-        ' 枚鹤纹币、' +
+        ' 枚元宝、' +
         (db.coins + 16) +
-        ' 金币。鹤纹币还可买特殊饰品和精修，金币不能换回鹤纹币。</p>' +
+        ' 元宝。元宝还可买特殊饰品和精修，元宝不能换回元宝。</p>' +
         btn('留着', 'buyCharms') +
         ' ' +
-        btn('换 16 金', 'exchange', 'primary'),
+        btn('换 16 元宝', 'exchange', 'primary'),
       'buyCharms'
     );
     return true;
@@ -10190,7 +10671,7 @@ function growthAction(v, i, s) {
   if (v === 'exchange' && panel === 'exchange' && charge('鹤纹换零', 0, 1)) {
     settle('鹤纹换零', 16);
     write();
-    inventory('store', '换得 16 金，现有 ' + db.coins + ' 金。');
+    inventory('store', '换得 16 元宝，现有 ' + db.coins + ' 元宝。');
     return true;
   }
   if (v === 'up' && panel === 'refine') {
@@ -10272,7 +10753,7 @@ const itineraries = [
   [
     '九人戏台',
     '走访、委托',
-    '去户部巷最右边的戏台听锣鼓，答对后可参与复演。先领街坊委托再掏钱，记得留三枚鹤纹币。',
+    '去户部巷最右边的戏台听锣鼓，答对后可参与复演。先领街坊委托再掏钱，记得留48 元宝。',
     [
       ['show', 0],
       ['show', 1],
@@ -10347,7 +10828,7 @@ function budgetPage() {
         priceLabel(...remaining) +
         '　·　' +
         (ok
-          ? '可全部备齐，余 ' + (db.coins - remaining[0]) + ' 金、' + (db.medals - remaining[1]) + ' 枚。'
+          ? '可全部备齐，余 ' + (db.coins - remaining[0]) + ' 元宝、' + (db.medals - remaining[1]) + ' 枚。'
           : shortfall(...remaining));
   const count = a.rows.length - a.wanted.length;
   const list = a.rows
@@ -10370,16 +10851,16 @@ function budgetPage() {
     : stampsDue()
       ? '还有 ' + stampsDue() + ' 份委托可领，先看看哪些街坊给你留了酬金。'
       : db.medals < remaining[1]
-        ? '缺鹤纹币可练一招三倒，也可在照相馆挑战每卷八步、在周记挑战满分。'
-        : '缺金币时，周记拌面、送面、照相馆拼图和实战换招都能攒钱。';
+        ? '缺元宝可练一招三倒，也可在照相馆挑战每卷八步、在周记挑战满分。'
+        : '缺元宝时，周记拌面、送面、照相馆拼图和实战换招都能攒钱。';
   modal(
     '周姨的算盘　·　配装预算',
     buttons +
       '<div class="readout"><div class="spread"><b>在手 ' +
       db.coins +
-      ' 金、' +
+      ' 元宝、' +
       db.medals +
-      ' 鹤纹币</b><span>原价 ' +
+      ' 元宝</b><span>原价 ' +
       priceLabel(...a.total) +
       '　·　已备 ' +
       count +
@@ -10948,7 +11429,7 @@ function workshopGuide(kind) {
           false,
           0
         ) +
-        '<p class="note">初次合格得 16 金、32 经验、热干面一碗，永久学会「添头」——生命类小吃额外恢复 5 点。首次满分另有 1 枚鹤纹币。重做合格也有工钱，菜单暂停不扣时间。</p>' +
+        '<p class="note">初次合格得 16 元宝、32 经验、热干面一碗，永久学会「添头」——生命类小吃额外恢复 5 点。首次满分另有 16 元宝。重做合格也有工钱，菜单暂停不扣时间。</p>' +
         '<div class="row bar">' +
         btn('接过竹筷', 'kitchen', 'primary') +
         btn('慢一点 · 同奖励', 'kitchen:slow') +
@@ -10979,7 +11460,7 @@ function workshopGuide(kind) {
             );
           })
           .join('') +
-        '</div><p class="note">点两格交换，或 WASD 移动，J 选定，再按 J 交换。不限时。拼齐四卷可领 24 金、20 经验。第一卷首次复原得 22 金、40 经验和饰品「定影镜」。每卷第一次 8 步内完成，另得 1 枚鹤纹币。</p>' +
+        '</div><p class="note">点两格交换，或 WASD 移动，J 选定，再按 J 交换。不限时。拼齐四卷可领 24 元宝、20 经验。第一卷首次复原得 22 元宝、40 经验和饰品「定影镜」。每卷第一次 8 步内完成，另得 16 元宝。</p>' +
         '<div class="note">拼图是照相馆的临时工，取主线底片只要和邱师傅说话。</div>',
       'back',
       '离开'
@@ -11137,7 +11618,7 @@ function workshopEnd(m) {
   } else {
     w.film[m.id] = Math.min(m.turns, w.film[m.id] || 1e6);
     if (first && w.film.every(Boolean))
-      detail = '四卷都修好了！去鄂城志的街坊委托，领取「一卷四景」的 24 金和 20 经验。';
+      detail = '四卷都修好了！去鄂城志的街坊委托，领取「一卷四景」的 24 元宝和 20 经验。';
     if (first && !m.id) {
       own(lensID);
       detail = '获得饰品「定影镜」。佩戴后，连击判定多留半秒。红带子旁边那把空椅，原来在等拍照的人。';
@@ -11331,9 +11812,9 @@ function playhousePage(msg = '') {
     '户部巷 · 九人一台戏',
     '<div class="spread"><p class="info">翻修新戏台　' +
       db.showLevel +
-      ' / 3　·　工友们自己做东</p><b>金币 ' +
+      ' / 3　·　工友们自己做东</p><b>元宝 ' +
       db.coins +
-      '　鹤纹币 ' +
+      '　元宝 ' +
       db.medals +
       '</b></div>' +
       '<p class="note">这是一场新的街坊演出。每项只出一次钱，旧工钱由承包方另行结清。主线不要求筹款。</p>' +
@@ -11394,9 +11875,9 @@ function festivalAction(v, i) {
         priceLabel(g, m) +
         '　·　余下 ' +
         (db.coins - g) +
-        ' 金、' +
+        ' 元宝、' +
         (db.medals - m) +
-        ' 鹤纹币</div>' +
+        ' 元宝</div>' +
         '<div class="row">' +
         btn('现在出资', 'donate:' + i, 'primary') +
         btn('再想想', 'house') +
@@ -11940,7 +12421,7 @@ function handle(a) {
     panel = 'erase';
     return modal(
       '是否重置本机进度',
-      '<p class="info">清除本版的武学、金币、成长、任务、订单和挑战记录。旧版进度不变。</p>' +
+      '<p class="info">清除本版的武学、元宝、成长、任务、订单和挑战记录。旧版进度不变。</p>' +
         btn('保留进度', 'pause', 'primary') +
         ' ' +
         btn('确认重置', 'clear'),
@@ -12270,6 +12751,7 @@ function tick(dt) {
   road(dt);
   if (mode !== 'play') return;
   deliver(dt);
+  tickDrops(dt);
   effects = effects.filter((e) => (e.t += dt) < e.life);
   for (let b of bits) {
     b.x += b.vx * dt;

@@ -274,6 +274,7 @@ function normalizeSave(raw) {
   if (out.level === 12) {
     out.xp = 0;
   }
+  foldPurse(out);
   return out;
 }
 const exportState = () => JSON.stringify({ game: saveTag, revision: saveRevision, state: db }, null, 2);
@@ -302,7 +303,7 @@ function transferPage(message = '') {
       db.level +
       '　·　' +
       db.coins +
-      ' 金币　·　' +
+      ' 元宝　·　' +
       (db.reunited ? '第一回已交单' : '凭据 ' + db.pages + ' / 3') +
       '</p><p class="info">先导出 JSON，再到新浏览器或新版本导入。预览确认后才会覆盖本机的街坊版进度。武学、行囊、支线、录音与外卖保留。当前战斗和计时挑战不随存档迁移。</p><div class="row">' +
       btn('导出 JSON', 'saveFile', 'primary') +
@@ -332,7 +333,7 @@ function transferPage(message = '') {
             draft.level +
             '，' +
             draft.coins +
-            ' 金币，已到访 ' +
+            ' 元宝，已到访 ' +
             draft.visits.length +
             ' 处。<br>本机现有的街坊版存档将被覆盖。建议先导出现有进度。</p><div class="row">' +
             btn('导出现有进度', 'saveFile') +

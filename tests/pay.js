@@ -6,8 +6,8 @@ function testPay(i, t, pay, seals = 0) {
   startRun(i);
   race.t = t;
   finishRun();
-  assert.equal(db.coins - before, pay);
-  assert.equal(db.medals - m, seals);
+  assert.equal(db.coins - before, pay + seals * 16);
+  assert.equal(db.medals, 0);
   db = normalizeSave(JSON.parse(exportState()));
   resume();
 }

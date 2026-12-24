@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>过早街 · 元宝尺寸对照</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; background: #080f15; color: #fff1cf; font: 15px/1.5 "Microsoft YaHei", sans-serif; }
+    header { padding: 10px 16px 0; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 16px 12px; }
+    button { color: inherit; font: inherit; border: 1px solid #bc965155; background: #22313a; padding: 0.35em 0.8em; cursor: pointer; }
+    button.on { background: #ffda8c; color: #18272e; font-weight: 700; }
+    iframe { display: block; width: min(100vw, 1536px); height: min(calc(100dvh - 168px), 864px); margin: 0 auto; border: 0; background: #000; }
+    p { margin: 0 0 6px; opacity: 0.86; }
+  </style>
+</head>
+<body>
+  <header>
+    <p>这是尺寸对照页。高弹跳、亮金色、不刻字都已固定。先继续游历，再切换三档大小，点“脚边掉一枚”。三档截图总览见 <a href="compare.html" style="color:#ffda8c">compare.html</a>。</p>
+  </header>
+  <div class="bar" id="sizes"></div>
+  <div class="bar"><button type="button" id="drop">脚边掉一枚</button></div>
+  <iframe id="game" src="../../index.html" title="拳过九渡"></iframe>
+  <script>
+    const state = { size: 'mid', sfx: true };
+    const labels = [['small', '现在的小尺寸'], ['mid', '两者正中间'], ['large', '上一轮的大尺寸']];
+    function paint() {
+      const bar = document.getElementById('sizes');
+      bar.innerHTML = '';
+      for (const [id, text] of labels) {
+        const btn = document.createElement('button');
+        btn.textContent = text;
+        btn.className = state.size === id ? 'on' : '';
+        btn.onclick = () => { state.size = id; apply(); paint(); focusGame(); };
+        bar.appendChild(btn);
+      }
+    }
+    function gameWin() { return document.getElementById('game').contentWindow; }
+    function focusGame() {
+      const win = gameWin();
+      if (!win) return;
+      try {
+        const back = [...win.document.querySelectorAll('[data-do="back"]')].find((b) => (b.textContent || '').includes('继续'));
+        if (back) back.click();
+        win.focus();
+      } catch (err) { console.error(err); }
+    }
+    function apply() {
+      const win = gameWin();
+      if (!win) return;
+      try {
+        if (typeof win.applyYuanLook !== 'function') {
+          const s = win.document.createElement('script');
+          s.src = new URL('patch.js?v=1', location.href).href;
+          s.onload = () => win.applyYuanLook(state);
+          win.document.head.appendChild(s);
+        } else win.applyYuanLook(state);
+      } catch (err) { console.error(err); }
+    }
+    function readyPlay(fn) {
+      const win = gameWin();
+      apply();
+      focusGame();
+      const wait = () => {
+        let playing = false;
+        try { playing = win.eval('mode') === 'play'; } catch (err) {}
+        if (playing && typeof win.lookdevYuanbaoPose === 'function') return fn(win);
+        setTimeout(wait, 80);
+      };
+      wait();
+    }
+    document.getElementById('drop').onclick = () => readyPlay((win) => {
+      win.applyYuanLook(state);
+      win.lookdevYuanbaoPose();
+      win.lookdevYuanbaoDrop();
+      win.focus();
+    });
+    document.getElementById('game').addEventListener('load', apply);
+    paint();
+  </script>
+</body>
+</html>

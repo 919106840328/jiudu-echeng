@@ -118,6 +118,7 @@ function tick(dt) {
   road(dt);
   if (mode !== 'play') return;
   deliver(dt);
+  tickDrops(dt);
   effects = effects.filter((e) => (e.t += dt) < e.life);
   for (let b of bits) {
     b.x += b.vx * dt;

@@ -159,7 +159,7 @@ function invest() {
 function line(route, minute) {
   const f = db.lifetime;
   assert.equal(db.coins, 46 + f.in - f.out);
-  assert.equal(db.medals, f.seal - f.paid);
+  assert.equal(db.medals, 0);
   const row = {
     route,
     minute,

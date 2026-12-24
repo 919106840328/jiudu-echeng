@@ -34,12 +34,8 @@ function inventory(which, msg = '') {
   const money =
     '<span class="coin">' +
     itemIcon(34) +
-    '金币 ' +
+    '元宝 ' +
     db.coins +
-    '　' +
-    itemIcon(35) +
-    '鹤纹币 ' +
-    db.medals +
     '</span>';
   if (['book', 'food', 'tape', 'store', 'refine'].includes(which)) {
     s =
@@ -50,7 +46,7 @@ function inventory(which, msg = '') {
         ? touchHints
           ? '已开通手机外卖'
           : '已存入手机 · P 可点外卖'
-        : '同招三倒奖 1 鹤纹币，首领奖 2 枚') +
+        : '同招三倒奖 1 元宝，首领奖 2 枚') +
       '</span></div>';
   }
   if (which === 'load' || which === 'book') {
@@ -58,9 +54,25 @@ function inventory(which, msg = '') {
       row = books[slot],
       equipped = equippedIndex(slot);
     s +=
-      '<div class="shelf">' +
+      '<div class="shelf silkSlots">' +
       books
-        .map((v, i) => btn(v[0] + ' · ' + v[1].replace('跳后 ', ''), 'slot:' + i, i === slot ? 'chosen' : ''))
+        .map((v, i) => {
+          const eq = books[i][2][equippedIndex(i)][0];
+          return (
+            '<button class="slot n' +
+            (i + 1) +
+            (i === slot ? ' on chosen' : '') +
+            '" data-do="slot:' +
+            i +
+            '"><small>' +
+            v[0] +
+            ' · ' +
+            v[1].replace('跳后 ', '') +
+            '</small><b>' +
+            eq +
+            '</b></button>'
+          );
+        })
         .join('') +
       '</div><p class="note">' +
       row[1] +
@@ -90,7 +102,7 @@ function inventory(which, msg = '') {
                     : price < 0
                       ? btn('录像习得', 'vhs', 'small')
                       : buy
-                        ? btn('学并装备 · ' + price + ' 金', 'buy:' + i, 'primary')
+                        ? btn('学并装备 · ' + price + ' 元宝', 'buy:' + i, 'primary')
                         : '<span class="note">漫画屋可学</span>';
           return (
             '<div class="card ' +
@@ -141,7 +153,7 @@ function inventory(which, msg = '') {
                 ? '<span class="gold">练习中</span>'
                 : !got && zone !== 'video'
                   ? '<span class="note">漫画屋二楼借带</span>'
-                  : btn(got ? '继续练习' : rent ? '借带 · ' + rent + ' 金' : '免费试练', 'learn:' + i, 'primary'),
+                  : btn(got ? '继续练习' : rent ? '借带 · ' + rent + ' 元宝' : '免费试练', 'learn:' + i, 'primary'),
             db.lesson === i,
             11
           );
@@ -221,7 +233,7 @@ function inventory(which, msg = '') {
         '<div class="spread">' +
         btn('拌一碗 · 掌勺', 'wok', 'primary') +
         btn('替周姨送面', 'jobs') +
-        btn(db.bento ? '便当还剩 ' + db.bento + ' 次' : '煨汤便当 · 18 金', 'bento', '', db.bento ? 'disabled' : '') +
+        btn(db.bento ? '便当还剩 ' + db.bento + ' 次' : '煨汤便当 · 18 元宝', 'bento', '', db.bento ? 'disabled' : '') +
         '</div><div class="note">便当在接下来 ' +
         (db.showLevel ? 10 : 8) +
         ' 次亲手击退敌人时，每次回 4 生命。</div>';
@@ -239,7 +251,7 @@ function inventory(which, msg = '') {
       maxHp() +
       '　气 ' +
       player.qi +
-      '/200　金币 ' +
+      '/200　元宝 ' +
       db.coins +
       '</b></p><div class="grid one">';
     s +=
@@ -253,7 +265,7 @@ function inventory(which, msg = '') {
               (db.tasted.includes(i) ? '已尝' : '首尝永久 ' + attrs[foodPoint[i]][0] + ' +1') +
               (buy ? '' : '　·　' + world[sourceShop(i)].name),
             '<div class="row">' +
-              (buy ? btn('买入 · ' + cost + ' 金', 'get:' + i) : '') +
+              (buy ? btn('买入 · ' + cost + ' 元宝', 'get:' + i) : '') +
               btn('吃喝', 'eat:' + i, 'primary', db.food[i] ? '' : 'disabled') +
               '</div>',
             false,
@@ -270,11 +282,11 @@ function inventory(which, msg = '') {
         '<div class="spread bar"><span class="note">给没领到工钱的街坊留一碗面，三碗有回礼。 ' +
         db.hung +
         ' / 3</span>' +
-        btn(db.hung >= 3 ? '碗已留好' : '挂一碗 · 5 金', 'share', '', db.hung >= 3 ? 'disabled' : '') +
+        btn(db.hung >= 3 ? '碗已留好' : '挂一碗 · 5 元宝', 'share', '', db.hung >= 3 ? 'disabled' : '') +
         '</div>';
     else if (!buy)
       s +=
-        '<div class="spread bar"><span class="note">同招击倒至少 3 人，得早点、豆浆和金币。单招纪录 ' +
+        '<div class="spread bar"><span class="note">同招击倒至少 3 人，得早点、豆浆和元宝。单招纪录 ' +
         db.record +
         ' 人。</span>' +
         btn('手机点餐', 'phone') +
@@ -347,7 +359,7 @@ function inventoryAction(v, i, p) {
   if (v === 'learn' && (zone === 'video' || flag('t' + i)) && !known(tapes[i][3], tapes[i][4])) {
     let stamp = 't' + i,
       cost = i && !db.flags.includes(stamp) ? 10 : 0;
-    if (db.coins < cost) msg = '金币不足。';
+    if (db.coins < cost) msg = '元宝不足。';
     else {
       charge('借带 · ' + tapes[i][0], cost);
       db.lesson = i;
@@ -357,14 +369,14 @@ function inventoryAction(v, i, p) {
   }
   if (v === 'share' && zone === 'noodle') {
     if (db.hung >= 3) msg = '第三只碗底写着“能等人说完的，才叫知音。”';
-    else if (db.coins < 5) msg = '金币不足。';
+    else if (db.coins < 5) msg = '元宝不足。';
     else {
       db.hung++;
       charge('周记 · 挂面', 5);
       msg = [
         '周姨拿粉笔在墙上画了一只碗。“替谁留的？”',
         '“不晓得名字。”沈砚想了想，“留给今天没领着工钱的人。”',
-        '第三只碗下压着一枚鹤纹币，旁边写着“还你下车时借的那五毛。”'
+        '第三只碗下压着16 元宝，旁边写着“还你下车时借的那五毛。”'
       ][db.hung - 1];
       if (db.hung === 3) {
         settle('三只碗', 0, 14, 1);
@@ -396,7 +408,7 @@ function inventoryAction(v, i, p) {
       charge(item[0], item[1]);
       db.food[i]++;
       msg = '已放进行囊 · ' + item[0];
-    } else msg = '金币不够，击败敌人后再来吧。';
+    } else msg = '元宝不够，击败敌人后再来吧。';
   }
   if (v === 'eat' && db.food[i]) {
     let [n, , h, q] = menuFood[i],

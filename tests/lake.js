@@ -53,8 +53,8 @@ strike('KeyL');
 until(() => !lake);
 assert.equal(mode, 'dialog');
 handle('skip');
-assert.equal(db.coins, 66);
-assert.equal(db.medals, 1);
+assert.equal(db.coins, 66 + 16);
+assert.equal(db.medals, 0);
 assert.equal(db.lifetime.study, 48);
 assert(known(5, arm));
 assert.equal(db.slots[5], arm);
@@ -74,8 +74,8 @@ for (let j = 0; j < 3; j++) {
   until(() => lake.i === j + 1);
 }
 until(() => !lake);
-assert.equal(db.coins, 66);
-assert.equal(db.medals, 1);
+assert.equal(db.coins, 66 + 16);
+assert.equal(db.medals, 0);
 door('strings');
 handle('silver');
 handle('beginMoon');

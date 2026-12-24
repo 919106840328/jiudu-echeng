@@ -139,23 +139,47 @@ function say() {
   if (portrait != null) drawPortrait($('face'), portrait);
 }
 function modal(name, body, close = 'back', label = '返回') {
+  const silk = ['load', 'book', 'leaf', 'stats', 'path', 'charm', 'bag', 'vhs', 'till', 'quest'].includes(panel);
+  const paper = ['load', 'book', 'leaf'].includes(panel);
   show(
     'menu',
-    '',
-    '<article class="panel"><div class="spread"><h2>' +
-      name +
-      '</h2>' +
-      btn(label, close, 'small') +
-      '</div>' +
-      body +
-      '</article>'
+    silk ? 'silkMenu' : '',
+    silk
+      ? '<article class="panel silk"><div class="silkTop"><div class="spread"><h2>' +
+        name +
+        '</h2>' +
+        btn(label, close, 'small') +
+        '</div></div><div class="silkBody"><aside class="silkHero"><img id="silkFace" alt="沈砚"><div class="who"><h3>沈砚</h3><p>招贴画工　·　Lv.' +
+        db.level +
+        '</p></div><dl class="vitals"><div><dt>生命</dt><dd>' +
+        Math.ceil(player.hp) +
+        ' / ' +
+        maxHp() +
+        '</dd></div><div><dt>气</dt><dd>' +
+        Math.floor(player.qi) +
+        ' / 200</dd></div><div><dt>元宝</dt><dd>' +
+        db.coins +
+        '</dd></div></dl></aside><div class="silkSheet">' +
+        body +
+        '</div></div></article>'
+      : '<article class="panel' +
+        (paper ? ' paper' : '') +
+        '"><div class="spread"><h2>' +
+        name +
+        '</h2>' +
+        btn(label, close, 'small') +
+        '</div>' +
+        body +
+        '</article>'
   );
+  const face = $('silkFace');
+  if (face && images.cover) face.src = images.cover.src;
 }
 function phone(msg = '') {
   panel = 'phone';
   let state = db.order
     ? '配送中　' + menuFood[db.order.item][0] + '　·　还需 ' + Math.ceil(db.order.remain) + ' 秒'
-    : '收餐处　' + scene.name + '　·　' + (fee() ? '配送 2 金币' : '铜铃绳免配送费');
+    : '收餐处　' + scene.name + '　·　' + (fee() ? '配送 2 元宝' : '铜铃绳免配送费');
   let parts = Object.entries(shopItems)
     .map(([key, list]) => {
       let unlock = db.menus.includes(key),
@@ -182,7 +206,7 @@ function phone(msg = '') {
                   '</span><div class="note">' +
                   (db.tasted.includes(i) ? '尝过了' : '首尝 ' + attrs[foodPoint[i]][0] + ' +1') +
                   '</div></div>' +
-                  btn('下单 ' + (price + fee()) + ' 金', 'order:' + i, '', db.order ? 'disabled' : '') +
+                  btn('下单 ' + (price + fee()) + ' 元宝', 'order:' + i, '', db.order ? 'disabled' : '') +
                   '</div>'
                 );
               })
@@ -199,7 +223,7 @@ function phone(msg = '') {
     '掌上鄂城　·　外卖',
     '<div class="readout"><div class="spread"><b>▂▄▆　鄂城通</b><span>余额 ' +
       db.coins +
-      ' 金币</span></div><div>' +
+      ' 元宝</span></div><div>' +
       state +
       '</div></div><div class="eatGrid">' +
       parts +
@@ -327,7 +351,7 @@ function guide() {
         ['练招与成长', '食物首尝永久加点。漫画屋买招，二楼借录像练招，司门口买饰品。升一级可再分配 3 点。'],
         ['拳、腿、气劲修行', '命中 6 招可装一门心法，18 招悟出绝招，42 招再加永久属性。按 B 查看修行和收支。'],
         ['店里的小游戏', '向上走进周记，找周姨看菜单可以拌面。黎黄陂路的照相馆可以拼回底片。'],
-        ['六连和十二连', '六连至少用两种招，十二连至少用三种招，额外拿金币和气。一次击倒三人以上还有吃喝与鹤纹币。'],
+        ['六连和十二连', '六连至少用两种招，十二连至少用三种招，额外拿元宝和气。一次击倒三人以上还有吃喝与元宝。'],
         [
           '装备与收支',
           '在司门口饰品摊买饰品，精修两次。按 N 领街坊委托，B 进收支簿可按打法算配装预算。Esc 随时改提示或约拳难度。'

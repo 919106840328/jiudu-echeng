@@ -57,6 +57,7 @@ node tools/atlas.cjs
 | tests、tools | 独立断言、玩法数据导出、GDD 表格刷新、离线图鉴打包 |
 | guide | 图鉴前端。与游戏分开运行，可以查阅、试算、阅读剧情 |
 | art、pack | 29 份 PNG 原图和发行用缓存。art-notes.md 记录图集规格及制作提示 |
+| art-study/lookdev-yuanbao3 | 可扔掉的元宝尺寸对照。正式掉落已按中间档写入 |
 
 ## 五个容易踩坑的地方
 

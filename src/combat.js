@@ -12,23 +12,21 @@ function reward(a) {
   let n = a.falls.size,
     k = n >= 5 ? 2 : 1,
     coins = 10 * Math.min(3, n - 2);
-  db.food[n === 3 ? 1 : 0] += k;
-  db.food[2] += k;
-  settle('一招' + n + '倒', coins, 8 + 2 * n, 1);
+  settle('一招' + n + '倒', 0, 8 + 2 * n, 0);
   db.record = Math.max(db.record, n);
+  spawnFoodDrop(player.x - 18, player.y, n === 3 ? 1 : 0, k);
+  spawnFoodDrop(player.x + 18, player.y, 2, k);
+  spawnYuanbao(player.x, player.y - 8, coins + SEAL_YUAN, 3);
   chime();
   freeze = Math.max(0.095, freeze);
   burst(player.x, player.y - 70, '#ffd56c', 32, 220);
   note(
-    '一招 ' +
-      n +
-      ' 倒！  ' +
+    (rewardBanner === 'short' ? '连倒！' : '一招 ' + n + ' 倒！') +
+      '  ' +
       (n === 3 ? '面窝' : '热干面') +
       ' + 冰豆浆 ×' +
       k +
-      '  /  金币 +' +
-      coins +
-      '  鹤纹币 +1',
+      ' 掉在地上',
     3.8
   );
   write();

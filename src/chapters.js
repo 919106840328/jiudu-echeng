@@ -145,8 +145,8 @@ function newVisitor(k) {
     if (flag('riderBag') && !flag('bagPaid')) {
       simple(
         '阿旗 · 车筐少了一袋',
-        '“阿砚，那天你动手的时候，我车上还有一碗别人的面。你晓得我骑回去换了几次？”<br>可以拿 5 金币赔补给，也可等赚到钱再来。',
-        btn('赔 5 金币并道歉', 'bagPay', 'primary', db.coins < 5 ? 'disabled' : '')
+        '“阿砚，那天你动手的时候，我车上还有一碗别人的面。你晓得我骑回去换了几次？”<br>可以拿 5 元宝赔补给，也可等赚到钱再来。',
+        btn('赔 5 元宝并道歉', 'bagPay', 'primary', db.coins < 5 ? 'disabled' : '')
       );
     } else if (flag('riderFriend'))
       simple('阿旗 · 叮叮两声', '“以后我喊你接餐，你可别再抱拳还礼了。两只手都是要用的！”', btn('手机点餐', 'phone'));
@@ -154,7 +154,7 @@ function newVisitor(k) {
       mark('riderFriend');
       settle('互换一班', 0, 28, 1);
       boost(5);
-      afterStory('riderFinish', '互换一班　·　轻功 +1、鹤纹币 +1');
+      afterStory('riderFinish', '互换一班　·　轻功 +1、元宝 +1');
     } else if (!flag('riderAsk')) {
       mark('riderAsk');
       afterStory('riderAsk', '亲自送一碗，手机收一份，再见阿旗。');
@@ -287,7 +287,7 @@ function finishTape() {
     settle('九份回单', 0, 72, 2);
     write();
   }
-  afterStory('daylight', '鄂城后记　·　六路剑气已装备，按 I 施展　／　鹤纹币 +2');
+  afterStory('daylight', '鄂城后记　·　六路剑气已装备，按 I 施展　／　元宝 +2');
 }
 function showCrew() {
   panel = 'names';
@@ -327,7 +327,7 @@ function chapterCards(tag) {
     card(
       '阿旗 · 互换一班',
       '过早街找骑手。亲自完成一次周记送面，再用手机收一次餐。' +
-        (flag('riderBag') && !flag('bagPaid') ? '先赔 5 金币并道歉。' : '回报轻功 +1 和鹤纹币。'),
+        (flag('riderBag') && !flag('bagPaid') ? '先赔 5 元宝并道歉。' : '回报轻功 +1 和元宝。'),
       tag('跑腿', flag('riderFriend'))
     )
   );
@@ -401,7 +401,7 @@ function chapterAction(v, i, s) {
   if (v === 'bagPay' && zone === 'street' && db.coins >= 5 && flag('riderBag') && !flag('bagPaid')) {
     charge('补给赔付', 5);
     mark('bagPaid');
-    afterStory('riderMakeup', '赔补给 5 金币。再和阿旗说说话。');
+    afterStory('riderMakeup', '赔补给 5 元宝。再和阿旗说说话。');
     return true;
   }
   if (zone !== 'pier' || !db.reunited) return false;

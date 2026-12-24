@@ -1,0 +1,30 @@
+{
+  "air": {
+    "coins": 46,
+    "z": 157.91666666666669,
+    "rest": false,
+    "bounces": 0,
+    "width": 31.5
+  },
+  "land": {
+    "coins": 46,
+    "z": 0,
+    "rest": false,
+    "bounces": 1,
+    "width": 31.5
+  },
+  "rest": {
+    "coins": 46,
+    "z": 0,
+    "rest": true,
+    "bounces": 4,
+    "width": 31.5
+  },
+  "pickup": {
+    "ok": true,
+    "before": 46,
+    "after": 50,
+    "steps": 8,
+    "leftover": 0
+  }
+}

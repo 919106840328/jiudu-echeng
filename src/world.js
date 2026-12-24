@@ -342,6 +342,7 @@ function travel(dest, edge = 0, reset = false) {
   }
   if (!reset && player?.a) reward(player.a);
   for (const sh of shots) reward(sh.a);
+  gatherDrops();
   if (reset) {
     visits = {};
     dead = 0;

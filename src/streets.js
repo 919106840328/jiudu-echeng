@@ -72,7 +72,7 @@ function jobBoard() {
             '<br>甲 / 乙 / 丙　' +
             (db.times[i] ? '回头单 ' : '首单 ') +
             (db.times[i] ? replayPay[i] : firstPay).join(' / ') +
-            ' 金' +
+            ' 元宝' +
             (db.repeatMask & (1 << i) ? '　·　本轮已送' : ''),
           btn('送这碗', 'run:' + i, 'primary'),
           !!db.times[i],
@@ -82,7 +82,7 @@ function jobBoard() {
       .join('') +
     '</div>';
   s +=
-    '<p class="note">首次准时交付学「过江双飞腿」。任一甲等，或两条路线达到乙等以上，再学「穿巷步」。每次重跑都有工钱，提档补发差价。回头单送齐三个不同地点另奖 12 金和 1 枚鹤纹币（本轮 ' +
+    '<p class="note">首次准时交付学「过江双飞腿」。任一甲等，或两条路线达到乙等以上，再学「穿巷步」。每次重跑都有工钱，提档补发差价。回头单送齐三个不同地点另奖 12 元宝和 16 元宝（本轮 ' +
     countRoutes() +
     ' / 3）。超时无损失。</p>';
   if (race)
@@ -138,10 +138,10 @@ function finishRun() {
     extra =
       '<p class="note">回头单工钱 ' +
       base +
-      ' 金' +
-      (record ? '　／　提档补发 ' + record + ' 金' : '') +
+      ' 元宝' +
+      (record ? '　／　提档补发 ' + record + ' 元宝' : '') +
       '　／　' +
-      (round ? '三家送齐！另奖 12 金与 1 枚鹤纹币，已计进本次酬劳。' : '本轮已送 ' + countRoutes() + ' / 3 家。') +
+      (round ? '三家送齐！另奖 12 元宝与 16 元宝，已计进本次酬劳。' : '本轮已送 ' + countRoutes() + ' / 3 家。') +
       '</p>';
   if (first) {
     boost(1);
@@ -159,7 +159,7 @@ function finishRun() {
   if (db.times.every(Boolean) && !flag('allMeals')) {
     mark('allMeals');
     settle('三路送达', 0, 0, 2, true);
-    learn.push('三路全通 · 鹤纹币 +2');
+    learn.push('三路全通 · 元宝 +2');
   }
   write();
   chime();
@@ -379,7 +379,7 @@ function streetAction(v, i, s) {
         chime();
         scoreCard(
           index,
-          '获得「' + f.title + '」与 5 金币。' + (db.scores.length === 3 ? '三折齐了，回古琴台合奏。' : '')
+          '获得「' + f.title + '」与 5 元宝。' + (db.scores.length === 3 ? '三折齐了，回古琴台合奏。' : '')
         );
       }
     }
@@ -493,7 +493,7 @@ function dojoHit(a, dmg) {
     settle('连云六式', 0, 15, 1);
     write();
     chime();
-    note('连云六式　·　首次连成，鹤纹币 +1', 3);
+    note('连云六式　·　首次连成，元宝 +1', 3);
   }
 }
 function dojoTick(dt) {

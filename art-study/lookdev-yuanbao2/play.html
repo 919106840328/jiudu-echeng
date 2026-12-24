@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>过早街 · 元宝大小与弹跳对照</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #080f15;
+      color: #fff1cf;
+      font: 15px/1.5 "Microsoft YaHei", sans-serif;
+    }
+    header { padding: 10px 16px 0; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 16px 12px; }
+    button {
+      color: inherit;
+      font: inherit;
+      border: 1px solid #bc965155;
+      background: #22313a;
+      padding: 0.35em 0.8em;
+      cursor: pointer;
+    }
+    button.on { background: #ffda8c; color: #18272e; font-weight: 700; }
+    iframe {
+      display: block;
+      width: min(100vw, 1536px);
+      height: min(calc(100dvh - 168px), 864px);
+      margin: 0 auto;
+      border: 0;
+      background: #000;
+    }
+    p { margin: 0 0 6px; opacity: 0.86; }
+  </style>
+</head>
+<body>
+  <header>
+    <p>这是可扔掉的元宝对照。正式掉落仍是叠铜钱。请用本地静态服务打开本页。先点“踏入鄂城”，跳过序章，再切换三档。点按钮后如果游戏暂停，先点画面再继续。元宝上不刻字，金色也还没定稿。</p>
+  </header>
+  <div class="bar" id="tiers"></div>
+  <div class="bar">
+    <button type="button" id="drop">脚边掉一枚</button>
+    <button type="button" id="hear">试听 duang</button>
+  </div>
+  <iframe id="game" src="../../index.html" title="拳过九渡"></iframe>
+  <script>
+    const state = { tier: 'now', sfx: true };
+    const labels = [
+      ['now', '现在的大小和弹跳'],
+      ['yuan', '更大更亮的元宝'],
+      ['hop', '更高更明显的弹跳']
+    ];
+    function paint() {
+      const bar = document.getElementById('tiers');
+      bar.innerHTML = '';
+      for (const [id, text] of labels) {
+        const btn = document.createElement('button');
+        btn.textContent = text;
+        btn.className = state.tier === id ? 'on' : '';
+        btn.onclick = () => {
+          state.tier = id;
+          apply();
+          paint();
+          focusGame();
+        };
+        bar.appendChild(btn);
+      }
+    }
+    function gameWin() {
+      return document.getElementById('game').contentWindow;
+    }
+    function focusGame() {
+      const win = gameWin();
+      if (!win) return;
+      try {
+        const back = [...win.document.querySelectorAll('[data-do="back"]')].find((b) => (b.textContent || '').includes('继续'));
+        if (back) back.click();
+        win.focus();
+      } catch (err) { console.error(err); }
+    }
+    function apply() {
+      const win = gameWin();
+      if (!win) return;
+      const run = () => {
+        if (typeof win.applyYuanLook !== 'function') {
+          const s = win.document.createElement('script');
+          s.src = new URL('patch.js?v=1', location.href).href;
+          s.onload = () => win.applyYuanLook(state);
+          win.document.head.appendChild(s);
+        } else win.applyYuanLook(state);
+      };
+      try { run(); } catch (err) { console.error(err); }
+    }
+    function readyPlay(fn) {
+      const win = gameWin();
+      apply();
+      focusGame();
+      const wait = () => {
+        let playing = false;
+        try { playing = win.eval('mode') === 'play'; } catch (err) {}
+        if (playing && typeof win.lookdevYuanbaoPose === 'function') return fn(win);
+        setTimeout(wait, 80);
+      };
+      wait();
+    }
+    document.getElementById('drop').onclick = () => readyPlay((win) => {
+      win.applyYuanLook(state);
+      win.lookdevYuanbaoPose();
+      win.lookdevYuanbaoDrop();
+      win.focus();
+    });
+    document.getElementById('hear').onclick = () => readyPlay((win) => {
+      win.wake();
+      win.tone(196, 0.11, 'square', 0.11, 62);
+      win.tone(740, 0.08, 'triangle', 0.07, 180);
+      win.tone(1180, 0.035, 'square', 0.035, 420);
+      win.focus();
+    });
+    document.getElementById('game').addEventListener('load', apply);
+    paint();
+  </script>
+</body>
+</html>

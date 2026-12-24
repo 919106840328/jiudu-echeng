@@ -1,0 +1,21 @@
+{
+  "zone": "street",
+  "coins": 46,
+  "player": {
+    "x": 560,
+    "y": 428
+  },
+  "drop": {
+    "size": "small",
+    "x": 639.280608,
+    "y": 432,
+    "z": 0,
+    "rest": true,
+    "bounces": 4,
+    "sx": 562.0823841920865,
+    "sy": 430.1700006013929
+  },
+  "pickup": [],
+  "size": "small",
+  "phase": "rest"
+}

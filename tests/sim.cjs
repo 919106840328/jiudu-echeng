@@ -102,6 +102,7 @@ function holdShot(sec=.08){down.KeyL=true;heldQi=true;key('KeyL');sim(sec);down.
 function door(t){let d=doors.find(x=>x.target===t);assert.ok(d,zone+' door '+t);walkDoor(d.index);for(let j=0;j<600&&walkTo;j++)sim(1/60)}
 function edge(d){handle('edge:'+d);for(let j=0;j<600&&walkTo;j++)sim(1/60)}
 function freshF(kind='stick',dist=48,hp=1000){let f=spawn(kind,player.x+dist,player.y);f.max=f.hp=hp;f.cd=20;return f}
+function gather(){gatherDrops()}
 `;
 let tests = fs.readFileSync(path.join(__dirname, process.argv[2] || 'logic.js'), 'utf8');
 vm.runInContext(js + '\n' + fixtures + '\n' + tests, ctx, { filename: 'laboratory.js' });

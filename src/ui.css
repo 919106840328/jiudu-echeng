@@ -11,6 +11,12 @@
   --fog: #b1bfbe;
   --br: #bc965155;
   --red: #c34229;
+  --sheet: #f3ead6;
+  --sheet-deep: #e7dcc4;
+  --ink-text: #241c16;
+  --ink-soft: #5c4632;
+  --sheet-edge: #6a5340;
+  --sheet-title: #6d2c1d;
   color-scheme: dark;
 }
 body {
@@ -487,7 +493,7 @@ b {
 }
 .shelf {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.4em;
   margin: 0.6em 0;
 }
@@ -1462,4 +1468,268 @@ b {
   .presscopy .row button {
     flex: 1;
   }
+}
+/* Paper-and-ink surfaces: dialogue, street hint, martial arts shelves. HUD stays dark. */
+.dialog {
+  background: linear-gradient(180deg, #f3ead6f4, #e7dcc4f2);
+  color: var(--ink-text);
+  border: 1px solid var(--sheet-edge);
+  box-shadow:
+    0 10px 28px #2a1c1466,
+    inset 0 0 0 1px #fff6e3aa;
+}
+.dialog h2 {
+  color: var(--sheet-title);
+}
+.dialog p,
+.dialog .dialogBody {
+  color: var(--ink-text);
+}
+.dialog .note {
+  color: var(--ink-soft);
+}
+.dialog button.small {
+  background: #ead9b8;
+  color: var(--ink-text);
+  border: 1px solid var(--sheet-edge);
+}
+#face {
+  border-color: #6a5340aa;
+  background: radial-gradient(circle at 50% 70%, #d7b48a, #6d5a48);
+}
+#hint {
+  background: linear-gradient(90deg, #f3ead600, #efe4ccee 10%, #efe4ccee 90%, #f3ead600);
+  color: var(--ink-text);
+  border-color: transparent;
+}
+.panel.paper {
+  background: linear-gradient(180deg, #f6eedcf7, #eadfc8f4);
+  color: var(--ink-text);
+  border: 1px solid var(--sheet-edge);
+  box-shadow:
+    0 16px 48px #2a1c1466,
+    inset 0 0 0 0.4em #f8f1e2,
+    inset 0 0 0 calc(0.4em + 1px) #6a534055;
+  scrollbar-color: #8a6a45 transparent;
+}
+.panel.paper h2 {
+  color: var(--sheet-title);
+}
+.panel.paper .note,
+.panel.paper .info,
+.panel.paper .smallCap {
+  color: var(--ink-soft);
+}
+.panel.paper .card {
+  border-color: #6a534044;
+  background: #fff8ea99;
+}
+.panel.paper .card.on {
+  border-color: #6d2c1d88;
+  background: #f0e0c4;
+}
+.panel.paper .card h3,
+.panel.paper b {
+  color: var(--ink-text);
+}
+.panel.paper .mint {
+  color: #1f6a56;
+}
+.panel.paper button {
+  background: #ead9b8;
+  color: var(--ink-text);
+  border-color: #6a534088;
+}
+.panel.paper button:hover,
+.panel.paper button:focus-visible {
+  background: #f4e6c8;
+  color: var(--ink-text);
+  border-color: var(--sheet-title);
+}
+.panel.paper .chosen {
+  color: #18272e;
+  background: var(--gold);
+}
+.panel.paper .primary {
+  color: #302116;
+}
+.panel.paper .bind.leaf {
+  background: #f6ead0;
+  color: #6d2c1d;
+}
+.panel.paper .stripinfo h3,
+.panel.paper .gold {
+  color: var(--ink-text);
+}
+
+/* Silk martial-arts menu: fullscreen ink stage, horizontal-axis slots. */
+#overlay.silkMenu {
+  place-items: stretch;
+  background:
+    radial-gradient(ellipse at 18% 20%, #3a3126 0%, transparent 42%),
+    radial-gradient(ellipse at 82% 78%, #241c16 0%, transparent 46%),
+    linear-gradient(160deg, #221c16, #100e0c 70%);
+}
+.panel.silk {
+  width: 100%;
+  max-height: 100%;
+  height: 100%;
+  padding: 0.9em 1.2em 1em;
+  color: #efe4cc;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: auto;
+}
+.panel.silk h2,
+.panel.silk h3 {
+  color: #f0e2c4;
+  font-family: STKaiti, KaiTi, 楷体, serif;
+}
+.panel.silk .note,
+.panel.silk .info,
+.panel.silk .smallCap {
+  color: #b7a78a;
+}
+.silkBody {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 1em;
+  min-height: calc(100% - 3.2em);
+}
+.silkHero {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.silkHero img {
+  width: 100%;
+  flex: 1;
+  min-height: 12em;
+  object-fit: cover;
+  object-position: 92% 6%;
+  background: #1a120e;
+  clip-path: polygon(0 4%, 8% 0, 100% 3%, 97% 96%, 90% 100%, 0 97%);
+}
+.silkHero .who { padding: 0.45em 0.15em 0.15em; }
+.silkHero .who h3 {
+  margin: 0;
+  font-size: 1.55em;
+  letter-spacing: 0.18em;
+}
+.silkHero .who p { margin: 0.1em 0 0; color: #b7a78a; }
+.silkHero .vitals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3em 0.7em;
+  margin: 0.25em 0 0;
+}
+.silkHero .vitals div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #6d5a4055;
+}
+.silkHero .vitals dt { color: #b7a78a; }
+.silkHero .vitals dd { margin: 0; }
+.panel.silk .tabs button {
+  background: #2b241c;
+  color: #d8c7a4;
+  border-color: #6a534088;
+}
+.panel.silk .tabs .chosen {
+  color: #2a1a12;
+  background: #e2c48a;
+}
+.shelf.silkSlots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7em 0.65em;
+  margin: 0.55em 0 0.7em;
+}
+.shelf.silkSlots .slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1em;
+  min-height: 4.4em;
+  padding: 0.75em 0.9em 0.8em;
+  border: 0;
+  color: #2a2118;
+  text-align: left;
+  overflow: visible;
+  background:
+    linear-gradient(115deg, #f4ead4cc 0%, #0000 28%, #fff6e355 52%, #0000 74%),
+    repeating-linear-gradient(90deg, #d8c49a 0 1px, #e7d7b2 1px 3px),
+    repeating-linear-gradient(0deg, #d2be9488 0 1px, #eadcb8 1px 3px),
+    #e4d3ae;
+  box-shadow:
+    inset 0 0 0 1px #f7eed8aa,
+    inset 0 0 18px #cbb48a66,
+    0 8px 16px #0005;
+}
+.shelf.silkSlots .slot small {
+  color: #6a4a32;
+  letter-spacing: 0.1em;
+  font-family: STFangsong, FangSong, 仿宋, serif;
+}
+.shelf.silkSlots .slot b {
+  color: #2c1810;
+  font: 700 1.15em/1.2 STKaiti, KaiTi, 楷体, serif;
+  letter-spacing: 0.08em;
+}
+.shelf.silkSlots .slot.on {
+  color: #f6ead4;
+  background:
+    linear-gradient(115deg, #8a3a2acc 0%, #0000 30%, #c45a3a44 55%, #0000 78%),
+    repeating-linear-gradient(90deg, #5a241c 0 1px, #6e2e22 1px 3px),
+    repeating-linear-gradient(0deg, #4a1e1888 0 1px, #6a2a1e 1px 3px),
+    #5c241c;
+}
+.shelf.silkSlots .slot.on small { color: #e7c2a4; }
+.shelf.silkSlots .slot.on b { color: #f6ead4; }
+.shelf.silkSlots .n1 {
+  transform: rotate(-1.4deg);
+  clip-path: polygon(0 8%, 5% 0, 100% 2%, 97% 100%, 3% 96%);
+}
+.shelf.silkSlots .n2 {
+  transform: rotate(0.4deg);
+  clip-path: polygon(1% 0, 99% 0, 100% 90%, 95% 100%, 5% 100%, 0 90%);
+}
+.shelf.silkSlots .n3 {
+  transform: rotate(1.4deg);
+  clip-path: polygon(0 2%, 95% 0, 100% 8%, 97% 96%, 3% 100%);
+}
+.shelf.silkSlots .n4 {
+  transform: rotate(1.4deg);
+  clip-path: polygon(3% 0, 97% 4%, 100% 100%, 5% 96%, 0 92%);
+}
+.shelf.silkSlots .n5 {
+  transform: rotate(-0.4deg);
+  clip-path: polygon(5% 0, 95% 0, 100% 10%, 99% 100%, 1% 100%, 0 10%);
+}
+.shelf.silkSlots .n6 {
+  transform: rotate(-1.4deg);
+  clip-path: polygon(3% 4%, 100% 0, 97% 92%, 95% 100%, 0 96%);
+}
+.panel.silk .card {
+  border-color: #6a534044;
+  background: #e7d7b4cc;
+  color: #241c16;
+}
+.panel.silk .card.on {
+  border-color: #6d2c1d88;
+  background: #f0e0c4;
+}
+.panel.silk .card h3,
+.panel.silk .card b {
+  color: #241c16;
+}
+.panel.silk .card .note,
+.panel.silk .card .smallCap {
+  color: #5c4632;
+}
+.panel.silk button:not(.slot):not(.chosen) {
+  background: #ead9b8;
+  color: #241c16;
+  border-color: #6a534088;
 }

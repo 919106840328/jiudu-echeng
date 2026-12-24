@@ -117,6 +117,7 @@ for (let j = 0; j < 2; j++) {
   sim(0.45);
   assert.ok(vehicle.flustered);
   assert.equal(db.food[2], 2);
+  gather();
   assert.equal(db.coins, 51);
   write();
   read();
@@ -296,14 +297,14 @@ for (const answer of [0, 1, 2]) {
   handle('skip');
   assert.equal(db.reply, Object.keys(replyTitles)[answer]);
   assert.ok(known(5, moveKeys[5].indexOf('sixRay')));
-  assert.equal(db.medals, 3);
+  assert.equal(db.medals, 0);
   const prev = exportState();
   db = normalizeSave(JSON.parse(prev));
   assert.equal(exportState(), prev);
   door('man');
   handle('review:daylight');
   handle('skip');
-  assert.equal(db.medals, 3);
+  assert.equal(db.medals, 0);
   assert.ok(flag('daylight'));
   assert.equal(db.streetKills, 0);
 }

@@ -29,13 +29,13 @@ function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTo
     detail =
       '书价 ' +
       cost +
-      ' 金，现有 ' +
+      ' 元宝，现有 ' +
       db.coins +
-      ' 金。' +
-      (more >= 0 ? '买后余 ' + more + ' 金。' : '还差 ' + -more + ' 金。') +
+      ' 元宝。' +
+      (more >= 0 ? '买后余 ' + more + ' 元宝。' : '还差 ' + -more + ' 元宝。') +
       (bonus !== undefined ? '初读 ' + attrs[bonus][0] + ' +1。' : '');
     if (from === 'book' && zone === 'comic' && more >= 0)
-      action = btn('学并装备 · ' + cost + ' 金', 'leafLearn', 'primary');
+      action = btn('学并装备 · ' + cost + ' 元宝', 'leafLearn', 'primary');
     if (from !== 'book') detail += '去过早街翻页漫画屋找阿梨。';
   } else if (cost === -1)
     detail = '借带 · ' + tapes.find((t) => t[3] === slot && t[4] === i)?.[0] + '。去漫画屋楼上找阿南。';

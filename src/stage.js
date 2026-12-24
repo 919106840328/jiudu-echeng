@@ -28,9 +28,9 @@ function playhousePage(msg = '') {
     '户部巷 · 九人一台戏',
     '<div class="spread"><p class="info">翻修新戏台　' +
       db.showLevel +
-      ' / 3　·　工友们自己做东</p><b>金币 ' +
+      ' / 3　·　工友们自己做东</p><b>元宝 ' +
       db.coins +
-      '　鹤纹币 ' +
+      '　元宝 ' +
       db.medals +
       '</b></div>' +
       '<p class="note">这是一场新的街坊演出。每项只出一次钱，旧工钱由承包方另行结清。主线不要求筹款。</p>' +
@@ -91,9 +91,9 @@ function festivalAction(v, i) {
         priceLabel(g, m) +
         '　·　余下 ' +
         (db.coins - g) +
-        ' 金、' +
+        ' 元宝、' +
         (db.medals - m) +
-        ' 鹤纹币</div>' +
+        ' 元宝</div>' +
         '<div class="row">' +
         btn('现在出资', 'donate:' + i, 'primary') +
         btn('再想想', 'house') +

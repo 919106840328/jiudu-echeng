@@ -1,0 +1,259 @@
+{
+  "sizes": {
+    "small": {
+      "phases": {
+        "air": {
+          "zone": "street",
+          "coins": 46,
+          "player": {
+            "x": 560,
+            "y": 428
+          },
+          "drop": {
+            "size": "small",
+            "x": 619.0000000000016,
+            "y": 432,
+            "z": 157.91666666666669,
+            "rest": false,
+            "bounces": 0,
+            "sx": 539.5263093182376,
+            "sy": 272.3364632445194
+          },
+          "pickup": []
+        },
+        "land": {
+          "zone": "street",
+          "coins": 46,
+          "player": {
+            "x": 560,
+            "y": 428
+          },
+          "drop": {
+            "size": "small",
+            "x": 626.4000000000033,
+            "y": 432,
+            "z": 0,
+            "rest": false,
+            "bounces": 1,
+            "sx": 548.7215485488722,
+            "sy": 430.1731647410827
+          },
+          "pickup": []
+        },
+        "rest": {
+          "zone": "street",
+          "coins": 46,
+          "player": {
+            "x": 560,
+            "y": 428
+          },
+          "drop": {
+            "size": "small",
+            "x": 639.280608,
+            "y": 432,
+            "z": 0,
+            "rest": true,
+            "bounces": 4,
+            "sx": 562.0823841920865,
+            "sy": 430.1700006013929
+          },
+          "pickup": []
+        }
+      },
+      "pickup": {
+        "zone": "street",
+        "coins": 50,
+        "player": {
+          "x": 612.3472746666666,
+          "y": 432
+        },
+        "drop": null,
+        "pickup": [
+          {
+            "size": "small",
+            "before": 46,
+            "after": 50,
+            "yuan": 4
+          }
+        ],
+        "result": {
+          "ok": true,
+          "before": 46,
+          "after": 50,
+          "steps": 8,
+          "leftover": 0
+        }
+      }
+    },
+    "mid": {
+      "phases": {
+        "air": {
+          "zone": "street",
+          "coins": 50,
+          "player": {
+            "x": 560,
+            "y": 428
+          },
+          "drop": {
+            "size": "mid",
+            "x": 618.8000000000015,
+            "y": 432,
+            "z": 158.11666666666667,
+            "rest": false,
+            "bounces": 0,
+            "sx": 539.1350903799547,
+            "sy": 272.14414047293604
+          },
+          "pickup": []
+        },
+        "land": {
+          "zone": "street",
+          "coins": 50,
+          "player": {
+            "x": 560,
+            "y": 428
+          },
+          "drop": {
+            "size": "mid",
+            "x": 626.4000000000033,
+            "y": 432,
+            "z": 0,
+            "rest": false,
+            "bounces": 1,
+            "sx": 548.7215485488722,
+            "sy": 430.1731647410827
+          },
+          "pickup": []
+        },
+        "rest": {
+          "zone": "street",
+          "coins": 50,
+          "player": {
+            "x": 560,
+            "y": 428
+          },
+          "drop": {
+            "size": "mid",
+            "x": 639.280608,
+            "y": 432,
+            "z": 0,
+            "rest": true,
+            "bounces": 4,
+            "sx": 562.0823841920865,
+            "sy": 430.1700006013929
+          },
+          "pickup": []
+        }
+      },
+      "pickup": {
+        "zone": "street",
+        "coins": 54,
+        "player": {
+          "x": 612.3472746666666,
+          "y": 432
+        },
+        "drop": null,
+        "pickup": [
+          {
+            "size": "mid",
+            "before": 50,
+            "after": 54,
+            "yuan": 4
+          }
+        ],
+        "result": {
+          "ok": true,
+          "before": 50,
+          "after": 54,
+          "steps": 8,
+          "leftover": 0
+        }
+      }
+    },
+    "large": {
+      "phases": {
+        "air": {
+          "zone": "street",
+          "coins": 54,
+          "player": {
+            "x": 560,
+            "y": 428
+          },
+          "drop": {
+            "size": "large",
+            "x": 618.8000000000015,
+            "y": 432,
+            "z": 158.11666666666667,
+            "rest": false,
+            "bounces": 0,
+            "sx": 539.1350903799547,
+            "sy": 272.14414047293604
+          },
+          "pickup": []
+        },
+        "land": {
+          "zone": "street",
+          "coins": 54,
+          "player": {
+            "x": 560,
+            "y": 428
+          },
+          "drop": {
+            "size": "large",
+            "x": 626.4000000000033,
+            "y": 432,
+            "z": 0,
+            "rest": false,
+            "bounces": 1,
+            "sx": 548.7215485488722,
+            "sy": 430.1731647410827
+          },
+          "pickup": []
+        },
+        "rest": {
+          "zone": "street",
+          "coins": 54,
+          "player": {
+            "x": 560,
+            "y": 428
+          },
+          "drop": {
+            "size": "large",
+            "x": 639.280608,
+            "y": 432,
+            "z": 0,
+            "rest": true,
+            "bounces": 4,
+            "sx": 562.0823841920865,
+            "sy": 430.1700006013929
+          },
+          "pickup": []
+        }
+      },
+      "pickup": {
+        "zone": "street",
+        "coins": 58,
+        "player": {
+          "x": 612.3472746666666,
+          "y": 432
+        },
+        "drop": null,
+        "pickup": [
+          {
+            "size": "large",
+            "before": 54,
+            "after": 58,
+            "yuan": 4
+          }
+        ],
+        "result": {
+          "ok": true,
+          "before": 54,
+          "after": 58,
+          "steps": 8,
+          "leftover": 0
+        }
+      }
+    }
+  }
+}

@@ -84,7 +84,7 @@ function smallStatus(p) {
   }
   if (db.guidance) {
     rect(3, 57, 196, 21, '#0b1922ca');
-    word(10, 68, '金币 ' + db.coins + '　鹤纹币 ' + db.medals + '　点 ' + db.points, 12, gold);
+    word(10, 68, '元宝 ' + db.coins + '　点 ' + db.points, 12, gold);
   }
   c.restore();
 }
@@ -152,19 +152,7 @@ function profit() {
   }
   c.restore();
 }
-function lootFlight(f) {
-  if (softMotion) return;
-  for (let i = 0; i < (f.boss ? 4 : 1); i++)
-    effects.push({
-      type: 'loot',
-      t: 0,
-      life: 0.64 + 0.06 * i,
-      x: f.x + (i - 1) * 13,
-      y: f.y,
-      z: Math.max(12, f.z) + 38,
-      i: f.boss && i === 3 ? 15 : 14
-    });
-}
+function lootFlight() {}
 function drawLoot(e) {
   const q = e.t / e.life,
     phase = clamp((q - 0.42) / 0.58, 0, 1) ** 2;

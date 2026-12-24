@@ -320,6 +320,7 @@ function draw() {
   if (vehicle) stack.push([vehicle.y + 7, () => drawCar(vehicle)]);
   if (courier) stack.push([courier.y, () => drawCar(courier)]);
   for (let sh of shots) stack.push([sh.y + 2, () => projectile(sh)]);
+  for (let d of drops) stack.push([d.y + 1, () => drawDrop(d)]);
   for (let fx of effects) stack.push([fx.y + (fx.type === 'ghost' ? -1 : 4), () => drawFx(fx)]);
   addReflection(stack);
   stack.sort((a, b) => a[0] - b[0]);
