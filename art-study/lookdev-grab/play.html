@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>过早街 · 抓头嵌墙试映</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; background: #080f15; color: #fff1cf; font: 15px/1.5 "Microsoft YaHei", sans-serif; }
+    header { padding: 10px 16px 0; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 16px 12px; }
+    button { color: inherit; font: inherit; border: 1px solid #bc965155; background: #22313a; padding: 0.35em 0.8em; cursor: pointer; }
+    button.on { background: #ffda8c; color: #18272e; font-weight: 700; }
+    iframe { display: block; width: min(100vw, 1536px); height: min(calc(100dvh - 214px), 864px); margin: 0 auto; border: 0; background: #000; }
+    p { margin: 0 0 6px; opacity: 0.86; }
+    #status { min-height: 1.4em; color: #ffda8c; }
+  </style>
+</head>
+<body>
+  <header>
+    <p>这是抓头试映。正式擒首摔没有改。进城后先点位置，再按 L 抓头。抓住后可走，J 打，K 摔。靠近墙或后景并朝那边摔，人会嵌进去，再走近按 J 补一记。</p>
+    <p id="status">还没抓住。</p>
+  </header>
+  <div class="bar">
+    <button type="button" id="enter">进城并装备擒首摔</button>
+    <button type="button" data-place="mid" class="on">街心木桩</button>
+    <button type="button" data-place="left">左墙木桩</button>
+    <button type="button" data-place="right">右墙木桩</button>
+    <button type="button" data-place="back">后景木桩</button>
+    <button type="button" id="walk">木桩走动 关</button>
+  </div>
+  <iframe id="game" src="../../index.html" title="拳过九渡"></iframe>
+  <script>
+    const state = { place: 'mid', dummyWalk: false };
+    function gameWin() { return document.getElementById('game').contentWindow; }
+    function focusGame() {
+      const win = gameWin();
+      if (!win) return;
+      try {
+        const back = [...win.document.querySelectorAll('[data-do="back"]')].find((b) => (b.textContent || '').includes('继续'));
+        if (back) back.click();
+        win.focus();
+      } catch (err) { console.error(err); }
+    }
+    function inject(win, src, flag) {
+      return new Promise((resolve, reject) => {
+        try {
+          if (typeof win[flag] === 'function') return resolve();
+          if (typeof win.combat !== 'function') return reject(new Error('game not ready'));
+          const s = win.document.createElement('script');
+          s.src = new URL(src, location.href).href;
+          s.onload = () => resolve();
+          s.onerror = reject;
+          win.document.head.appendChild(s);
+        } catch (err) { reject(err); }
+      });
+    }
+    async function apply() {
+      const win = gameWin();
+      if (!win) return;
+      try {
+        if (typeof win.combat !== 'function') return;
+        await inject(win, '../lookdev-hitreact/patch.js?v=6', 'applyHitLook');
+        await inject(win, 'patch.js?v=7', 'applyGrabLook');
+        if (typeof win.applyHitLook === 'function') win.applyHitLook('kit', true, state.dummyWalk);
+        if (typeof win.applyGrabLook === 'function') win.applyGrabLook(state.dummyWalk);
+      } catch (err) { console.error(err); }
+    }
+    function paint() {
+      for (const btn of document.querySelectorAll('[data-place]')) {
+        btn.className = btn.dataset.place === state.place ? 'on' : '';
+      }
+      const walk = document.getElementById('walk');
+      walk.className = state.dummyWalk ? 'on' : '';
+      walk.textContent = state.dummyWalk ? '木桩走动 开' : '木桩走动 关';
+    }
+    function playing(win) {
+      try { return win.eval('mode') === 'play'; } catch (err) { return false; }
+    }
+    function skipStory(win) {
+      try {
+        if (win.eval('mode') === 'dialog') win.eval('handle("skip")');
+        if (win.eval('mode') === 'start') win.eval('handle("begin")');
+      } catch (err) {}
+    }
+    function readyPlay(fn) {
+      const win = gameWin();
+      apply().then(() => {
+        focusGame();
+        const wait = () => {
+          skipStory(win);
+          if (playing(win) && typeof win.lookdevGrabPose === 'function') return fn(win);
+          setTimeout(wait, 80);
+        };
+        wait();
+      });
+    }
+    document.getElementById('enter').onclick = () => readyPlay((win) => {
+      win.lookdevGrabPose(state.place);
+      win.focus();
+    });
+    for (const btn of document.querySelectorAll('[data-place]')) {
+      btn.onclick = () => {
+        state.place = btn.dataset.place;
+        paint();
+        readyPlay((win) => {
+          win.lookdevGrabPose(state.place);
+          win.focus();
+        });
+      };
+    }
+    document.getElementById('walk').onclick = () => {
+      state.dummyWalk = !state.dummyWalk;
+      apply();
+      paint();
+      focusGame();
+    };
+    document.getElementById('game').addEventListener('load', apply);
+    setInterval(() => {
+      const win = gameWin();
+      try {
+        const last = win.GRABLOOK && win.GRABLOOK.last;
+        if (!last) return;
+        document.getElementById('status').textContent = last;
+      } catch (err) {}
+    }, 160);
+    paint();
+  </script>
+</body>
+</html>
