@@ -14,9 +14,9 @@ from reportlab import rl_config
 rl_config.useA85=0
 root=Path(__file__).resolve().parents[1]
 qa=root/'qa'
-dest=(root.parents[1]/'outputs') if '--workspace' in sys.argv else root/'dist'
+dest=(root.parent/'outputs') if '--workspace' in sys.argv else root/'dist'
 dest.mkdir(exist_ok=True,parents=True)
-out=dest/'echeng-v07-handbook.pdf'
+out=dest/'echeng-v08-handbook.pdf'
 read=lambda f:json.loads((root/f).read_text(encoding='utf-8'))
 book=read('data/catalog.json')
 budget=read('data/budget.json')
@@ -29,7 +29,7 @@ L,R=43,907
 c=Canvas(str(out),pagesize=(W,H),pageCompression=1)
 c.setTitle('拳过九渡 · 鄂城篇　街坊版图文手册')
 c.setSubject('自由穿街、拳脚连段、养成和金钱、街坊支线、剧情提案与工程移交')
-c.setCreator('拳过九渡　街坊版 0.7.0')
+c.setCreator('拳过九渡　街坊版 0.8.0')
 c.setAuthor('拳过九渡')
 c.showOutline()
 navy='#102630';deep='#081b25';wood='#392e25';green='#176653';sea='#24766a';gold='#f2c573';red='#a4402d'
@@ -110,7 +110,7 @@ def start(ch,title,sub='',dark=False,key=None):
     if sub:txt(L,112,sub,13,'ms',light if dark else muted,'l',860)
     line(L,615,R,615,'#374956' if dark else rule)
     txt(L,636,'回目录',10.5,'bd',aux);link((L,620,60,23),'p2')
-    txt(114,636,'实机取景与数值样例    /    鄂城街坊版  v0.7.0',10,'ms',light if dark else muted)
+    txt(114,636,'实机取景与数值样例    /    鄂城街坊版  v0.8.0',10,'ms',light if dark else muted)
     txt(R,637,'%02d'%num,15,'bd',aux,'r')
 def cap(x,y,s,w=410,dark=False):
     txt(x,y,s,11.4,'ms',light if dark else muted,'l',w)
@@ -181,7 +181,7 @@ for j,(to,t,d) in enumerate(chap):
     link((L,y-14,419,57),'p'+str(to))
 picture('atlas-intro',501,137,406)
 head(501,400,'先玩，还是先挑一招？')
-para(501,429,402,'双击 echeng-v07.html 进城。想先看看哪本书值得买，打开 echeng-v07-atlas.html，进「武学」按书名查。行脚册不读写存档，试算只留在本页。',13.5,22)
+para(501,429,402,'双击 echeng-v08.html 进城。想先看看哪本书值得买，打开 echeng-v08-atlas.html，进「武学」按书名查。行脚册不读写存档，试算只留在本页。',13.5,22)
 note(501,516,406,'想接手开发','打开解压后含 README.md 的目录。从第 30 页看验证计划。',h=78)
 
 # 03

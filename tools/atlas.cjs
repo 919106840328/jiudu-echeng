@@ -116,16 +116,16 @@ const make = (game) =>
 const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, { recursive: true });
 fs.writeFileSync(path.join(root, 'guide.html'), make('index.html'));
-const standalone = make('echeng-v07.html');
-fs.writeFileSync(path.join(dist, 'echeng-v07-atlas.html'), standalone);
+const standalone = make('echeng-v08.html');
+fs.writeFileSync(path.join(dist, 'echeng-v08-atlas.html'), standalone);
 if (process.argv.includes('--workspace')) {
-  const out = path.resolve(root, '../../outputs');
+  const out = path.resolve(root, '../outputs');
   fs.mkdirSync(out, { recursive: true });
-  fs.writeFileSync(path.join(out, 'echeng-v07-atlas.html'), standalone);
+  fs.writeFileSync(path.join(out, 'echeng-v08-atlas.html'), standalone);
   for (const id of Object.keys(docs))
     fs.copyFileSync(
       path.join(root, 'docs', id + '.md'),
-      path.join(out, 'echeng-v07-' + (['GVD', 'GDD'].includes(id) ? id : id.toLowerCase()) + '.md')
+      path.join(out, 'echeng-v08-' + (['GVD', 'GDD'].includes(id) ? id : id.toLowerCase()) + '.md')
     );
 }
 console.log(

@@ -45,6 +45,7 @@ function tick(dt) {
     }
     if (p.a) combat(p, p.a, dt);
     let v = 218 * (1 + 0.05 * tune(5)) * (p.a ? (p.a.normal ? 0.21 : 0) : 1);
+    if (p.cargo) v *= streetCargo.walkRate(p.cargo);
     if (v && (dx || dy)) {
       p.x += (dt * dx * v) / len;
       p.y += (dt * dy * v * 0.72) / len;
@@ -55,6 +56,7 @@ function tick(dt) {
   p.x = clamp(p.x, 27, scene.width - 27);
   p.y = clamp(p.y, scene.min, 502);
   adventureGrip?.move(p, grip, beforeX, beforeY, dt);
+  if (streetStall.active) streetStall.spacing(p, beforeX);
   if (!practicing && !adventureGrip?.grip && !p.toss && directionMove(p, dx, dy, dt)) return;
   cam += (clamp(p.x + clamp(dx, -1, 1) * 46 - 480, 0, scene.width - 960) - cam) * (1 - Math.exp(-dt * 6.7));
   camY += ((p.y - 398) * 0.061 - camY) * (1 - Math.exp(-dt * 5.3));
@@ -102,9 +104,12 @@ function tick(dt) {
     if (sh.t <= 0 && !shots.some((x) => x !== sh && x.a === a && x.t > 0)) reward(a);
   }
   shots = shots.filter((s) => s.t > 0);
+  if (streetStall.active) streetStall.tick(dt);
   if (!practicing) summon();
   for (let f of foes) {
-    enemy(f, p, dt);
+    if (streetStall.active) streetStall.foeStep(f, p, dt);
+    else if (streetScenery.active()) streetScenery.foe(f, p, dt);
+    else trafficLife.stepEnemy(f, p, dt);
     if (mode !== 'play') return;
   }
   foes = foes.filter((f) => !f.gone);
@@ -122,6 +127,8 @@ function tick(dt) {
     if (mode !== 'play') return;
   }
   if (!practicing) {
+    streetScenery.advance(dt);
+    if (mode !== 'play') return;
     road(dt);
     if (mode !== 'play') return;
     deliver(dt);
@@ -170,7 +177,7 @@ function frame(t) {
   if (mode === 'play') {
     accum += delta;
     while (accum >= 1 / 60 && mode === 'play') {
-      if (!moves.length && player && !adventureGrip?.grip && !player.toss && !player.a && !down.KeyL && !heldQi && (down.KeyJ || down.KeyK))
+      if (!moves.length && player && !adventureGrip?.grip && !player.toss && !player.cargo && !player.a && !down.KeyL && !heldQi && (down.KeyJ || down.KeyK))
         moves.push({ k: down.KeyJ ? 'KeyJ' : 'KeyK', t: clock });
       tick(1 / 60);
       accum -= 1 / 60;

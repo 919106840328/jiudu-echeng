@@ -6,7 +6,7 @@ function flightFigureA2(f) {
   c.save();
   c.scale(a.d,1);
   const carryOffset=20*(1-q)**2;
-  c.translate(carryOffset,-f.z-49-carryOffset);
+  c.translate(a.axisY?0:carryOffset,-f.z-49-carryOffset);
   if(q<.55) {
     const tilt=curve21([[0,.11],[.16,.41],[.38,1.22],[.55,2.1]],q)[0];
     foe22(f,2,0,0,tilt);

@@ -5,7 +5,7 @@ const fs = require('node:fs'),
 const base = __dirname,
   src = path.join(base, 'src'),
   assets = path.join(base, 'art');
-const dist = process.argv.includes('--workspace') ? path.join(base, '../../outputs') : path.join(base, 'dist');
+const dist = process.argv.includes('--workspace') ? path.join(base, '../outputs') : path.join(base, 'dist');
 fs.mkdirSync(dist, { recursive: true });
 const authors = require('./modules.cjs');
 const template = fs.readFileSync(path.join(src, 'page.html'), 'utf8'),
@@ -75,7 +75,7 @@ function make(manifest) {
 }
 fs.writeFileSync(path.join(base, 'index.html'), make(rel));
 if (!onlyIndex)
-  fs.writeFileSync(path.join(dist, original ? 'echeng-v07-original.html' : 'echeng-v07.html'), make(data));
+  fs.writeFileSync(path.join(dist, original ? 'echeng-v08-original.html' : 'echeng-v08.html'), make(data));
 console.log(
   'Compiled ' +
     authors.length +

@@ -63,11 +63,11 @@ const schoolAction=(kind,dir,source)=>stampForm({kind,dir,hit:new Set(),falls:ne
 function markMove(title,sec=.5){
   if(title.includes('接')||title.includes('追击'))state.hint={title,until:live+sec,style:state.form};
 }
-function hint(x,y){
+function hint(){
   if(!enabled())return;
   const h=state.hint;
-  if(h&&h.style===state.form&&live<h.until)tagA(x,y,h.title,jade,184,1);
-  else if(state.form===2&&player.tideUntil>live)tagA(x,y,'J · 踏浪掌',jade,126,(player.tideUntil-live)/rules.tide.window);
+  if(h&&h.style===state.form&&live<h.until)return [h.title];
+  else if(state.form===2&&player.tideUntil>live)return ['J · 踏浪掌',(player.tideUntil-live)/rules.tide.window];
 }
 function cancel(){state.stride=state.lastPress=null}
 function reset(p){
@@ -101,7 +101,7 @@ launchShots=function(p,a,d){
 const oppositeKey={KeyW:'KeyS',KeyS:'KeyW',KeyA:'KeyD',KeyD:'KeyA'};
 function canRun(){
   const p=player;
-  return mode==='play'&&!dojo&&!lake&&!grappleState.input&&!moves.length&&!p.a&&!p.z&&p.hp>0&&p.stun<=0&&
+  return mode==='play'&&!p.cargo&&!dojo&&!lake&&!grappleState.input&&!moves.length&&!p.a&&!p.z&&p.hp>0&&p.stun<=0&&
     !(p.toss>0)&&!(grappleState.grip?.beat>0);
 }
 function directionPress(key,t){
@@ -229,7 +229,7 @@ const normalWindow=normalOpenA;
 normalOpenA=a=>a?.rush?!!a.connected&&a.t>=a.wind+.075:
   a?.yan?!a.finalAir&&a.connected&&a.t>=a.wind+.041:normalWindow(a);
 function eligibleAir(p){
-  return living().filter(f=>!f.boss&&!f.held&&!f.embed&&!f.flight&&f.z>=13&&
+  return living().filter(f=>!f.boss&&f.rank!=='elite'&&!f.held&&!f.embed&&!f.flight&&f.z>=13&&
     (f.x-p.x)*p.dir>=-18&&abs(f.x-p.x)<100&&abs(f.y-p.y)<33&&abs(f.z-p.z)<71)
     .sort((f,g)=>abs(f.x-p.x)-abs(g.x-p.x))[0];
 }
@@ -294,6 +294,10 @@ function action(p,m){
 }
 const plainMove=combat;
 combat=function(p,a,dt){
+  if(streetStall.active){
+    if(a.prop71)return furniture71.move(p,a,dt);
+    if(!a.t)streetStall.pursue(p,a);
+  }
   if(a.landStep&&a.t<a.wind){
     const step=a.landStep*Math.min(dt,a.wind-a.t)/a.wind;
     p.x=clamp(p.x+step*a.dir,27,scene.width-27);
@@ -327,6 +331,7 @@ combat=function(p,a,dt){
 // the paired original drawings. Each throw owns its angle, branch and style.
 const beforeWall=wallA,standardPitch=throwA,standardFlight=flyA,regularArc=launch21;
 wallA=function(p,v){
+  if(v.y>0&&!v.x&&streetScenery.active())return '';
   if(!enabled())return beforeWall(p,v);
   const heavy=grappleState.grip?.count===3;
   const reach=(state.form===0?62:0)+(heavy?34:0);
@@ -340,8 +345,12 @@ function branchIndex(g,v){
 }
 throwA=function(v,key){
   player.plant=null;
-  if(!enabled())return standardPitch(v,key);
   const g=grappleState.grip,p=player,f=g.f;
+  if(!enabled()){
+    standardPitch(v,key);
+    streetScenery.pitch(f.flight,v,g);
+    return;
+  }
   const index=branchIndex(g,v),m=rules.pitch[index];
   const closeSlam=state.form===0&&!g.ram&&!v.x&&!v.y&&(index===0||index===3);
   const reverse=state.form===0&&v.y>=0&&v.x&&g.turn?.to===v.x&&live-g.turn.at<.38;
@@ -357,6 +366,7 @@ throwA=function(v,key){
     a.endY=p.y+3;p.plant=a;
   }
   if(reverse&&!a.wall&&!a.back)a.endX=clamp(p.x+a.d*192,32,scene.width-32);
+  streetScenery.pitch(a,v,g);
   a.pop=!a.wall&&!a.back&&index===2&&!reverse;
   a.attack.pop=a.pop;
   a.attack.wall=a.wall;
@@ -384,7 +394,7 @@ flyA=function(f,dt){
   const heavy=a.attack.diveThrow||a.attack.wallRam;
   const factor=heavy?1.64:!a.back&&!a.wall&&a.attack.branch<=1?1.38:1;
   standardFlight(f,dt*(a.free?factor:1));
-  if(f.flight)return;
+  if(f.flight||a.cab71)return;
   if(a.pursue&&!f.dying&&!grappleState.grip&&!moves.length&&!grappleState.input)grappleState.follow();
   if(a.attack.style===0&&(!a.pop||heavy)){
     f.safeCatch=live+rules.iron.lockout;
@@ -396,7 +406,10 @@ flyA=function(f,dt){
 };
 grappleState.damage=function(f,dmg,a,force,up,kd,d){
   if(a.style==null)stampForm(a,grappleState.grip?.f===f?grappleState.grip.lesson:null);
-  if(a.style<0)return applyDamage(f,dmg,a,force,up,kd,d);
+  if(a.style<0){
+    if(a.axisY&&!a.wall){f.laneVy=a.axisY*force*.62;force=0}
+    return applyDamage(f,dmg,a,force,up,kd,d);
+  }
   if(grappleState.grip?.f===f){
     stampForm(a,grappleState.grip.lesson);a.beat=grappleState.grip.count;
     dmg=rules.grip[a.beat]+(a.style===0?2:0);
@@ -417,6 +430,7 @@ grappleState.damage=function(f,dmg,a,force,up,kd,d){
     dmg+=f.pinPower||0;
     if(a.style===0)dmg+=9;
   }
+  if(a.axisY&&!a.wall&&f.id===a.thrownId){f.laneVy=a.axisY*force*.62;force=0}
   applyDamage(f,dmg,a,force,up,kd,d);
   if(a.wallBreak&&a.style===0&&a.rank>=2)quake(f,a,182,74,26,'崩壁');
 };

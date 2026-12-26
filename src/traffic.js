@@ -30,28 +30,45 @@ function arrive(i, y, d) {
     pause: 0,
     speed: def.v
   };
-  alertRoad(i);
+  trafficLife.arriveAt(vehicle);
+  if (i===2) tone(381,.27,'triangle',.11,447);
+  else if (i===3) tone(624,.25,'sine',.13,599);
+  else alertRoad(i);
 }
 function road(dt) {
-  if (!scene.road) return;
+  if (!trafficLife.street() || dojo || schoolPracticing()) return;
   if (!vehicle && live >= nextCar) {
-    let j = db.streetCount++,
-      idx = j % 4;
+    if (zone==='foodlane') player.riderPasses=(player.riderPasses||0)+1;
+    const j = zone==='foodlane' ? player.riderPasses-1 : db.streetCount++,
+      idx = trafficLife.choose(j);
     let lane = Math.floor(j / 4) % 2;
     // Alternating lanes and direction, with occasional deliberate targeting of a fighter.
     let y = j % 3 === 0 ? (player.y > 433 ? lanes[1] : lanes[0]) : lanes[(j + lane) % 2];
+    if (idx===1 && zone==='pier') y=lanes[0];
     arrive(idx, y, y === lanes[0] ? -1 : 1);
     write();
   }
   let r = vehicle;
   if (!r) return;
   r.t += dt;
-  if (r.t < 0) return;
-  stepDriver(r, dt);
+  if (r.t < 0) {
+    if (r.stop) trafficStop.street(r.stop);
+    return;
+  }
+  if (streetStall.active && r.type === 0) {
+    if (cab71.drive(r, dt)) return;
+  } else stepDriver(r, dt);
   if (r.brake === 'wait') return;
-  r.x += r.d * r.speed * dt;
+  const before = r.x;
+  if (!trafficLife.drive(r,dt)) return;
   for (let f of [player, ...foes]) {
-    if (f.dying || r.hit.has(f.id) || abs(f.y - r.y) > r.lane || abs(f.x - r.x) > r.w / 2 + 9) continue;
+    if (f.dying || f.held || f.flight || f.embed || r.hit.has(f.id) || abs(f.y-r.y)>r.lane) continue;
+    if (r.type===0) {
+      if (abs(f.x-r.x)>r.w/2+9) continue;
+    } else {
+      const along=(f.x-before)*r.d-r.w/2;
+      if (along < -9 || along > (r.x-before)*r.d+9) continue;
+    }
     r.hit.add(f.id);
     if (f.z >= r.clear) {
       if (f === player && !f.stand) {
@@ -158,11 +175,12 @@ function checkRider(x, y, z, d, reach, width, both, a) {
 }
 let parcel = null;
 function deliver(dt) {
+  if (dojo || schoolPracticing()) return;
   const order = db.order;
   if (courier && (!order || parcel)) {
     courier.x += dt * 426 * courier.d;
-    courier.t -= dt;
-    if (courier.t <= 0) courier = null;
+    courier.exiting=true;
+    if (courier.x<cam-110 || courier.x>cam+1070) courier = null;
   }
   if (!order) {
     parcel = null;
@@ -172,26 +190,8 @@ function deliver(dt) {
   order.remain = Math.max(0, order.remain - dt);
   if (before !== Math.ceil(order.remain) && order.remain > 0) write();
   const flight = 0.62;
-  if (order.remain < 2.62 && scene.road && !parcel && order.remain > flight) {
-    if (!courier) {
-      const d = player.x > cam + 480 ? 1 : -1;
-      courier = {
-        ...vehicles[3],
-        type: 3,
-        d,
-        x: 0,
-        start: d > 0 ? cam - 96 : cam + 1056,
-        y: player.y > 417 ? 468 : 377,
-        until: order.remain - flight,
-        t: 3.1,
-        service: true
-      };
-    }
-    const q = clamp(1 - (order.remain - flight) / courier.until, 0, 1),
-      goal = clamp(player.x - 54 * courier.d, 44, scene.width - 44);
-    courier.x = mix(courier.start, goal, q);
-  }
-  if (order.remain <= flight && !parcel) {
+  const handoff = trafficCourier.step(order);
+  if (!handoff && order.remain <= flight && !parcel) {
     // After changing zone or reloading we throw the same order from the closest doorway.
     let entry = doors.find((d) => world[d.target]) || { x: player.x - 86, y: scene.min };
     parcel = {
@@ -221,9 +221,9 @@ function deliver(dt) {
   db.order = null;
   parcel = null;
   if (i === 5) mark('freshSoup');
-  if (!dojo && player.z > 35 && !player.stand) {
+  if (!handoff && !dojo && player.z > 35 && !player.stand) {
     settle('凌空接餐', 2, 4);
-    flash(player.x, player.y - player.z - 97, '凌空接餐', gold, 15);
+    flash(clamp(player.x,100,scene.width-100), player.y - player.z - 97, '凌空接餐　+2 元宝　+4 经验', gold, 15);
   }
   chime();
 

@@ -98,6 +98,7 @@ function clinchPose23(g) {
   return {frame,offset,target,headX:palm+pull+gather,struggle,n};
 }
 function clinch23(g) {
+  if(g.pivot)return streetCarry.pair(g);
   if(g.beat>0 && g.count===2) return knee22(g,stepTime21(g));
   const {frame,offset,target,headX,struggle,n}=clinchPose23(g);
   key22(struggle?'drag23':'hurt23',target,headX,0,target[6]);

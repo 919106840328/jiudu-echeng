@@ -142,7 +142,7 @@ function roadWarning(r) {
 }
 function trafficLabel() {
   let r = vehicle;
-  if (!r || !db.guidance) return;
+  if (!r || !db.guidance || r.stop?.phase==='doors') return;
   const { d, eta, jump } = approaching(r);
   if (d < 0 || r.hit.has(player.id)) return;
   let y = sightY(r.y) - 10,
@@ -200,15 +200,14 @@ function drawCar(v) {
     ellipse(tx, -30, 17, 9, '#ff452561');
     rect(tx - 4, -33, 9, 5, '#ffd990');
   }
-  if (v.type === 2) {
-    let blue = Math.sin(ambient * 21) > 0;
+  if (v.stop) trafficStop.doors(v,v.stop);
+  if (v.type === 2 && v.warning && (!v.warning.pulse || live-v.warning.pulse<.72)) {
+    let blue = softMotion || Math.sin(ambient * 9) > 0;
     let col = blue ? '54b8ff' : 'ff493c';
     for (let i = 0; i < 3; i++) ellipse(-6 * v.d, -ht + 11, 12 + i * 8, 6 + i * 8, '#' + col + (i ? '38' : '9a'));
   }
-  if (v.service) {
-    ellipse(-20 * v.d, -58, 13, 11, '#fce7906e');
-    rect(-22 * v.d - 6, -58, 12, 8, '#fbcc7e');
-  }
+  if (v.service) trafficCourier.box(v);
+  else if (v.type===3) trafficRider.box(v);
   c.restore();
 }
 function meter(x, y, w, h, t, col) {
@@ -230,8 +229,9 @@ function hud() {
   if (menu) menu.style.translate = foe ? '0 8.4cqw' : '';
   if (dojo) drawDojo();
   if (db.order) {
-    let l =
-      menuFood[db.order.item][0] + '　' + (parcel ? '接餐！' : Math.max(0, Math.ceil(db.order.remain)) + ' 秒送到');
+    const status = parcel ? '接餐！' : courier?.route === 'detour' ? '绕行送达' :
+      Math.max(0, Math.ceil(db.order.remain)) + ' 秒送到';
+    const l = menuFood[db.order.item][0] + '　' + status;
     const x = second ? 387 : 657, y = foe ? 95 : dojo || lake ? 48 : 15;
     rect(x, y, 146, 25, '#0a2728e5');
     word(x + 73, y + 13, l, 12, jade, 'center');
@@ -262,7 +262,7 @@ function hud() {
     drawSeal();
     c.restore();
   } else drawSeal();
-  trafficLabel();
+  if (vehicle?.brake !== 'disabled') trafficLabel();
   if (lake) drawLake();
   let h = near(),
     front = p.y > 469 ? downExit() : null,
@@ -289,7 +289,11 @@ function hud() {
                       : p.x > scene.width - 86 && world[scene.edges?.[1]]
                         ? '向右　·　' + world[scene.edges[1]].name
                         : '';
-  const el = $('hint');
+  const el = $('hint'), cue = gripCue();
+  if (cue) txt = cue[0];
+  const ratio = cue?.[1];
+  el.classList.toggle('timed', ratio != null);
+  if (ratio != null) el.style.setProperty?.('--remaining', (100 * clamp(ratio,0,1)).toFixed(1)+'%');
   if (el.textContent !== txt) el.textContent = txt;
   placeLabels();
 }
@@ -325,7 +329,10 @@ function draw() {
     passingNeighbors();
   }
   if (lake) lakeLight();
-  if (vehicle) roadWarning(vehicle);
+  streetScenery.ground();
+  if (streetStall.active && vehicle?.brake === 'disabled') wreck71.ground(vehicle);
+  else if (vehicle && (vehicle.speed > 0 || vehicle.type === 0)) roadWarning(vehicle);
+  trafficLife.ground();
   if (!schoolPracticing() && typeof streetBattle !== 'undefined') streetBattle.ground();
   let people = [...foes, player];
   for (let f of people) {
@@ -334,9 +341,12 @@ function draw() {
     shadow(x, sightY(f.y), s * (f.boss ? 44 : 31), s * 8, Math.max(0.19, 0.46 - f.z * 0.0017));
   }
   let stack = people.map((f) => [f.y, () => fighter(f)]);
-  for (let b of boxes) stack.push([b.y - (player.stand === b ? 24 : 0), () => crate(b)]);
+  streetScenery.layer(stack);
   for (let h of doors) if (h.npc != null && !lake) stack.push([h.y - 2, () => neighbor(h)]);
-  if (vehicle) stack.push([vehicle.y + 7, () => drawCar(vehicle)]);
+  if (streetStall.active) streetStall.scenery(stack);
+  if (streetStall.active && vehicle?.type === 0) stack.push([vehicle.y - 32, () => cab71.draw(vehicle)]);
+  else if (vehicle) stack.push([vehicle.y + 7, () => trafficLife.paintVehicle(vehicle)]);
+  trafficLife.people(stack);
   if (courier) stack.push([courier.y, () => drawCar(courier)]);
   for (let sh of shots) stack.push([sh.y + 2, () => projectile(sh)]);
   for (let d of drops) stack.push([d.y + 1, () => drawDrop(d)]);
@@ -345,6 +355,7 @@ function draw() {
   stack.sort((a, b) => a[0] - b[0]);
   for (let [, cb] of stack) cb();
   drawParcel();
+  if (streetStall.active) stallArt71.effects();
   if (mode === 'play' && !schoolTrial?.auto) adventureGrip?.overlay();
   for (let b of bits) {
     c.globalAlpha = clamp(b.t * 6, 0, 1);

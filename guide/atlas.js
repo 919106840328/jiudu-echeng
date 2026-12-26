@@ -380,7 +380,7 @@ function render() {
   const anchor = key === 'read' && docs[doc].toc.find((x) => x[0] === index);
   if (last !== key + doc || !anchor) {
     last = key + doc;
-    document.title = '拳过九渡 · ' + (key === 'read' ? docs[doc].name : tabs[key]) + '　|　鄂城街坊版';
+    document.title = '拳过九渡 · ' + (key === 'read' ? docs[doc].name : tabs[key]) + '　|　鄂城街巷互动版';
     $('#tabs').innerHTML = Object.entries(tabs)
       .map(([id, n]) => `<a href="#${id}" ${key === id ? 'class="active" aria-current="page"' : ''}>${n}</a>`)
       .join('');

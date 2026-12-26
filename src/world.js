@@ -344,6 +344,8 @@ function placePlayer(dest, from, edge, reset) {
 function travel(dest, edge = 0, reset = false) {
   if (!Object.hasOwn(world, dest)) return;
   streetLatch = '';
+  streetScenery.leave();
+  streetStall.leave();
   if (typeof streetBattle !== 'undefined') streetBattle.leave();
   if (typeof schoolReset === 'function') schoolReset();
   adventureGrip?.reset();
@@ -380,11 +382,13 @@ function travel(dest, edge = 0, reset = false) {
     if (abs(f.x - player.x) < 135)
       f.x = clamp(player.x + (player.x > scene.width / 2 ? -195 : 195) + rand(-22, 22), 33, scene.width - 33);
   }
+  streetScenery.enter();
   shots = [];
   bits = [];
   effects = [];
   labels = [];
   vehicle = null;
+  streetStall.enter(dest, reset);
   chain = chainTime = tKills = tSpawn = 0;
   freeze = shake = 0;
   pulse = sealText = null;
@@ -516,6 +520,7 @@ function summon() {
     if (abs(x - player.x) < 230) x = scene.width - x;
     const member = spawn(kind, clamp(x, 29, scene.width - 29), first ? 365 + i * 38 : rand(scene.min + 10, 485));
     if (typeof streetBattle !== 'undefined') streetBattle.enlist(member);
+    if (streetScenery.dock()) streetCargo.assign(member);
   }
   nextSpawn = live + (phase === 'boss' ? 9 : Math.max(3.5, 6.7 - live / 46));
 }

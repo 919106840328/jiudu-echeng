@@ -119,13 +119,32 @@ const journalUI = (() => {
       '<div class="tech"><canvas class="strip" width="840" height="360" aria-label="'+m.name+'演示"></canvas>'+
       noteBox(m.name,m.desc,action(slow?'恢复原速':'慢放演示','filmSpeed')+'　'+(m.id==='grab'?'初始常驻':'已装 · '+books[pg.pos][0]))+'</div></div>';
   }
+  // Field notes stay in the journal. Looking up a street never travels or
+  // advances its traffic, consumes an item or creates a practice enemy.
+  const streetNotes = [
+    ['street','过早街','一桌两用','朝左对准空桌，轻点 L 抓人，再按 A + K。也可先拿起桌凳，J 挥砸，K 抛出。','车刹稳后往车头摔人，弹回来时接 J。'],
+    ['alley','晒衣巷','绷紧的晾衣绳','把对手拖到晾衣绳前，W + K 往后摔。人挂上去，贴近按 J 断绳。','铁杆教头先用 K 破势，趁「破」字亮起再抓。'],
+    ['wharf','汉阳桥埠','借一只货箱','正面有敌人先抓人。转身朝箱子轻点 L，按住方向用 J 近砸、K 抛出，空格放下。','也可把对手摔上木箱，打断推箱的棍手。'],
+    ['pier','江汉关','车到江汉关','听见长喇叭，往店檐下收一步。看清站牌和车门，等追兵让道，再收拾身边的对手。','车停时绕过车头或车尾，留心下车的棍手。'],
+    ['market','司门口','警灯扫街','红蓝灯影扫过，先看自己脚下。趁两翼散开，双按同一方向，第二下按住冲出人群。','抓着人时按空格松手，别贪最后一拳。'],
+    ['foodlane','户部巷','听铃接餐','看过店内菜单后按 P 点餐。听见双铃，留意来车方向的店印，见餐袋飞起按空格跳接。','堵了路，骑手会绕行。站着等也能收到餐。']
+  ];
+  function surroundings() {
+    const [where,,title,desc,tip] = group(pg,streetNotes);
+    pg.tip='W S 换景　·　A D 翻页';
+    pg.verb='下一景';
+    return '<div class="columns">'+regular(streetNotes.map(([id,n])=>n+(id===zone?'<small>此地</small>':'')))+
+      '<div class="routePage">'+card('place',where,800,285)+noteBox(title,desc,tip)+'</div></div>';
+  }
   function other(pg) {
+    if(pg.id==='surroundings')return surroundings();
     const atlas = pg.id === 'atlas';
     const entries = atlas ? [
       ['行脚图','map',scene.name+'　·　'+scene.mood, scene.desc],
       ['江湖见闻','quest','眼下的事',objective()],
       ['街坊委托','stamps','走街串巷','沿街问候街坊，查一查已接的差事和未了的心愿。'],
-      ['手机外卖','phone','捎些吃食','进店尝过的味道，赶路时也能叫一份。']
+      ['手机外卖','phone','捎些吃食','到店里看过菜单，赶路时也能叫一份。'],
+      ['借景出招','surroundings','街巷六景','桌凳、晾绳、货箱和来往的车。翻开看看，手边有什么可以借力。']
     ] : [
       ['游戏设置','pause','旅途小憩','音效、震屏、难度、全屏与存档管理。'],
       ['玩法与出招','guide','拳脚入门','WASD 走街，连按同向急跑。近身 E 交谈，H 查看心法。'],
@@ -155,7 +174,7 @@ const journalUI = (() => {
     show('menu','inkMenu','<article class="booklet leaf-'+pg.id+'"><div class="binding">'+
       redSeal('鄂')+tabs+coins()+action('×','folioClose','crossClose')+'</div>'+
       '<div class="leaf">'+content+'</div><div class="colophon"><span>'+pg.tip+'</span>'+keys+
-      action(key('K',allocating?'返回':'合上'),'folioBack')+action(key('E',pg.verb),'folioOK','primaryAct')+
+      action(key('K',allocating||pg.id==='surroundings'?'返回':'合上'),'folioBack')+action(key('E',pg.verb),'folioOK','primaryAct')+
       '</div></article>');
     ov.querySelectorAll('[data-ink]').forEach(el=>art(el,el.dataset.ink,el.dataset.idx));
     if(pg.move && document.body) {
@@ -203,10 +222,15 @@ const journalUI = (() => {
         startSchoolTrial();
       } else { slot=n; branch('load'); }
     } else if(pg.id==='bag') branch(['bag','charm','outfits','till'][n]);
-    else branch(pg.route);
+    else if(pg.id==='surroundings') select((n+1)%pg.count);
+    else if(pg.route==='surroundings') {
+      pg={id:'surroundings',tab:pg.tab,pos:Math.max(0,streetNotes.findIndex(([id])=>id===zone))};
+      render();
+    } else branch(pg.route);
   }
   function input(k) {
     const draft = pg.id==='stats';
+    if (['Escape','KeyK'].includes(k) && pg.id==='surroundings') return open(pg.tab);
     if (['KeyM','Escape','KeyK'].includes(k)) return draft && k!=='KeyM'?open():resume();
     if (['KeyE','Enter','Space','KeyJ'].includes(k)) return ok();
     if (!draft && k==='KeyH') return branch('path');
@@ -224,7 +248,7 @@ const journalUI = (() => {
   }
   function select(i) {
     pg.pos=i;
-    if(pg.id!=='stats') cursor[pg.tab]=i;
+    if(pg.id!=='stats' && pg.id!=='surroundings') cursor[pg.tab]=i;
     render();
   }
   // Keep the shop and the carried provisions on the same inventory. Only

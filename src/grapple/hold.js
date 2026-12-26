@@ -4,7 +4,8 @@ function targetA(embedded = false) {
   return foes.filter(f => !f.dying && !f.boss && rowA2(f)!=null && !f.flight && !f.held && !!f.embed === embedded &&
     (embedded || (f.z < 12 && f.knock <= 0 && !(live < f.safeCatch) &&
       (f.rank !== 'elite' || !adventureGrip?.street || adventureGrip.street.open(f)))) &&
-    (f.x-p.x)*p.dir >= (embedded ? -32 : -15) && abs(f.x-p.x) <= (embedded ? 94 : (grappleState.reach ?? 83)) && abs(f.y-p.y) <= (embedded ? 48 : 30))
+    (f.x-p.x)*p.dir >= (embedded ? -32 : -15) && abs(f.x-p.x) <= (embedded ? 94 : (grappleState.reach ?? 83)) &&
+    abs(f.y-p.y) <= (embedded ? (f.crater?.stall71 ? 104 : 48) : 30))
     .sort((a,b) => (!embedded && (+(b.rank==='elite') - +(a.rank==='elite'))) ||
       abs(a.x-p.x)+abs(a.y-p.y) - abs(b.x-p.x)-abs(b.y-p.y))[0];
 }
@@ -27,7 +28,7 @@ function wallA(p,v) {
 // The pivot and throw share a committed facing. Flight is simulated separately
 // from the player, so guarding or catching someone else never erases a wall hit.
 function throwA(v, key) {
-  const f = grappleState.grip.f, p = player, back = v.y < 0, d = back ? p.dir : v.x || p.dir;
+  const f = grappleState.grip.f, p = player, back = v.y < 0, d = back && (grappleState.review || !streetScenery.active()) ? p.dir : v.x || p.dir;
   const wall = wallA(p,v);
   const x = f.x, y = f.y;
   releaseGripA();
@@ -36,6 +37,7 @@ function throwA(v, key) {
     endX:back ? clamp(p.x + d*59,78,scene.width-78) :
          wall ? (d < 0 ? 58 : scene.width-58) : clamp(p.x + d*235,33,scene.width-33),
     endY:back ? (wall ? scene.min+6 : Math.max(scene.min+10,p.y-115)) : p.y };
+  if(streetStall.active)streetStall.pitch(f.flight,f);
   f.stun = 1; f.dir=-d; p.dir = d;
   p.toss = action21.toss.end/60; p.castBack=back; p.turnDir=d;
   grappleState.report(key,wall ? '摔向'+wall : '摔出');
@@ -46,6 +48,7 @@ function flyA(f,dt) {
   const a=f.flight;
   a.t+=dt;
   if(!launch21(f,a)) return;
+  if(streetStall.active&&cab71.intercept(f,a))return;
   for(const other of foes) {
     if (other===f || other.flight || other.embed || other.held || other.dying || a.hit.has(other.id)) continue;
     if (abs(f.x-other.x)<42 && abs(f.y-other.y)<30 && abs(f.z-other.z)<91) {
@@ -54,10 +57,13 @@ function flyA(f,dt) {
       a.hit.add(other.id);
     }
   }
-  if(a.t*60 < action21.toss.impact-1e-6) return;
+  const hitCrate=!grappleState.review&&streetCargo.contact(f,a);
+  const hitTable=streetStall.active&&streetStall.tableContact(f,a);
+  if(!hitCrate&&!hitTable&&a.t*60 < action21.toss.impact-1e-6)return;
   f.flight=null;
   const damage=a.wall?15:grappleState.throwDamage();
   grappleState.damage(f,damage,a.attack,a.wall?0:277,a.wall?0:146,true,a.d);
+  if(hitCrate)streetCargo.rebound(f,a.d,a.axisY);
   if(!dojo)reward(a.attack);
   if (a.wall) {
     // A fatal pin uses the original death exactly once. Delay its fall only.
@@ -65,20 +71,22 @@ function flyA(f,dt) {
     f.knock=f.vx=f.vz=0; f.fallSound=false;
     f.crater={x:f.x,y:f.y,z:f.z,dir:a.d,back:a.back,seed:grappleState.review?17:f.id*17,
       wood:a.back && (f.x<433 || f.x>882),age:0,fade:null};
-    grappleState.scars.push(f.crater);
+    if(!a.streetRack||!streetScenery.pin(f,a))grappleState.scars.push(f.crater);
+    if(streetStall.active)streetStall.pin(f,a);
     wallImpactA2(f,false);
     tone(69,0.23,'sine',0.29,31,0.064);
     if(a.follow && !f.dying && !moves.length && !grappleState.input && !grappleState.grip) grappleState.follow();
   } else {
     cue23('slam',.66,.94);
     dust(f.x,f.y,a.d,'#e1ba7d',14);
-    freeze=0.07; kickCam(a.d,4,0.12);
+    if(a.table71)streetStall.slam(f,a.d);
+    else {freeze=0.07; kickCam(a.d,4,0.12);}
   }
 }
 function wallImpactA2(f,smash) {
   const hole=f.crater;
   wallSound23(smash,hole.wood);
-  const n=smash?24:15;
+  const n=hole.streetRack?(smash?8:0):smash?24:15;
   let seed=hole.seed+(smash?31:0);
   const pick=(lo,hi)=>mix(lo,hi,((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296));
   for(let i=0;i<n;i++) {
@@ -123,6 +131,8 @@ function smashA2(f,wave=null) {
   effects=effects.filter((e,i)=>i<marker || (e.type!=='hit' && e.type!=='ring'));
   focus21(f);
   noiseLayer(0.13,2180,0.18,0.12,'highpass');
+  if(hole.streetRack)streetScenery.snap(f);
+  if(streetStall.active)streetStall.breakPin(f);
   wallImpactA2(f,true);
   burst(f.x,f.y-100,gold,26,250);
 }
@@ -134,6 +144,7 @@ function gripActA(cmd) {
   if (cmd.type==='throw') {
     throwA(cmd.dir,cmd.key);
     if (cmd.follow && g.f.flight.wall) g.f.flight.follow=true;
+    else if(cmd.follow&&streetStall.active)cab71.buffer(g.f);
     return true;
   }
   if (g.count>=3) {grappleState.report('J','已打满 · K 摔出');return true;}
@@ -190,7 +201,9 @@ function combatGrip(p,a,dt) {
     a.t += dt;
     if (!a.tried && a.t >= a.wind) {
       a.tried = true;
+      if(streetStall.active)streetStall.reach(p);
       const f = targetA();
+      if(!f&&streetStall.active&&furniture71.take(p))return;
       if (f) {
         Object.assign(f,{a:null,reacting:null,exit21:null,held:true,vx:0,vz:0,z:0,stun:1,knock:0,wallKick:false});
         grappleState.grip = {f,count:0,age:0,beat:0,fromX:f.x,fromY:f.y,travel:0,moving:false,rest:0};
@@ -244,8 +257,9 @@ function dragGrip(p,g,x,y,dt) {
   p.x=clamp(p.x,80,scene.width-80);
   stride23(grip,g===grip?p.x-x:0,g===grip?p.y-y:0);
   const position=pair21(grip).foe;
+  if(!grappleState.review&&streetScenery.active())streetCarry.drag(grip,position,dt);
   f.x=mix(grip.fromX,p.x+p.dir*position[0],q);
-  f.y=mix(grip.fromY,p.y-0.7,q); f.dir=-p.dir; f.stun=1;
+  f.y=mix(grip.fromY,p.y+(grip.pivot?grip.offsetY:-.7),q); f.dir=-p.dir; f.stun=1;
   if ((grip.age+=dt)>=2.4 && grip.beat<0.05) throwA(grappleState.vector(),'超时');
 }
 function interruptGrip() {
@@ -258,12 +272,6 @@ function interruptGrip() {
   }
   if (grappleState.grip) { releaseGripA(); grappleState.report('受击','抓持中断',null,true); }
   player.toss=0;
-}
-function tagA(x,y,text,color=gold,w=102,q=null) {
-  x=clamp(x,w/2+6,954-w/2);
-  rect(x-w/2,y-13,w,26,'#101d23ed');
-  word(x,y,text,14,color,'center');
-  if(q!==null) rect(x-w/2,y+11,w*q,2,color);
 }
 function settleA2(dt) {
   for(const h of grappleState.scars) {

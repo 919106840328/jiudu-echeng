@@ -313,7 +313,7 @@ function comboH(){
 }
 const hudXH=f=>proj(f.x,f.y),hudYH=(f,h)=>sightY(f.y)-(h+f.z)*depth(f.y);
 function smallBar3(f,pos,taken){
-  if(f.boss||f.rank==='elite'||f.spar||f.schoolDummy||f.dying||f.hp<=0||f.flight||f.embed)return;
+  if(f.boss||f.rank==='elite'||f.spar||f.schoolDummy||f.dying||f.hp<=0||f.flight)return;
   const x=clamp(pos,24,936),m=lifeH(f);
   const h=f.held?98:f.embed?111:f.knock>0&&f.z<5?68:actorHeight[f.kind]+(f.a?.id==='cleave'?30:0);
   let y=Math.max(102,hudYH(f,h)-13);

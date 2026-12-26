@@ -34,7 +34,8 @@ for (const name of scripts) {
   console.log('✓ ' + name);
   if (process.argv.includes('--details')) console.log(result.trim());
 }
-const schools = ['school-combat', 'school-growth', 'school-teachers', 'school-hall', 'street-battle'];
+const schools = ['school-combat', 'school-growth', 'school-teachers', 'school-hall', 'street-battle',
+  'street-stall', 'traffic-life', 'street-scenery'];
 for (const name of schools) {
   const result = exec(['tests/sim.cjs', name + '.cjs']);
   console.log('✓ ' + name);

@@ -9,10 +9,10 @@ browserQA(async ({ page, base, ev, assert, click, snap, wait, freezeFrame, out }
     fs.writeFileSync(path.join(out, 'diff-' + k + '.png'), Buffer.from(s.split(',')[1], 'base64'))
   );
   for (let [i, name] of [
-    'echeng-v07-original.html',
-    'echeng-v07.html',
-    'echeng-v07-original.html',
-    'echeng-v07.html'
+    'echeng-v08-original.html',
+    'echeng-v08.html',
+    'echeng-v08-original.html',
+    'echeng-v08.html'
   ].entries()) {
     const filepath = path.join(base, 'dist', name),
       t = performance.now();

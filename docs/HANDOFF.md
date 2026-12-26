@@ -1,5 +1,22 @@
 # 拳过九渡 · 工程移交与继续开发
 
+## 0.8 正式冒险 · 街巷互动
+
+分支 `ink-unified-v0.8` 源自 `ink-unified-v0.7` 的 `d7f85bc`。正式冒险只从 `modules.cjs` 装配。试映、临时工作树与临时构建目录均不参与运行。
+
+| 位置 | 职责 |
+| --- | --- |
+| `src/loop.js`、`world.js`、`render.js` | 转场清理、每个敌人每步只更新一次、地面和人物分层、底部操作提示 |
+| `src/stall/` | 过早街桌凳、抢夺、反弹追拳、司机撤离、火圈与残骸 |
+| `src/traffic.js`、`src/traffic-*.js` | 车辆调度与撞击、公交、警灯和普通骑手。服务骑手只负责表现，deliver 独占订单结算 |
+| `src/street-scenery.js`、同名目录 | 晾衣架、货箱、前后转身。三只箱子与踏云屐共用物件状态 |
+| `src/grapple/`、`src/school-combat.js` | 有效目标优先、轻点与长按判别、投掷曲线、命中、心法与追击时机 |
+| `src/folio.js` | M → 鄂城志 → 借景出招。阅读暂停，K 保留父页选中行，M 合册 |
+
+在仓库根执行 `node tools/catalog.cjs`、`node tests/run.cjs --details`、`node build.cjs`、`node tools/atlas.cjs`。另有 Playwright 时执行 `npm run qa:browser`。用 `node tests/resume-v07.cjs 旧版路径 dist/echeng-v08.html` 可在独立临时路径验证原址升级与在途订单。保留存储键 `jiudu.echeng.07` 和修订号 8。发布时要把单页拷回玩家原来使用的文件名与路径。
+
+上一轮独立试映只作历史对照。需要复现旧打包器时请使用其对应的历史提交。本版未将单场脚本或固定站位、满境试招的环境带入冒险。
+
 ## 正式冒险 · 从入城到上街
 
 - 以根目录 `index.html` 对应的 `src/` 和 `modules.cjs` 为准。下文保留星点经络、街头百味、NPC、战斗 HUD 和抓打各轮交接记录。独立试映仍可复现，不用复制它们的存档。
@@ -38,12 +55,12 @@
 
 抓打、嵌墙与音效在 src/grapple/，冒险输入和旧档适配在 adventure.js。擒首摔 5-2 使用初始武学规则，角色开局就会，旧档也直接可用。七张新增透明图集放在 art/，与 A2.3 试映共用。运行 node tests/sim.cjs grapple.js 检查初始常驻、旧档、快速输入、三向墙体、受击打断与进出店铺。另运行 node art-study/lookdev-combat-a23/test.cjs 检查原画与音效时序。无需迁移存档。剧情和武学编号未变。
 
-街坊版 v0.7.0　｜　Grok Build、Cursor、普通本地编辑器均可从这个目录接手
+街巷互动版 v0.8.0　｜　Grok Build、Cursor、普通本地编辑器均可从这个目录接手
 
 ## 最短接手路径
 
-1. 解压 echeng-v07-source.zip，进入同时含有 README.md、package.json、modules.cjs、build.cjs、src、art、pack、data、tests 的目录。保留完整目录结构。直接打开 index.html 就能试玩原图版。
-2. 如果想直接发给朋友本机试玩，使用独立的 echeng-v07.html。此文件已内嵌游戏和素材。单独拷走源码中的 index.html 会缺少图片。
+1. 解压 echeng-v08-source.zip，进入同时含有 README.md、package.json、modules.cjs、build.cjs、src、art、pack、data、tests 的目录。保留完整目录结构。直接打开 index.html 就能试玩原图版。
+2. 如果想直接发给朋友本机试玩，使用独立的 echeng-v08.html。此文件已内嵌游戏和素材。单独拷走源码中的 index.html 会缺少图片。
 3. 以所选开发工具打开项目根目录。先阅读 AGENTS.md、README.md、docs/GVD.md 和 docs/GDD.md。需要处理剧情时再读 docs/Story.md 及 data/finale.json。当前接手包不假定已有远程仓库、API 密钥、模型订阅或云端构建。
 4. 使用 Node.js 18 或更新版本运行下列命令，初次打开也可直接运行测试。测试不向外发送数据。编辑脚本后重新构建并刷新网页。
 
@@ -53,7 +70,7 @@ node build.cjs
 node tools/atlas.cjs
 ~~~
 
-默认生成 index.html、guide.html、dist/echeng-v07.html 和 dist/echeng-v07-atlas.html。开发时只重做原图入口可用 node build.cjs --quick。只用 PNG 的独立版本用 node build.cjs --png，得到 dist/echeng-v07-original.html。需要修改数值、增加地点或改对白时，先改对应源文件，再执行下列顺序。
+默认生成 index.html、guide.html、dist/echeng-v08.html 和 dist/echeng-v08-atlas.html。开发时只重做原图入口可用 node build.cjs --quick。只用 PNG 的独立版本用 node build.cjs --png，得到 dist/echeng-v08-original.html。需要修改数值、增加地点或改对白时，先改对应源文件，再执行下列顺序。
 
 ~~~sh
 node tools/catalog.cjs
@@ -135,13 +152,13 @@ node tools/atlas.cjs
 额外浏览器测试需要能被 Node 找到的 Playwright 和可用的 Chromium 系浏览器。可把 BROWSER_PATH 设置到选择的浏览器可执行文件。Windows 默认尝试 Edge。没有这些依赖时，仍能构建并执行全部核心测试。网页运行本身没有 Playwright 或 Node 依赖。
 
 ~~~sh
-node tests/live.cjs dist/echeng-v07.html
-node tests/touch.cjs dist/echeng-v07.html
-node tests/advanced.cjs dist/echeng-v07.html
-node tests/screens.cjs dist/echeng-v07.html
+node tests/live.cjs dist/echeng-v08.html
+node tests/touch.cjs dist/echeng-v08.html
+node tests/advanced.cjs dist/echeng-v08.html
+node tests/screens.cjs dist/echeng-v08.html
 node tests/atlas.cjs
-node tests/books.cjs dist/echeng-v07.html
-node tests/posters.cjs dist/echeng-v07.html
+node tests/books.cjs dist/echeng-v08.html
+node tests/posters.cjs dist/echeng-v08.html
 ~~~
 
 浏览器测试使用独立页面和脚本预设，不读玩家现有浏览器资料。生成截图及示例存档留在本地 qa。tests/web.cjs 另需先同时构建轻量版和 --png 版本。网页版优先验收近期 Edge 和 Chrome。真机 iOS、低功耗安卓及长期账户间同步未验证。

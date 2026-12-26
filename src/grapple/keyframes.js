@@ -78,13 +78,16 @@ const hoist22=[
   [9,1,-121,.06],[10,0,-125,.01],[11,7,-127,.02],[12,17,-133,.11]
 ];
 function carry22(f,t) {
-  const [x,y,a]=curve21(hoist22,t);
+  const [x,y,a]=f.flight.cast?streetTurn.hoist(f.flight,t):curve21(hoist22,t);
   foe22(f,t<3.5?0:t<5.5?1:2,x,y,a);
 }
 function turn22(p) {
   const t=Math.round(action21.toss.end+1-p.toss*60);
   const carried=foes.find(f=>f.flight&&!f.flight.free);
+  if(carried&&(carried.flight.sweep||p.gripCast)&&streetCarry.windup(p,t,carried))return;
   if(carried) carry22(carried,carried.flight.t*60);
+  const cast=p.boxCast||p.gripCast;
+  if(cast&&streetTurn.pose(cast,t,!!p.gripCast))return;
   if(t<2) hero22(0);
   else if(t<=3) link22(0);
   else if(t<=5) link22(2);

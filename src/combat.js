@@ -69,6 +69,7 @@ function kill(f, byTraffic = false) {
   write();
 }
 function hurtF(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
+  if (a && live < f.patrolSafe) return;
   if (adventureGrip) {
     if (f.embed && !f.dying && a?.kind === 'beam') return smashA2(f, a);
     if (f.held || f.flight || f.embed) return;
@@ -92,7 +93,9 @@ function applyDamage(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
     f.hp = f.max;
     dojoHit(a, dmg);
   }
+  if (f.cargo && dmg > 0) streetCargo.drop(f);
   f.hp = Math.max(0, f.hp - dmg);
+  if (a) trafficPatrol.contact(f,player);
   f.glow = 0.105;
   let armor = f.boss && f.a;
   f.recoil = dx;
@@ -112,6 +115,7 @@ function applyDamage(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
       f.fallDir = dx;
     }
   }
+  if (streetStall.active) streetStall.hit(f, a, force, up, kd, dx);
   hitFigures(f, a, dmg);
   burst(f.x, f.y - 47 - f.z, a?.qi ? '#ffce78' : '#fff1c1', 10);
   tone(a?.qi ? 154 : 128, 0.15, 'triangle', 0.38, 34);
@@ -169,7 +173,7 @@ function hitFigures(f, a, dmg) {
 }
 function hurtP(raw, from, car = false, tier = 0) {
   let p = player;
-  if (p.hp <= 0 || p.guard > 0) return;
+  if (p.hp <= 0 || p.guard > 0 || (!car && trafficLife.blocked())) return;
   if (p.a?.kind === 'parry' && !car && p.a.t < 0.51) {
     attack('riposte');
     p.guard = 0.55;
@@ -178,8 +182,11 @@ function hurtP(raw, from, car = false, tier = 0) {
     chime();
     return;
   }
+  if (streetStall.active && furniture71.injury(p, from, car)) return;
   let dmg = Math.min(p.hp, Math.max(1, Math.round(raw * [1, 1.1, 1.22][tier] * (1 - 0.03 * tune(3)))));
   p.hp -= dmg;
+  if (p.cargo) streetCargo.drop(p);
+  if (!car) trafficPatrol.contact(p,trafficLife.source);
   adventureGrip?.injury(car, from);
   p.wind = null;
   if (race) {
@@ -658,7 +665,7 @@ function physics(f, dt) {
   f.walking = false;
   f.x += f.vx * dt;
   f.vx *= Math.exp(-7 * dt);
-  if (f.stand && (!has(1) || abs(f.x - f.stand.x) > 26 || abs(f.y - f.stand.y) > 18)) {
+  if (f.stand && (!streetCargo.loose(f.stand) || !has(1) || abs(f.x - f.stand.x) > 26 || abs(f.y - f.stand.y) > 18)) {
     f.stand = null;
     f.vz = 0;
   }
@@ -672,7 +679,7 @@ function physics(f, dt) {
     f.z += f.vz * dt;
     if (f === player && has(1) && prev >= 34 && f.z <= 34 && f.vz < 0 && !isTower()) {
       for (let box of boxes)
-        if (abs(f.x - box.x) < 28 && abs(f.y - box.y) < 20) {
+        if (streetCargo.loose(box) && abs(f.x - box.x) < 28 && abs(f.y - box.y) < 20) {
           f.stand = box;
           f.z = 34;
           f.vz = 0;

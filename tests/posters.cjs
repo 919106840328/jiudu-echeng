@@ -10,13 +10,13 @@ require('./browser-core.cjs')(async ({ ev, click, snap, wait, assert, out, page,
   assert.equal(await ev('panel'), 'press');
   await snap('print-locked');
   await ev(
-    `Object.assign(db,{coins:973,medals:19,level:9,record:4,topChain:16,tasted:[0,1,2,3,4,5],showLevel:3});db.playhouse.film[0]=9;mark('fullWin');for(const m of Object.values(motionData))if(!known(m.s,m.i))db.known.push(priceKey(m.s,m.i));openPress(0);true`
+    `Object.assign(db,{coins:973,medals:0,level:9,record:4,topChain:16,tasted:[0,1,2,3,4,5],showLevel:3});db.playhouse.film[0]=9;mark('fullWin');for(const m of Object.values(motionData))if(!known(m.s,m.i))db.known.push(priceKey(m.s,m.i));openPress(0);true`
   );
   for (const [id, code] of [
-    [0, 5],
+    [0, 33],
     [1, 50],
     [2, 69],
-    [3, 20]
+    [3, 17]
   ]) {
     await ev(`openPress(${id},${code});true`);
     if (id) {
@@ -37,7 +37,7 @@ require('./browser-core.cjs')(async ({ ev, click, snap, wait, assert, out, page,
     assert.equal(bytes.readUInt32BE(16), 1080);
     assert.equal(bytes.readUInt32BE(20), 1500);
   }
-  assert.deepEqual(await ev('[db.coins,db.medals,db.issue]'), [633, 12, 3]);
+  assert.deepEqual(await ev('[db.coins,db.medals,db.issue]'), [521, 0, 3]);
   await click('pressZoom');
   await press('Escape');
   assert.equal(await ev('panel'), 'press');

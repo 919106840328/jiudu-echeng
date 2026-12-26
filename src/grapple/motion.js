@@ -74,9 +74,10 @@ function pair21(g) {
 function launch21(f,a) {
   const n=a.t*60, at=action21.toss;
   if (n<at.release-1e-6) {
-    const [x,y]=curve21(hoist22,n);
+    const [x,y]=a.cast||a.sweep?streetTurn.hoist(a,n):curve21(hoist22,n);
     f.x=clamp(a.pivot+a.d*(n<3.5?x:n<5.5?x+23:x),20,scene.width-20);
-    f.y=a.y-8*easeA2(n/at.release);
+    const liftedY=a.axisY?a.originY:a.y-(a.street71&&!a.back?0:8);
+    f.y=mix(a.y,liftedY,easeA2(n/at.release));
     f.z=Math.max(0,-(n<5.5?77:49)-y);
     return false;
   }
@@ -94,8 +95,10 @@ function launch21(f,a) {
   const peak=a.back?39:45;
   // A fast exit from the shoulder and a gravity arc. No braking before impact.
   f.x=mix(x0,a.endX,t)+a.d*(a.back?8:0)*Math.sin(Math.PI*t);
-  f.y=mix(a.y-8,a.endY,t);
+  f.y=mix(a.y-(a.street71&&!a.back?0:8),a.endY,t);
   f.z=mix(64,a.wall?(a.back?58:40):0,t)+4*t*(1-t)*peak;
+  if(a.axisY)streetScenery.arc(f,a,t);
+  if(a.stall71)f.z-=43*t*t;
   a.q=t;
   return true;
 }

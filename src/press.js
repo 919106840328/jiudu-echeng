@@ -280,7 +280,7 @@ function issueMark() {
   rect(-40, -19, 80, 1, '#e6b673');
   c.restore();
 }
-function openPress(id, pose = 5, confirm = false, receipt = '') {
+function openPress(id, pose = 33, confirm = false, receipt = '') {
   const list = pressMoves();
   if (!editions[id] || !list.some(([, m]) => plateKey(m) === pose)) return;
   panel = 'press';

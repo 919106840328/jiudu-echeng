@@ -1,5 +1,9 @@
 /* The cover, chapter pages and shop ledgers share paper and brass rules. */
 #stick { display:none !important }
+#hint.timed::after {
+  content:"";position:absolute;bottom:.1em;left:8%;width:84%;height:2px;
+  background:linear-gradient(90deg,#993d26 var(--remaining),#68452530 var(--remaining));
+}
 #overlay:is(.inkMenu,.codexMenu) {
   --jade:#163834; --shade:#5a402d; --faint:#89603270; --paperEdge:#bd9058;
   --rule:1px solid var(--faint); --goldRule:1px solid #eaca83a6;
@@ -64,6 +68,9 @@
   .noteBox p,.tech p,.duel p{font:600 1.74cqw/1.48 var(--kai);color:#362c21}
   .columns,.heroLeaf,.skillLeaf,.menuMeal,.bookLayout,.duet{display:grid;grid-template-columns:30% minmax(0,1fr);gap:2.22cqw;grid-template-rows:minmax(0,1fr)}
   .columns.wide,.skillLeaf,.columns.onMap{grid-template-columns:38% minmax(0,1fr)}
+  .leaf-surroundings .routePage .art {max-height:16.5cqw;width:100%;object-fit:cover}
+  .leaf-surroundings .noteBox p {font-size:1.55cqw}
+  .leaf-surroundings .row small {font-size:1.2cqw;letter-spacing:.1em}
   .tech,.duel,.accessory,.roll,.settingPage,.mapPage,.collection,.routePage{min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:.87cqw}
   .strip{width:100%;min-height:0;max-height:19.45cqw;object-fit:contain;flex-shrink:1}
   .tech p,.duel p{font-size:1.62cqw;line-height:1.36}

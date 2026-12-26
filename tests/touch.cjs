@@ -1,7 +1,7 @@
 const browserQA = require('./browser-core.cjs');
 async function play(width, height) {
   return browserQA(
-    async ({ page, freezeFrame, ev, assert, snap, wait }) => {
+    async ({ page, press, freezeFrame, ev, assert, snap, wait }) => {
       const tap = async (a) =>
         page
           .locator('[data-do="' + a + '"]')
@@ -19,6 +19,8 @@ async function play(width, height) {
       await freezeFrame();
       await capture('cover');
       await tap('begin');
+      assert.equal(await ev('panel'),'school');
+      await tap('schoolOK');
       await fit('dialog');
       await tap('skip');
       await ev('nextCar=nextSpawn=1e6;true');
@@ -26,7 +28,7 @@ async function play(width, height) {
       assert.ok(await page.locator('#touch').isVisible());
       await capture('street');
       const boxes = await ev(
-        "Array.from(document.querySelectorAll('#touch button,#stick')).map(el=>{let b=el.getBoundingClientRect();return [el.id,b.x,b.y,b.right,b.bottom]})"
+        "Array.from(document.querySelectorAll('#touch button')).map(el=>{let b=el.getBoundingClientRect();return [el.id,b.x,b.y,b.right,b.bottom]})"
       );
       for (const [name, x, y, r, b] of boxes) {
         assert.ok(x >= 0 && y >= 0 && b <= height && r <= width, name + ' is out of view');
@@ -39,17 +41,32 @@ async function play(width, height) {
             dy = (y + b - w - k) / 2;
           assert.ok(Math.hypot(dx, dy) > (r - x + h - v) * 0.436, a + ' overlaps ' + u);
         }
-      await page.locator('#tL').tap();
-      await page.locator('#tKeyJ').tap();
-      await tick(1);
-      assert.equal(await ev('player.a.kind'), 'forge');
-      await tick(80);
-      await page.locator('[aria-label="周记热干面"]').tap();
-      await tick(178);
-      assert.equal(await ev('zone'), 'noodle');
-      await page.locator('[aria-label*="周姨"]').tap();
-      await tick(180);
-      assert.equal(await ev('panel'), 'food');
+      // Touch is for combat, menus and minigames. Travel requires WASD.
+      const meet=async(target)=>{
+        await ev("player.x=doors.find(d=>d.target==='"+target+"').x;player.y=scene.min+28;true");
+        await press('e');
+      };
+      const go=async(z)=>{
+        await ev("travel('"+z+"',0,true);nextSpawn=nextCar=Infinity;true");await tick(34);
+      };
+      assert.equal(await page.locator('#stick').isVisible(),false);
+      const at=await ev('[player.x,player.y]');
+      const view=await page.locator('#view').boundingBox();
+      await page.touchscreen.tap(view.x+.24*view.width,view.y+.58*view.height);
+      await tick(14);assert.deepEqual(await ev('[player.x,player.y]'),at);
+      await page.locator('#tKeyJ').tap();await tick(1);
+      assert.ok(await ev('!!player.a&&player.a.normal'));await tick(45);
+      await ev("Object.assign(spawn('stick',player.x+49,player.y),{cd:10});true");
+      await page.locator('#tL').tap();await tick(15);
+      assert.ok(await ev('!!grappleState.grip'));
+      await page.locator('#tKeyK').tap();await tick(47);
+      assert.ok(await ev('!grappleState.grip'));
+      await go('street');
+      await page.keyboard.down('a');await tick(85);await page.keyboard.up('a');
+      await page.keyboard.down('w');await tick(56);await page.keyboard.up('w');
+      assert.equal(await ev('zone'),'noodle');
+      await meet('food');
+      assert.equal(await ev('panel'),'food');
       await fit('menu');
       await capture('food');
       await tap('wok');
@@ -61,7 +78,7 @@ async function play(width, height) {
       await page.touchscreen.tap(rect.x + rect.width * 0.24, rect.y + rect.height * 0.58);
       assert.equal(await ev('mini.grades.length'), 1);
       await tap('quitMini');
-      await tap('stats');
+      await press('b');
       await fit('stats');
       await tap('till');
       await fit('account');
@@ -70,13 +87,9 @@ async function play(width, height) {
       await tap('choosePlan:2');
       await fit('plan-qi');
       await capture('planner');
-      await tap('till');
-      await tap('path');
-      await fit('path');
-      await tap('stamps');
-      await fit('stamps');
-      await tap('back');
-      await tap('pause');
+      await press('Escape');await press('h');await fit('path');
+      await press('Escape');await press('Escape');await tap('stamps');
+      await fit('stamps');await press('Escape');await press('Escape');
       await fit('pause');
       await capture('pause');
       await tap('routes');
@@ -92,14 +105,8 @@ async function play(width, height) {
       await fit('choice');
       await tap('fork:listen');
       await tap('stopFilm');
-      await tap('pause');
-      await tap('map');
-      await fit('map');
-      await tap('go:red');
-      await tick(32);
-      await ev('nextCar=nextSpawn=1000;true');
-      await page.locator('[aria-label*="邱师傅"]').first().tap();
-      await tick(154);
+      await press('Escape');await tap('map');await fit('map');
+      await go('red');await meet('studio');
       assert.equal(await ev('panel'), 'workshop');
       await fit('film');
       await tap('develop:0');
@@ -107,30 +114,14 @@ async function play(width, height) {
       await page.touchscreen.tap(rect.x + rect.width * 0.29, rect.y + rect.height * 0.22);
       assert.equal(await ev('mini.turns'), 1);
       await tap('quitMini');
-      await tap('pause');
-      await tap('map');
-      await tap('go:alley');
-      await tick(36);
-      await ev('nextSpawn=nextCar=1e6;true');
-      const pad = await page.locator('#stick').boundingBox(),
-        cdp = await page.context().newCDPSession(page);
-      const point = { x: Math.round(pad.x + pad.width * 0.89), y: Math.round(pad.y + pad.height * 0.5) };
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
-      await tick(115);
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-      await tick(12);
-      await cdp.detach();
-      assert(await ev('player.x>630'));
-      await page.locator('[aria-label*=木人桩]').first().tap();
-      await tick(181);
-      await tap('dojo');
+      await go('alley');await meet('post');await tap('dojo');
       await tap('lesson');
-      await tick(87);
+      await tick(88);
       await capture('dodge');
-      await page.locator('#tKeyU').tap();
+      await page.locator('#tL').tap();
       await tick(13);
-      await page.locator('#tKeyJ').tap();
-      await tick(14);
+      await page.locator('#tKeyK').tap();
+      await tick(22);
       assert.equal(await ev('dojo.passed'), 1);
       await tap('leaveDojo');
       console.log('Touch tests ' + width + ' x ' + height, err);

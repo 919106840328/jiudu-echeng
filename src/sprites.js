@@ -322,6 +322,8 @@ function pose(f) {
   return [n >= 16 ? 'tech' : 'hero', n >= 16 ? n - 16 : n, n >= 16 ? 0.392 : 0.417, off, flip];
 }
 function fighterPose(f, poseInfo) {
+  if (f.cargo && streetCargoArt.pose(f)) return;
+  if (f === player && streetScenery.dock() && streetCarry.follow(f)) return;
   if (adventureGrip?.street?.poseActor(f)) return;
   if (adventureGrip?.pose(f, poseInfo)) return;
   let [atlas, index, size, off, flip] = poseInfo;
@@ -533,6 +535,9 @@ function fighter(f) {
   }
   if (h && a?.kind === 'craneKick') craneAura(f, a);
   if (h && f.wind) windGlow(f);
+  // Keep the 34-unit platform and launch physics. Register the shoe on
+  // the painted lid when standing atop the taller dock crate.
+  if (h && f.stand?.type && streetScenery.dock()) c.translate(0,-25);
   let poseInfo = pose(f);
   if (!h && a && !a.form3 && !a.did && (!db.guidance || a.practice)) {
     const q = clamp(a.t / a.wind, 0, 1);
