@@ -1,6 +1,6 @@
 'use strict';
 const townPlay=(()=>{
-  const s=city,{tip:hint,notify}=streetFight;
+  const s=city,{tip:hint}=streetFight;
   const combatKeys=new Set(['KeyW','KeyA','KeyS','KeyD','KeyJ','KeyK','KeyL','Space']);
   const menuKeys=new Set(['KeyE','Enter','Escape','KeyM','KeyR','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
   const physical=new Set();
@@ -26,7 +26,6 @@ const townPlay=(()=>{
     $('desk').hidden=beneath!=='desk';$('request').hidden=layer!=='ask';
     $('occasion').hidden=layer!=='cut';
     $('talkBox').hidden=$('streetView').hidden=beneath!=='talk';
-    $('dispatches').hidden=layer!=='world'||!s.alerts.length;
     clockH.panel=layer!=='world';syncEntranceH();
     if(layer==='world'){refresh(true);streetScene.step(0);streetScene.show()}
     if(layer==='talk')paintSpeech();
@@ -40,7 +39,7 @@ const townPlay=(()=>{
     }
     quiet23();
     Object.assign(s,{page:null,dialog:null,prompt:null,cut:null,training:null,place:saved?.where||'street',
-      seen:{},gates:{},safe:{},visits:{},leftBehind:{},elapsed:0,alerts:[],daylight:0,petAt:-1});
+      seen:{},gates:{},safe:{},visits:{},leftBehind:{},elapsed:0,levelRise:0,daylight:0,petAt:-1});
     clock=live=ambient=0;
     streetFight.enter(s.place,null,saved?.hp||maxHp(),saved?.qi??100);
     show('world');
@@ -48,7 +47,7 @@ const townPlay=(()=>{
   function refresh(force=false){
     const practice=s.training,combat=s.fighting,active=!!combat||!!practice;
     $('roam').hidden=!!battleH.intro;
-    if(battleH.intro){$('dispatches').hidden=true;return}
+    if(battleH.intro)return;
     const n=wards.ready();
     if(n!==s.near||force){
       s.near=n;
@@ -63,9 +62,6 @@ const townPlay=(()=>{
     label('purse',db.coins+' 元宝');
     $('errand').hidden=active||!s.job||s.served;
     label('errand',taskName());
-    $('dispatches').hidden=!!practice||!s.alerts.length;
-    $('dispatches').classList.toggle('low',!!combat&&battleH.captionUntil>clock);
-    if(!practice)html('dispatches',s.alerts.map(a=>'<div>'+safeText(a.text)+'</div>').join(''));
     $('streetTip').hidden=!s.tipLife||!!practice||!!lab.grip||!!messageH()||s.lastDoor!=null;
     label('streetTip',s.tip);
     const central=$('nearAction');
@@ -85,18 +81,29 @@ const townPlay=(()=>{
       label('nearLabel',s.lastDoor&&active?'按住换街　·　'+now.label:wards.hint(now));
     }
     const local=s.place;
-    const help=combat?cap('J','拳')+'　'+cap('K','腿')+'　'+cap('L','抓头'):cap('WASD',streetRun.active()?'急跑中':'走动 · 双按跑')+'　'+(scene.room==null?cap('W','进门'):cap('E','交谈'));
+    const shop=s.nodes.some(n=>n.k==='W'&&wards.roomBack[n.to]===local);
+    const invite=!combat&&central.hidden&&streetRules.invite.includes(local)&&s.elapsed>=(s.safe[local]||0);
+    const extra=invite?cap('J','搭手'):shop?cap('W',local==='comic'?'上楼':'进门'):cap('E','交谈');
+    const help=combat?cap('J','拳')+'　'+cap('K','腿')+'　'+cap('L','抓头'):
+      cap('WASD',streetRun.active()?'急跑中':'走动 · 双按跑')+'　'+extra;
     html('leftFoot',help);
     let goal;
     if(combat)goal=cap('M','暂停')+'　'+(central.hidden?'空格 跳':'');
     else if(scene.room!=null)goal=cap('S',local==='video'?'下楼':'出店');
-    else goal=(streetRules.invite.includes(local)&&s.elapsed>=(s.safe[local]||0)&&central.hidden?cap('J','搭手')+'　':'')+
-      '街心 '+cap('S',world[foreground[local][1]].name);
+    else{
+      const roads=s.nodes.filter(n=>n.k&&n.where==='街心');
+      if(roads.length){
+        goal='街心 '+roads.map(n=>cap(n.k,n.label)).join('　');
+      }else{
+        const edge=s.nodes.find(n=>n.k);
+        goal=edge?cap(edge.k,edge.label):'';
+      }
+    }
     html('directions',goal);
   }
   function paintSpeech(){
     const d=s.dialog;if(!d)return;
-    streetArt.paint({...s,...d,now:ambient,mode:'talk'});
+    streetArt.paint({...s,...d,now:ambient,mode:'talk',streetFrame:$('view')});
   }
   function ferry(){
     if(!sound||!mix23.master||!ac)return;
@@ -117,8 +124,10 @@ const townPlay=(()=>{
     d.line=line;d.index=pos;d.total=0;d.elapsed=0;
     d.delays=Array.from(line.text,ch=>{const t=d.total;d.total+=/[。！？，…]/.test(ch)?.13:.029;return t});
     d.shown=complete||softMotion?line.text.length:0;
+    const entering=s.layer!=='talk';
     show('talk');
-    $('answers').className=line.who==='shen'?'rightSide':'';
+    if(entering)streetScene.show();
+    $('answers').className=d.portraitSide?'beside-'+d.portraitSide:line.who==='shen'?'rightSide':'';
     $('answers').replaceChildren();
     if(Array.isArray(line.next))line.next.forEach((item,i)=>{
       const b=document.createElement('button');b.textContent=item.title;
@@ -138,7 +147,10 @@ const townPlay=(()=>{
   }
   function talk(n,line){
     if(!line)return;
-    s.dialog={partner:n,history:[],closeup:0};
+    // Leave the third occupied by the pair clear, even on a change of speaker.
+    const x=s.nodes.find(person=>person.id===n)?.x??player.x;
+    const portraitSide=Math.max(x,player.x)>675?'left':Math.min(x,player.x)<290?'right':null;
+    s.dialog={partner:n,history:[],closeup:0,portraitSide};
     speak(line);
   }
   function recall(){const d=s.dialog;speak(d.line,d.index,true)}
@@ -191,7 +203,6 @@ const townPlay=(()=>{
     const old=db.slots[m.s];
     grant(id);
     if(player.a||lab.grip||s.fighting)db.slots[m.s]=old;
-    notify('习得「'+m.name+'」　·　'+(db.slots[m.s]===m.i?'已装备　'+m.keys:'记入武学'),3.4);
   }
   function service(act){
     switch(act){
@@ -232,17 +243,16 @@ const townPlay=(()=>{
         learn('craneKick');
         return quietLine('最后这一脚要等锣落下。你听。','lamp',1);
       case 'photo':
-        if(!flag('film')){mark('film');own(lensID);notify('收到「定影镜」　·　行囊里可佩戴',3.6);chime()}
+        if(!flag('film')){mark('film');own(lensID);chime()}
         return quietLine('你刚才没笑，后头卖橘子的倒笑了。','qiu',1);
       case 'print':
         if(flag('print'))return quietLine('满桌子小纸人，每个都摆着不同的拳架。');
         mark('print');
         if(ledger.present(7)){
-          const gift=firstStamp('printCoin','印铺谢礼',12,0);
-          notify('印铺谢礼　·　'+gift,3.7);
+          firstStamp('printCoin','印铺谢礼',12,0);
           return quietLine('我把多的那卷拳缠留给了学徒。\n师傅硬把一把零钱塞进我手里。');
         }
-        own(7);notify('印铺谢礼　·　旧拳缠',3.7);
+        own(7);
         return quietLine('印铺重开，柜台上那卷旧拳缠是留给我的。');
     }
   }
@@ -250,7 +260,7 @@ const townPlay=(()=>{
   function inspect(id){
     const lines={
       bell:'一本旧书里夹了张船票。\n背面写着「江汉关，听船笛」。',
-      ticket:'老船票的齿口还在。\n往右边走，登船就能到汉阳桥埠。',
+      ticket:'老船票的齿口还在。\n沿着江边往右走，就到汉阳桥埠。',
       disc:'唱针落进空白的最后一圈，一声，一声。\n隔壁照相馆的快门也跟着响。',
       staff:'挑了根竹棍。磨得发亮的地方，正好合手。',
       boat:'船靠岸，跳板压下去，水面荡开三道纹。',
@@ -265,7 +275,7 @@ const townPlay=(()=>{
     if(!lines[id])return;
     if(id==='steam'){
       if(flag('steam'))return hint('蒸笼已经空了。');
-      mark('steam');db.food[4]++;notify('糯米鸡 × 1 已放进行囊');
+      mark('steam');db.food[4]++;
     }
     if(id==='staff'){
       if(!s.won.includes('wharf'))return hint('先在桥下击倒三人，货仓师傅才肯教棍。',3);
@@ -273,7 +283,7 @@ const townPlay=(()=>{
     }
     if(id==='boat'){
       ferry();mark('ship');
-      if(!ledger.learned(ledger.byName('mirror')))lines.boat='这声船笛，和古琴台的琴声合得上。\n往左过桥，再去琴台听听。';
+      if(!ledger.learned(ledger.byName('mirror')))lines.boat='这声船笛，和古琴台的琴声合得上。\n往左回江汉关，上过早街再往左走。';
     }
     if(id==='strings'){
       const first=!ledger.learned(ledger.byName('chord'));
@@ -295,11 +305,10 @@ const townPlay=(()=>{
     const prev=s.job,reply=streetBook.deliver(s,n.id);
     if(reply){
       if(prev===3){
-        const paid=firstStamp('errand','顺路带碗面',12,24);
-        if(paid)notify('阿旗的谢礼　'+paid);
+        firstStamp('errand','顺路带碗面',12,24);
         learn('twin');
       }
-      if(prev===4){db.food[0]++;notify('热干面 × 1　·　阿旗在街口等你学穿巷步',4.2)}
+      if(prev===4)db.food[0]++;
       hint('「'+reply+'」',3.1);refresh(true);
       cue23('cloth',.22,1.15);cue23('catch',.18,1.23,.084);
       return;

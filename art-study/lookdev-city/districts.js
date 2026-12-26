@@ -4,12 +4,12 @@ const wards=(()=>{
   const spots={
     street:['晨市','左边红布招牌是周记，右边木匾下是漫画屋。石阶通往晒衣巷。','过早时分，按 J 邀人搭手。'],
     alley:['据点','拱门通黎黄陂路。左边印铺，右边木人桩。','棍客守巷。正踢破势，见「破」可擒铁杆教头。'],
-    pier:['江畔','蓝褂子的小满在栏杆边。右侧登船能到汉阳桥埠。','驳船边有脚夫拦路，沿着栏杆能绕开。'],
-    red:['街巷','左侧照相馆洗片，红砖拱门通晒衣巷。','夜行擅长突进，朝他侧面错开一步。'],
-    qin:['歇脚','湖边找老许歇脚，听他讲渡口的事。','清静处。坐一坐，回满生命和气。'],
-    wharf:['险地','左侧货仓能学棍，船旁听船笛。走到渡口回江汉关。','对手源源不断。随时可以离开，战利品留在原地。'],
+    pier:['江畔','蓝褂子的小满在栏杆边。右行到汉阳桥埠，街心往上回过早街。','驳船边有脚夫拦路，沿着栏杆能绕开。'],
+    red:['街巷','照相馆在左侧。街心往下回晒衣巷，往右到黄鹤楼。','夜行擅长突进，朝他侧面错开一步。'],
+    qin:['歇脚','湖边找老许歇脚，往右回过早街。','清静处。坐一坐，回满生命和气。'],
+    wharf:['险地','左侧货仓学棍，船旁听笛。往左回江汉关，往上去户部巷。','对手源源不断。随时可以离开，战利品留在原地。'],
     market:['夜市','左边是桂嫂藕汤，右边绿篷下卖佩饰。中间石阶通黄鹤楼。','买卖街。想练拳，按 J 邀人搭手。'],
-    foodlane:['戏台','左边蒸笼旁是曲小灯，右边戏台上有鼓谱。','腿法见长。留心青衣的回身旋踢。'],
+    foodlane:['戏台','左边找曲小灯，右边听鼓。街心往上是司门口，往下到桥埠。','腿法见长。留心青衣的回身旋踢。'],
     tower:['夜擂','月下看江景。往右走，在石栏边按 E 约战。','守楼鹤影不可擒。避开落点，抓小兵撞向她。'],
     noodle:['早点','周姨在柜台边。红绳纸袋是小满的，别吃错了。','周记三味，第一次吃下去才能长根基。'],
     comic:['书铺','阿梨在左边。右边的楼梯通往录像厅。','翻看、比较、试招都免费。'],
@@ -44,21 +44,34 @@ const wards=(()=>{
   };
   const roomBack={noodle:'street',comic:'street',video:'comic',soup:'market'};
   const roomStart={noodle:[614,431,1],comic:[435,428,-1],soup:[396,428,-1],video:[394,430,1]};
-  function links(key){
-    const area=world[key],all=[];
-    const add=(to,k,x,where)=>all.push({id:'door',to,k,x,label:world[to].name,where});
-    if(area.room==null){
-      for(const [i,edge] of area.edges.entries())add(edge,i?'D':'A',i?933:27,i?'走到最右':'走到最左');
-    }
-    for(const [f,,dest] of area.doors){
-      if(!world[dest]||dest===roomBack[key])continue;
-      add(dest,'W',f*960,f<.35?'左侧':f>.65?'右侧':'中间');
-    }
-    const back=roomBack[key];
-    if(back)add(back,'S',480,key==='video'?'下楼':'出店');
-    else if(foreground[key])add(foreground[key][1],'S',foreground[key][0]*960,'街心');
-    return all;
+  // One grid for the street exits, the atlas and the route finder.
+  // A missing neighbour is the end of the street. Shops use their painted
+  // thresholds, so they never compete with the up/down lane in the middle.
+  const grid=[
+    [null, 'red',   'tower'],
+    [null, 'alley', 'market'],
+    ['qin','street','foodlane'],
+    [null, 'pier',  'wharf']
+  ];
+  const crossings={red:477,tower:492,alley:447,market:523,street:477,foodlane:444,pier:550,wharf:526};
+  const reverse={W:'S',S:'W',A:'D',D:'A'};
+  const streets=Object.fromEntries(Object.keys(world).map(id=>[id,[]]));
+  function connect(from,to,k,x,where,backX,backWhere){
+    const add=(a,b,key,at,part)=>streets[a].push({id:'door',to:b,k:key,x:at,label:world[b].name,where:part});
+    add(from,to,k,x,where);
+    add(to,from,reverse[k],backX,backWhere);
   }
+  grid.forEach((row,r)=>row.forEach((key,col)=>{
+    if(!key)return;
+    const right=row[col+1],up=grid[r-1]?.[col];
+    if(right)connect(key,right,'D',933,'走到最右',27,'走到最左');
+    if(up)connect(key,up,'W',crossings[key],'街心',crossings[up],'街心');
+  }));
+  for(const [room,host] of Object.entries(roomBack)){
+    const [fraction]=world[host].doors.find(([,,to])=>to===room);
+    connect(host,room,'W',fraction*960,fraction<.35?'左侧':'右侧',480,room==='video'?'下楼':'出店');
+  }
+  function links(key){return streets[key].slice()}
   function route(start,target){
     const seen=new Set([start]),q=[[start,[]]];
     for(const [n,path] of q){
@@ -73,12 +86,13 @@ const wards=(()=>{
   }
   function arrival(dest,src,exit){
     if(!exit)return roomStart[dest]||(dest==='pier'?[561,429,1]:[world[dest].spawn*960,429,1]);
-    if(dest==='pier'&&src==='street'&&exit.k==='S')return [561,429,1];
     if(exit.k==='A')return [857,429,-1];
     if(exit.k==='D')return [103,429,1];
     if(roomStart[dest]&&roomBack[dest]===src)return roomStart[dest];
-    const back=links(dest).find(n=>n.to===src&&(n.k==='W'||n.k==='S'));
-    return [back?.x||459,back?.k==='W'?401:436,1];
+    // Align with the return lane, even at a place with several W doors.
+    const back=streets[dest].find(n=>n.to===src&&n.k===reverse[exit.k]);
+    if(!back)throw Error('Missing return path '+dest+' → '+src);
+    return [back.x,dest==='pier'?429:back.k==='W'?401:436,1];
   }
   function nodes(key){
     const result=links(key);
@@ -179,9 +193,9 @@ const wards=(()=>{
       case 'alley':return !won?'巷子静下来，印铺才敢重新开张。':!flag('print')?'印铺开门了，左边绿门里有份谢礼。':'拱门右边的战帖可以约教头单练。';
       case 'pier':return city.job===2?'小满在江边等你，按 E 递上热干面。':!knows('still')?'跟陶二响对对表，听第二声钟。':'小满的录音机里，留着江上的声音。';
       case 'wharf':return !won?'桥下击倒三人，货仓师傅就肯教棍。':!knows('staff')?'去左边货仓，找红绳绑着的竹棍。':
-        !flag('ship')?'在货船边按 E 听一声船笛。':'往左回古琴台，往右到户部巷。';
+        !flag('ship')?'在货船边按 E 听一声船笛。':'往左到江汉关，往上到户部巷。';
       case 'qin':return !knows('chord')?'靠近右边的琴，听一段知音破阵曲。':knows('mirror')?'老许身旁的长凳还空着。':
-        flag('ship')?'带着船笛的回声，去听第二遍琴。':'右边的汉阳桥埠，传来一声船笛。';
+        flag('ship')?'带着船笛的回声，去听第二遍琴。':'江汉关往右走，去桥埠听一声船笛。';
       case 'tower':return !won?'夜擂随时可约，按 E 登擂。':!knows('sixRay')?'石板上落了张合照，站到跟前看看。':'落羽又聚拢了，守楼人还在等你。';
     }
     return '';
@@ -221,7 +235,7 @@ const wards=(()=>{
         '你补的那盏亮了。师傅说，今晚能开锣。':'纸都糊好了。偏偏最高那盏，差一块红的。',[
           answer(flag('patched')?'陪我走一遍台步':'帮忙糊上灯纸',flag('patched')?'playhouse':'patch'),bye]);
       case 'qiu':return say('qiu',flag('film')?1:0,flag('film')?'刚才你站过的地方，光正好。':'我喊一、二，你别急着笑。\n往巷子那头看。对，就这样。',[answer('拍张街景照','photo'),bye]);
-      case 'xu':return say('xu',0,'船上坐一路，下来还在晃。\n这儿有张长凳，坐到不晃了再走。',[answer('歇一歇','rest'),answer('问问桥下货仓',say('xu',0,'右边走到底就到桥下。那群人爱较劲，\n想走就下到渡口，没人拦你。')),bye]);
+      case 'xu':return say('xu',0,'船上坐一路，下来还在晃。\n这儿有张长凳，坐到不晃了再走。',[answer('歇一歇','rest'),answer('问问桥下货仓',say('xu',0,'往右到过早街，街心往下到江汉关。\n再往右就是桥下。打累了，原路回来歇。')),bye]);
       case 'cat':case 'yu':return streetBook.start(id,city);
       case 'post':return sh('桩上有三道浅印，正好到我肩膀。',[answer('对木人练招','dummy'),answer('翻开武学','skills'),bye]);
       case 'print':return sh(won?'门开了。刚印的门神还泛着油光。':'门闩从里面插着。巷子里一响棍声，\n里头的滚筒就停了。',won?[answer(flag('print')?'看看新画':'收下谢礼','print'),bye]:null);
@@ -231,5 +245,5 @@ const wards=(()=>{
       default:return null;
     }
   };
-  return {spots,links,localNote,roomBack,roomStart,route,arrival,nodes,ready,threshold,hint,greet,line};
+  return {spots,grid,links,localNote,roomBack,roomStart,route,arrival,nodes,ready,threshold,hint,greet,line};
 })();

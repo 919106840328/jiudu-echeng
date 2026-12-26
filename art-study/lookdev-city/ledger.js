@@ -4,7 +4,7 @@
 const city = {
   place:'street', layer:'world', job:0, served:false, take:'', pet:false, elapsed:0, fade:0,
   tip:'', tipLife:0, near:null, step:0, page:null, dialog:null, prompt:null, cut:null,
-  alerts:[], seen:{}, gates:{}, safe:{}, fighting:null, training:null, won:[], lastDoor:null, throwDirection:null,
+  levelRise:0, seen:{}, gates:{}, safe:{}, fighting:null, training:null, won:[], lastDoor:null, throwDirection:null,
   passers:[], gap:0, wait:0, doorTime:0, foughtAt:-3, daylight:0, visits:{}, leftBehind:{}
 };
 const ledger=(()=>{

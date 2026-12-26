@@ -64,7 +64,7 @@ module.exports=async function journey({ev,snap,key,flags,page,pause}){
     await key('e');await complete();await key('e');await complete();
     if(flags.has('--capture'))await snap('journey-pier');
     await opt(1);await complete();await key('e');await complete();await key('e');
-    await layer('world');await change('s','street');await across(568);
+    await layer('world');await change('w','street');await across(568);
     await key('e');eq((await now()).task,4);eq((await now()).coins,50);
     await across(223);await change('w','noodle');await key('e');eq((await now()).food[0],2);
     await change('s','street');await across(840);await change('w','comic');

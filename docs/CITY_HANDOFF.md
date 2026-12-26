@@ -30,7 +30,7 @@ node art-study/lookdev-city/serve.cjs
 | 第一阶段复用 | [conversations.js](../art-study/lookdev-npc/conversations.js) 保留送面、猫和录音短谈。[street.js](../art-study/lookdev-npc/street.js) 增加对其他房间、可选表情索引和行走图集的兼容。原版入口、任务和试映规则保留 |
 | 交易和保存 | [ledger.js](../art-study/lookdev-city/ledger.js) 从原有招式、食单、饰品和等级表取值。试映内走 settle、charge。单独校验行程。商店费用、装备和初始资源见 [catalog.json](../art-study/lookdev-city/catalog.json) |
 | 画册和镜头 | [paper.js](../art-study/lookdev-city/paper.js) 负责画册、报价、确认、预览和播放头。[illustrations.js](../art-study/lookdev-city/illustrations.js) 绘制图集、收据、学习特写和路线。[grip-clip.js](../art-study/lookdev-city/grip-clip.js) 在独立画布重演双人动作 |
-| 地图和表演 | [districts.js](../art-study/lookdev-city/districts.js) 从世界数据导出门位、最近对象和路线。任务线索在 localNote。日常走动、场景物件和印铺开闭见 [landscape.js](../art-study/lookdev-city/landscape.js) |
+| 地图和表演 | [districts.js](../art-study/lookdev-city/districts.js) 用 grid 生成往返街口，依据房间入口配对进出。地图和底栏使用相同的方向。任务线索在 localNote。日常走动、场景物件和印铺开闭见 [landscape.js](../art-study/lookdev-city/landscape.js) |
 | 实战 | [combat.js](../art-study/lookdev-city/combat.js) 接回实战奖励和所选招式，管理切街、敌阵、掉落、试招还原。streetRules 只给本试映使用 |
 | 样式与交互区域 | [stage.html](../art-study/lookdev-city/stage.html)、[silk.css](../art-study/lookdev-city/silk.css) 配合原 HUD 与 NPC 样式。画面保留 16∶9，界面使用容器宽度单位 |
 
@@ -45,6 +45,10 @@ node art-study/lookdev-city/serve.cjs
 | 汉阳桥埠 | 两人开场，15 秒后至多三人，30 秒后至多四人 | 连续补人。单次在场亲手击倒三人，永久获得去左边货仓领悟棍法的资格。随时可以离开，船边和货仓允许收招后按 E |
 | 黄鹤楼 | 到右侧落羽处按 E 约战，J 可跳过入场 | 首胜得鹤羽，合照可悟六路剑气。可再战。首领不可擒，随从可抓 |
 | 古琴台、四处室内 | 安静区域 | 老许可以回复生命和气。琴声与汉阳桥埠的船笛共同解锁照影回身 |
+
+街口由相邻格成对生成。每条街的上下口共用一个横坐标，A / D 从街边通过，四间室内保留各自的柜台和门。到达时，反向键指向刚走过的路。重排地图时一并核对各地说明、问路对白和 [图文小引](../art-study/lookdev-city/guide.cjs)。
+
+街坊的绘制坐标直接取交互点。对话保留原街景和站位，交手重叠时用透明度和轻微虚化避让。奖励仍通过 settle 结算，右上角只保留常驻控件和战斗信息。升级箭头的时间仅存在本次试映画面中。
 
 冷却按试映中的走街时间计，画册、对话和试招时不走。所有街口均可在交战时离开。收招站稳，按住通行方向短暂确认。投掷时已有的方向保持走动，松开再按才能从该方向过门。
 
@@ -69,7 +73,7 @@ node art-study/lookdev-hud-03/test.cjs
 node tests/run.cjs
 ```
 
-调整试映内容后运行 `node art-study/lookdev-city/catalog.cjs` 更新本目录的数据快照。普通测试检查 49 个实际出入口、156 对有向路径、基础交互点、交易、存储、40 招、三盘录像和八处战斗。长行程测试把人物放到目的地，再靠操作、交谈和实际收支取得全部招式，不直接给角色塞经验、钱或解锁标志。长战测试用固定随机种子模拟游戏时间，检查补人、合堆与等级上限。
+调整试映内容后运行 `node art-study/lookdev-city/catalog.cjs` 更新本目录的数据快照。普通测试检查 15 对出入口的 30 种走法及落地反向返回、156 对有向路径、基础交互点、交易、存储、40 招、三盘录像和八处战斗。长行程测试把人物放到目的地，再靠操作、交谈和实际收支取得全部招式，不直接给角色塞经验、钱或解锁标志。长战测试用固定随机种子模拟游戏时间，检查补人、合堆与等级上限。
 
 可选浏览器检查需要本机能解析 `playwright`，无内置浏览器时将 `BROWSER_PATH` 指向本地 Chromium 或 Edge 可执行文件。先构建，再运行下列命令。各命令用全新的临时上下文。截图在 `out/browser`。
 
@@ -78,9 +82,10 @@ node art-study/lookdev-city/pack.cjs --offline
 node art-study/lookdev-city/browser.cjs
 node art-study/lookdev-city/browser.cjs --offline --walk --capture
 node art-study/lookdev-city/browser.cjs --offline --sprint --capture
+node art-study/lookdev-city/browser.cjs --offline --crossroads --capture
 node art-study/lookdev-city/browser.cjs --layout --capture
 node art-study/lookdev-city/browser.cjs --scenes --props --combat --map
 node art-study/lookdev-city/browser.cjs --comfort --meals
 ```
 
-`--sprint` 检查长按不误触、空手与拎面跑姿、斜跑、开合画册和接闪身，拎面用预置任务状态。`--walk` 经键盘走完送面、点餐、试招、买书、存取、抓打和破墙。其他截图模式含场景直达、演示帧和界面测试数据。更新交接图时，完成以上截图后可用 `node art-study/lookdev-city/album.cjs` 重新编码。检查结果见 [QA](QA.md)。真人第一次能否认路、消费和战斗节奏仍需试玩，观察表见 [TESTPLAN](TESTPLAN.md)。
+`--crossroads` 走两条南北路，再验站位、交谈、交手虚化及升级箭头。第二条路从桥下开始，升级使用隔离的测试收益。`--sprint` 检查长按不误触、空手与拎面跑姿、斜跑、开合画册和接闪身，拎面用预置任务状态。`--walk` 经键盘走完送面、点餐、试招、买书、存取、抓打和破墙。其他截图模式含场景直达、演示帧和界面测试数据。更新交接图时，完成以上截图后可用 `node art-study/lookdev-city/album.cjs` 重新编码。检查结果见 [QA](QA.md)。真人第一次能否认路、消费和战斗节奏仍需试玩，观察表见 [TESTPLAN](TESTPLAN.md)。

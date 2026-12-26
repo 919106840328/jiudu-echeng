@@ -118,37 +118,43 @@ const streetArt=(()=>{
     c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
     c.setTransform(cv.width/960,0,0,cv.height/540,0,0);heroPlateH();c.restore();
   }
-  function portrait(line,p,t){
+  function portrait(line,p,t,still,side){
     const [,,sheet,offset,expressions]=streetBook.cast[line.who];
     const idx=expressions?expressions[line.face]??offset:offset+line.face%3;
-    const right=line.who!=='shen',w=688+(softMotion?0:7*sin(t*1.4)),h=w*505/510;
-    const x=(right?W-w+4:-8)+(right?1:-1)*95*(1-p);
+    const right=side?side==='right':line.who!=='shen',w=still?463:688+(softMotion?0:7*sin(t*1.4)),h=w*505/510;
+    const x=(right?W-w+4:-8)+(still?0:(right?1:-1)*95*(1-p));
     shade(right?810:790,0,right?1600:0,0,'#191a1800','#30190e48','#191413bb');
     g.save();g.globalAlpha=p;
     const glow=g.createRadialGradient(x+w*.48,372,20,x+w*.48,372,w*.61);
     glow.addColorStop(0,'#ffde90af');glow.addColorStop(1,'#f7a74400');
     g.fillStyle=glow;g.fillRect(0,0,W,H);
+    if(right!==(line.who!=='shen')){g.translate(2*x+w,0);g.scale(-1,1)}
     g.drawImage(images[line.face>=3?'moments':sheet],idx%3*512+1,idx>=3?512:0,510,505,x,710-h,w,h);
     g.restore();
   }
   function speech(s,t){
     const line=s.line, [name,color]=streetBook.cast[line.who],p=softMotion?1:ease(s.closeup/.29);
     const place=s.fromFight?'street':s.place;
-    backdrop(place,t,1.34-(softMotion?0:.09*(1-p)));
-    const right=line.who!=='shen';
-    if(right){
-      sprite('stroll',s.job===2?5:0,715,653,253);
-    }else if(s.partner&&s.partner!=='book'){
-      if(s.partner==='cat'||streetBook.cast[s.partner])figure(s.partner,1030,644,t,1,1.26);
+    // In the continuous street study the actors already exist in the scene.
+    // Keep the camera and both feet on the exact conversational frame.
+    if(s.streetFrame)g.drawImage(s.streetFrame,0,0,W,H);
+    else{
+      backdrop(place,t,1.34-(softMotion?0:.09*(1-p)));
+      if(line.who!=='shen'){
+        sprite('stroll',s.job===2?5:0,715,653,253);
+      }else if(s.partner&&s.partner!=='book'){
+        if(s.partner==='cat'||streetBook.cast[s.partner])figure(s.partner,1030,644,t,1,1.26);
+      }
+      air(t,place);
     }
-    air(t,place);shade(0,0,0,690,'#0b1d1e48','#131e1940','#1016189b');
-    portrait(line,p,t);
+    shade(0,0,0,690,'#0b1d1e48','#131e1940','#1016189b');
+    portrait(line,p,t,!!s.streetFrame,s.portraitSide);
     if(line.sound==='ferry'&&(softMotion||s.elapsed>.16)){
       stroke(86,96,361,57,'#112725cc');
       glyph('远处传来一声船笛',266,125,29,'#f5e4c4');
     }
     g.save();
-    g.translate(0,softMotion?0:42*(1-ease(s.closeup/.21)));
+    g.translate(0,softMotion||s.streetFrame?0:42*(1-ease(s.closeup/.21)));
     g.fillStyle='#112725eb';g.fillRect(0,678,W,245);
     for(let i=0;i<300;i++){
       const u=randomH(i+10)*8;

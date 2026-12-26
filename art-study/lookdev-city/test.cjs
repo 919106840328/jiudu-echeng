@@ -40,7 +40,7 @@ async function test(){
   walk('A',84,'street');walk('W',49,'noodle');once('zhou',2);
   same(db().food,[1,1,1,0,0,0]);hold('s',48);walk('D',70,'street');walk('S',43,'pier');once('yu',3);
   near('yu');talk();complete();talk();opt(1);complete();talk();complete();talk();layer('world');eq(s.take,'keep');
-  walk('S',42,'street');walk('D',28,'street');once('qi',4);
+  walk('W',54,'street');walk('D',28,'street');once('qi',4);
   eq(db().coins,58);eq(db().xp,24);eq(ledger.equipped(4).id,'twin');
   talk();back();eq(db().coins,58);
   walk('A',97,'street');walk('W',48,'noodle');once('zhou',4);assert(s.served);eq(db().food[0],2);
@@ -63,11 +63,19 @@ async function test(){
       for(const edge of list){assert(wards.links(from).some(n=>n.to===edge.to&&n.k===edge.k&&n.x===edge.x));from=edge.to}
       eq(from,dest);paths++;
     }
-    for(const edge of wards.links(k)){
+    const exits=wards.links(k);
+    eq(new Set(exits.map(e=>e.to)).size,exits.length,k+' has duplicate exits');
+    for(const edge of exits){
       travel(k);p().x=edge.x;p().y=427;
       hold(edge.k,56);eq(s.place,edge.to,k+' '+edge.k+' → '+edge.to);
       assert(!s.fighting);assert(!lab.grip);eq(run('Object.keys(down).length'),0);
       if(wards.roomBack[edge.to]===k)near({comic:'li',video:'nan',noodle:'zhou',soup:'gui'}[edge.to]);
+      // Do not teleport back to an ideal doorway. The inverse key must work
+      // unassisted from the actual landing, including the stairs in the comic shop.
+      const back={A:'D',D:'A',W:'S',S:'W'}[edge.k];
+      const matches=wards.links(edge.to).filter(n=>n.to===k);
+      eq(matches.length,1);eq(matches[0].k,back);
+      hold(back,56);eq(s.place,k,edge.to+' '+back+' → '+k);
       passages++;
     }
     travel(k);
@@ -79,9 +87,9 @@ async function test(){
       objects++;
     }
   }
-  eq(paths,156);eq(db().visits.length,13);eq(db().stamps.filter(n=>n.startsWith('visit')).length,3);
+  eq(passages,30);eq(paths,156);eq(db().visits.length,13);eq(db().stamps.filter(n=>n.startsWith('visit')).length,3);
   const paid=db().coins;for(const k of Object.keys(world))travel(k);eq(db().coins,paid);inspect();
-  console.log('OK ·',passages,'door crossings,',paths,'ordered routes,',objects,'nearby actions and one-time exploration');
+  console.log('OK ·',passages,'directed exits with immediate returns,',paths,'ordered routes,',objects,'nearby actions and one-time exploration');
   for(const reverse of [false,true]){
     start();
     if(reverse){visit('wharf','boat');back()}
@@ -245,6 +253,7 @@ async function test(){
     play.start(true);eq(db().lesson,-1);eq(db().practice[i],goal);assert(ledger.learned(m));inspect();
   }
   console.log('OK · all three rentals, keyboard hits, progress display, interruptions, permanent rewards and no repeat charges');
+  await require('./crossroads-test.cjs')(make);
   await require('./sprint-test.cjs')(make);
   await require('./encounters.cjs')(make);
 }

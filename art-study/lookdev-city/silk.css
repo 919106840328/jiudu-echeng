@@ -1,11 +1,11 @@
 /* Shared paper, worn brass rules and cinnabar seals, scaled to the play area. */
 #neighborhood{--jade:#163834;--shade:#5a402d;--faint:#89603270;--paperEdge:#bd9058;--rule:1px solid var(--faint);--goldRule:1px solid #eaca83a6}
 #desk,#request,#occasion,#cutIn{position:absolute;inset:0;width:100%;height:100%}
-#streetTip,#dispatches,#purse{pointer-events:none;color:#ffedc3;font:600 1.57cqw/1.35 var(--kai);filter:drop-shadow(0 1px 1px #12201c)}
+#streetTip,#purse{pointer-events:none;color:#ffedc3;font:600 1.57cqw/1.35 var(--kai);filter:drop-shadow(0 1px 1px #12201c)}
 #streetTip{position:absolute;bottom:4.5cqw;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.7cqw 2.04cqw;clip-path:var(--shape);background:linear-gradient(90deg,#132724a6,#132724ef 14% 86%,#132724b3)}
-#dispatches{position:absolute;right:2cqw;top:10.35cqw;text-align:right;font-size:1.47cqw;z-index:1}
-#dispatches div{display:table;margin:0 0 .36cqw auto;background:linear-gradient(90deg,#162b2af0,#172c29dc);padding:.43cqw 1.13cqw;clip-path:var(--shape);animation:stampIn .18s ease-out}
 #utilities{gap:.72cqw}
+#answers.beside-left{left:30%;bottom:39%}
+#answers.beside-right{left:38%;bottom:39%}
 #purse,.money{display:flex;align-items:center;gap:.49cqw;white-space:nowrap;color:#ffdc8c}
 #purse{background:#122a28de;padding:0 1.11cqw;border:var(--goldRule);height:3.64cqw;font-size:1.53cqw}
 #purse:before,.money i{content:"";width:1.41cqw;height:1.41cqw;background:linear-gradient(135deg,#ffe590,#db9839 64%,#ffdb7a);border:1px solid #e9bf72;border-radius:50%;box-shadow:inset 0 0 0 .1cqw #926330b8;display:grid;place-items:center}
@@ -234,6 +234,3 @@ button.row[aria-pressed=true]:before,.picks [aria-pressed=true]:before{content:"
 .attrGrid b em{font:600 1.32cqw/1.45 var(--kai);color:#ffeabe;background:#943020;padding:.03cqw .44cqw;clip-path:var(--shape)}
 .attrGrid [aria-pressed=true] b em{background:#f4c279;color:#5d2818}
 .attrGrid .row{gap:1.05cqw}
-
-#dispatches.low{top:15.25cqw}
-#dispatches div{max-width:42cqw}

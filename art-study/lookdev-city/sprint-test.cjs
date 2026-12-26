@@ -44,7 +44,7 @@ module.exports=async function sprintTest(make){
     frames(20);assert(!active());release('d');
   }
   start();tap('a');tap('m');tap('m');press('a');assert(!active());release('a');
-  start();twice('d');frames(86);assert.equal(s.place,'market');assert(!active());release('d');
+  start();twice('d');frames(86);assert.equal(s.place,'foodlane');assert(!active());release('d');
   start();twice('w');frames(40);assert.equal(s.place,'alley');assert(!active());release('w');
   start();tap('j');frames(21);twice('d',2);frames(3);assert(active());
   tap('l');frames(10);assert(lab.grip&&!active());release('d');

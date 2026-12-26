@@ -50,6 +50,10 @@ const go=async()=>{
       await require('./details.cjs')({ev,snap,key,flags,page,pause});
       assert(!fails.length,fails.join(' / '));return;
     }
+    if(flags.has('--crossroads')){
+      await require('./crossroads-browser.cjs')({ev,key,page,flags,snap});
+      assert(!fails.length,fails.join(' / '));return;
+    }
     if(flags.has('--sprint')){
       const down=k=>page.keyboard.down(k),up=k=>page.keyboard.up(k);
       const running=()=>ev(()=>streetRun.active());

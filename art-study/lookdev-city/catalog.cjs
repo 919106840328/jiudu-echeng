@@ -35,7 +35,7 @@ function extract(h){
   return {
     trial:'街头百味',adventure:false,bookmark:'jiudu.study.town.v1',
     start:{place:h.s.place,hp:player().hp,qi:player().qi,coins:start.coins,points:start.points,level:start.level},
-    levelLimit:info.maxLevel,attributes:info.attrs,cast,errand:streetBook.tasks,places,streetRules:info.streetRules,
+    levelLimit:info.maxLevel,attributes:info.attrs,cast,errand:streetBook.tasks,grid:wards.grid,places,streetRules:info.streetRules,
     dishes,accessories,upgradePrices:[0,1].map(r=>info.yuanPrice(...info.forgeBill(r))),schools,lessons,techniques
   };
 }

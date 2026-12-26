@@ -69,42 +69,28 @@ const streetRun=(()=>{
 })();
 const streetFight=(()=>{
   const oldAct=act,oldGrip=messageH,oldChain=onChainHit,oldCollect=collectDrop;
-  function notify(text,time=2.65){
-    if(!text||city.training)return;
-    const prev=city.alerts[0];
-    if(prev?.text===text){prev.left=time;return}
-    city.alerts.unshift({text,left:time});
-    city.alerts.length=Math.min(3,city.alerts.length);
-    $('announcement').textContent=text;
-  }
   function tipCity(text,sec=2.6){
     city.tip=text;city.tipLife=sec;
     $('announcement').textContent=text;
   }
-  note=function(text,secs){
-    if(/^(气满一格|气不足 100|蓄气|走过 |升至 )/.test(text))return;
-    notify(text.replace('B 查看修行','M 查看修行'),secs);
-  };
-  const payout=settle;
-  settle=function(name,g=0,e=0,m=0,quiet=false){
+  // Receipts belong to the folio. Keep reward accounting and sound in the
+  // engine, with one transient mark on the plate if the level actually rose.
+  note=text=>{if(!city.training)$('announcement').textContent=text};
+  const payout=settle,hitLabel=flash;
+  settle=function(name,g=0,e=0,m=0){
     if(city.training)return '';
     const old=db.level,info=payout(name,g,e,m,true);
-    if(db.level>old)notify('升至 '+db.level+' 级　·　根基余点 +'+3*(db.level-old),3.6);
-    if(!quiet&&info)notify(name+'　'+info);
+    if(db.level>old){
+      city.levelRise=1.8;
+      $('announcement').textContent='沈砚升至 '+db.level+' 级';
+    }
     return info;
   };
-  collectDrop=function(d){
-    if(d.got||city.training)return;
-    const before=db.coins;
-    oldCollect(d);
-    if(d.kind==='yuan'){
-      city.picked=(city.elapsed-(city.pickTime||0)<1?city.picked||0:0)+db.coins-before;
-      city.pickTime=city.elapsed;
-      city.alerts=city.alerts.filter(r=>!r.coin);
-      notify('拾取元宝　+'+city.picked,1.65);
-      city.alerts[0].coin=true;
-    }else if(d.kind==='food')notify(menuFood[d.food][0]+'　× '+(d.n||1)+'　已收进食囊');
+  flash=function(x,y,text,...style){
+    if(text==='练成！'||String(text).includes('元宝'))return;
+    hitLabel(x,y,text,...style);
   };
+  collectDrop=d=>{if(!city.training)oldCollect(d)};
   // Long bridge sessions would otherwise leave hundreds of independent coin
   // sprites in view. Combine only settled neighbours of the same kind. Never
   // bank them, expire them, or merge a still-bouncing item.
@@ -132,7 +118,6 @@ const streetFight=(()=>{
   train=i=>{
     if(city.training||db.lesson!==i)return;
     cityPayout.train(i);
-    if(db.lesson===i)notify(tapes[i][0]+'　·　'+db.practice[i]+' / '+tapes[i][2],1.7);
   };
   onMasterHit=(a,f)=>{if(!city.training)cityPayout.onMasterHit(a,f)};
   reward=a=>{if(!city.training)cityPayout.reward(a)};
@@ -222,7 +207,7 @@ const streetFight=(()=>{
     Object.assign(battleH,{round:0,solo:false,lastHit:null,hitAt:-9,zoom:1,offset:0,pivot:360,leader:null,
       run:{peak:0,damage:0,hits:0,pins:0,breaks:0,catches:0},intro:null,hintUntil:0,captionUntil:0});
     city.fighting=null;city.foughtAt=-3;city.passers=[];city.near=null;city.tipLife=0;
-    city.traffic=null;city.pace=0;city.step=0;city.gap=0;city.picked=0;
+    city.traffic=null;city.pace=0;city.step=0;city.gap=0;
     mode='play';phase='road';zone='street';syncEntranceH();
   }
   function floor(key){
@@ -246,16 +231,12 @@ const streetFight=(()=>{
     if(!exit&&dest==='street')start.splice(0,3,533,417,1);
     player=actor(start[0],start[1]);Object.assign(player,{hp,qi,dir:start[2],guard:.65});
     drops=city.leftBehind[dest]||[];delete city.leftBehind[dest];
-    if(first){
-      const gold=db.coins,lvl=db.level;
-      visitPayout(dest);
-      if(db.coins>gold)notify('行过 '+db.visits.filter(p=>districts.includes(p)).length+' 街　·　+'+(db.coins-gold)+' 元宝'+(db.level>lvl?'　升级':''));
-    }
+    if(first)visitPayout(dest);
     ledger.sync();lifeH(player);
     city.gates[dest]=0;
     const settled=city.won.includes(dest);
     if(dest==='alley'&&settled)tipCity('印铺开门了，教头的战帖贴在拱门右边。');
-    if(dest==='wharf')tipCity('桥下人多，想走就从渡口按 S 离开。');
+    if(dest==='wharf')tipCity('桥下人多。往左回江汉关，街心往上去户部巷。');
     if(dest==='comic'&&!flag('bought'))tipCity('阿梨在左边，靠近按 E 翻书。');
     if(dest==='tower')tipCity('向右走到石栏边，按 E 登擂。');
     if(dest==='street'&&!exit&&!city.job)tipCity('左边吃面，右边学拳。阶上是晒衣巷。',4);
@@ -310,7 +291,7 @@ function add(kind,x,y,delay,rank='regular'){
         add(group[0],player.x+dir*64,player.y,1.5);
         group.slice(1).forEach((k,i)=>edgeFoe(k,i+1));
       }else group.forEach(edgeFoe);
-      tipCity(kind==='wharf'?'桥下轮番上阵　·　走到渡口可随时离开':'轻按 L 抓头　·　按 J 追打，K 摔出',2.55);
+      tipCity(kind==='wharf'?'桥下轮番上阵　·　左走回江汉关，上行到户部巷':'轻按 L 抓头　·　按 J 追打，K 摔出',2.55);
     }
     return true;
   }
@@ -322,16 +303,14 @@ function add(kind,x,y,delay,rank='regular'){
     battleH.leader=null;city.nodes=wards.nodes(p);
     if(b.kind==='alley'){
       streetScene.syncShop(true);
-      const bonus=firstStamp('iron','街坊谢礼',16,28);
+      firstStamp('iron','街坊谢礼',16,28);
       tipCity('印铺开了。去左边的绿门看看。',4);
-      notify('铁杆教头退让　'+bonus,4);
     }else if(b.kind==='boss'){
-      if(first){own(4);notify('初胜　·　获得佩饰「鹤羽」',4.2)}
+      if(first)own(4);
       tipCity('擂台散了。往左走几步，石板上有张合照。',3.8);
     }else{
       tipCity((b.kind==='duel'?'切磋告捷':'街上清静了')+'　·　最高 '+battleH.run.peak+' 连击',3.1);
     }
-    if(drops.length)notify('走近落定的元宝即可拾取',2.8);
     chime();
   }
   function pacing(){
@@ -347,7 +326,7 @@ function add(kind,x,y,delay,rank='regular'){
           b.next=live+Math.max(rule.minimum,rule.base-b.wave*rule.faster);
         }
         if(db.lifetime.hero-b.kills>=rule.unlock&&!city.won.includes('wharf')){
-          city.won.push('wharf');notify('桥头站稳了　·　可到左边货仓学棍',4);
+          city.won.push('wharf');tipCity('桥头站稳了　·　可到左边货仓学棍',4);
         }
         return;
       }
@@ -370,8 +349,7 @@ function add(kind,x,y,delay,rank='regular'){
   function startPractice(m){
     if(city.training||!ledger.atRest()||player.a||lab.grip||player.toss>0||shots.length||player.stun>0)return false;
     city.training={m,hits:0,damage:0,db,player,drops,place:city.place,page:city.page,
-      remaining:city.gates[city.place],pace:city.pace,alerts:city.alerts,tip:city.tip,life:city.tipLife};
-    city.alerts=[];
+      remaining:city.gates[city.place],pace:city.pace,tip:city.tip,life:city.tipLife};
     db=JSON.parse(JSON.stringify(db));
     if(m.id!=='grab')db.slots[m.s]=m.i;
     clearPractice();
@@ -404,7 +382,7 @@ function add(kind,x,y,delay,rank='regular'){
   };
   function leavePractice(){
     const demo=city.training;if(!demo)return;
-    city.training=null;db=demo.db;city.alerts=demo.alerts;
+    city.training=null;db=demo.db;
     cleanScene();floor(demo.place);player=demo.player;drops=demo.drops;
     city.gates[demo.place]=demo.remaining;city.pace=demo.pace;
     city.tip=demo.tip;city.tipLife=demo.life;city.page=demo.page;
@@ -421,7 +399,7 @@ function add(kind,x,y,delay,rank='regular'){
     if(!demo){
       city.elapsed+=dt;city.pace+=dt;
       city.tipLife=Math.max(0,city.tipLife-dt);
-      city.alerts=city.alerts.filter(a=>(a.left-=dt)>0);
+      city.levelRise=Math.max(0,city.levelRise-dt);
     }
     city.fade=Math.max(0,city.fade-dt);
     if(!softMotion)ambient+=dt;
@@ -460,5 +438,5 @@ function add(kind,x,y,delay,rank='regular'){
     }
     pacing();
   }
-  return {enter,open,step,invite,clearKeys,tip:tipCity,notify,startPractice,clearPractice,leavePractice,restart,pacing};
+  return {enter,open,step,invite,clearKeys,tip:tipCity,startPractice,clearPractice,leavePractice,restart,pacing};
 })();

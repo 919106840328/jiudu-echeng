@@ -2,7 +2,7 @@
 
 **街坊版 0.7.0**　｜　离线单人　｜　原生网页横向动作 RPG
 
-**二、三阶段独立试映 [《街头百味》](art-study/lookdev-city/README.md)**　从过早街出发，送面、吃饭、买书、练招、走九街和打夜擂都在同一趟行程里。在仓库根目录运行 `node art-study/lookdev-city/serve.cjs` 后打开[本机试玩](http://127.0.0.1:8789/art-study/lookdev-city/play.html)。WASD 走动，同一方向连按两次并按住第二下急跑。E 交互，M 查看画册。按 M → 设置可手动记下行程。正式冒险仍从 `index.html` 进入。详见[开发交接](docs/CITY_HANDOFF.md)。
+**二、三阶段独立试映 [《街头百味》](art-study/lookdev-city/README.md)**　从过早街出发，送面、吃饭、买书、练招、走九街和打夜擂都在同一趟行程里。在仓库根目录运行 `node art-study/lookdev-city/serve.cjs` 后打开[本机试玩](http://127.0.0.1:8789/art-study/lookdev-city/play.html)。WASD 走动，同一方向连按两次并按住第二下急跑。街心 W 往上，S 往下，街边 A 向左，D 向右。按反向键原路返回。E 交互，M 查看画册。按 M → 设置可手动记下行程。正式冒险仍从 `index.html` 进入。详见[开发交接](docs/CITY_HANDOFF.md)。
 
 美术与界面开发请先看[美术圣经](docs/ART_BIBLE.md)。第一阶段的 [NPC 对话与街道交互《一碗带走》](art-study/lookdev-npc/README.md)在独立试映中可玩。只用 `WASD` 移动，`E` 交互，`M` 查路线。用 `node art-study/lookdev-npc/test.cjs` 生成试玩页，再打开 `art-study/lookdev-npc/play.html`。详见[交接单](docs/NPC_HANDOFF.md)。
 

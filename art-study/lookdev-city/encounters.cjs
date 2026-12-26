@@ -79,7 +79,9 @@ async function battleTests(make){
   eq(get('nearAction').hidden,false);const atShip=face();
   tap('e');eq(s.layer,'talk');assert(run("flag('ship')"));frames(60);assert.deepEqual(face(),atShip);
   tap('k');eq(s.layer,'world');assert(s.fighting);
-  hold('a',197);eq(s.place,'qin');silent();near('strings');tap('e');tap('k');tap('e');tap('k');
+  hold('a',197);eq(s.place,'pier');silent();
+  hold('a',80);hold('w',67);eq(s.place,'street');hold('a',145);eq(s.place,'qin');silent();
+  near('strings');tap('e');tap('k');tap('e');tap('k');
   assert(ledger.learned(ledger.byName('mirror')));
   fresh('street');tap('j');frames(39);eq(foes().length,3);assert(s.fighting);
   tap('e');eq(s.layer,'talk');const frozen=face();frames(120);
@@ -101,7 +103,7 @@ async function battleTests(make){
   console.log('OK · combat/talk pause, blur, L timing, qi, grab, three impacts, rear wall, and J follow-through');
   // Drag near each lateral boundary. Holding the throw direction must not
   // silently walk the hero to a different street before the follow-up.
-  for(const [dir,steps,wall,to] of [['a',107,'左墙','red'],['d',84,'右墙','market']]){
+  for(const [dir,steps,wall,to] of [['a',107,'左墙','qin'],['d',84,'右墙','foodlane']]){
     fresh('street');hold(dir,steps);tap('j');frames(21);tap('l');frames(10);
     const target=lab.grip.f;press(dir);frames(20);tap('k');frames(65);
     eq(target.embed,wall);eq(s.place,'street');eq(s.throwDirection,dir.toUpperCase());
@@ -143,8 +145,8 @@ async function battleTests(make){
       assert(s.fighting.wave>=5);assert(ledger.learned(ledger.byName('gate')));
       assert(db().master[0]>=18);assert(db().inner!==-1);
       wait(()=>!p().a&&p().stun<=0,70);near('staff');tap('e');eq(s.layer,'talk');tap('k');
-      assert(ledger.learned(ledger.byName('staff')));p().x=600;p().y=484;
-      hold('s',56);eq(s.place,'pier');silent();continue;
+      assert(ledger.learned(ledger.byName('staff')));p().x=600;p().y=342;
+      hold('w',56);eq(s.place,'foodlane');silent();continue;
     }
     silent();frames(90);
     if(k==='street'){
@@ -180,7 +182,7 @@ async function battleTests(make){
   fresh('street');run('spawnYuanbao(189,401,12,2)');frames(165);
   const sum=()=>run("drops.reduce((n,d)=>n+(d.yuan||0),0)");
   eq(sum(),12);eq(db().coins,46);
-  hold('s',44);eq(s.place,'pier');eq(sum(),0);eq(db().coins,46);hold('s',43);eq(s.place,'street');eq(sum(),12);
+  hold('s',44);eq(s.place,'pier');eq(sum(),0);eq(db().coins,46);hold('w',54);eq(s.place,'street');eq(sum(),12);
   const drops=run('drops.slice()');
   for(const d of drops){p().x=d.x;p().y=d.y;frames(3);run('collectDrop') (d)}
   eq(sum(),0);eq(db().coins,58);eq(db().lifetime.in,12);

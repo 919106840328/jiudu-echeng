@@ -12,7 +12,7 @@ const streetScene=(()=>{
   for(const [row,top,end,pivots] of [[0,2,358,[202,550,917,1283]],[1,367,703,[187,551,907,1276]],[2,719,1079,[188,552,911,1280]]]){
     for(let i=0;i<4;i++)rects.walkers.push([i*362+2,top,i*362+359,end,pivots[i]]);
   }
-  const inkPeople=neighbor,artistH=fighter,stageH=stageScenery;
+  const artistH=fighter,stageH=stageScenery;
   const prevHead=heroPlateH,paintFight=renderHudH,drawOne=drawDrop;
   drawDrop=function(d){
     if(d.stack&&d.rest){
@@ -44,16 +44,24 @@ const streetScene=(()=>{
   function calmNPC(h){
     if(h.person)return passer(h);
     if(h.rider)return drawCar(h);
-    const cross=Math.abs(h.x-player.x);
-    const faded=city.fighting&&cross<85&&abs(h.y-player.y)<80;
+    // Fixed cast and shopkeepers keep the same silhouette from either side.
     c.save();
-    if(faded)c.globalAlpha=.34;
+    if(h.veil>0){
+      c.globalAlpha*=1-.77*h.veil;
+      if(!softMotion&&h.veil>.15)c.filter='blur('+Math.round(2*h.veil)+'px)';
+    }
     if(h.npc===7){
       const lift=city.pet&&!softMotion?Math.max(0,1-(city.elapsed-city.petAt)/.54):0;
       const x=proj(h.x,h.y),y=sightY(h.y);
       mark(x,y,57,'#23161d80');
       bodyH('neighbors',7,x,y-17*Math.sin(Math.PI*lift),45,player.x>h.x?-1:1,.014*Math.sin(ambient*3));
-    }else inkPeople(h);
+    }else{
+      const size=depth(h.y),face=h.x<480?-1:1;
+      c.translate(proj(h.x,h.y),sightY(h.y));c.scale(size,size);
+      shadow(0,0,29,7);
+      if(h.npc>=8)stamp('cast',h.npc-8,.131,face,9);
+      else stamp('neighbors',h.npc,.256,face,5);
+    }
     c.restore();
   }
   neighbor=calmNPC;
@@ -287,6 +295,13 @@ const streetScene=(()=>{
     }
     city.passers.push({person:true,npc:0,kind:n%3,x:dir>0?-80:1040,y:335+(n%2)*13,distance:0,dir,speed:42+(n%4)*8});
   }
+  function overlap(n,f){
+    // A punch can cover the person in front of the attacker's feet.
+    const reach=(f.a||(f===player&&lab.grip))?45:0;
+    const dx=abs(n.x-f.x-(f.dir||0)*reach*.5);
+    const distance=Math.hypot(Math.max(0,dx-reach*.5),(n.y-f.y)*.88);
+    return clamp((119-distance)/55,0,1);
+  }
   function step(dt){
     if(city.training||battleH.intro)return;
     if((city.gap-=dt)<=0){
@@ -303,17 +318,19 @@ const streetScene=(()=>{
       const r=city.traffic;r.x+=r.speed*r.d*dt;
       if(r.x< -157||r.x>1117)city.traffic=null;
     }
-    // Keep stationary merchants on the far side of the counter when the lane is busy.
     doors=[];
+    const combat=city.fighting||player.a||lab.grip||player.stun>0||shots.length;
     for(const n of city.nodes){
-      if(n.npc==null||city.fighting&&n.npc===7)continue;
-      // Keep the authored interaction point fixed while the person gives way.
-      const gap=abs(n.x-player.x),close=gap<64&&abs(n.y-player.y)<78;
-      if(!n.side&&close)n.side=sign(n.x-player.x)||1;
-      if(!close&&gap>100)n.side=0;
-      const weight=close&&n.npc!==7&&!softMotion&&!city.fighting?clamp(1-gap/64,0,1):0;
-      n.avoid=(n.avoid||0)+(weight-(n.avoid||0))*Math.min(1,dt*11);
-      doors.push({...n,x:n.x+(n.side||0)*24*n.avoid,y:n.y-46*n.avoid});
+      if(n.npc==null)continue;
+      let fade=0;
+      if(combat){
+        fade=overlap(n,player);
+        for(const f of foes)if(!f.dying&&!f.gone)fade=Math.max(fade,overlap(n,f));
+        for(const sh of shots)if(!sh.wait||sh.wait<=0)fade=Math.max(fade,overlap(n,sh));
+      }
+      const old=n.veil||0;
+      n.veil=softMotion||abs(fade-old)<.005?fade:old+(fade-old)*Math.min(1,dt*(fade>old?24:10));
+      doors.push(n);
     }
     doors.push(...city.passers);
     if(city.traffic)doors.push(city.traffic);
@@ -333,8 +350,18 @@ const streetScene=(()=>{
   heroPlateH=function(){
     prevHead();
     typeH(181,24,'Lv.'+db.level,11.4,hudGold,'left',digitFont);
+    if(city.levelRise>0&&!city.training){
+      const left=city.levelRise;
+      const lift=softMotion?0:4*clamp((left-1.35)/.45,0,1)**2;
+      c.save();c.translate(223,23+lift);
+      c.globalAlpha=softMotion?1:Math.min(1,left/.38);
+      c.shadowColor='#d69634';c.shadowBlur=3;
+      poly([-6,0,0,-7,6,0,2,0,2,6,-2,6,-2,0],'#ffe198');
+      c.restore();
+    }
   };
   renderHudH=function(){
+    if(city.layer==='talk')return;
     if(city.fighting||city.training)paintFight();
     else{
       c.save();c.setTransform(cv.width/960,0,0,cv.height/540,0,0);
@@ -346,7 +373,7 @@ const streetScene=(()=>{
   };
   function show(){
     draw();
-    if(!softMotion&&city.fade>0){
+    if(city.layer==='world'&&!softMotion&&city.fade>0){
       c.save();c.setTransform(1,0,0,1,0,0);
       c.globalAlpha=city.fade*3.5;rect(0,0,cv.width,cv.height,'#152121');c.restore();
     }

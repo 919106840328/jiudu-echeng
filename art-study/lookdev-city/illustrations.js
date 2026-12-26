@@ -54,8 +54,10 @@ const woodcuts=(()=>{
   }
   // A schematic of the playable lanes, not geographic distances.
   function map(p,w,h,id){
-    const dots={red:[128,137],alley:[333,105],street:[424,245],pier:[205,289],qin:[99,449],
-      wharf:[435,449],market:[665,233],tower:[824,107],foodlane:[797,427]};
+    const dots={};
+    wards.grid.forEach((row,r)=>row.forEach((key,col)=>{
+      if(key)dots[key]=[147+col*313,76+r*126];
+    }));
     const main=k=>wards.roomBack[k]?main(wards.roomBack[k]):k;
     const goal=main(id),current=main(city.place);
     p.save();p.scale(w/930,h/506);p.lineJoin='round';p.lineCap='round';
@@ -66,6 +68,19 @@ const woodcuts=(()=>{
         const t=i/75;return [t*990-25,317-172*t+94*Math.sin(t*5.8)+36*Math.sin(t*14.2)+j*2+Math.sin(i*.54+j)*1.8];
       });
       stroke(p,points,j===0||j===20?3:2.3,j%4?'#32625d19':'#42787348');
+    }
+    // Small ink compass in the blank margin. Its keys match the drawing axes.
+    p.save();p.translate(145,137);
+    p.strokeStyle='#74563888';p.lineWidth=2;
+    p.beginPath();p.arc(0,0,54,0,Math.PI*2);p.stroke();
+    for(let i=0;i<4;i++){
+      p.rotate(i?Math.PI/2:0);
+      p.fillStyle=i?'#584632aa':'#982d20';
+      p.beginPath();p.moveTo(0,-60);p.lineTo(10,0);p.lineTo(-10,0);p.closePath();p.fill();
+    }
+    p.restore();
+    for(const [k,x,y] of [['W',145,63],['S',145,231],['A',67,147],['D',223,147]]){
+      words(p,k,x,y,28,k==='W'?'#982d20':'#584632','center',digitFont);
     }
     const seen=new Set();
     p.setLineDash([6,6]);
@@ -86,7 +101,7 @@ const woodcuts=(()=>{
       const r=Math.floor(i/3),big=here||selected;
       const sourceX=[10,516,1025],sourceY=[0,350,673],br=[343,668,1018];
       const sx=sourceX[i%3],sy=sourceY[r],sw=494,sh=br[r]-sy;
-      const width=big?146:125,ht=width*sh/sw;
+      const width=big?104:90,ht=width*sh/sw;
       p.save();p.globalAlpha=big||visited?1:.79;
       p.drawImage(images.landmarks,sx,sy,sw,sh,x-width*.5,y-ht+4,width,ht);
       p.restore();

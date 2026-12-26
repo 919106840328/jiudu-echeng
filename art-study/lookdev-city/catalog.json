@@ -58,6 +58,28 @@
     "回过早街，给阿旗捎句话",
     "已送到 · 阿旗收了回话"
   ],
+  "grid": [
+    [
+      null,
+      "red",
+      "tower"
+    ],
+    [
+      null,
+      "alley",
+      "market"
+    ],
+    [
+      "qin",
+      "street",
+      "foodlane"
+    ],
+    [
+      null,
+      "pier",
+      "wharf"
+    ]
+  ],
   "places": [
     {
       "id": "street",
@@ -66,15 +88,27 @@
       "doors": [
         {
           "key": "A",
-          "to": "red",
+          "to": "qin",
           "x": 27,
           "where": "走到最左"
         },
         {
           "key": "D",
-          "to": "market",
+          "to": "foodlane",
           "x": 933,
           "where": "走到最右"
+        },
+        {
+          "key": "W",
+          "to": "alley",
+          "x": 477,
+          "where": "街心"
+        },
+        {
+          "key": "S",
+          "to": "pier",
+          "x": 477,
+          "where": "街心"
         },
         {
           "key": "W",
@@ -84,21 +118,9 @@
         },
         {
           "key": "W",
-          "to": "alley",
-          "x": 477,
-          "where": "中间"
-        },
-        {
-          "key": "W",
           "to": "comic",
           "x": 842,
           "where": "右侧"
-        },
-        {
-          "key": "S",
-          "to": "pier",
-          "x": 475,
-          "where": "街心"
         }
       ],
       "interact": [
@@ -122,28 +144,16 @@
       "interior": false,
       "doors": [
         {
-          "key": "A",
-          "to": "red",
-          "x": 27,
-          "where": "走到最左"
-        },
-        {
           "key": "D",
-          "to": "pier",
+          "to": "market",
           "x": 933,
           "where": "走到最右"
         },
         {
           "key": "W",
           "to": "red",
-          "x": 296,
-          "where": "左侧"
-        },
-        {
-          "key": "W",
-          "to": "street",
           "x": 447,
-          "where": "中间"
+          "where": "街心"
         },
         {
           "key": "S",
@@ -179,33 +189,15 @@
       "interior": false,
       "doors": [
         {
-          "key": "A",
-          "to": "red",
-          "x": 27,
-          "where": "走到最左"
-        },
-        {
           "key": "D",
-          "to": "street",
+          "to": "wharf",
           "x": 933,
           "where": "走到最右"
         },
         {
           "key": "W",
-          "to": "qin",
-          "x": 372,
-          "where": "中间"
-        },
-        {
-          "key": "W",
-          "to": "wharf",
-          "x": 864,
-          "where": "右侧"
-        },
-        {
-          "key": "S",
           "to": "street",
-          "x": 486,
+          "x": 550,
           "where": "街心"
         }
       ],
@@ -236,28 +228,10 @@
       "interior": false,
       "doors": [
         {
-          "key": "A",
-          "to": "pier",
-          "x": 27,
-          "where": "走到最左"
-        },
-        {
           "key": "D",
-          "to": "wharf",
+          "to": "street",
           "x": 933,
           "where": "走到最右"
-        },
-        {
-          "key": "W",
-          "to": "pier",
-          "x": 114,
-          "where": "左侧"
-        },
-        {
-          "key": "S",
-          "to": "pier",
-          "x": 475,
-          "where": "街心"
         }
       ],
       "interact": [
@@ -282,39 +256,27 @@
       "doors": [
         {
           "key": "A",
-          "to": "street",
+          "to": "alley",
           "x": 27,
           "where": "走到最左"
         },
         {
-          "key": "D",
+          "key": "W",
+          "to": "tower",
+          "x": 523,
+          "where": "街心"
+        },
+        {
+          "key": "S",
           "to": "foodlane",
-          "x": 933,
-          "where": "走到最右"
+          "x": 523,
+          "where": "街心"
         },
         {
           "key": "W",
           "to": "soup",
           "x": 152,
           "where": "左侧"
-        },
-        {
-          "key": "W",
-          "to": "foodlane",
-          "x": 340,
-          "where": "中间"
-        },
-        {
-          "key": "W",
-          "to": "tower",
-          "x": 523,
-          "where": "中间"
-        },
-        {
-          "key": "S",
-          "to": "street",
-          "x": 534,
-          "where": "街心"
         }
       ],
       "interact": [
@@ -333,21 +295,9 @@
       "doors": [
         {
           "key": "A",
-          "to": "foodlane",
+          "to": "red",
           "x": 27,
           "where": "走到最左"
-        },
-        {
-          "key": "D",
-          "to": "market",
-          "x": 933,
-          "where": "走到最右"
-        },
-        {
-          "key": "W",
-          "to": "market",
-          "x": 101,
-          "where": "左侧"
         },
         {
           "key": "S",
@@ -383,27 +333,15 @@
       "interior": false,
       "doors": [
         {
-          "key": "A",
-          "to": "pier",
-          "x": 27,
-          "where": "走到最左"
-        },
-        {
           "key": "D",
-          "to": "street",
+          "to": "tower",
           "x": 933,
           "where": "走到最右"
         },
         {
-          "key": "W",
+          "key": "S",
           "to": "alley",
           "x": 477,
-          "where": "中间"
-        },
-        {
-          "key": "S",
-          "to": "pier",
-          "x": 478,
           "where": "街心"
         }
       ],
@@ -429,32 +367,14 @@
       "doors": [
         {
           "key": "A",
-          "to": "qin",
+          "to": "pier",
           "x": 27,
           "where": "走到最左"
         },
         {
-          "key": "D",
+          "key": "W",
           "to": "foodlane",
-          "x": 933,
-          "where": "走到最右"
-        },
-        {
-          "key": "W",
-          "to": "pier",
-          "x": 597,
-          "where": "中间"
-        },
-        {
-          "key": "W",
-          "to": "qin",
-          "x": 874,
-          "where": "右侧"
-        },
-        {
-          "key": "S",
-          "to": "pier",
-          "x": 599,
+          "x": 526,
           "where": "街心"
         }
       ],
@@ -480,32 +400,20 @@
       "doors": [
         {
           "key": "A",
-          "to": "market",
+          "to": "street",
           "x": 27,
           "where": "走到最左"
-        },
-        {
-          "key": "D",
-          "to": "tower",
-          "x": 933,
-          "where": "走到最右"
         },
         {
           "key": "W",
           "to": "market",
           "x": 444,
-          "where": "中间"
-        },
-        {
-          "key": "W",
-          "to": "wharf",
-          "x": 678,
-          "where": "右侧"
+          "where": "街心"
         },
         {
           "key": "S",
-          "to": "market",
-          "x": 438,
+          "to": "wharf",
+          "x": 444,
           "where": "街心"
         }
       ],
@@ -563,16 +471,16 @@
       "interior": true,
       "doors": [
         {
-          "key": "W",
-          "to": "video",
-          "x": 841,
-          "where": "右侧"
-        },
-        {
           "key": "S",
           "to": "street",
           "x": 480,
           "where": "出店"
+        },
+        {
+          "key": "W",
+          "to": "video",
+          "x": 841,
+          "where": "右侧"
         }
       ],
       "interact": [
