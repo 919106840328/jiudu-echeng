@@ -18,7 +18,7 @@ for (const [s, [slotName, keys, rows]] of books.entries())
       s,
       j,
       slotName,
-      keys,
+      keys: key === 'grab' ? '轻按 L → J → K' : keys,
       name,
       title: bookNames[s][j],
       source,

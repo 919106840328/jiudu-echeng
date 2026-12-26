@@ -1,3 +1,12 @@
+// Follow the fall back to street level while keeping the thrower in frame.
+// The particles and actors must see the same crop, even when seeking.
+function reviewCamera21() {
+  const fall=softMotion?1:easeA2((grappleState.frame-dragTicks23-162)/30);
+  const s=mix(1.77,1.43,fall);
+  c.translate(480,288);c.scale(s,s);
+  c.translate(-474-35*easeA2((grappleState.frame-28)/34)-11*fall,-287-69*fall);
+}
+grappleState.reviewCamera=reviewCamera21;
 // An input score for a live one-on-one demonstration. Replay and ordinary play
 // run the same fixed-step simulation. No impact, pose or damage is forced.
 const dragTicks23=36, end21=198+dragTicks23;

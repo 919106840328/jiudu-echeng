@@ -100,13 +100,13 @@ function launch21(f,a) {
   return true;
 }
 function focus21(f) {
-  const inGrip=lab.grip?.f===f;
+  const inGrip=grappleState.grip?.f===f;
   if (!inGrip && !f.crater) return;
-  const count=inGrip?lab.grip.count:4;
+  const count=inGrip?grappleState.grip.count:4;
   const side=inGrip?player.dir:f.crater.dir;
   const height=inGrip?[0,54,59,66][count]:f.crater.contactZ;
   const x=inGrip?player.x+side*[0,58,43,45][count]:f.x;
-  lab.pops.push({x,y:f.y,z:height,t:0,count,d:side});
+  grappleState.pops.push({x,y:f.y,z:height,t:0,count,d:side});
   if (!inGrip) return;
   const hit=grabArts21[count];
   clinchSound23(count);

@@ -326,6 +326,7 @@ function draw() {
   stack.sort((a, b) => a[0] - b[0]);
   for (let [, cb] of stack) cb();
   drawParcel();
+  if (mode === 'play') adventureGrip?.overlay();
   for (let b of bits) {
     c.globalAlpha = clamp(b.t * 6, 0, 1);
     rect(proj(b.x, b.y + 40), sightY(b.y), b.size, b.size * 0.71, b.color);

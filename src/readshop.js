@@ -10,7 +10,7 @@ function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTo
   const list = books[slot],
     key = motionAt(slot, i),
     s = motionData[key],
-    selected = equippedIndex(slot),
+    selected = displayedArt(slot),
     other = motionData[motionAt(slot, selected)];
   if (!s || !['book', 'load'].includes(from)) return;
   const [n, cost, line] = list[2][i];
@@ -21,6 +21,8 @@ function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTo
   if (dojo) {
     action = i !== selected ? btn('换上试招', 'leafLearn', 'primary') : '';
     detail = i === selected ? '试招中已装备。' : '木人桩免费试招，出巷恢复配装。';
+  } else if (mine && key === 'grab') {
+    detail = '已常驻。轻按 L 抓头，长按仍可用装备的气招。';
   } else if (mine) {
     action = selected !== i ? btn('装备这招', 'leafLearn', 'primary') : '';
     detail = i === selected ? '这招正在使用。' : '已学过，切换免费。';
@@ -35,7 +37,7 @@ function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTo
       (more >= 0 ? '买后余 ' + more + ' 元宝。' : '还差 ' + -more + ' 元宝。') +
       (bonus !== undefined ? '初读 ' + attrs[bonus][0] + ' +1。' : '');
     if (from === 'book' && zone === 'comic' && more >= 0)
-      action = btn('学并装备 · ' + cost + ' 元宝', 'leafLearn', 'primary');
+      action = btn((key === 'grab' ? '学为常驻 · ' : '学并装备 · ') + cost + ' 元宝', 'leafLearn', 'primary');
     if (from !== 'book') detail += '去过早街翻页漫画屋找阿梨。';
   } else if (cost === -1)
     detail = '借带 · ' + tapes.find((t) => t[3] === slot && t[4] === i)?.[0] + '。去漫画屋楼上找阿南。';
@@ -48,7 +50,7 @@ function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTo
     `<div class="stripgrid">
     <div><canvas id="strip" width="672" height="376" aria-label="街头招式演示"></canvas>
     <div class="row stripbuttons">${btn('原速', 'leafFast')}${btn('慢放', 'leafSlow')}${btn(s.hits ? '命中' : '借风', 'leafHold')}${btn('前一格', 'leafPrev')}${btn('后一格', 'leafNext')}</div></div>
-    <div class="stripinfo"><div class="mint">${list[0]}　·　${s.keys}</div><h3>${n}</h3><div class="note">${line}</div>
+    <div class="stripinfo"><div class="mint">${key === 'grab' ? '常驻' : list[0]}　·　${s.keys}</div><h3>${n}</h3><div class="note">${line}</div>
     <div class="stripdata">${previewLine(s)}<br>这页合计　<b>${dmg(s)}</b>　${changes}</div>
     <div class="gold">${detail}</div><div class="row">${action}</div></div></div>
     <div class="note stripnote">按初始身手演示，固定距离、单个棍手。普拳连按两次，空招已起跳，防反有来招。加点、贴身、命中段数都会改变实际伤害。</div>`,

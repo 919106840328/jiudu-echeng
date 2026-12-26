@@ -67,6 +67,8 @@ for (const [s, [slotName, keys, rows]] of books.entries())
         down.KeyL = false;
         heldQi = false;
       } else if (t === fire && !qiCost[k]) assert.equal(player.a?.kind, k, k + ' requires a matching input');
+      if (k === 'grab' && t === fire + 8) key('KeyJ');
+      if (k === 'grab' && t === fire + 25) key('KeyK');
       sim(1 / 60);
       ambient += 1 / 60;
       if (t % 2) continue;
@@ -99,7 +101,7 @@ for (const [s, [slotName, keys, rows]] of books.entries())
       s,
       i,
       name,
-      keys: s === 0 && k === 'jab' ? 'J → J' : keys,
+      keys: k === 'grab' ? '轻按 L → J → K' : s === 0 && k === 'jab' ? 'J → J' : keys,
       wind: Math.round(data[k][0] * 1000),
       base: data[k][4],
       energy: s >= 2 && s <= 4 ? (k === 'craneKick' ? 200 : 100) : qiCost[k] || 0

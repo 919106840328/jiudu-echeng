@@ -2,6 +2,7 @@ function btn(text, action, style = '', attrs = '') {
   return '<button class="' + style + '" data-do="' + action + '" ' + attrs + '>' + text + '</button>';
 }
 function clearKeys() {
+  adventureGrip?.cancel();
   down = {};
   moves = [];
   ax = ay = 0;
@@ -52,6 +53,7 @@ function resume() {
   write();
 }
 function title() {
+  adventureGrip?.reset();
   panel = '';
   lake = null;
   mini = null;
@@ -343,6 +345,7 @@ function guide() {
         ['纵深走位　WASD / 方向键', '看脚底的影子，上下调到同一排再出招。普通敌人不断回来，无需清场。'],
         ['拳 J　腿 K　空格跳', 'J、J、K 挑空，空格跟跳接 J、J、K。命中才能继续追击。可长按拳或腿连打。'],
         ['气招　按住气', '气 100 以上按住气再打拳或踢腿。跳起后只按气出空中大招。近战命中、挨打都攒气。'],
+        ['擒首摔　常驻', '学会后轻按 L 抓头，拖行中 J 连打、K 摔、空格松手。靠近墙时按 A、D 或 W 加 K，嵌住后靠近按 J。长按 L 用气招，学会闪身可用 L 加空格。'],
         ['按住气　反击', '开局按住气进入听劲防反。学会闪身、气功弹后再换到这一档。按住期间持续耗气。'],
         [
           '借风　闪身接反击',

@@ -38,6 +38,12 @@ for (let [s, keys] of moveKeys.entries()) {
       sim(1 / 60);
       draw();
     }
+    if (k === 'grab') {
+      assert.equal(grappleState.grip?.f, t);
+      strike('KeyK');
+      sim(0.7);
+      assert(!grappleState.grip && !t.flight);
+    }
     const dmg = 500 - t.hp;
     results.push(k + ' ' + dmg);
     if (!['dodge', 'blink', 'parry'].includes(k)) assert.ok(dmg > 0, 'did not hit ' + k);

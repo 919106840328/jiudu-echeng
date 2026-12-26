@@ -391,6 +391,7 @@ function streetAction(v, i, s) {
 // Optional practice at the alley post. Never grow a crowd or spend resources here.
 function startDojo() {
   if (dojo || zone !== 'alley') return;
+  adventureGrip?.reset();
   dojo = {
     trial: {},
     lesson: 'chain',
@@ -412,6 +413,7 @@ function startDojo() {
 }
 function setPair() {
   if (!dojo) return;
+  adventureGrip?.reset();
   Object.assign(player, {
     wind: null,
     x: 526,
@@ -452,6 +454,7 @@ function setPair() {
   walkTo = null;
 }
 function stopDojo(traveling = false) {
+  if (dojo) adventureGrip?.reset();
   const d = dojo;
   if (!d) return;
   dojo = null;

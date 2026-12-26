@@ -14,12 +14,6 @@ fighterPose=function(f,info) {
   if(f===player && f.stun<=0 && (lab.grip || (f.toss>0 && !f.a) || f.a?.kind==='grab')) return shouldersA2(f,info);
   return baseA.fighterPose(f,info);
 };
-function tagA(x,y,text,color=gold,w=102,q=null) {
-  x=clamp(x,w/2+6,954-w/2);
-  rect(x-w/2,y-13,w,26,'#101d23ed');
-  word(x,y,text,14,color,'center');
-  if(q!==null) rect(x-w/2,y+11,w*q,2,color);
-}
 fighter = function(f) {
   const x = proj(f.x,f.y), y = sightY(f.y), h = (actorHeight[f.kind]+f.z)*depth(f.y);
   if (f.embed) return embeddedA2(f);

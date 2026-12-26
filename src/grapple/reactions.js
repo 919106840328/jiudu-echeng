@@ -70,7 +70,7 @@ function recoilPose21(f,info) {
   c.restore();
 }
 function sparks21() {
-  for(const a of lab.pops) {
+  for(const a of grappleState.pops) {
     const u=clamp(a.t/0.18,0,1),k=a.count;
     c.save();
     c.translate(proj(a.x,a.y),sightY(a.y)-a.z*depth(a.y));
@@ -91,24 +91,16 @@ function sparks21() {
   }
 }
 function tickPops21(dt) {
-  for (const a of lab.pops) a.t+=dt;
-  lab.pops=lab.pops.filter(a=>a.t<0.18);
+  for (const a of grappleState.pops) a.t+=dt;
+  grappleState.pops=grappleState.pops.filter(a=>a.t<0.18);
 }
 // Contact drives the short camera impulse. Reduced motion keeps all the pose
 // changes, sounds and debris without a move, zoom or shake of the camera.
 const oldCam21=camImpulse;
-// Follow the fall back to street level while keeping the thrower in frame.
-// The particles and actors must see the same crop, even when seeking.
-function reviewCamera21() {
-  const fall=softMotion?1:easeA2((lab.frame-dragTicks23-162)/30);
-  const s=mix(1.77,1.43,fall);
-  c.translate(480,288);c.scale(s,s);
-  c.translate(-474-35*easeA2((lab.frame-28)/34)-11*fall,-287-69*fall);
-}
 camImpulse=function() {
-  const feature=lab.review;
-  const strike=lab.pops.at(-1);
-  if(feature) reviewCamera21();
+  const feature=grappleState.review;
+  const strike=grappleState.pops.at(-1);
+  if(feature) grappleState.reviewCamera();
   if(!softMotion && strike) {
     const u=clamp(strike.t/0.18,0,1);
     const strength=strike.count===4?0.037:strike.count===2?0.024:0.012;

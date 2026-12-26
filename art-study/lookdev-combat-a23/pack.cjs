@@ -7,7 +7,7 @@ const out = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirnam
 if (path.basename(out)!=='combat-a23.html') throw Error('请输出到独立文件 combat-a23.html');
 const images=Object.fromEntries(studyArt.map(k=>[k,'data:image/png;base64,'+
   fs.readFileSync(path.join(__dirname,studyPath22(k))).toString('base64')]));
-const code=[studyEngine(read('../../index.html')),...['trial.js','rivals.js','ink.js','motion.js','keyframes.js','figures.js','foley.js','audio.js','reactions.js','replay.js','forms.js','paint.js','ui.js'].map(read)].join('\n');
+const code=[studyEngine(read('../../index.html')),...['trial.js','rivals.js','../../src/grapple/ink.js','../../src/grapple/motion.js','../../src/grapple/keyframes.js','../../src/grapple/figures.js','../../src/grapple/foley.js','../../src/grapple/audio.js','../../src/grapple/reactions.js','../../src/grapple/hold.js','replay.js','forms.js','paint.js','ui.js'].map(read)].join('\n');
 new vm.Script(code);
 const script = '<script>const ASSETS='+JSON.stringify(images)+';</script>\n<script>\n'+
   code.replace(/<\/script/gi,'<\\/script')+'\n</script>';

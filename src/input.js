@@ -16,6 +16,9 @@ function handle(a) {
   }
   if (v === 'sound') {
     sound = !sound;
+    if (sound) wake();
+    else quiet23();
+    volume23();
     if (sound) tone(630);
     if (panel === 'pause' && mode === 'menu') pause();
     else setupTools();
@@ -146,6 +149,7 @@ function key(k) {
   }
   if (['Space', 'KeyJ', 'KeyK', 'KeyL'].includes(k)) {
     walkTo = null;
+    if (adventureGrip.key(k)) return;
     moves.push({ k, t: clock, qi: !!(down.KeyL || heldQi) });
   }
 }
@@ -236,12 +240,18 @@ for (let [k, label, x, y] of [
     if (k === 'KeyL') heldQi = true;
     key(k);
   };
-  b.onpointerup = b.onpointercancel = () => {
+  b.onpointermove = (e) => {
+    if (k !== 'KeyL' || !down.KeyL || !grappleState.input || grappleState.input.used) return;
+    const over = document.elementFromPoint(e.clientX, e.clientY);
+    for (const next of ['KeyJ', 'KeyK', 'Space']) if (over === $('t' + next)) key(next);
+  };
+  b.onpointerup = b.onpointercancel = (e) => {
     down[k] = false;
     b.classList.remove('active');
     if (k === 'KeyL') {
       heldQi = false;
-      if (mode === 'play') tickQiHold(player, 0);
+      if (e?.type === 'pointercancel') adventureGrip.cancel();
+      else if (mode === 'play') tickQiHold(player, 0);
     }
   };
 }

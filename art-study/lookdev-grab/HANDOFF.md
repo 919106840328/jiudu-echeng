@@ -5,7 +5,7 @@
 
 先读 `AGENTS.md`、`README.md`、`docs/GDD.md`、本目录的 `README.md` 和 `DESIGN.md`。
 
-这是《拳过九渡 · 鄂城篇》的抓头试映，正式战斗还没改。`src/` 里的擒首摔仍是一次性过肩摔。先修试映手感和表现，再谈是否写入正式战斗。
+本页记录早期抓头试映。正式冒险已接入 A2.3 抓打和音效，见 [当前交接](../../docs/HANDOFF.md) 与 [A2.3 独立试映](../lookdev-combat-a23/README.md)。
 
 ## 试玩
 

@@ -12,6 +12,8 @@ function tick(dt) {
   shake = Math.max(0, shake - dt * 25);
   chainTime -= dt;
   let p = player;
+  const grip = adventureGrip?.grip, beforeX = p.x, beforeY = p.y;
+  adventureGrip?.tick(p, dt);
   physics(p, dt);
   p.ranged -= dt;
   if (!dojo) p.qi = Math.min(200, p.qi + dt * blueRegen());
@@ -36,7 +38,8 @@ function tick(dt) {
     if (!p.a && abs(dx) > 0.1) p.dir = sign(dx);
     if (moves.length) {
       let m = moves[0];
-      if (clock - m.t > 0.295 || act(m.k, m.qi)) moves.shift();
+      const used = adventureGrip?.act(p, m) ?? (clock - m.t > 0.295 || act(m.k, m.qi));
+      if (used && moves[0] === m) moves.shift();
     }
     if (p.a) combat(p, p.a, dt);
     let v = 218 * (1 + 0.05 * tune(5)) * (p.a ? (p.a.normal ? 0.21 : 0) : 1);
@@ -49,7 +52,8 @@ function tick(dt) {
   }
   p.x = clamp(p.x, 27, scene.width - 27);
   p.y = clamp(p.y, scene.min, 502);
-  if (directionMove(p, dx, dy, dt)) return;
+  adventureGrip?.move(p, grip, beforeX, beforeY, dt);
+  if (!adventureGrip?.grip && !p.toss && directionMove(p, dx, dy, dt)) return;
   cam += (clamp(p.x + clamp(dx, -1, 1) * 46 - 480, 0, scene.width - 960) - cam) * (1 - Math.exp(-dt * 6.7));
   camY += ((p.y - 398) * 0.061 - camY) * (1 - Math.exp(-dt * 5.3));
   for (let sh of shots) {
@@ -155,7 +159,7 @@ function frame(t) {
   if (mode === 'play') {
     accum += delta;
     while (accum >= 1 / 60 && mode === 'play') {
-      if (!moves.length && player && !player.a && !down.KeyL && !heldQi && (down.KeyJ || down.KeyK))
+      if (!moves.length && player && !adventureGrip?.grip && !player.toss && !player.a && !down.KeyL && !heldQi && (down.KeyJ || down.KeyK))
         moves.push({ k: down.KeyJ ? 'KeyJ' : 'KeyK', t: clock });
       tick(1 / 60);
       accum -= 1 / 60;

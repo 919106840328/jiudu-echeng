@@ -29,6 +29,15 @@ module.exports = [
   'stage',
   'theatre',
   'input',
+  'grapple/ink',
+  'grapple/motion',
+  'grapple/keyframes',
+  'grapple/figures',
+  'grapple/foley',
+  'grapple/audio',
+  'grapple/reactions',
+  'grapple/hold',
+  'grapple/adventure',
   'loop',
   'boot'
 ];

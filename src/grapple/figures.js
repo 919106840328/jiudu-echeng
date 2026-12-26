@@ -112,8 +112,8 @@ function shouldersA2(f,info) {
   c.save();c.scale(f.dir,1);
   if(f.a?.finish) finish22(f.a);
   else if(f.a?.kind==='grab') stamp(f.a.t<0.042?'boxing':'hero',f.a.t<0.042?4:13,0.408,1,7);
-  else if(lab.grip) clinch23(lab.grip);
+  else if(grappleState.grip) clinch23(grappleState.grip);
   else if(f.toss>0) turn22(f);
-  else {c.scale(f.dir,1);baseA.fighterPose(f,info);}
+  else c.scale(f.dir,1);
   c.restore();
 }

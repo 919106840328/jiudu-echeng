@@ -74,7 +74,7 @@ function wallMarkA2(h) {
 const oldSceneryA2=background;
 background=function(){
   oldSceneryA2();
-  for(const h of lab.scars) wallMarkA2(h);
+  for(const h of grappleState.scars) wallMarkA2(h);
 };
 function embeddedA2(f) {
   const h=f.crater;
@@ -85,15 +85,15 @@ function embeddedA2(f) {
     chipA2(Math.cos(a)*32-6,Math.sin(a)*33,7+2*Math.sin(i),a+1.45,h.wood,i);
   }
   c.restore();
-  if (!lab.review && !f.dying && h.age>=0.24) {
+  if (!grappleState.review && !f.dying && h.age>=0.24) {
     const x=proj(f.x,f.y),y=sightY(f.y)-(h.z+49)*depth(f.y)-72;
     tagA(x,y,targetA(true)===f?'J  破墙重击':'靠近按 J',gold,110,f.pinned/5);
     rect(x-22,y+17,44,4,'#291e20');rect(x-22,y+17,44*f.hp/f.max,4,'#f88764');
   }
 }
 function debrisA2() {
-  if(!lab.review) sparks21();
-  for(const [i,b] of lab.debris.entries()){
+  if(!grappleState.review) sparks21();
+  for(const [i,b] of grappleState.debris.entries()){
     c.save();c.globalAlpha=clamp(b.life*3,0,1);
     chipA2(proj(b.x,b.y),sightY(b.y)-b.z,b.size,b.angle,b.wood,i);c.restore();
   }

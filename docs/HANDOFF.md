@@ -1,5 +1,9 @@
 # 拳过九渡 · 工程移交与继续开发
 
+## lookdev-grab 已接入正式冒险
+
+抓打、嵌墙与音效在 src/grapple/，冒险输入和旧档适配在 adventure.js。七张新增透明图集放在 art/，与 A2.3 试映共用。运行 node tests/sim.cjs grapple.js 检查购买、旧档、快速输入、三向墙体、受击打断与进出店铺。另运行 node art-study/lookdev-combat-a23/test.cjs 检查原画与音效时序。无需迁移存档。剧情和武学编号未变。
+
 街坊版 v0.7.0　｜　Grok Build、Cursor、普通本地编辑器均可从这个目录接手
 
 ## 最短接手路径
@@ -80,7 +84,7 @@ node tools/atlas.cjs
 
 | 验收环节 | 可复现操作 |
 |---|---|
-| 核心逻辑 | node tests/run.cjs。15 组场景和快照检查（含 40 招书页重录），单独复测用 node tests/sim.cjs wind.js 等 |
+| 核心逻辑 | node tests/run.cjs。16 组场景和快照检查（含 40 招书页重录），单独复测用 node tests/sim.cjs wind.js 等 |
 | 漫画 | node tests/books.cjs。逐招播放 2,000 格，试读不扣钱不写成长。检查购买、装备、余额不足、返回位置和对照 |
 | 平衡 | node tests/sim.cjs balance.js。比较九行预算，检查末段余额和关卡进度，注意它是固定行为样例 |
 | 地图 | node tests/sim.cjs walk.js。方向键步进走过 61 个出入口与三条送餐路线，含路面捷径 |

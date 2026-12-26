@@ -22,7 +22,7 @@ for(const sheet of ['shenyan','bridge','receivers','hold23','hurt23','drag23','e
   assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],['bridge','elbow23'].includes(sheet)?[1536,1024]:[1448,1086]);
 }
 run(studyEngine(read('../../index.html')));
-for(const s of ['trial.js','rivals.js','ink.js','motion.js','keyframes.js','figures.js','foley.js','audio.js','reactions.js','replay.js','forms.js']) run(read(s));
+for(const s of ['trial.js','rivals.js','../../src/grapple/ink.js','../../src/grapple/motion.js','../../src/grapple/keyframes.js','../../src/grapple/figures.js','../../src/grapple/foley.js','../../src/grapple/audio.js','../../src/grapple/reactions.js','../../src/grapple/hold.js','replay.js','forms.js']) run(read(s));
 if (fs.existsSync(path.join(__dirname,'paint.js'))) run(read('paint.js'));
 else run('hud=()=>{}');
 run(`
@@ -292,4 +292,3 @@ run(`
   console.log('OK · A2.3 foley, gain, contact frames, misses, mute, seek, voice limit and reset');
 }
 `);
-

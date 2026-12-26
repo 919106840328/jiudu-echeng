@@ -52,12 +52,12 @@ function inventory(which, msg = '') {
   if (which === 'load' || which === 'book') {
     let buy = which === 'book',
       row = books[slot],
-      equipped = equippedIndex(slot);
+      equipped = displayedArt(slot);
     s +=
       '<div class="shelf silkSlots">' +
       books
         .map((v, i) => {
-          const eq = books[i][2][equippedIndex(i)][0];
+          const eq = books[i][2][displayedArt(i)][0];
           return (
             '<button class="slot n' +
             (i + 1) +
@@ -80,7 +80,7 @@ function inventory(which, msg = '') {
       (slot < 2
         ? '普通拳腿可更换，仍可两拳接腿挑空。'
         : slot === 5
-          ? '按住气使用当前这一招。同一时间只装一种。蓄力招松手发出。'
+          ? '学会擒首摔后，轻按 L 抓头，按住 0.2 秒用当前气招。学过闪身可按 L + 空格。'
           : slot === 4
             ? '跳起后按气。耗 100 气。'
             : '按住气再按拳或腿。耗 100 气，九渡归鹤耗 200。') +
@@ -90,7 +90,9 @@ function inventory(which, msg = '') {
         .map(([n, price, d], i) => {
           let bonus = bonusBooks[priceKey(slot, i)],
             desc = d + (bonus !== undefined ? ' 初读' + attrs[bonus][0] + ' +1。' : '');
+          const permanent = !dojo && slot === 5 && i === gripBook;
           let tag =
+            permanent && known(slot, i) ? '<span class="mint small">常驻 · 轻按 L</span>' :
             equipped === i
               ? '<span class="mint small">已装备</span>'
               : dojo
@@ -102,7 +104,7 @@ function inventory(which, msg = '') {
                     : price < 0
                       ? btn('录像习得', 'vhs', 'small')
                       : buy
-                        ? btn('学并装备 · ' + price + ' 元宝', 'buy:' + i, 'primary')
+                        ? btn((permanent ? '学为常驻 · ' : '学并装备 · ') + price + ' 元宝', 'buy:' + i, 'primary')
                         : '<span class="note">漫画屋可学</span>';
           return (
             '<div class="card ' +
@@ -436,8 +438,12 @@ function inventoryAction(v, i, p) {
       if (a !== undefined) statReward = ' · 永久 ' + boost(a);
     }
     if (known(slot, i)) {
-      db.slots[slot] = i;
-      msg = '已装备 ' + n + '　·　' + books[slot][1] + statReward;
+      if (slot === 5 && i === gripBook) {
+        msg = '擒首摔已常驻 · 轻按 L 抓头，J 连打，K 摔出。' + statReward;
+      } else {
+        db.slots[slot] = i;
+        msg = '已装备 ' + n + '　·　' + books[slot][1] + statReward;
+      }
       chime();
     } else msg = cost >= 0 ? shortfall(cost) + '拌面、拼底片或街斗都能赚金。' : '这本需要完成相应的练习。';
   }

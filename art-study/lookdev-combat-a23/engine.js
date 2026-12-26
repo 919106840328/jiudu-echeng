@@ -19,5 +19,5 @@ function studyEngine(source) {
 }
 const localSheets22 = ['shenyan','receivers','bridge','hold23','hurt23','drag23','elbow23'];
 const studyArt = [...'street hero duel boxing masks motion tech wing embers items cast'.split(' '),...localSheets22];
-const studyPath22 = k => (localSheets22.includes(k)?'./':'../../art/')+k+'.png';
+const studyPath22 = k => '../../art/'+k+'.png';
 if (typeof module !== 'undefined') module.exports = {studyEngine, studyArt, studyPath22};

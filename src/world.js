@@ -332,6 +332,7 @@ function placePlayer(dest, from, edge, reset) {
 }
 function travel(dest, edge = 0, reset = false) {
   if (!Object.hasOwn(world, dest)) return;
+  adventureGrip?.reset();
   lake = null;
   if (dojo) stopDojo(true);
   if (reset) race = null;

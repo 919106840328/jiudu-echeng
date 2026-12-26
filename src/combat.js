@@ -68,6 +68,17 @@ function kill(f, byTraffic = false) {
   write();
 }
 function hurtF(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
+  if (adventureGrip) {
+    if (f.embed && !f.dying && a?.kind === 'beam') return smashA2(f, a);
+    if (f.held || f.flight || f.embed) return;
+    f.exit21 = null;
+    if (rowA2(f) != null && !f.spar) bruise21(f, a, dx, kd);
+  }
+  const beat = a?.lastBeat;
+  applyDamage(f, dmg, a, force, up, kd, dx);
+  if (adventureGrip && a?.lastBeat !== beat) hitSound23(a);
+}
+function applyDamage(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
   if (f.dying || f.hp <= 0) return;
   const airHit = f.z > 8 || up > 300;
   if (a) {
@@ -175,6 +186,7 @@ function hurtP(raw, from, car = false, tier = 0) {
   }
   let dmg = Math.min(p.hp, Math.max(1, Math.round(raw * [1, 1.1, 1.22][tier] * (1 - 0.03 * tune(3)))));
   p.hp -= dmg;
+  adventureGrip?.injury(car, from);
   p.wind = null;
   if (race) {
     race.t += 1.5;
@@ -281,7 +293,7 @@ function act(k, buffered = false) {
 }
 const holdSkillCd = { dodge: 0.8, parry: 1.15, grab: 0.82, blink: 0.52, still: 1.45, mirror: 1.6 };
 const shotCd = { orb: 0.37, beam: 0.76, triple: 0.69, sun: 0.49, chord: 0.79, sixRay: 0.92, returning: 0.71 };
-function startQiKey() {
+function startQiKey(override) {
   let p = player;
   if (mode !== 'play' || !p.hp || p.stun > 0) return false;
   const air = p.z > 0 && !p.stand;
@@ -299,7 +311,7 @@ function startQiKey() {
     attack(kind);
     return true;
   }
-  const kind = moveKeys[5][equippedIndex(5)];
+  const kind = override || moveKeys[5][equippedIndex(5)];
   if (p.qiHold) return true;
   if (qiCost[kind]) {
     if (p.ranged > 0) return true;
@@ -352,6 +364,7 @@ function endQiHold(p = player) {
   $('tL')?.classList.remove('active');
 }
 function tickQiHold(p, dt) {
+  adventureGrip?.hold(p);
   if (!p?.qiHold) return;
   if (!dojo) p.qi = Math.max(0, p.qi - QI_DRAIN * dt);
   p.qiHold.t += dt;
@@ -481,6 +494,7 @@ function attack(kind) {
 }
 
 function combat(p, a, dt) {
+  if (adventureGrip && (a.kind === 'grab' || a.step)) return combatGrip(p, a, dt);
   let k = a.kind,
     t = (a.t += dt),
     d = a.dir;
@@ -543,24 +557,6 @@ function combat(p, a, dt) {
   }
   if (k === 'drive' && t >= a.wind && t < 0.3 / a.rate) p.x += d * 430 * dt * a.rate;
   if (k === 'twist' && t > 0.13 && t < 0.26) p.z += 125 * dt;
-  if (k === 'grab' && a.grabbed) {
-    let f = a.grabbed,
-      q = clamp((t - a.wind) / 0.31, 0, 1);
-    if (q < 1) {
-      f.x = p.x + Math.cos(q * Math.PI) * 43 * d;
-      f.z = 36 + Math.sin(q * Math.PI) * 56;
-      f.stun = 0.38;
-      f.vz = 0;
-    } else if (!a.slammed) {
-      a.slammed = true;
-      f.z = 0;
-      f.stand = null;
-      hurtF(f, Math.round(a.base * (1 + 0.06 * tune(0))), a, 350, 195, true, -d);
-      for (let u of foes)
-        if (u !== f && abs(u.x - f.x) < 93 && abs(u.y - f.y) < 46) hurtF(u, 20, a, 280, 130, true, -d);
-      reward(a);
-    }
-  }
   let active = t >= a.wind && t < a.wind + (a.qi ? 0.255 : 0.109) / a.rate;
   if (['staff', 'twin', 'storm', 'wheelFire', 'gate', 'swallow'].includes(k))
     active = t >= a.wind && t < 0.444 / a.rate;
@@ -575,7 +571,7 @@ function combat(p, a, dt) {
     } else {
       if (a.qi || k === 'riposte')
         trail(p, school(k) === 'fire' ? '#ffb637' : school(k) === 'bolt' ? '#73daf5' : '#8beaca');
-      if (k !== 'grab') checkRider(p.x, p.y, p.z, d, a.reach, a.width, sweep.includes(k), a);
+      checkRider(p.x, p.y, p.z, d, a.reach, a.width, sweep.includes(k), a);
       for (let f of foes) {
         if (f.dying || a.hit.has(f.id) || abs(f.y - p.y) > a.width) continue;
         if ((k === 'point' || k === 'still') && a.hit.size) break;
@@ -587,15 +583,6 @@ function combat(p, a, dt) {
         )
           continue;
         if (!a.qi && abs(f.z - p.z) > (k === 'airJ' ? 101 : 76) && k !== 'airK') continue;
-        if (k === 'grab') {
-          if (f.boss || a.grabbed) continue;
-          a.grabbed = f;
-          f.a = null;
-          f.stun = 0.5;
-          a.hit.add(f.id);
-          f.y = p.y;
-          break;
-        }
         let launch = k === 'launch' || k === 'twist' || k === 'forge',
           airLink = (k === 'airJ' || k === 'airK') && f.z > 0 && p.airCount < 3;
         let double = ['twin', 'staff', 'storm', 'wheelFire', 'gate', 'swallow', 'craneKick'].includes(k) && !a.again;
@@ -646,7 +633,6 @@ function combat(p, a, dt) {
   }
   if (t >= a.dur) {
     if (k !== 'wave' && !a.ranged) reward(a);
-    if (k === 'grab' && !a.grabbed) note('抓头摔要贴近普通敌人，首领无法被抓', 1.45);
     p.a = null;
   }
 }
@@ -728,6 +714,7 @@ function physics(f, dt) {
 }
 let lastGround = 0;
 function enemy(f, p, dt) {
+  if (adventureGrip && captiveTick(f, p, dt)) return;
   physics(f, dt);
   const hitWall = f.x < 26 || f.x > scene.width - 26;
   f.x = clamp(f.x, 26, scene.width - 26);
@@ -776,6 +763,7 @@ function enemy(f, p, dt) {
     }
     if (a.t >= a.wind && !a.did) {
       a.did = true;
+      if (adventureGrip) cue23('swing', 0.14, pole ? 0.87 : 1.25);
       tone(179, 0.12, 'triangle', 0.11, 65);
       if (a.long) {
         if (a.fan) {

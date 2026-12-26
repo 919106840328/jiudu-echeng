@@ -1,4 +1,4 @@
-// Study only. The existing oscillator and noise cues share the foley volume.
+// The existing oscillator and noise cues share the foley volume.
 // All cues are emitted by simulation events, never by drawing or a timer.
 const mix23={
   level:.8, master:null, buffers:{}, voices:new Set(), last:new Map(), pitch:0

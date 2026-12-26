@@ -104,7 +104,7 @@ window.addEventListener('error', e=>studyError(e.error||e.message));
     if(!res.ok) throw Error(url+' '+res.status);
     return res.text();
   }
-  const [game,...parts]=await Promise.all(['../../index.html','trial.js','rivals.js','ink.js','motion.js','keyframes.js','figures.js','foley.js','audio.js','reactions.js','replay.js','forms.js','paint.js','ui.js'].map(getText));
+  const [game,...parts]=await Promise.all(['../../index.html','trial.js','rivals.js','../../src/grapple/ink.js','../../src/grapple/motion.js','../../src/grapple/keyframes.js','../../src/grapple/figures.js','../../src/grapple/foley.js','../../src/grapple/audio.js','../../src/grapple/reactions.js','../../src/grapple/hold.js','replay.js','forms.js','paint.js','ui.js'].map(getText));
   const script=document.createElement('script');
   window.ASSETS=Object.fromEntries(studyArt.map(k=>[k,studyPath22(k)]));
   script.textContent=[studyEngine(game),...parts].join('\n');

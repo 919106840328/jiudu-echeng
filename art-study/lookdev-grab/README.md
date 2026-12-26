@@ -1,6 +1,6 @@
 # 过早街 · 抓头嵌墙试映
 
-这是可扔掉的小样。正式擒首摔没有改。
+这是早期小样。冒险已接入 A2.3，现行试映见 [A2.3](../lookdev-combat-a23/README.md)。
 
 ```
 node art-study/lookdev-grab/serve.cjs

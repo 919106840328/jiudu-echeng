@@ -4,12 +4,12 @@
 
 | 图集 | 帧数 | 动作 |
 | --- | ---: | --- |
-| [hold23.png](hold23.png) | 12 | 沈砚扣首、收拳、短拳击腹、抬肘和拖步 |
-| [elbow23.png](elbow23.png) | 6 | 沈砚抬肩、压肘、下沉与随势收力 |
-| [hurt23.png](hurt23.png) | 12 | 纸面、棍手、青衣被扣住、弓身、被拉起和受压 |
-| [drag23.png](drag23.png) | 12 | 三种小兵试图扳手、抵脚和踉跄跟步 |
+| [hold23.png](../../art/hold23.png) | 12 | 沈砚扣首、收拳、短拳击腹、抬肘和拖步 |
+| [elbow23.png](../../art/elbow23.png) | 6 | 沈砚抬肩、压肘、下沉与随势收力 |
+| [hurt23.png](../../art/hurt23.png) | 12 | 纸面、棍手、青衣被扣住、弓身、被拉起和受压 |
+| [drag23.png](../../art/drag23.png) | 12 | 三种小兵试图扳手、抵脚和踉跄跟步 |
 
-膝撞、转身摔、撞墙和补拳沿用 A2.2 的 [shenyan.png](shenyan.png)、[bridge.png](bridge.png) 和 [receivers.png](receivers.png)，实际采用其中 28 张。试映共用 70 张抓打与受击姿势。点「动作慢放」，选「短拳」或「压肘」后再切换兵种，可直接对照命中姿态。
+膝撞、转身摔、撞墙和补拳沿用 A2.2 的 [shenyan.png](../../art/shenyan.png)、[bridge.png](../../art/bridge.png) 和 [receivers.png](../../art/receivers.png)，实际采用其中 28 张。试映共用 70 张抓打与受击姿势。点「动作慢放」，选「短拳」或「压肘」后再切换兵种，可直接对照命中姿态。
 
 ## 本轮原画生成提示词
 

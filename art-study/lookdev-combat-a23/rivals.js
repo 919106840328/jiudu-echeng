@@ -120,22 +120,3 @@ function thinkA2(f,p,dt) {
     f.walking=true;f.walk+=dt*10;
   }
 }
-function settleA2(dt) {
-  for(const h of lab.scars) {
-    h.age+=dt;
-    if(h.fade!=null) h.fade-=dt;
-    h.burst=Math.max(0,h.burst-dt);
-  }
-  lab.scars=lab.scars.filter(h=>h.fade==null || h.fade>0);
-  for(const b of lab.debris) {
-    b.vz-=1020*dt;
-    b.x+=b.vx*dt; b.z+=b.vz*dt; b.y+=b.vy*dt;
-    b.angle+=b.spin*dt; b.life-=dt;
-    if (b.z<0) {
-      b.z=0;
-      if(!b.bounced) {b.vz*=-0.26;b.vx*=0.38;b.bounced=true;}
-      else {b.vz=b.vx=b.vy=b.spin=0;}
-    }
-  }
-  lab.debris=lab.debris.filter(b=>b.life>0);
-}

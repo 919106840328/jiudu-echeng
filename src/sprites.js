@@ -214,6 +214,8 @@ function stamp(sheet, i, scale = 1, mirror = 1, base = 0) {
 }
 // Return a sprite pose and offsets. The frame pivots are at the planted foot / centre of balance.
 function pose(f) {
+  if (f === player && !f.a && adventureGrip?.grip) return ['boxing', adventureGrip.grip.beat > 0.042 ? 7 : 13, 0.421, 0, 1];
+  if (f === player && !f.a && f.toss > 0) return ['boxing', f.toss > 0.08 ? 7 : 4, 0.421, 0, 1];
   const h = f === player,
     a = f.a,
     k = a?.kind,
@@ -320,6 +322,7 @@ function pose(f) {
   return [n >= 16 ? 'tech' : 'hero', n >= 16 ? n - 16 : n, n >= 16 ? 0.392 : 0.417, off, flip];
 }
 function fighterPose(f, poseInfo) {
+  if (adventureGrip?.pose(f, poseInfo)) return;
   let [atlas, index, size, off, flip] = poseInfo;
   c.save();
   c.translate(0, off - f.z);
@@ -469,6 +472,7 @@ function crate(b) {
   c.restore();
 }
 function fighter(f) {
+  if (adventureGrip?.figure(f)) return;
   let h = f === player,
     s = depth(f.y),
     x = proj(f.x, f.y),
