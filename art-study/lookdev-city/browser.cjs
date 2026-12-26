@@ -50,6 +50,38 @@ const go=async()=>{
       await require('./details.cjs')({ev,snap,key,flags,page,pause});
       assert(!fails.length,fails.join(' / '));return;
     }
+    if(flags.has('--sprint')){
+      const down=k=>page.keyboard.down(k),up=k=>page.keyboard.up(k);
+      const running=()=>ev(()=>streetRun.active());
+      const dash=async k=>{
+        await key(k);await down(k);
+        await page.waitForFunction(()=>streetRun.active()&&streetRun.pose()>=0,null,{timeout:1500});
+      };
+      const collect=async(name)=>{
+        if(flags.has('--capture'))await snap(name,70);
+        assert(await running());
+      };
+      await pause(360);
+      if(flags.has('--capture'))await snap('01-street',120);
+      await down('d');await pause(80);await down('d');await pause(70);
+      assert(!await running());await up('d');await pause(280);
+      const x=await ev(()=>player.x);
+      await dash('a');await collect('sprint-left');await up('a');
+      assert(!await running());assert(await ev(()=>player.x)<x);
+      await ev(()=>{townPlay.start();city.job=2;player.x=295});
+      await page.waitForFunction(()=>city.fade<=0);
+      await dash('d');await collect('sprint-bag');
+      const lane=await ev(()=>player.y);
+      await down('w');await page.waitForFunction(y=>player.y<y,lane,{timeout:1000});
+      assert(await running());
+      await up('w');await key('m');await up('d');
+      assert(await ev(()=>city.layer==='desk'&&!streetRun.active()));
+      await key('m');await dash('a');await down('l');await key('Space');await up('l');
+      await page.waitForFunction(()=>player.a?.kind==='dodge',null,{timeout:1500});
+      assert(!await running());await up('a');
+      assert(!fails.length,fails.join(' / '));
+      console.log('OK · keyboard repeat, both sprint cycles, diagonal, menu and sprint into L + Space');return;
+    }
     if(flags.has('--walk')){
       await require('./journey.cjs')({ev,snap,key,flags,page,pause});
       assert(!fails.length,fails.join(' / '));return;

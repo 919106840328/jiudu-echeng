@@ -38,7 +38,7 @@ td{padding:.44em .32em;border-bottom:1px solid #95714870}td:first-child{width:31
 <a href="echeng-city.html">进过早街　›</a>
 </header>
 <table>
-<tr><td>WASD</td><td>只用键盘走动。W 进门，S 出店或在街心换街，A / D 走到边缘也能去邻街。</td></tr>
+<tr><td>WASD</td><td>走动。同一方向连按两次，第二下按住急跑，松开停步。可斜跑，出招或受击会收步。W 进门，S 出店或在街心换街，A / D 走到边缘也能去邻街。</td></tr>
 <tr><td>E　·　K / Esc</td><td>靠近按 E 交互，按 K 退一层。方向键或 WASD 选择，E 确认。地面与地图都不会点一下就移动。</td></tr>
 <tr><td>M</td><td>暂停并开合画册。A / D 翻页。设置内可查操作、调音量、减少动效和手动记下行程。</td></tr>
 </table>

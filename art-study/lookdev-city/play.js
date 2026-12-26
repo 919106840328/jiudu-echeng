@@ -85,7 +85,7 @@ const townPlay=(()=>{
       label('nearLabel',s.lastDoor&&active?'按住换街　·　'+now.label:wards.hint(now));
     }
     const local=s.place;
-    const help=combat?cap('J','拳')+'　'+cap('K','腿')+'　'+cap('L','抓头'):cap('WASD','走动')+'　'+(scene.room==null?cap('W','进门'):cap('E','交谈'));
+    const help=combat?cap('J','拳')+'　'+cap('K','腿')+'　'+cap('L','抓头'):cap('WASD',streetRun.active()?'急跑中':'走动 · 双按跑')+'　'+(scene.room==null?cap('W','进门'):cap('E','交谈'));
     html('leftFoot',help);
     let goal;
     if(combat)goal=cap('M','暂停')+'　'+(central.hidden?'空格 跳':'');
@@ -351,7 +351,7 @@ const townPlay=(()=>{
       return;
     }
     if(k==='KeyM'||k==='Escape')return pause();
-    if(k==='KeyE'){if(s.training)return finishPractice();return use()}
+    if(k==='KeyE'){streetRun.reset();if(s.training)return finishPractice();return use()}
     if(k==='KeyR'&&s.training)return streetFight.clearPractice();
     if(!combatKeys.has(k))return;
     if(!s.training&&scene.room!=null&&!/^Key[WASD]$/.test(k))return;
@@ -362,12 +362,15 @@ const townPlay=(()=>{
       const vector=vectorA();
       s.throwDirection=vector.y<0?'W':vector.x<0?'A':vector.x>0?'D':null;
     }
-    nowA=performance.now();pressA(k,nowA);
+    nowA=performance.now();
+    streetRun.press(k,e.timeStamp);
+    pressA(k,nowA);
   }
   function keyup(e){
     if(!physical.delete(e.code))return;
     if(e.code==='Key'+s.throwDirection)s.throwDirection=null;
     if(combatKeys.has(e.code)&&s.layer==='world'){
+      streetRun.release(e.code);
       nowA=performance.now();releaseA(e.code,nowA);
     }
   }

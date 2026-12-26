@@ -1,6 +1,6 @@
 # 街头百味 · 原画和取帧
 
-本轮在项目已定的沈砚、街坊和街景上扩画。以下十一张 PNG 使用内置 imagegen 生成并保留原始尺寸。没有导入别的游戏的角色、贴图、字体、音乐或需署名的素材。完整构图和沿用资源见[美术圣经](../../docs/ART_BIBLE.md)、[人物原画](../lookdev-npc/ART.md)、[第三版 HUD](../lookdev-hud-03/ART.md)。
+本轮在项目已定的沈砚、街坊和街景上扩画。以下十二张 PNG 使用内置 imagegen 生成并保留原始尺寸。没有导入别的游戏的角色、贴图、字体、音乐或需署名的素材。完整构图和沿用资源见[美术圣经](../../docs/ART_BIBLE.md)、[人物原画](../lookdev-npc/ART.md)、[第三版 HUD](../lookdev-hud-03/ART.md)。
 
 ## 食单和动作
 
@@ -10,6 +10,7 @@
 | [dinner.png](dinner.png) | 2172 × 724 | 三鲜豆皮、糯米鸡、排骨藕汤。原物件轮廓决定左右留白 |
 | [breakfast.png](breakfast.png) | 1254 × 1254 | 三行早食，各有起手、入口和吃完三幅。每格 418 × 418 |
 | [noodles.png](noodles.png) | 2172 × 724 | 热干面挑面、低头吃面、收筷的补画。早段使用这组三幅，末尾接早餐图集第一行收势 |
+| [sprint.png](sprint.png) | 2172 × 724 | 第一排空手，第二排拎面。每排六帧，按移动距离换脚。左右共用镜像 |
 | [supper.png](supper.png) | 1254 × 1254 | 三行夜宵，同一视距画食物、手、碗和表情 |
 
 取图、食物分切边界、字和印章见 [illustrations.js](illustrations.js)。演出使用 1440 × 810 逻辑画幅。左侧人物允许发梢超出纸面，右侧先读菜名，再读实际回复和首尝收益。里程奖励和升级各占一行。打包只出现餐食，实际吃下才出现动作。跳过演出不会多扣钱。减少动效时画面停在收势，结果相同。
@@ -26,6 +27,7 @@
 | [landmarks.png](landmarks.png) | 1536 × 1024 | 九幅小景。依次为过早街、晒衣巷、江汉关、黎黄陂路、汉阳桥埠、古琴台、司门口、户部巷、黄鹤楼。房间附在所在街区上 |
 
 - 人物半身像按 512 × 512 格管理。见 [districts.js](districts.js) 的角色表和 [street.js](../lookdev-npc/street.js) 的近景。说话人靠画面一侧，场景里只留对方的小人。
+- 急跑取帧见 [landscape.js](landscape.js) 的 `rects.sprint`。六格分界为 0、380、735、1078、1490、1830、2172，髋部横坐标为 169、531、894、1271、1634、1999。上排从 0、下排从 362 开始，各高 351 像素，脚底跟随街面深度。减少动效时隐藏脚边的飞尘，保留原画换步。
 - 街上人物和箱子按脚底排序。行人按步距换帧，战斗开始时让路。竹棍、借面账簿与碗、补好或破损的纸灯、散落的合照均在 [landscape.js](landscape.js) 绘制。战斗判定和交互坐标取独立数据。角色靠近时只让开画面中的人。
 - 画册内的擒首摔演示使用单独的 A2.3 播放实例，暂停和拖到下一帧均不接管街上的人物。其他招式沿用项目导出的动作帧。
 - [screens](screens/) 是 1440 × 810 实机浏览器画面，由 [album.cjs](album.cjs) 以全尺寸 WebP 编码，仅用于说明与交接。战斗、演出和商店图含直达场景的测试样例。画面来自游戏本身。
@@ -34,6 +36,14 @@
 ## 原始生成描述
 
 以下为各图集生成时的制作记录。游戏里的文字、按键、价格和招式编号以源码与 [catalog.json](catalog.json) 为准。
+
+### sprint.png
+
+参考项目自有的 [stroll.png](../lookdev-npc/stroll.png)。空手和拎面均使用整身独立原画。
+
+```text
+Draw a new TRANSPARENT sprite atlas for our original Chinese martial-arts RPG. Reference is our exact walking and noodle-carrying sprites of Shen Yan. This is its matching DASH RUN cycle. Produce the same hand-painted dark outline, ink-wash and finely shaded RPG sprite style as the reference, the exact same young man's face and proportions and height. Draw 12 fully separated FULL BODY sprites all sprinting towards the RIGHT, including entire flying headband and shoes. Wide 3:1 aspect ratio, EXACTLY TWO HORIZONTAL ROWS, SIX COLUMNS, six separate full figures per row. Clear fully transparent gutters and margin around every figure. Perfect regular rectangular layout. Transparent alpha background with nothing on the floor. No shadows, contact lines, trails, boxes, symbols, text or UI. Unique and unmistakable outfit of this reference: black tied ponytail, red headband with two ribbons streaming to the left, brick red short tunic gold trim, white cross collar, bandages on forearms, dark olive green belt tails with round jade buckle and brown pouch, charcoal baggy kung fu trousers, cream wrapped calves and black cloth shoes. Every cell a fast running pose, chest leaning forward 28 degrees, elbows bent, expressive knees and flight phases. Identical scale, head size and stable hip centers within every cell. His legs must alternate which one is in front. Athletic natural side profile exactly as in the reference. TOP ROW: Empty-handed six successive steps of a seamless side-view running animation. 1 NEAR leg forward at full stride stretching wide, far arm pumps ahead; 2 impact near foot under body and far heel kicked up high behind; 3 far knee up driven forward while near leg pushes off; 4 FAR leg reaches forward in flight at full stride, near arm pumps forward; 5 far foot grounded under hips and near heel up high behind; 6 near knee drives high forward while far foot toes off ground. BOTTOM ROW: exact same six running poses, same torso, but the runner carefully carries the same small cream paper lunch parcel tied with a red ribbon loop in his far hand in front of him as in the reference. In every one of the lower six cells keep the single parcel visible and its handle held, with the free arm moving on the near side. Keep the parcel small. No extra arms or fingers. This is a production atlas, clean edges and all 12 cells separated with air, including both ends of each row.
+```
 
 ### breakfast.png
 

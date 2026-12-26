@@ -245,6 +245,7 @@ async function test(){
     play.start(true);eq(db().lesson,-1);eq(db().practice[i],goal);assert(ledger.learned(m));inspect();
   }
   console.log('OK · all three rentals, keyboard hits, progress display, interruptions, permanent rewards and no repeat charges');
+  await require('./sprint-test.cjs')(make);
   await require('./encounters.cjs')(make);
 }
 test().catch(e=>{console.error(String(e.stack||e).split('\n').map(s=>s.slice(0,330)).slice(-14).join('\n'));process.exitCode=1});

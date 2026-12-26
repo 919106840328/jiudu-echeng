@@ -12,7 +12,7 @@ node art-study/lookdev-city/pack.cjs --offline
 node art-study/lookdev-city/serve.cjs
 ```
 
-- 网页入口为 [http://127.0.0.1:8789/art-study/lookdev-city/play.html](http://127.0.0.1:8789/art-study/lookdev-city/play.html)。本机服务只提供这次构建需要的 71 个文件。切换端口用 `PORT`，停服务用 Ctrl+C。
+- 网页入口为 [http://127.0.0.1:8789/art-study/lookdev-city/play.html](http://127.0.0.1:8789/art-study/lookdev-city/play.html)。本机服务只提供这次构建需要的 72 个文件。切换端口用 `PORT`，停服务用 Ctrl+C。
 - 单文件为 `dist/echeng-city.html`。也可以直接打开生成的 `art-study/lookdev-city/play.html`，但它要和整个源码树放在一起。
 
 执行 `node art-study/lookdev-city/guide.cjs` 可另生成图文小引 `dist/echeng-city-guide.html`。将它与 `echeng-city.html` 放在同一目录，图文页上的「进过早街」就能直接打开游戏。打开小引无需运行服务器。
@@ -26,6 +26,7 @@ node art-study/lookdev-city/serve.cjs
 | 原画和交互节奏 | [美术圣经](ART_BIBLE.md)、[试映原画](../art-study/lookdev-city/ART.md)、[试映任务表与操作](../art-study/lookdev-city/README.md) |
 | 构建 | [pack.cjs](../art-study/lookdev-city/pack.cjs) 从 HUD 03 和 A2.3 构建独立引擎，引入第一阶段的对话和近景。校验引擎接点、素材、存储调用和动作数。生成的 reel.js、play.html、dist 与 out 不入库 |
 | 对话与输入 | [play.js](../art-study/lookdev-city/play.js) 在走街、对话、画册、确认和特写之间切换。每次按下只进入一层。只用 WASD 走位。近身提示和 E 使用相同目标。失焦清除按键，战斗中自动暂停 |
+| 急跑 | play.js 过滤按键自动重复，combat.js 中的 streetRun 处理第二次按下与收步。调手感看 streetRules.sprint。pack.cjs 只在街区的移动结算处乘速度倍率，画册演示及正式战斗保持原来的速度。空手和拎面各六帧，取帧见 landscape.js |
 | 第一阶段复用 | [conversations.js](../art-study/lookdev-npc/conversations.js) 保留送面、猫和录音短谈。[street.js](../art-study/lookdev-npc/street.js) 增加对其他房间、可选表情索引和行走图集的兼容。原版入口、任务和试映规则保留 |
 | 交易和保存 | [ledger.js](../art-study/lookdev-city/ledger.js) 从原有招式、食单、饰品和等级表取值。试映内走 settle、charge。单独校验行程。商店费用、装备和初始资源见 [catalog.json](../art-study/lookdev-city/catalog.json) |
 | 画册和镜头 | [paper.js](../art-study/lookdev-city/paper.js) 负责画册、报价、确认、预览和播放头。[illustrations.js](../art-study/lookdev-city/illustrations.js) 绘制图集、收据、学习特写和路线。[grip-clip.js](../art-study/lookdev-city/grip-clip.js) 在独立画布重演双人动作 |
@@ -76,9 +77,10 @@ node tests/run.cjs
 node art-study/lookdev-city/pack.cjs --offline
 node art-study/lookdev-city/browser.cjs
 node art-study/lookdev-city/browser.cjs --offline --walk --capture
+node art-study/lookdev-city/browser.cjs --offline --sprint --capture
 node art-study/lookdev-city/browser.cjs --layout --capture
 node art-study/lookdev-city/browser.cjs --scenes --props --combat --map
 node art-study/lookdev-city/browser.cjs --comfort --meals
 ```
 
-`--walk` 经键盘走完送面、点餐、试招、买书、存取、抓打和破墙。其他截图模式含场景直达、演示帧和界面测试数据。更新交接图时，完成以上截图后可用 `node art-study/lookdev-city/album.cjs` 重新编码。检查结果见 [QA](QA.md)。真人第一次能否认路、消费和战斗节奏仍需试玩，观察表见 [TESTPLAN](TESTPLAN.md)。
+`--sprint` 检查长按不误触、空手与拎面跑姿、斜跑、开合画册和接闪身，拎面用预置任务状态。`--walk` 经键盘走完送面、点餐、试招、买书、存取、抓打和破墙。其他截图模式含场景直达、演示帧和界面测试数据。更新交接图时，完成以上截图后可用 `node art-study/lookdev-city/album.cjs` 重新编码。检查结果见 [QA](QA.md)。真人第一次能否认路、消费和战斗节奏仍需试玩，观察表见 [TESTPLAN](TESTPLAN.md)。

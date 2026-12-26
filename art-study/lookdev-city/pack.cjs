@@ -11,7 +11,7 @@ const assets=Object.fromEntries(Object.entries(JSON.parse(art[1])).map(([k,f])=>
 for (const k of 'neighbors traffic charms rooms pier market red wharf foodlane qin'.split(' ')) assets[k]='../../pack/'+k+'.webp';
 for (const k of ['locals','quiet','stroll']) assets[k]=npc+k+'.png';
 assets.moments='../lookdev-opening/faces.png';
-for (const k of ['breakfast','covers','dishes','keepers','walkers','dinner','supper','friends','noodles','shutters','landmarks']) assets[k]=k+'.png';
+for (const k of ['breakfast','covers','dishes','keepers','walkers','dinner','supper','friends','noodles','shutters','landmarks','sprint']) assets[k]=k+'.png';
 for(const file of Object.values(assets))fs.accessSync(here(file));
 const hash=require('node:crypto');
 const digest=b=>hash.createHash('sha256').update(b).digest('hex');
@@ -39,6 +39,10 @@ const point='const silentA = () => {};';
 if(source.split(point).length!==2)throw Error('A2.3 study hook has changed');
 const clear="if (!foes.length && lab.state === 'play') lab.state = 'won';";
 if(source.split(clear).length!==2)throw Error('A2.3 round boundary has changed');
+// Add the speed multiplier before the engine normalizes X/Y and clamps the floor.
+// The move viewer below uses the unmodified battle script.
+const stride='    if (v && (dx || dy)) {';
+if(source.split(stride).length!==2)throw Error('A2.3 movement hook has changed');
 // The city is continuous. An empty street still needs input, drops and walking.
 // Keep the interactive A2.3 demonstration in a private scope with a separate
 // canvas/clock. Seeking a manual must never seek the game currently on pause.
@@ -51,7 +55,8 @@ if(local.includes("cv = $('view')")||!local.includes('cv = canvas23'))throw Erro
 const clip=['const createGripFilm=(sharedImages,canvas23)=>{',local,replay,
   playerPaint.slice(playerPaint.indexOf('fighter = function(f)')),
   'Object.assign(images,sharedImages);',gripClip,'};'].join('\n');
-const engine=map=>source.replace(clear,'').replace(art[0],()=>'const ASSETS='+JSON.stringify(map)+', motionData='+motion+', finale={};')
+const engine=map=>source.replace(clear,'').replace(stride,stride+'\n      v *= streetRun.scale(dt);')
+  .replace(art[0],()=>'const ASSETS='+JSON.stringify(map)+', motionData='+motion+', finale={};')
   .replace(point,'const cityPayout={xp,reward,onChainHit,onMasterHit,train};\n'+point)+'\n'+clip;
 const js=['reel.js',...['rounds','ranks','moves','hud','entrance','poses'].map(f=>hud+f+'.js'),
   npc+'conversations.js',npc+'street.js','ledger.js','districts.js','combat.js','landscape.js','illustrations.js','paper.js','play.js'];

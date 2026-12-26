@@ -3,6 +3,11 @@
 // rider deliberately use the far lane, never take damage and never take E.
 const streetScene=(()=>{
   rects.stroll=streetArt.stroll;
+  rects.sprint=[];
+  const cuts=[0,380,735,1078,1490,1830,2172],hips=[169,531,894,1271,1634,1999];
+  for(const y of [0,362]){
+    hips.forEach((pivot,i)=>rects.sprint.push([cuts[i],y,cuts[i+1],y+351,pivot]));
+  }
   rects.walkers=[];
   for(const [row,top,end,pivots] of [[0,2,358,[202,550,917,1283]],[1,367,703,[187,551,907,1276]],[2,719,1079,[188,552,911,1280]]]){
     for(let i=0;i<4;i++)rects.walkers.push([i*362+2,top,i*362+359,end,pivots[i]]);
@@ -78,7 +83,22 @@ const streetScene=(()=>{
     poly([0,0,25,6,31,4,19,13,0,6],'#ae2114');c.restore();
     c.restore();
   }
+  function running(f,i){
+    const x=screenH(f),y=sightY(f.y),size=depth(f.y);
+    if(!softMotion){
+      const {x:dx,y:dy}=vectorA(),phase=i%3;
+      // Dry brush strokes trail the feet, including on a change of lane.
+      c.save();c.translate(x,y);c.scale(size,size);
+      c.rotate(Math.atan2(dy*.72,dx));
+      if(dx)poly([-68,-6,-37,-5,-12,-9,-40,-8],'#f9db9866');
+      ellipse(-19-10*phase,-3-phase*2,9+3*phase,2,'#d6aa6266');
+      ellipse(-32-11*phase,-5-phase*3,3+phase,1.4,'#ffe4b497');
+      c.restore();
+    }
+    bodyH('sprint',i+(city.job===2?6:0),x,y,110*size,f.dir);
+  }
   fighter=function(f){
+    if(f===player&&streetRun.pose()>=0&&streetRun.active())return running(f,streetRun.pose());
     if(f.spar&&!f.partner)return woodenPost(f);
     if(f!==player||city.fighting||city.training||f.z>0||f.a||f.stun>0||f.toss>0||lab.grip||lab.input||
       city.elapsed-city.foughtAt<.65)return artistH(f);

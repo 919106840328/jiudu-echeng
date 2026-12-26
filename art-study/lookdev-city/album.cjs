@@ -1,7 +1,7 @@
 // Optional handoff illustrations. Encode full-resolution browser captures,
 // unchanged in content, to avoid adding large duplicate PNGs to the repo.
 const fs=require('node:fs'),path=require('node:path'),sharp=require('sharp');
-const shots={street:'01-street',river:'journey-pier',meal:'journey-eat',comic:'comic-ink',
+const shots={street:'01-street',sprint:'sprint-bag',river:'journey-pier',meal:'journey-eat',comic:'comic-ink',
   hero:'hero-ink',map:'journey-map',pin:'journey-pin',duel:'fight-elite',shop:'doors-open',night:'fight-intro'};
 async function album(){
   const output=path.join(__dirname,'screens');

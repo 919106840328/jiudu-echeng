@@ -11,11 +11,62 @@ const streetRules={
   pierEdge:742,revisitSeconds:{pier:44,street:40,market:40,red:27,foodlane:27},
   bridge:{initial:2,limit:4,addEvery:15,firstWait:5.2,emptyWait:1.52,base:5.6,faster:.18,minimum:3.25,unlock:3,
     rotation:['shade','stick','paper','stick','shade']},
+  sprint:{windowMs:250,start:1.3,max:1.7,ramp:.08,footfall:72},
   settledDrops:24
 };
 syncEntranceH=function(){
   $('skip').hidden=!battleH.intro||city.layer!=='world';
 };
+// The input layer only forwards fresh key-down edges. Keep the first tap
+// immediate and require its key-up before accepting a second press.
+const streetRun=(()=>{
+  const opposite={KeyW:'KeyS',KeyS:'KeyW',KeyA:'KeyD',KeyD:'KeyA'};
+  const rule=streetRules.sprint;
+  let tap=null,held=null,elapsed=0,travel=0,frame=-1;
+  function reset(){
+    tap=held=null;elapsed=travel=0;frame=-1;
+  }
+  function free(){
+    return city.layer==='world'&&lab.state==='play'&&!battleH.intro&&!city.throwDirection&&
+      !lab.grip&&!lab.input&&!moves.length&&player.hp>0&&!player.a&&!player.qiHold&&
+      !player.z&&!player.stand&&!(player.stun>0)&&!(player.toss>0);
+  }
+  function press(k,now){
+    if(!opposite[k]||!free()||down[opposite[k]])return reset();
+    if(held)return; // A perpendicular turn keeps the initiating key in charge.
+    if(tap?.key===k&&tap.released&&now>=tap.at&&now-tap.at<=rule.windowMs){
+      held=k;tap=null;
+    }else tap={key:k,at:now,released:false};
+  }
+  function release(k){
+    if(held===k)reset();
+    else if(tap?.key===k)tap.released=true;
+  }
+  function active(){return !!held&&!!down[held]&&free()}
+  function scale(dt){
+    if(!active())return 1;
+    elapsed=Math.min(rule.ramp,elapsed+dt);
+    return rule.max-(rule.max-rule.start)*(1-elapsed/rule.ramp)**2;
+  }
+  function advance(x,y){
+    if(!tap&&!held)return;
+    if(!free()||(held&&!down[held]))return reset();
+    if(!held)return;
+    // Cancel the engine's perspective factor for a constant gait along W/S.
+    const stride=rule.footfall,dist=Math.hypot(player.x-x,(player.y-y)/.72);
+    if(!player.walking||dist<.01){frame=-1;return}
+    const before=Math.floor(travel/stride);
+    travel+=dist;
+    const beat=Math.floor(travel/stride);
+    frame=(Math.floor(travel*3/stride)+1)%6;
+    if(beat!==before)footstep(beat,true);
+  }
+  function footstep(beat,running){
+    const surface=scene.room!=null?1.1:['pier','wharf','market'].includes(city.place)?.88:1;
+    cue23('step',(city.fighting?.13:.2)*(running?1.25:1),surface+(beat%2?-.035:.025));
+  }
+  return {press,release,active,reset,scale,advance,footstep,pose:()=>frame};
+})();
 const streetFight=(()=>{
   const oldAct=act,oldGrip=messageH,oldChain=onChainHit,oldCollect=collectDrop;
   function notify(text,time=2.65){
@@ -154,7 +205,7 @@ const streetFight=(()=>{
     return out;
   };
   function clearKeys(){
-    clearA();
+    streetRun.reset();clearA();
     clockH.last=clockH.carry=0;
     city.wait=city.doorTime=0;city.lastDoor=null;city.throwDirection=null;
     heldQi=false;walkTo=null;
@@ -384,6 +435,7 @@ function add(kind,x,y,delay,rank='regular'){
         (down.KeyJ||down.KeyK)&&!player.z)submitA(down.KeyJ?'KeyJ':'KeyK',down.KeyJ?'J':'K');
     if(demo&&freeze<=0)practiceTick();
     stepH(dt);
+    streetRun.advance(oldX,oldY);
     if(lab.state==='lost')return;
     for(const drop of drops)drop.y=Math.max(scene.min+5,drop.y);
     if(drops.length>streetRules.settledDrops&&!demo)stackLoot();
@@ -392,9 +444,8 @@ function add(kind,x,y,delay,rank='regular'){
     if(player.walking){
       const before=city.step;
       city.step+=Math.hypot(player.x-oldX,player.y-oldY);
-      if(!player.z&&!player.a&&!lab.grip&&Math.floor(city.step/52)!==Math.floor(before/52)){
-        const surface=scene.room!=null?1.1:['pier','wharf','market'].includes(city.place)?.88:1;
-        cue23('step',city.fighting?.13:.2,surface+(Math.floor(city.step/52)%2?-.035:.025));
+      if(!streetRun.active()&&!player.z&&!player.a&&!lab.grip&&Math.floor(city.step/52)!==Math.floor(before/52)){
+        streetRun.footstep(Math.floor(city.step/52),false);
       }
     }
     if(player.a||player.stun>0||lab.grip||player.toss>0||player.z||lab.input||freeze>0){
@@ -404,7 +455,7 @@ function add(kind,x,y,delay,rank='regular'){
     const door=city.wait>0?null:wards.threshold(dir.x,dir.y);
     if(door&&city.lastDoor===door)city.doorTime+=dt;
     else {city.lastDoor=door;city.doorTime=0}
-    if(door&&city.doorTime>=(city.fighting?.kind==='boss'?.43:city.fighting ? .31 : .115)){
+    if(door&&city.doorTime>=(city.fighting?.kind==='boss'?.43:city.fighting ? .31 : streetRun.active() ? .18 : .115)){
       enter(door.to,door);return;
     }
     pacing();
