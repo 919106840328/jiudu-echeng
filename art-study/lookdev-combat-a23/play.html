@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>过早街 · 战斗试映 A2.3 ｜ 拳过九渡 · 鄂城篇</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><div class="stamp">鄂<br>城</div><h1>拳过九渡</h1><span>战斗试映 <b>A2.3</b></span></div>
+  <nav aria-label="试映控制">
+    <button id="demo" aria-pressed="false" title="观看抓头到破墙的半速近景演示">动作慢放</button>
+    <button id="audio" aria-label="音效开" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg><span>音效开</span></button>
+    <input id="volume" aria-label="音效音量" title="音效音量" type="range" min="0" max="100" step="5" value="80">
+    <button id="pause"><span>暂停</span><kbd>Esc</kbd></button>
+    <button id="reset"><span>重来</span><kbd>R</kbd></button>
+  </nav>
+</header>
+<section class="layout">
+  <div class="field">
+    <div class="stage">
+      <canvas id="view" width="1536" height="864" tabindex="0" aria-label="过早街嵌墙对练，按 L 抓头，按 Esc 暂停"></canvas>
+      <div id="overlay" role="status">正在铺开过早街…</div>
+    </div>
+    <section id="reel" hidden aria-label="动作慢放控制">
+      <div class="scrub"><strong id="moment">扣首</strong><input type="range" id="frame" aria-label="慢放画面" min="0" max="234" step="1" value="0"><output id="count">0 / 234</output></div>
+      <div class="stops">
+        <div class="beats">
+          <button data-stop="26">拖行</button><button data-stop="60">短拳</button>
+          <button data-stop="83">膝撞</button><button data-stop="106">压肘</button>
+          <button data-stop="131">转身</button><button data-stop="134">过肩</button>
+          <button data-stop="152">入墙</button><button data-stop="188" id="lastBeat">破墙</button>
+        </div>
+        <div class="arrows"><button id="prev" aria-label="上一帧">‹</button><button id="next" aria-label="下一帧">›</button></div>
+      </div>
+      <div class="compare" role="group" aria-label="慢放对手"><span>同帧对照</span>
+        <button data-review="paper">纸面</button><button data-review="stick">棍手</button><button data-review="shade">青衣</button>
+      </div>
+    </section>
+    <div class="inputBar">
+      <div class="last"><div class="label"><i></i>出招判定</div>
+        <div class="latest"><strong id="result">等你出招</strong><small id="duration"></small></div>
+      </div>
+      <div class="history"><div class="label">最近出招</div><div id="records">每次按 L 都会记录时长</div></div>
+    </div>
+    <div class="touch">
+      <div class="pad">
+        <button data-k="KeyW">↑</button><button data-k="KeyA">←</button>
+        <button data-k="KeyS">↓</button><button data-k="KeyD">→</button>
+      </div>
+      <div class="actions">
+        <button data-k="KeyJ">J 拳</button><button data-k="KeyK">K 腿</button>
+        <button data-k="KeyL">L 气</button><button data-k="Space">跳</button>
+      </div>
+    </div>
+  </div>
+  <aside>
+    <div class="chapter"><h2>过早街</h2><span id="match">一对四</span></div>
+    <div class="basics"><div><kbd>WASD</kbd> 移动</div><div><kbd>J</kbd> 拳</div><div><kbd>K</kbd> 腿</div><div><kbd>空格</kbd> 跳</div></div>
+    <div class="moves">
+      <div class="move" data-m="grab"><div>轻按 <kbd>L</kbd></div><b>擒首摔</b></div>
+      <div class="move" data-m="beam"><div>长按 <kbd>L</kbd> 松开</div><b>气功波 <em>55</em></b></div>
+      <div class="move" data-m="dodge"><div><kbd>L</kbd> + <kbd>空格</kbd></div><b>闪避</b></div>
+      <div class="move" data-m="forge"><div><kbd>L</kbd> + <kbd>J</kbd></div><b>炉火升龙拳 <em>100</em></b></div>
+      <div class="move" data-m="spin"><div><kbd>L</kbd> + <kbd>K</kbd></div><b>回潮旋腿 <em>100</em></b></div>
+      <div class="move" data-m="slam"><div>空中 <kbd>L</kbd></div><b>沉江锤 <em>100</em></b></div>
+    </div>
+    <div class="help"><b id="helpTitle">后景嵌墙</b><p id="help">轻按 L 抓住，按住 W 再按 K 摔进后景。走近按 J 破墙，也能蓄力发波。</p></div>
+    <div class="throwGuide"><b>抓打三式</b> 逐次按 J 打出短拳、膝撞、压肘。移动拖行，空格松手。靠墙按 A / D / W + K 摔向左墙、右墙或后景。</div>
+  </aside>
+</section>
+<section class="options practice">
+  <div class="choice" id="rivals"><span>选择对手</span><button data-v="all" aria-pressed="true">四人围攻</button><button data-v="paper">纸面</button><button data-v="stick">棍手</button><button data-v="shade">青衣</button></div>
+  <div class="enemyRead" id="enemyRead">对方出招时，留意头顶招名和脚下红圈</div>
+  <div class="checks"><label><input id="slow" type="checkbox">半速看招</label></div>
+</section>
+<section class="options">
+  <div class="choice" id="spots"><span>开局位置</span>
+    <button data-v="street">街心</button><button data-v="left">左墙</button><button data-v="right">右墙</button><button data-v="back" aria-pressed="true">后景</button>
+  </div>
+  <div class="choice" id="limits"><span>长按判定</span>
+    <button data-v="160">160</button><button data-v="200" aria-pressed="true">200</button><button data-v="240">240</button><small>毫秒</small>
+  </div>
+  <div class="checks"><label><input id="infinite" type="checkbox">无限气</label><label><input id="motion" type="checkbox">减弱震屏</label></div>
+</section>
+<footer>独立试映 · 不读写正式存档<span>青色数字为耗气量　／　招名变红时按 L + 空格，可接借风反击</span></footer>
+</main>
+<script>
+function studyError(e) {
+  const box=document.getElementById('overlay');
+  box.hidden=false;
+  box.textContent='试映载入失败 · '+(e.message||e);
+}
+window.addEventListener('error', e=>studyError(e.error||e.message));
+</script>
+<!-- STUDY:START -->
+<script src="engine.js"></script>
+<script>
+(async()=>{
+  async function getText(url) {
+    const res=await fetch(url,{cache:'no-store'});
+    if(!res.ok) throw Error(url+' '+res.status);
+    return res.text();
+  }
+  const [game,...parts]=await Promise.all(['../../index.html','trial.js','rivals.js','ink.js','motion.js','keyframes.js','figures.js','foley.js','audio.js','reactions.js','replay.js','forms.js','paint.js','ui.js'].map(getText));
+  const script=document.createElement('script');
+  window.ASSETS=Object.fromEntries(studyArt.map(k=>[k,studyPath22(k)]));
+  script.textContent=[studyEngine(game),...parts].join('\n');
+  document.body.appendChild(script);
+})().catch(studyError);
+</script>
+<!-- STUDY:END -->
+</body></html>
