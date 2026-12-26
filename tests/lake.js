@@ -90,7 +90,7 @@ player.dir = 1;
 const x = player.x;
 const target = freshF('paper', 63, 90),
   behind = freshF('shade', -81, 115);
-strike('KeyL');
+holdShot(0.2);
 sim(0.18);
 assert.equal(target.hp, 90);
 sim(0.08);

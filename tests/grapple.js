@@ -2,7 +2,7 @@
 function practiceGrip(kind='stick',x=500,y=0,hp=350){
   reset();still();boxes=[];player.dir=x>scene.width/2?-1:1;
   player.x=x;player.y=scene.min+42+y;player.qi=200;
-  db.known.push('5-2','5-1','5-4');db.slots[5]=4;
+  db.known.push('5-1','5-4');db.slots[5]=4;
   return freshF(kind,player.dir*53,hp);
 }
 function tickDraw(n=1){for(let j=0;j<n;j++){sim(1/60);draw();}}
@@ -15,17 +15,36 @@ function catchF(f){
 }
 function send(k){down[k]=true;key('KeyK');down[k]=false;tickDraw(36);}
 
+// Neither a new character nor an imported save needs a purchase or an equipped grab.
+for(const imported of [false,true]){
+  reset();still();boxes=[];player.dir=1;player.x=500;
+  if(imported)db=normalizeSave(JSON.parse(exportState()));
+  assert.deepEqual(db.known,[]);
+  assert.equal(db.slots[5],0);assert(known(5,2));
+  assert.equal(books[5][2][2][1],0);
+  const f=freshF('stick',53,98);
+  catchF(f);key('KeyJ');tickDraw(10);assert.equal(f.hp,92);
+  key('Space');tickDraw(2);assert(!f.held);
+}
+reset();still();
+down.KeyL=true;key('KeyL');tickDraw(11);assert(!player.a);
+tickDraw(1);assert.equal(player.a?.kind,'parry');
+liftL();assert(!grappleState.grip && !player.qiHold);
+
 reset('comic');still();slot=5;panel='book';db.known.push('5-4');db.slots[5]=4;
 const wallet=db.coins;
 inventoryAction('buy',2,player);inventoryAction('buy',2,player);
-assert.equal(db.coins,wallet-12);
+assert.equal(db.coins,wallet);assert.deepEqual(db.known,['5-4']);
 assert(known(5,2));assert.equal(db.slots[5],4);
 assert.equal(moveKeys[5][2],'grab');
 assert.equal(normalizeSave(JSON.parse(JSON.stringify(db))).slots[5],4);
 {
   const foe=practiceGrip();
-  db.slots[5]=2;
+  db.known.push('5-2');db.slots[5]=2;
+  db.coins-=12;db.lifetime.out+=12;
+  const oldBalance=db.coins,oldSpent=db.lifetime.out;
   db=normalizeSave(JSON.parse(JSON.stringify(db)));
+  assert.equal(db.coins,oldBalance);assert.equal(db.lifetime.out,oldSpent);
   assert.equal(db.slots[5],2);assert.equal(displayedArt(5),4);
   catchF(foe);
   key('Space');tickDraw(3);assert(!foe.held);

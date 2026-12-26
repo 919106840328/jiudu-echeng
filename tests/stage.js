@@ -106,7 +106,7 @@ reset();
 still();
 let seeker = freshF('stick', 96, 500);
 db.slots[5] = moveKeys[5].indexOf('returning');
-holdShot(0.1);
+holdShot(0.3);
 sim(1.84);
 assert.equal(seeker.hp, 460);
 assert.ok(!shots.length);

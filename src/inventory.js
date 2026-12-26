@@ -80,7 +80,7 @@ function inventory(which, msg = '') {
       (slot < 2
         ? '普通拳腿可更换，仍可两拳接腿挑空。'
         : slot === 5
-          ? '学会擒首摔后，轻按 L 抓头，按住 0.2 秒用当前气招。学过闪身可按 L + 空格。'
+          ? '开局轻按 L 抓头，按住 0.2 秒用当前气招。学过闪身可按 L + 空格。'
           : slot === 4
             ? '跳起后按气。耗 100 气。'
             : '按住气再按拳或腿。耗 100 气，九渡归鹤耗 200。') +
@@ -92,7 +92,7 @@ function inventory(which, msg = '') {
             desc = d + (bonus !== undefined ? ' 初读' + attrs[bonus][0] + ' +1。' : '');
           const permanent = !dojo && slot === 5 && i === gripBook;
           let tag =
-            permanent && known(slot, i) ? '<span class="mint small">常驻 · 轻按 L</span>' :
+            permanent ? '<span class="mint small">初始常驻 · 轻按 L</span>' :
             equipped === i
               ? '<span class="mint small">已装备</span>'
               : dojo
@@ -104,7 +104,7 @@ function inventory(which, msg = '') {
                     : price < 0
                       ? btn('录像习得', 'vhs', 'small')
                       : buy
-                        ? btn((permanent ? '学为常驻 · ' : '学并装备 · ') + price + ' 元宝', 'buy:' + i, 'primary')
+                        ? btn('学并装备 · ' + price + ' 元宝', 'buy:' + i, 'primary')
                         : '<span class="note">漫画屋可学</span>';
           return (
             '<div class="card ' +
@@ -439,7 +439,7 @@ function inventoryAction(v, i, p) {
     }
     if (known(slot, i)) {
       if (slot === 5 && i === gripBook) {
-        msg = '擒首摔已常驻 · 轻按 L 抓头，J 连打，K 摔出。' + statReward;
+        msg = '擒首摔初始常驻 · 轻按 L 抓头，J 连打，K 摔出。' + statReward;
       } else {
         db.slots[slot] = i;
         msg = '已装备 ' + n + '　·　' + books[slot][1] + statReward;

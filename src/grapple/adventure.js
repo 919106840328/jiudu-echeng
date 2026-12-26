@@ -24,8 +24,9 @@ const grappleState = {
 };
 const gripBook = moveKeys[5].indexOf('grab');
 const dodgeBook = moveKeys[5].indexOf('dodge');
-function knowsGrip() {
-  return !dojo && (known(5,gripBook) || equippedIndex(5)===gripBook);
+// The dojo keeps its single-skill trials. Every adventure save starts with 5-2.
+function usesGripControls() {
+  return !dojo && known(5,gripBook);
 }
 function heldArt() {
   const skill=moveKeys[5][equippedIndex(5)];
@@ -34,7 +35,7 @@ function heldArt() {
   return ['beam','orb'].find(k=>known(5,moveKeys[5].indexOf(k))) || 'parry';
 }
 function displayedArt(slotIndex){
-  return slotIndex===5 && knowsGrip() ? moveKeys[5].indexOf(heldArt()) : equippedIndex(slotIndex);
+  return slotIndex===5 && usesGripControls() ? moveKeys[5].indexOf(heldArt()) : equippedIndex(slotIndex);
 }
 function queueGrip(k,dir=grappleState.vector()){
   const g=grappleState.grip;
@@ -56,7 +57,7 @@ function gripKey(k){
     if(flying){flying.flight.follow=true;return true;}
   }
   if(k==='KeyL'){
-    if(!knowsGrip() || p.z>0 || p.stand || lake)return false;
+    if(!usesGripControls() || p.z>0 || p.stand || lake)return false;
     if(!s.input && p.hp && p.stun<=0) s.input={start:performance.now(),used:false};
     return true;
   }

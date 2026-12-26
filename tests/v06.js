@@ -194,7 +194,7 @@ db.slots[5] = moveKeys[5].indexOf('sun');
 db.known.push(priceKey(5, db.slots[5]));
 let m = freshF('stick', 112),
   n = freshF('stick', 181);
-holdShot(0.1);
+holdShot(0.3);
 sim(0.46);
 assert.equal(m.hp, 977);
 assert.equal(n.hp, 985);
@@ -207,7 +207,7 @@ for (const offset of [-36, 0, 36]) {
 }
 db.slots[5] = moveKeys[5].indexOf('sixRay');
 db.known.push(priceKey(5, db.slots[5]));
-holdShot(0.1);
+holdShot(0.3);
 assert.ok(player.qi < 140);
 const tBlue = live;
 sim(0.95);

@@ -1837,7 +1837,7 @@ const books = [
     [
       ['听劲防反', 0, '摆架约半秒，接下近身攻击并震退周围敌人。'],
       ['闪身', 12, '顺方向穿过人群，短暂无敌。迎近身攻击最后一瞬闪身可「借风」，再按拳或腿回击。'],
-      ['擒首摔', 12, '学会后轻按 L 抓头，可拖行。J 连打三下，方向加 K 摔出，嵌墙后靠近按 J 补击。首领免疫。'],
+      ['擒首摔', 0, '开局就会。地面轻按 L 抓头，可拖行。J 连打三下，方向加 K 摔出，嵌墙后靠近按 J 补击。首领免疫。'],
       ['气功弹', 16, '按住蓄力，松手发出。耗 24 气，按得越久伤害越高。'],
       ['气功波', 26, '按住蓄力，松手发出。耗 55 气，宽阔贯穿波。'],
       ['三叠浪', -1, '按住蓄力，松手发出。耗 42 气，扇面三弹。'],
@@ -2107,7 +2107,7 @@ function read() {
 function note(s, sec = 2.7) {
   if (touchHints)
     s = s
-      .replace(/按住 L 再按拳或腿/g, '点气，再点拳或腿')
+      .replace(/按住 L 再按拳或腿/g, '按住气，再点拳或腿')
       .replace(/L \+ J/g, '气 + 拳')
       .replace(/L \+ K/g, '气 + 腿')
       .replace(/按 B 选食物/g, '点行囊选食物')
@@ -4863,7 +4863,7 @@ function inventory(which, msg = '') {
       (slot < 2
         ? '普通拳腿可更换，仍可两拳接腿挑空。'
         : slot === 5
-          ? '学会擒首摔后，轻按 L 抓头，按住 0.2 秒用当前气招。学过闪身可按 L + 空格。'
+          ? '开局轻按 L 抓头，按住 0.2 秒用当前气招。学过闪身可按 L + 空格。'
           : slot === 4
             ? '跳起后按气。耗 100 气。'
             : '按住气再按拳或腿。耗 100 气，九渡归鹤耗 200。') +
@@ -4875,7 +4875,7 @@ function inventory(which, msg = '') {
             desc = d + (bonus !== undefined ? ' 初读' + attrs[bonus][0] + ' +1。' : '');
           const permanent = !dojo && slot === 5 && i === gripBook;
           let tag =
-            permanent && known(slot, i) ? '<span class="mint small">常驻 · 轻按 L</span>' :
+            permanent ? '<span class="mint small">初始常驻 · 轻按 L</span>' :
             equipped === i
               ? '<span class="mint small">已装备</span>'
               : dojo
@@ -4887,7 +4887,7 @@ function inventory(which, msg = '') {
                     : price < 0
                       ? btn('录像习得', 'vhs', 'small')
                       : buy
-                        ? btn((permanent ? '学为常驻 · ' : '学并装备 · ') + price + ' 元宝', 'buy:' + i, 'primary')
+                        ? btn('学并装备 · ' + price + ' 元宝', 'buy:' + i, 'primary')
                         : '<span class="note">漫画屋可学</span>';
           return (
             '<div class="card ' +
@@ -5222,7 +5222,7 @@ function inventoryAction(v, i, p) {
     }
     if (known(slot, i)) {
       if (slot === 5 && i === gripBook) {
-        msg = '擒首摔已常驻 · 轻按 L 抓头，J 连打，K 摔出。' + statReward;
+        msg = '擒首摔初始常驻 · 轻按 L 抓头，J 连打，K 摔出。' + statReward;
       } else {
         db.slots[slot] = i;
         msg = '已装备 ' + n + '　·　' + books[slot][1] + statReward;
@@ -5478,7 +5478,7 @@ function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTo
     action = i !== selected ? btn('换上试招', 'leafLearn', 'primary') : '';
     detail = i === selected ? '试招中已装备。' : '木人桩免费试招，出巷恢复配装。';
   } else if (mine && key === 'grab') {
-    detail = '已常驻。轻按 L 抓头，长按仍可用装备的气招。';
+    detail = '开局就会，无需购买或装备。轻按 L 抓头，长按仍可用装备的气招。';
   } else if (mine) {
     action = selected !== i ? btn('装备这招', 'leafLearn', 'primary') : '';
     detail = i === selected ? '这招正在使用。' : '已学过，切换免费。';
@@ -5493,7 +5493,7 @@ function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTo
       (more >= 0 ? '买后余 ' + more + ' 元宝。' : '还差 ' + -more + ' 元宝。') +
       (bonus !== undefined ? '初读 ' + attrs[bonus][0] + ' +1。' : '');
     if (from === 'book' && zone === 'comic' && more >= 0)
-      action = btn((key === 'grab' ? '学为常驻 · ' : '学并装备 · ') + cost + ' 元宝', 'leafLearn', 'primary');
+      action = btn('学并装备 · ' + cost + ' 元宝', 'leafLearn', 'primary');
     if (from !== 'book') detail += '去过早街翻页漫画屋找阿梨。';
   } else if (cost === -1)
     detail = '借带 · ' + tapes.find((t) => t[3] === slot && t[4] === i)?.[0] + '。去漫画屋楼上找阿南。';
@@ -9369,8 +9369,8 @@ function guide() {
         ['纵深走位　WASD / 方向键', '看脚底的影子，上下调到同一排再出招。普通敌人不断回来，无需清场。'],
         ['拳 J　腿 K　空格跳', 'J、J、K 挑空，空格跟跳接 J、J、K。命中才能继续追击。可长按拳或腿连打。'],
         ['气招　按住气', '气 100 以上按住气再打拳或踢腿。跳起后只按气出空中大招。近战命中、挨打都攒气。'],
-        ['擒首摔　常驻', '学会后轻按 L 抓头，拖行中 J 连打、K 摔、空格松手。靠近墙时按 A、D 或 W 加 K，嵌住后靠近按 J。长按 L 用气招，学会闪身可用 L 加空格。'],
-        ['按住气　反击', '开局按住气进入听劲防反。学会闪身、气功弹后再换到这一档。按住期间持续耗气。'],
+        ['擒首摔　常驻', '开局轻按 L 抓头，拖行中 J 连打、K 摔、空格松手。靠近墙时按 A、D 或 W 加 K，嵌住后靠近按 J。长按 L 用气招，学会闪身可用 L 加空格。'],
+        ['按住气　反击', '开局按住气 0.2 秒进入听劲防反。学会闪身、气功弹后再换到这一档。按住期间持续耗气。'],
         [
           '借风　闪身接反击',
           '普通近身攻击出手前的 0.15 秒，使用闪身或穿巷步可绕到对方身后。衣带发亮时接拳打穿心，接腿可挑空。晒衣巷木人桩按 T 可单练。'
@@ -13717,8 +13717,9 @@ const grappleState = {
 };
 const gripBook = moveKeys[5].indexOf('grab');
 const dodgeBook = moveKeys[5].indexOf('dodge');
-function knowsGrip() {
-  return !dojo && (known(5,gripBook) || equippedIndex(5)===gripBook);
+// The dojo keeps its single-skill trials. Every adventure save starts with 5-2.
+function usesGripControls() {
+  return !dojo && known(5,gripBook);
 }
 function heldArt() {
   const skill=moveKeys[5][equippedIndex(5)];
@@ -13727,7 +13728,7 @@ function heldArt() {
   return ['beam','orb'].find(k=>known(5,moveKeys[5].indexOf(k))) || 'parry';
 }
 function displayedArt(slotIndex){
-  return slotIndex===5 && knowsGrip() ? moveKeys[5].indexOf(heldArt()) : equippedIndex(slotIndex);
+  return slotIndex===5 && usesGripControls() ? moveKeys[5].indexOf(heldArt()) : equippedIndex(slotIndex);
 }
 function queueGrip(k,dir=grappleState.vector()){
   const g=grappleState.grip;
@@ -13749,7 +13750,7 @@ function gripKey(k){
     if(flying){flying.flight.follow=true;return true;}
   }
   if(k==='KeyL'){
-    if(!knowsGrip() || p.z>0 || p.stand || lake)return false;
+    if(!usesGripControls() || p.z>0 || p.stand || lake)return false;
     if(!s.input && p.hp && p.stun<=0) s.input={start:performance.now(),used:false};
     return true;
   }

@@ -18,7 +18,8 @@ for (let [s, keys] of moveKeys.entries()) {
     } else if (s === 2) strike('KeyJ', true);
     else if (s === 3) strike('KeyK', true);
     else if (s === 4) strike('KeyL');
-    else if (s === 5 && qiCost[k]) holdShot(0.1);
+    else if (s === 5 && qiCost[k]) holdShot(0.3);
+    else if (s === 5 && k !== 'grab') holdShot(0.2);
     else if (s === 5) strike('KeyL');
     else strike(s === 1 ? 'KeyK' : 'KeyJ');
     if (k === 'parry') {

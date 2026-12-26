@@ -2,7 +2,7 @@
 
 ## lookdev-grab 已接入正式冒险
 
-抓打、嵌墙与音效在 src/grapple/，冒险输入和旧档适配在 adventure.js。七张新增透明图集放在 art/，与 A2.3 试映共用。运行 node tests/sim.cjs grapple.js 检查购买、旧档、快速输入、三向墙体、受击打断与进出店铺。另运行 node art-study/lookdev-combat-a23/test.cjs 检查原画与音效时序。无需迁移存档。剧情和武学编号未变。
+抓打、嵌墙与音效在 src/grapple/，冒险输入和旧档适配在 adventure.js。擒首摔 5-2 使用初始武学规则，角色开局就会，旧档也直接可用。七张新增透明图集放在 art/，与 A2.3 试映共用。运行 node tests/sim.cjs grapple.js 检查初始常驻、旧档、快速输入、三向墙体、受击打断与进出店铺。另运行 node art-study/lookdev-combat-a23/test.cjs 检查原画与音效时序。无需迁移存档。剧情和武学编号未变。
 
 街坊版 v0.7.0　｜　Grok Build、Cursor、普通本地编辑器均可从这个目录接手
 

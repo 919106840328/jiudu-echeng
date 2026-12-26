@@ -82,7 +82,7 @@ reset();
 still();
 t = freshF('stick', 120);
 grant('chord');
-holdShot(0.1);
+holdShot(0.3);
 sim(0.95);
 console.log('chord', t.hp, player.qi);
 reset('street');

@@ -41,6 +41,15 @@ assert.equal(equippedIndex(5), 2);
 stopDojo();
 assert.equal(player.qi, 78);
 console.log('Dojo perfect evasion, two follow-ups, one-time grant and restoration OK');
+function dodgeChord() {
+  down.KeyL = true;
+  key('KeyL');
+  key('Space');
+  down.KeyL = false;
+  tickQiHold(player, 0);
+  sim(1 / 60);
+  assert.equal(player.a?.kind, 'dodge');
+}
 function scenario(lag, kind = 'stick', dy = 0, x = 500, a = {}) {
   reset();
   still();
@@ -63,14 +72,15 @@ for (let [lag, kind, dy, x, a] of [
   [0.09, 'crane', 0, 500, { long: true }]
 ]) {
   scenario(lag, kind, dy, x, a);
-  strike('KeyL');
-  assert.equal(player.wind, undefined);
+  dodgeChord();
+  assert.equal(player.wind, null);
+  assert(!player.a.evasion);
   assert.equal(db.precise, 0);
 }
 for (const input of ['KeyJ', 'KeyK']) {
   const f = scenario(0.13, 'stick');
   const original = player.hp;
-  strike('KeyL');
+  dodgeChord();
   assert.ok(player.wind);
   assert.equal(db.precise, 1);
   assert.ok(Math.abs(player.qi - 126) < 1);
@@ -94,7 +104,7 @@ for (const input of ['KeyJ', 'KeyK']) {
   assert.equal(normalizeSave(JSON.parse(exportState())).precise, 1);
 }
 let atWall = scenario(0.09, 'paper', 0, 1090);
-strike('KeyL');
+dodgeChord();
 sim(0.17);
 strike('KeyJ');
 sim(0.19);
@@ -102,7 +112,7 @@ assert.equal(player.dir, 1);
 assert.equal(atWall.hp, 974);
 assert.ok(player.x < atWall.x);
 scenario(0.1);
-strike('KeyL');
+dodgeChord();
 sim(0.8);
 strike('KeyJ');
 assert(!player.a.counter);

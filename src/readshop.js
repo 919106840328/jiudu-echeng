@@ -22,7 +22,7 @@ function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTo
     action = i !== selected ? btn('换上试招', 'leafLearn', 'primary') : '';
     detail = i === selected ? '试招中已装备。' : '木人桩免费试招，出巷恢复配装。';
   } else if (mine && key === 'grab') {
-    detail = '已常驻。轻按 L 抓头，长按仍可用装备的气招。';
+    detail = '开局就会，无需购买或装备。轻按 L 抓头，长按仍可用装备的气招。';
   } else if (mine) {
     action = selected !== i ? btn('装备这招', 'leafLearn', 'primary') : '';
     detail = i === selected ? '这招正在使用。' : '已学过，切换免费。';
@@ -37,7 +37,7 @@ function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTo
       (more >= 0 ? '买后余 ' + more + ' 元宝。' : '还差 ' + -more + ' 元宝。') +
       (bonus !== undefined ? '初读 ' + attrs[bonus][0] + ' +1。' : '');
     if (from === 'book' && zone === 'comic' && more >= 0)
-      action = btn((key === 'grab' ? '学为常驻 · ' : '学并装备 · ') + cost + ' 元宝', 'leafLearn', 'primary');
+      action = btn('学并装备 · ' + cost + ' 元宝', 'leafLearn', 'primary');
     if (from !== 'book') detail += '去过早街翻页漫画屋找阿梨。';
   } else if (cost === -1)
     detail = '借带 · ' + tapes.find((t) => t[3] === slot && t[4] === i)?.[0] + '。去漫画屋楼上找阿南。';
