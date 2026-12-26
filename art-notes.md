@@ -1,5 +1,7 @@
 # 拳过九渡 · 街坊版美术记录
 
+[《一碗带走》原画记录](art-study/lookdev-npc/ART.md)包含四人的日常对话表情、沈砚空手和拎袋行走的脚底锚点。三张透明图集只由 NPC 独立试映载入。
+
 统一的视觉参考见[美术圣经](docs/ART_BIBLE.md)。本页保留图集规格与来源。[菜单原画](art-study/lookdev-ui/ART.md)和[开场原画](art-study/lookdev-opening/ART.md)属于独立试映，均未替换正式冒险资源。
 
 独立试映《铁杆与鹤羽》新增四张原画，详见[第三版 HUD 原画记录](art-study/lookdev-hud-03/ART.md)。沈砚和鹤影的立绘分别沿用 `art-study/lookdev-ui/portrait.png` 与 `art-study/lookdev-hud-02/guardian.png`。试映素材与冒险图集分开管理。

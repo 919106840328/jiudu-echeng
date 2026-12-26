@@ -1,0 +1,68 @@
+#neighborhood,#streetView,#roam,#talkBox,#paper{position:absolute;inset:0;width:100%;height:100%}
+#neighborhood{--wash:#112725eb;--dry:#f5e4c4;--line:#e6bd79;--shape:polygon(1% 6%,14% 2%,73% 3%,92% 1%,99% 6%,98% 18%,100% 22%,99% 36%,99% 84%,98% 91%,99% 96%,84% 97%,42% 99%,27% 97%,1% 99%,2% 91%,0 76%,1% 54%,0 17%,2% 11%)}
+#streetView{pointer-events:none}
+#roam{pointer-events:none}
+#roam button{pointer-events:auto}
+#utilities,#answers button,#paperList button,.cap,.base,#promptChoice,#goTalk,#leaveTalk{display:flex;align-items:center}
+#utilities{position:absolute;right:2.4cqw;top:1.53cqw;gap:.68cqw}
+#utilities button,#sideline,#errand,#leaveTalk,#goTalk,#promptChoice{font:600 1.78cqw var(--kai);background:var(--wash,#112725e8);color:#ffeac0;min-height:3.64cqw;padding:.47cqw 1.14cqw;box-shadow:inset 0 0 0 1px #ffdd957d,0 .15cqw .32cqw #101a1988}
+#utilities button:hover,#sideline:hover,#errand:hover,#goTalk:hover,#leaveTalk:hover{color:#fff6d5;background:#84291fef}
+#utilities svg{vertical-align:middle;width:1.72cqw;height:1.72cqw;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;fill:none}
+#errand{position:absolute;left:1.65cqw;top:8.85cqw;font-size:1.62cqw;clip-path:var(--shape);color:#ffe193;padding:.4cqw 1.55cqw}
+#footHints{position:absolute;bottom:0;left:0;right:0;height:3.78cqw;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 2.3cqw;background:linear-gradient(90deg,#0e2423ed,#102421cd 50%,#0f231fed);border-top:1px solid #f1c97e9a;color:#ffedc4;font:600 1.49cqw var(--kai);white-space:nowrap}
+#streetTip,#upHint{font:1.27cqw var(--sans);color:#efe2c5db}
+#nearAction{grid-column:2;font-size:1.85cqw;padding:0 1.6cqw;letter-spacing:.05em;color:var(--gold)}
+#nearAction kbd{margin-right:.48cqw;font-size:1.22cqw;min-width:1.94cqw;height:1.82cqw}
+#directions{grid-column:3;justify-self:end;color:var(--gold)}
+#upHint:not(:empty){margin-right:1.64cqw}
+#answers{position:absolute;left:6%;width:32%;bottom:33.5%;display:grid;gap:.71cqw;filter:drop-shadow(.1cqw .24cqw .38cqw #17120fd6)}
+#answers.rightSide{left:auto;right:7.1%}
+#answers button,#paperList button{background:#f5e4c4f2;color:#302a24;position:relative;justify-content:flex-start;padding:0 1.3cqw;letter-spacing:.05em;font:600 2.08cqw var(--kai);clip-path:var(--shape);min-height:4.57cqw}
+#answers button:before,#paperList button:before{content:"◇";display:inline-block;margin-right:1.17cqw;font:600 1.38cqw var(--kai);color:#973221}
+#answers button:after,#paperList button:after{position:absolute;content:"";inset:.34cqw .62cqw;border:1px solid #bb8e5466}
+#answers button[aria-pressed=true],#paperList button[aria-pressed=true]{background:#183637;color:#ffdf99}
+#answers button[aria-pressed=true]:before,#paperList button[aria-pressed=true]:before{content:"◆";color:#ffcf70}
+#answers button[aria-pressed=true]:after,#paperList button[aria-pressed=true]:after{border-color:#dfa866bc}
+#answers button:active,#paperList button:active{background:#972f22;color:#fff2cd}
+#answers button:active:before,#paperList button:active:before{color:#ffdf99}
+#leaveTalk,#goTalk,#promptChoice{position:absolute;right:3.7%;bottom:3.45%;justify-content:center;background:none;gap:.49cqw;box-shadow:none;font-size:1.72cqw;min-height:3.4cqw}
+#leaveTalk{top:3.8%;bottom:auto;right:2.83%;background:#122723e6;border:1px solid #fed0868c}
+#promptChoice{font-size:1.58cqw;color:#f6d798}
+#goTalk i{font:1.01cqw var(--kai);margin-left:.22cqw;color:#ffce72}
+#sideline{position:absolute;right:1.49cqw;bottom:4.58cqw;font-size:1.34cqw;padding:.31cqw .72cqw;min-height:2.96cqw}
+#pad:not([hidden])~#sideline{bottom:18cqw}
+#backStreet{background:#992f22!important;color:#fff3cd!important}
+#paper{background:#071b1bbd;display:grid;place-items:center;backdrop-filter:blur(3px)}
+#pages{width:78%;box-shadow:0 1cqw 5cqw #070f11,0 0 0 .15cqw #d8ba7c;position:relative;color:#26221e;isolation:isolate;background:repeating-linear-gradient(96deg,#8a62210c 0,transparent 1px,transparent .53cqw),radial-gradient(ellipse at 55% 42%,#fff4db,#f1e0bc 72%,#ceaa76)}
+#pages:after{content:"";position:absolute;inset:.39cqw;border:.085cqw solid #d8ba7c96;pointer-events:none}
+.cap,.base{background:linear-gradient(93deg,#102221,#183637 63%,#0e2121);padding:0 2.25cqw;color:#ffefce;gap:1.5cqw;border-bottom:.15cqw solid #b48549;height:6.34cqw}
+.cap strong,#itemTitle{font:600 3.12cqw var(--script);letter-spacing:.12em}
+.cap i{font:2.28cqw var(--script);background:#9e3321;box-shadow:inset 0 0 0 .15cqw #922e21,inset 0 0 0 .23cqw #f8e3bf;padding:.42cqw;transform:rotate(-6deg)}
+.cap small{font:1.52cqw var(--kai);color:var(--gold)}
+#shut{margin-left:auto;font:3cqw var(--kai);width:3.82cqw;height:3.82cqw}
+#shut:hover{background:#8a2d20}
+#paperBody{display:grid;grid-template-columns:35% 1fr;min-height:29.5cqw;padding:1.68cqw 2.36cqw;gap:2.5cqw}
+#paperList{display:flex;flex-direction:column;gap:.32cqw;justify-content:center;padding-right:1.91cqw;border-right:1px solid #a67540ad}
+#paperList button{min-height:4.12cqw;font-size:1.93cqw;background:#debd8055}
+#paperDetail{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#vignette{width:100%;height:12.62cqw;display:block;margin-bottom:1.11cqw}
+#itemTitle{font-size:2.52cqw;color:#902818;letter-spacing:.04em}
+#itemInfo{font:600 1.72cqw/1.4 var(--kai);margin:.64cqw 0;min-height:4.91cqw;max-width:41cqw}
+#itemExtra{font:1.36cqw var(--sans);color:#6b3923;border-top:1px solid #be8f53;width:100%;padding-top:.61cqw}
+.base{height:5.52cqw;border-top:.13cqw solid #aa7132;border-bottom:none;font:1.38cqw var(--sans)}
+#doItem{margin-left:auto;font:600 1.93cqw var(--kai);background:#992f22;color:#fff2c9;border:1px solid #e1ad66;padding:.48cqw 1.79cqw}
+#doItem:hover{background:#b5422a}
+@media(max-width:940px),(pointer:coarse){
+ #utilities button,#goTalk,#leaveTalk{min-height:4.45cqw}
+ #footHints{height:4.52cqw;font-size:1.74cqw}
+ #streetTip,#upHint{font-size:1.55cqw}
+ #nearAction{font-size:2.03cqw}
+ #answers button{min-height:5.72cqw;font-size:2.35cqw}
+ #pages{width:86%}
+ #paperList button{min-height:4.82cqw;font-size:2.2cqw}
+ #itemInfo{font-size:1.99cqw;max-width:48cqw}
+ #itemExtra{font-size:1.58cqw}
+}
+@media(orientation:portrait) and (max-width:640px){
+ body:after{content:"请连接键盘，使用 WASD 走动";position:fixed;bottom:14%;font:16px var(--kai);color:#efd199}
+}

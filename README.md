@@ -2,7 +2,7 @@
 
 **街坊版 0.7.0**　｜　离线单人　｜　原生网页横向动作 RPG
 
-美术与界面开发请先看[美术圣经](docs/ART_BIBLE.md)。下一项是独立的 [NPC 对话与街道交互试映](docs/NPC_HANDOFF.md)，交接单列出当前版本和验收步骤。
+美术与界面开发请先看[美术圣经](docs/ART_BIBLE.md)。第一阶段的 [NPC 对话与街道交互《一碗带走》](art-study/lookdev-npc/README.md)在独立试映中可玩。只用 `WASD` 移动，`E` 交互，`M` 查路线。用 `node art-study/lookdev-npc/test.cjs` 生成试玩页，再打开 `art-study/lookdev-npc/play.html`。详见[交接单](docs/NPC_HANDOFF.md)。
 
 下山第一天，沈砚拦错了人。沿着过早街往深处走，找一张被风吹走的单子。吃一碗面会长体魄，学会拌面后，往后的每碗都能多添一点。
 

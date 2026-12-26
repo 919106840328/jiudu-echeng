@@ -1,0 +1,38 @@
+<div id="neighborhood" hidden>
+  <canvas width="1600" height="900" id="streetView" aria-label="过早街，WASD 走动，靠近按 E 交互"></canvas>
+  <div id="roam">
+    <button id="errand" hidden></button>
+    <div id="utilities">
+      <button id="soundStreet" title="音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="soundArc"/></svg></button>
+      <button id="openNotes"><kbd>M</kbd> 画册</button>
+    </div>
+    <div id="footHints">
+      <div><kbd>WASD</kbd> 走动　<span id="streetTip"></span></div>
+      <span id="nearAction" hidden><kbd id="nearKey">E</kbd> <span id="nearLabel"></span></span>
+      <div id="directions"><span id="upHint"></span><span id="whereNext"></span></div>
+    </div>
+  </div>
+  <div id="talkBox" hidden>
+    <div id="answers" role="group" aria-label="选择回答"></div>
+    <button id="leaveTalk"><kbd>K</kbd> <span id="backName">返回</span></button>
+    <button id="goTalk"><kbd>E</kbd> <span id="goName"></span> <i>◆</i></button>
+    <div id="promptChoice"><span>↑ ↓ 选择</span>　<kbd>E</kbd> 确定</div>
+  </div>
+  <div id="paper" hidden>
+    <div id="pages">
+      <div class="cap"><i id="stamp"></i><strong id="paperTitle"></strong><small id="paperSub"></small><button id="shut" aria-label="返回">×</button></div>
+      <div id="paperBody">
+        <div id="paperList" role="group"></div>
+        <div id="paperDetail">
+          <canvas id="vignette" width="840" height="254" aria-hidden="true"></canvas>
+          <strong id="itemTitle"></strong>
+          <div id="itemInfo"></div>
+          <div id="itemExtra"></div>
+        </div>
+      </div>
+      <div class="base"><span>↑ ↓ 选择　<kbd>E</kbd> 确定　<kbd>K</kbd> 返回</span><button id="doItem"></button></div>
+    </div>
+  </div>
+  <div id="announcement" class="sr" role="status"></div>
+</div>
+<button id="sideline" hidden><kbd>E</kbd> 喊阿旗</button>
