@@ -2,6 +2,8 @@
 
 **街坊版 0.7.0**　｜　离线单人　｜　原生网页横向动作 RPG
 
+**二、三阶段独立试映 [《街头百味》](art-study/lookdev-city/README.md)**　从过早街出发，送面、吃饭、买书、练招、走九街和打夜擂都在同一趟行程里。在仓库根目录运行 `node art-study/lookdev-city/serve.cjs` 后打开[本机试玩](http://127.0.0.1:8789/art-study/lookdev-city/play.html)。移动只用 WASD，E 交互，M 查看画册。按 M → 设置可手动记下行程。正式冒险仍从 `index.html` 进入。详见[开发交接](docs/CITY_HANDOFF.md)。
+
 美术与界面开发请先看[美术圣经](docs/ART_BIBLE.md)。第一阶段的 [NPC 对话与街道交互《一碗带走》](art-study/lookdev-npc/README.md)在独立试映中可玩。只用 `WASD` 移动，`E` 交互，`M` 查路线。用 `node art-study/lookdev-npc/test.cjs` 生成试玩页，再打开 `art-study/lookdev-npc/play.html`。详见[交接单](docs/NPC_HANDOFF.md)。
 
 下山第一天，沈砚拦错了人。沿着过早街往深处走，找一张被风吹走的单子。吃一碗面会长体魄，学会拌面后，往后的每碗都能多添一点。
@@ -142,6 +144,7 @@ npm run dev
 | [docs/TESTPLAN.md](docs/TESTPLAN.md) | 下一轮盲玩与设备检查 |
 | [CHANGELOG.md](CHANGELOG.md) | 0.7 街坊版更新 |
 | [docs/ART_BIBLE.md](docs/ART_BIBLE.md) | 角色母图、街巷、色样、字体、画册、对白与战斗 HUD |
+| [docs/CITY_HANDOFF.md](docs/CITY_HANDOFF.md) | 走街、商店、学招与战后回访的独立试映，含重建与验收 |
 | [docs/NPC_HANDOFF.md](docs/NPC_HANDOFF.md) | Grok Build 接手入口与 NPC 试映范围 |
 | [art-notes.md](art-notes.md) | 素材来源、图集规格、动作锚点与缓存 |
 | [AGENTS.md](AGENTS.md) | 给开发助手的项目约定 |

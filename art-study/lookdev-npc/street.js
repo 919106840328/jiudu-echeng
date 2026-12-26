@@ -40,10 +40,11 @@ const streetArt=(()=>{
   function backdrop(p,t,zoom=1){
     let left=p==='street'?W*(zoom-1):p==='pier'?W*.58*(zoom-1):W*.65*(zoom-1);
     g.save();g.translate(-left,-H*.45*(zoom-1));g.scale(zoom,zoom);
-    if(p==='noodle'){
-      const im=images.rooms;
-      g.drawImage(im,1,1,im.width/2-2,im.height/2-2,0,0,W,H);
-      steam(1224,336,t,1.1);steam(1086,302,t+.7,.78);
+    if(world[p]?.room!=null){
+      const im=images.rooms,i=world[p].room;
+      g.drawImage(im,1+(i%2)*im.width/2,1+(i>>1)*im.height/2,im.width/2-2,im.height/2-2,0,0,W,H);
+      if(p==='noodle'){steam(1224,336,t,1.1);steam(1086,302,t+.7,.78)}
+      if(p==='soup')steam(242,323,t,1);
     }else{
       g.drawImage(images[p],0,0,W,H);
       if(p==='street')steam(201,399,t,.9);
@@ -83,8 +84,8 @@ const streetArt=(()=>{
     g.restore();
   }
   function figure(id,x,y,t,dir=1,big=1){
-    const [sheet,num,len]={yu:['neighbors',2,194],qi:['cast',3,210],zhou:['neighbors',0,206],cat:['neighbors',7,84]}[id];
-    sprite(sheet,num,x,y,len*big,dir,.006*sin(t*3.4+x));
+    const [sheet,num,len]=streetBook.people?.[id]||{yu:['neighbors',2,194],qi:['cast',3,210],zhou:['neighbors',0,206],cat:['neighbors',7,84]}[id];
+    sprite(sheet,num,x,y,len*big,dir,softMotion?0:.006*sin(t*3.4+x));
   }
   function hero(s,x,y,t,big=1){
     const step=s.walk?s.distance/43:0;
@@ -118,7 +119,8 @@ const streetArt=(()=>{
     c.setTransform(cv.width/960,0,0,cv.height/540,0,0);heroPlateH();c.restore();
   }
   function portrait(line,p,t){
-    const [,,sheet,offset]=streetBook.cast[line.who],idx=offset+line.face%3;
+    const [,,sheet,offset,expressions]=streetBook.cast[line.who];
+    const idx=expressions?expressions[line.face]??offset:offset+line.face%3;
     const right=line.who!=='shen',w=688+(softMotion?0:7*sin(t*1.4)),h=w*505/510;
     const x=(right?W-w+4:-8)+(right?1:-1)*95*(1-p);
     shade(right?810:790,0,right?1600:0,0,'#191a1800','#30190e48','#191413bb');
@@ -136,8 +138,8 @@ const streetArt=(()=>{
     const right=line.who!=='shen';
     if(right){
       sprite('stroll',s.job===2?5:0,715,653,253);
-    }else if(s.partner!=='book'){
-      figure(s.partner,1030,644,t,1,1.26);
+    }else if(s.partner&&s.partner!=='book'){
+      if(s.partner==='cat'||streetBook.cast[s.partner])figure(s.partner,1030,644,t,1,1.26);
     }
     air(t,place);shade(0,0,0,690,'#0b1d1e48','#131e1940','#1016189b');
     portrait(line,p,t);
@@ -197,5 +199,5 @@ const streetArt=(()=>{
     }
     pen.restore();
   }
-  return {paint,preparePlate,vignette};
+  return {paint,preparePlate,vignette,stroll};
 })();

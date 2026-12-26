@@ -1,6 +1,10 @@
 # 拳过九渡 · 工程移交与继续开发
 
-## 当前交接 · NPC 对话与街道交互
+## 当前交接 · 街头百味
+
+在有 `AGENTS.md` 的根目录执行 `node art-study/lookdev-city/serve.cjs`，然后打开[二、三阶段试映](http://127.0.0.1:8789/art-study/lookdev-city/play.html)。完整路线、任务表见[试玩说明](../art-study/lookdev-city/README.md)，源码、数值、文件依赖与重建见[交接单](CITY_HANDOFF.md)。新试映带可选手动行程，改主线或正式存档之前先确认接入范围。
+
+## 第一阶段 · NPC 对话与街道交互
 
 先看[美术圣经](ART_BIBLE.md)，再按 [NPC 交接单](NPC_HANDOFF.md) 打开独立试映。第一阶段已能找阿旗接单、向周姨取面、去江汉关找小满。正式版交互和主线剧情保持原样。
 
