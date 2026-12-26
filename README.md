@@ -28,6 +28,10 @@ An offline, single-player side-scrolling action RPG in the browser. Street brawl
 
 若之后发布 GitHub Release，单文件试玩页会作为附件提供。源码仓库本身以完整目录为准。
 
+### 战斗 HUD 第三版《铁杆与鹤羽》（独立试映）
+
+在仓库根目录运行 `node art-study/lookdev-hud-03/pack.cjs --offline`，双击生成的 `dist/echeng-hud-03.html`。按 `1`、`2`、`3` 切换三场街斗，按 `M` 可选择单练教头或鹤影。试映不读写冒险存档。详见[招式、操作与测试](art-study/lookdev-hud-03/README.md)。
+
 ### 第一趟过早街
 
 1. `Enter` 进城，`J` 翻对白。想直接试手，`Esc` 跳过当前段。往右找同一排的纸面人，按住 `L` 再按 `J` 使出回环拳。炉火升龙开局就会，先到武学里换上。

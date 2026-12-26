@@ -1,5 +1,7 @@
 # 拳过九渡 · 街坊版美术记录
 
+独立试映《铁杆与鹤羽》新增四张原画，详见[第三版 HUD 原画记录](art-study/lookdev-hud-03/ART.md)。沈砚和鹤影的立绘分别沿用 `art-study/lookdev-ui/portrait.png` 与 `art-study/lookdev-hud-02/guardian.png`。试映素材与冒险图集分开管理。
+
 A2.3 新增七张抓打透明图集，冒险与独立试映共用，详见[原画说明](art-study/lookdev-combat-a23/ART.md)。
 
 原作美术方向为近现代市井、国风武侠、像素角色与可走入的绘景。素材来自本系列历版制作及本轮生成的图集。没有从参考游戏提取精灵或复刻角色。这里保留了 36 张 PNG，供下一位美术直接打开、校对或替换。打包时优先用 pack 下同尺寸的 WebP。原始画布和缓存的校验值、质量设置与误差记录在 pack/assets.json。

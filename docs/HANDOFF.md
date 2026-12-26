@@ -1,5 +1,11 @@
 # 拳过九渡 · 工程移交与继续开发
 
+## 战斗 HUD 第三版（独立试映）
+
+[《铁杆与鹤羽》](../art-study/lookdev-hud-03/README.md)包含三场街斗及两场单练。运行 `node art-study/lookdev-hud-03/test.cjs` 验证招式与通关，再运行 `node art-study/lookdev-hud-03/pack.cjs --offline` 生成 `dist/echeng-hud-03.html`。构建会读取 `art-study/lookdev-ui/portrait.png` 和 `art-study/lookdev-hud-02/guardian.png`，请保留相对路径。生成的 `battle.js` 和离线页无需提交。
+
+这版 HUD、精英招式、首领登场与单练仅在试映中生效，不发放正式奖励，也没有改动冒险剧情、数据或存档。
+
 ## lookdev-grab 已接入正式冒险
 
 抓打、嵌墙与音效在 src/grapple/，冒险输入和旧档适配在 adventure.js。擒首摔 5-2 使用初始武学规则，角色开局就会，旧档也直接可用。七张新增透明图集放在 art/，与 A2.3 试映共用。运行 node tests/sim.cjs grapple.js 检查初始常驻、旧档、快速输入、三向墙体、受击打断与进出店铺。另运行 node art-study/lookdev-combat-a23/test.cjs 检查原画与音效时序。无需迁移存档。剧情和武学编号未变。

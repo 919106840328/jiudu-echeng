@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>拳过九渡 · 鄂城篇 ｜ 三场街斗 · 铁杆与鹤羽</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<main id="stage" aria-label="拳过九渡 · 鄂城篇 · 街斗试映">
+  <canvas width="1536" height="864" id="view" aria-label="三场街斗，轻按 L 抓头，按 M 选场"></canvas>
+  <div id="readout" class="sr" role="status"></div>
+  <button id="skip" hidden>跳过登场 <kbd>J</kbd></button>
+  <div id="bar" hidden>
+    <div id="commands">
+      <span><kbd>WASD</kbd> 走位</span>
+      <button data-k="KeyJ"><kbd>J</kbd> 拳</button>
+      <button data-k="KeyK"><kbd>K</kbd> 腿</button>
+      <button data-k="Space"><kbd>空格</kbd> 跳</button>
+      <button data-k="KeyL"><kbd>L</kbd> 抓头</button>
+      <span id="beam">长按 <kbd>L</kbd> 气功</span>
+      <span id="sidestep"><kbd>L</kbd> + <kbd>空格</kbd> 闪身</span>
+      <span id="special"><kbd>L</kbd> + <kbd>J</kbd> / <kbd>K</kbd> 必杀</span>
+    </div>
+    <div class="utils">
+      <button id="mute" aria-label="关闭音效" title="音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q5 4 0 8 M19 5q7 7 0 14"/></svg></button>
+      <button data-action="reset" title="重开当前场"><kbd>R</kbd> 重来</button>
+      <button data-action="menu" title="暂停、选场和设置"><kbd>M</kbd> 菜单</button>
+    </div>
+  </div>
+  <div id="pad" hidden>
+    <div class="cross"><button data-k="KeyW">上</button><button data-k="KeyA">左</button><button data-k="KeyS">下</button><button data-k="KeyD">右</button></div>
+    <div class="skills"><button data-k="KeyJ">拳</button><button data-k="KeyK">腿</button><button data-k="Space">跳</button><button data-k="KeyL">气</button></div>
+  </div>
+  <section id="sheet" hidden aria-label="街斗画册">
+    <article>
+      <header><span id="heading">歇一歇</span><i>试映</i><small id="score"></small><button aria-label="合上画册" data-action="back">×</button></header>
+      <div id="leaves"></div>
+      <div class="details">
+        <div class="practice"><h2>街斗招谱</h2><button data-action="staff">单练教头</button><button data-action="crane">单练鹤影</button></div>
+        <div class="guide">
+          <div><b>擒首摔</b><span>轻按 L 抓小兵，可拖行。首领免疫。<br>J 最多三下，K 摔出，空格松手。</span></div>
+          <div><b>破墙</b><span>贴墙按 A、D 或 W 加 K，摔向左、右或后景。<br>对手嵌住后，走近按 J 补重击。</span></div>
+          <div><b>破势</b><span>K 正踢或躲开整套铁杆，见「破」按 L。<br>L + 空格闪避，长按 L 松手发波。</span></div>
+          <div><b>必杀</b><span>按住 L 再按 J 或 K，空中按 L 出沉江锤。<br>每次消耗一格气，共 100 点。</span></div>
+        </div>
+      </div>
+      <div id="prefs">
+        <label><input id="audio" type="checkbox" checked>音效</label>
+        <input aria-label="音效音量" id="volume" type="range" min="0" max="100" step="5" value="80">
+        <label><input id="motion" type="checkbox">减少震屏</label>
+        <label><input id="simple" type="checkbox">精简提示</label>
+        <label><input id="touch" type="checkbox">触屏按键</label>
+        <button data-action="full" id="full">全屏</button>
+      </div>
+      <footer>
+        <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 换场　 <kbd>M</kbd> 菜单　 <kbd>R</kbd> 重来</span>
+        <button id="secondary" data-action="reset">重开本场</button>
+        <button id="primary" data-action="primary">继续交手</button>
+      </footer>
+    </article>
+  </section>
+  <div id="overlay">鄂城街斗　·　正在铺开画卷…</div>
+</main>
+<script src="battle.js"></script>
+<script src="rounds.js"></script>
+<script src="ranks.js"></script>
+<script src="moves.js"></script>
+<script src="hud.js"></script>
+<script src="entrance.js"></script>
+<script src="poses.js"></script>
+<script src="controls.js"></script>
+</body></html>
