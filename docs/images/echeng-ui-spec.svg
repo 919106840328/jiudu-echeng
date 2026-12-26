@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="467" viewBox="0 0 1120 467" role="img" aria-labelledby="name desc">
+  <title id="name">鄂城篇界面用色和字号样式</title>
+  <desc id="desc">七种基础色。左侧示范画册选中和悬停，中间示范生命、气和普通兵血条，下方为周姨的示例对白。此图是排版示意。</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".5">
+      <stop stop-color="#fff1d2"/><stop offset="1" stop-color="#efddbc"/>
+    </linearGradient>
+    <linearGradient id="hp" x2="0" y2="1">
+      <stop stop-color="#ffbb86"/><stop offset=".4" stop-color="#ec5d38"/><stop offset="1" stop-color="#a8261d"/>
+    </linearGradient>
+    <linearGradient id="qi" x2="0" y2="1">
+      <stop stop-color="#ddfff1"/><stop offset=".42" stop-color="#56ebce"/><stop offset="1" stop-color="#16a08e"/>
+    </linearGradient>
+    <path id="swipe" d="M0 9 15 8 4 4 68 5 55 2 198 3 184 6 216 5 210 13 216 15 210 25 215 30 207 33 212 41 183 42 201 45 46 43 2 46 9 39 0 39 6 24 1 21 10 15Z"/>
+  </defs>
+  <rect width="1120" height="467" fill="url(#paper)"/>
+  <g font-family="KaiTi,STKaiti,Kaiti SC,serif" fill="#26221e">
+    <text x="40" y="45" font-weight="bold" font-size="25" letter-spacing="4">拳过九渡 · 鄂城篇</text>
+    <path d="M343 35H851" stroke="#946337"/>
+    <text x="1080" y="43" text-anchor="end" fill="#703621" font-size="21" letter-spacing="3">界面色样与排版</text>
+    <g transform="translate(40 70)">
+      <rect width="137" height="44" fill="#F5E4C4" stroke="#513f2a" stroke-opacity=".3"/>
+      <text x="0" y="71" font-size="17" font-weight="bold">旧纸</text>
+      <text x="137" y="71" text-anchor="end" font-family="monospace" font-size="16">#F5E4C4</text>
+    </g>
+    <g transform="translate(189 70)">
+      <rect width="137" height="44" fill="#26221E" stroke="#513f2a" stroke-opacity=".3"/>
+      <text x="0" y="71" font-size="17" font-weight="bold">墨字</text>
+      <text x="137" y="71" text-anchor="end" font-family="monospace" font-size="16">#26221E</text>
+    </g>
+    <g transform="translate(338 70)">
+      <rect width="137" height="44" fill="#183637" stroke="#513f2a" stroke-opacity=".3"/>
+      <text x="0" y="71" font-size="17" font-weight="bold">青墨</text>
+      <text x="137" y="71" text-anchor="end" font-family="monospace" font-size="16">#183637</text>
+    </g>
+    <g transform="translate(487 70)">
+      <rect width="137" height="44" fill="#992F22" stroke="#513f2a" stroke-opacity=".3"/>
+      <text x="0" y="71" font-size="17" font-weight="bold">印朱</text>
+      <text x="137" y="71" text-anchor="end" font-family="monospace" font-size="16">#992F22</text>
+    </g>
+    <g transform="translate(636 70)">
+      <rect width="137" height="44" fill="#FFDF99" stroke="#513f2a" stroke-opacity=".3"/>
+      <text x="0" y="71" font-size="17" font-weight="bold">暖金</text>
+      <text x="137" y="71" text-anchor="end" font-family="monospace" font-size="16">#FFDF99</text>
+    </g>
+    <g transform="translate(785 70)">
+      <rect width="137" height="44" fill="#16A08E" stroke="#513f2a" stroke-opacity=".3"/>
+      <text x="0" y="71" font-size="17" font-weight="bold">气</text>
+      <text x="137" y="71" text-anchor="end" font-family="monospace" font-size="16">#16A08E</text>
+    </g>
+    <g transform="translate(934 70)">
+      <rect width="137" height="44" fill="#EC5D38" stroke="#513f2a" stroke-opacity=".3"/>
+      <text x="0" y="71" font-size="17" font-weight="bold">生命</text>
+      <text x="137" y="71" text-anchor="end" font-family="monospace" font-size="16">#EC5D38</text>
+    </g>
+    <path d="M40 165H1080" stroke="#987144"/>
+    <g font-size="21" text-anchor="middle" font-weight="bold">
+      <use href="#swipe" x="33" y="184" fill="#992f22"/>
+      <text x="141" y="214" fill="#fff1d2" letter-spacing="6">人物</text>
+      <text x="352" y="214" letter-spacing="6">武学</text>
+      <use href="#swipe" x="33" y="244" fill="#183637"/>
+      <text x="141" y="274" fill="#fff1d2" letter-spacing="4">◆ 擒首摔</text>
+      <text x="352" y="274" fill="#992f22" letter-spacing="4">回环拳</text>
+    </g>
+    <path d="M482 181H1080V294H482Z" fill="#101d1c"/>
+    <g fill="#fff0c8" font-size="18">
+      <text x="508" y="212" font-size="23" font-weight="bold">沈砚</text>
+      <text x="822" y="212" text-anchor="end" font-family="Georgia,serif">84 / 110</text>
+      <text x="782" y="275">气</text>
+      <text x="962" y="212" text-anchor="middle">普通兵</text>
+    </g>
+    <path d="M862 203V272" stroke="#ffdf99" opacity=".5"/>
+    <g stroke="#f1c97e" fill="#432728">
+      <rect x="509" y="223" width="314" height="17"/>
+      <rect x="509" y="258" width="115" height="10"/>
+      <rect x="630" y="258" width="115" height="10"/>
+    </g>
+    <rect x="510" y="224" width="268" height="15" fill="#f8cb80"/>
+    <rect x="510" y="224" width="238" height="15" fill="url(#hp)"/>
+    <rect x="510" y="259" width="113" height="8" fill="url(#qi)"/>
+    <rect x="631" y="259" width="65" height="8" fill="#579288"/>
+    <rect x="935" y="232" width="54" height="8" fill="#432728"/>
+    <rect x="936" y="233" width="42" height="6" fill="#f8cb80"/>
+    <rect x="936" y="233" width="34" height="6" fill="#e65539"/>
+    <text x="962" y="270" fill="#f1c97e" font-size="17" text-anchor="middle" font-family="Georgia,serif">40 × 6</text>
+    <path d="M0 349 39 346 114 347 323 344 578 347 807 345 920 348 1120 345V467H0Z" fill="#112725"/>
+    <path d="M39 352H1081M39 443H1081" stroke="#d7ad6c" opacity=".7"/>
+    <use href="#swipe" transform="translate(46 319) scale(.71 1)" fill="#885424"/>
+    <g fill="#fff0cf" font-weight="bold">
+      <text x="122" y="349" font-size="25" text-anchor="middle" letter-spacing="6">周姨</text>
+      <text x="62" y="411" font-size="28" letter-spacing="1">面好了。靠窗那碗，没放葱。</text>
+    </g>
+    <g fill="#ffdf99" font-size="20">
+      <rect x="942" y="399" width="24" height="24" rx="3" fill="none" stroke="#ffdf99"/>
+      <text x="954" y="418" font-family="Georgia,serif" text-anchor="middle">J</text>
+      <text x="981" y="418">继续</text>
+      <path d="M1044 405l7 7-7 7-7-7Z"/>
+    </g>
+  </g>
+</svg>

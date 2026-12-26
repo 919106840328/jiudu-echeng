@@ -2,6 +2,8 @@
 
 **街坊版 0.7.0**　｜　离线单人　｜　原生网页横向动作 RPG
 
+美术与界面开发请先看[美术圣经](docs/ART_BIBLE.md)。下一项是独立的 [NPC 对话与街道交互试映](docs/NPC_HANDOFF.md)，交接单列出当前版本和验收步骤。
+
 下山第一天，沈砚拦错了人。沿着过早街往深处走，找一张被风吹走的单子。吃一碗面会长体魄，学会拌面后，往后的每碗都能多添一点。
 
 An offline, single-player side-scrolling action RPG in the browser. Street brawls, shops, and neighborhood stories in a stylized river city.
@@ -139,7 +141,9 @@ npm run dev
 | [docs/QA.md](docs/QA.md) | 本版实际测过的范围 |
 | [docs/TESTPLAN.md](docs/TESTPLAN.md) | 下一轮盲玩与设备检查 |
 | [CHANGELOG.md](CHANGELOG.md) | 0.7 街坊版更新 |
-| [art-notes.md](art-notes.md) | 图集规格与美术约定 |
+| [docs/ART_BIBLE.md](docs/ART_BIBLE.md) | 角色母图、街巷、色样、字体、画册、对白与战斗 HUD |
+| [docs/NPC_HANDOFF.md](docs/NPC_HANDOFF.md) | Grok Build 接手入口与 NPC 试映范围 |
+| [art-notes.md](art-notes.md) | 素材来源、图集规格、动作锚点与缓存 |
 | [AGENTS.md](AGENTS.md) | 给开发助手的项目约定 |
 
 ## 使用提醒

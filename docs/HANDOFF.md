@@ -1,5 +1,11 @@
 # 拳过九渡 · 工程移交与继续开发
 
+## 当前交接 · NPC 对话与街道交互
+
+先看[美术圣经](ART_BIBLE.md)，再按 [NPC 交接单](NPC_HANDOFF.md) 打开样片。周姨、阿旗和小满分别用于验证商店、街头委托和剧情选项。新版日常交互尚未实现，剧情改稿暂缓。
+
+分支上的菜单和开场目录提供美术参考。两套样片的完整脚本另附在本地交接包。第三版战斗 HUD 可直接从分支重建。
+
 ## 战斗 HUD 第三版（独立试映）
 
 [《铁杆与鹤羽》](../art-study/lookdev-hud-03/README.md)包含三场街斗及两场单练。运行 `node art-study/lookdev-hud-03/test.cjs` 验证招式与通关，再运行 `node art-study/lookdev-hud-03/pack.cjs --offline` 生成 `dist/echeng-hud-03.html`。构建会读取 `art-study/lookdev-ui/portrait.png` 和 `art-study/lookdev-hud-02/guardian.png`，请保留相对路径。生成的 `battle.js` 和离线页无需提交。
