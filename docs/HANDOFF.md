@@ -1,12 +1,30 @@
 # 拳过九渡 · 工程移交与继续开发
 
-## 当前交接 · 街头百味
+## 正式冒险 · 从入城到上街
+
+- 以根目录 `index.html` 对应的 `src/` 和 `modules.cjs` 为准。下文保留星点经络、街头百味、NPC、战斗 HUD 和抓打各轮交接记录。独立试映仍可复现，不用复制它们的存档。
+- `src/street-cinema.js` 与同名 CSS 管标题、开场镜头和对话。`src/story.js` 的 `openingShots` 同时定义台词、无字过场和声音时机。对白快照只含说话的镜头。转场时保留同一组过早街敌人，检查正常播放、自动、重看、跳过都只交还一次控制权。
+- `src/folio.js` 和 `src/folio.css` 负责 M 画册。A / D 翻人物、武学、行囊、鄂城志、设置五页，W / S 选项，E 确认，K 返回。人物页可预调六维，武学页读取当前六槽，另列常驻擒首摔。查看演示与提交配装分开测试。
+- `src/world.js` 的 `streetGrid`、`streetPaths` 与 `streetRoute` 决定街口与最短路线。只用 WASD 走路，W / S 在街心换街，A / D 在边界换街，进店对准招牌按 W，室内按 S 出门。过街松键后反向原路回。G 只查路，任务里的专用交通另行处理。修改通路时同步核对 `signs.js`、`streets.js`、`menus.js` 的 `mapPage` 和离线行脚册。
+- `src/hud.js` 绘制敌我状态，`src/street-battle.js` 接入晒衣巷铁杆教头、破绽擒拿、黄鹤楼鹤影登场与半血变招。街坊原地站立，交手重叠时淡出。对话停住原场景，E 继续。
+
+## 正式冒险 · 三门心诀
+
+从根目录 `index.html` 进入。新行程先选心法，继续游历直接回到原地点。按 M → 人物 → 心法经络，或 H 直达。Tab、Shift + Tab 或 A / D 切换寸劲、飞燕、回澜，W / S 选一个境界，空格暂停，F 慢放，U 重演。R 试招，E 收招。心法页按 E 运起当前门派，J 切到三位师傅。师承页已学的武学按 E 才装入对应槽。
+
+- `src/school-growth.js` 按有效伤害归属结算一阵，修为记在 `master`，三门是否入门另存 `schools`，各地初战记在 `schoolCleared`。跨街、落败和读档清空未完阵次。大成只发一次对应属性。存档键与修订号 8 不变。
+- `src/progress.js` 识别没有 `schools` 的旧档。6、18、42 次对应入门、小成、大成，将阶段内进度折算为 0 至 24 点修为。若一门都没开，选择原来命中最多的一门，同分按拳、腿、气顺序。旧武学、配装及永久属性保留。未装备气功波的旧档可在武学页自行换上。
+- `src/school-combat.js` 实现急跑、擒摔、追空、追掌及招式联动。普通兵和精英仍走正式受击与结算逻辑。寸劲小成冲肩延长非首领硬直。师傅、借带及实战练习条件在 `src/school-teachers.js`。
+- `src/school-chart.js` 绘制三张经络图。交互、演武和免费试招由 `src/school-hall.js` 负责。演武临时替换对战状态，按帧运行正式战斗并恢复。手动试招离开时恢复原战场。阿南免费入门要在录像厅亲手打中指定招式，再按 E 确认。
+- 运行 `node tests/run.cjs --details` 覆盖三门战斗、按阵结算、师承、试招与旧档。浏览器另查 `tests/advanced.cjs` 的经络页切换和 `tests/upgrade.cjs` 的旧档导入、导出、重载。独立试映的临时行程不作正式存档导入。
+
+## 独立试映 · 街头百味
 
 在有 `AGENTS.md` 的根目录执行 `node art-study/lookdev-city/serve.cjs`，然后打开[二、三阶段试映](http://127.0.0.1:8789/art-study/lookdev-city/play.html)。完整路线、任务表见[试玩说明](../art-study/lookdev-city/README.md)，源码、数值、文件依赖与重建见[交接单](CITY_HANDOFF.md)。街口和地图共用同一张方位表，按相反方向返回。走街或打斗时，同一 WASD 键连按两次、第二下按住可急跑。新试映带可选手动行程，改主线或正式存档之前先确认接入范围。
 
 ## 第一阶段 · NPC 对话与街道交互
 
-先看[美术圣经](ART_BIBLE.md)，再按 [NPC 交接单](NPC_HANDOFF.md) 打开独立试映。第一阶段已能找阿旗接单、向周姨取面、去江汉关找小满。正式版交互和主线剧情保持原样。
+先看[美术圣经](ART_BIBLE.md)，再按 [NPC 交接单](NPC_HANDOFF.md) 打开独立试映。第一阶段已能找阿旗接单、向周姨取面、去江汉关找小满。这条送面流程是试映用例。正式冒险采用街坊原地交谈和 E 交互，沿用正式的任务条件与奖励。
 
 分支上的菜单和开场目录提供美术参考。两套样片的完整脚本另附在本地交接包。第三版战斗 HUD 可直接从分支重建。
 
@@ -14,7 +32,7 @@
 
 [《铁杆与鹤羽》](../art-study/lookdev-hud-03/README.md)包含三场街斗及两场单练。运行 `node art-study/lookdev-hud-03/test.cjs` 验证招式与通关，再运行 `node art-study/lookdev-hud-03/pack.cjs --offline` 生成 `dist/echeng-hud-03.html`。构建会读取 `art-study/lookdev-ui/portrait.png` 和 `art-study/lookdev-hud-02/guardian.png`，请保留相对路径。生成的 `battle.js` 和离线页无需提交。
 
-这版 HUD、精英招式、首领登场与单练仅在试映中生效，不发放正式奖励，也没有改动冒险剧情、数据或存档。
+保留原试映的三场编排和单练，供追查原画与时序。正式版复用状态栏、教头和鹤影演出，使用正式冒险的敌人列表、场景、存档和奖励。
 
 ## lookdev-grab 已接入正式冒险
 
@@ -57,12 +75,15 @@ node tools/atlas.cjs
 | 文件 | 接手的人大概会改什么 |
 |---|---|
 | modules.cjs、build.cjs | 浏览器脚本拼装次序、数据注入、原图与轻量版打包 |
-| src/page.html、ui.css | Canvas 舞台、手机摇杆、横竖屏、标题页与对话 |
+| src/page.html、ui.css | Canvas 舞台、行脚图、通用控件及布局 |
+| src/street-cinema.js、street-cinema.css | 江面动态标题、开场、街坊对话和表情 |
+| src/folio.js、folio.css | M 画册、根基预调、武学演示、行囊和各页入口 |
+| src/hud.js、street-battle.js | 战斗信息、精英攻防、首领前摇、登场与跳过 |
 | src/base.js | 初始进度、原始武学和物品、属性、存储读写、音频 |
 | src/combat.js、powers.js | 动作时序、取消、受击、抛射物、敌人、武学扩展 |
 | src/wind.js、lake.js | 借风和练习课、月湖回声、照影回身 |
 | src/world.js、traffic.js、streets.js | 出入口、刷怪、车道、送餐与试招 |
-| src/economy.js、craft.js、planner.js | 经验、双币、熟练、精修、委托、衣装和预算 |
+| src/economy.js、craft.js、planner.js | 经验、元宝、精修、委托、配装和预算 |
 | src/press.js | 侠报制版、街头画架与本机 PNG 下载。依赖同一套演武姿态，持久化 issue、coverArt 与 edition0 至 edition3 |
 | src/strip.js、readshop.js | 漫画预览和对照。data/motions.json 由 tests/flipframes.js 通过正式战斗逻辑录制。武学与物理改动后重建 |
 | guide、tools/atlas.cjs | 离线行脚册、动画、试算与 Markdown 排版。guide.html 指向 index.html，dist 中的两份 HTML 并排放置 |
@@ -100,10 +121,12 @@ node tools/atlas.cjs
 
 | 验收环节 | 可复现操作 |
 |---|---|
-| 核心逻辑 | node tests/run.cjs。16 组场景和快照检查（含 40 招书页重录），单独复测用 node tests/sim.cjs wind.js 等 |
+| 核心逻辑 | node tests/run.cjs。逐项检查动作、街道、存档与数据快照，单独复测可用 node tests/sim.cjs street-battle.cjs |
 | 漫画 | node tests/books.cjs。逐招播放 2,000 格，试读不扣钱不写成长。检查购买、装备、余额不足、返回位置和对照 |
 | 平衡 | node tests/sim.cjs balance.js。比较九行预算，检查末段余额和关卡进度，注意它是固定行为样例 |
-| 地图 | node tests/sim.cjs walk.js。方向键步进走过 61 个出入口与三条送餐路线，含路面捷径 |
+| 地图 | node tests/sim.cjs walk.js。以 WASD 步进走过 30 个单向口并原路返回，核对三条送餐、按住防连穿、169 组起终点可达和查图不位移 |
+| 画册 | M 连续翻五页。分配根基先 K 放弃再 E 确认，比较属性和生命。武学页逐栏 F 慢放、E 换招，检查返回位置和擒首摔常驻 |
+| 开场和对话 | 先看完整序章，再测 A 自动、R 重看、Esc 跳过。首战后找街坊，检查对话时镜头、站位和任务回调 |
 | 抽查战斗 | 木人桩六连，再 T 练借风。回街上看同招三倒、进店安全、原敌人仍在 |
 | 读档 | 重载后金钱与装备仍在。旧档导入、畸形文件、改主意取消均要复测 |
 | 画面 | 核对 16:9 游戏比例、长屏手机、竖屏字幕、中文字体。门口没有发亮图钉，车辆预警可读 |

@@ -34,5 +34,11 @@ for (const name of scripts) {
   console.log('✓ ' + name);
   if (process.argv.includes('--details')) console.log(result.trim());
 }
+const schools = ['school-combat', 'school-growth', 'school-teachers', 'school-hall', 'street-battle'];
+for (const name of schools) {
+  const result = exec(['tests/sim.cjs', name + '.cjs']);
+  console.log('✓ ' + name);
+  if (process.argv.includes('--details')) console.log(result.trim());
+}
 console.log(exec(['tools/catalog.cjs', '--check']).trim());
-console.log('OK · ' + scripts.length + ' logic suites + exported data.');
+console.log('OK · ' + (scripts.length + schools.length) + ' logic suites + exported data.');

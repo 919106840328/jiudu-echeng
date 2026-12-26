@@ -661,54 +661,93 @@ b {
 .menuitem button {
   font-size: 0.9em;
 }
-.mapgrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.54em;
+/* The paper atlas follows the exact four rows of the playable city. */
+#overlay.journeyMap .panel {
+  width: 90cqw;
+  max-height: 53cqw;
+  padding: 1.4cqw 2cqw;
+  font-size: 1.48cqw;
+  color: #35291f;
+  background: radial-gradient(ellipse at 35% 30%,#faf6e7,#ece3cd 74%,#ded1b5);
+  border: .15cqw solid #826746;
+  box-shadow: inset 0 0 0 .35cqw #ece2c8, inset 0 0 0 .44cqw #b59b75, 0 1cqw 4cqw #120f0aaa;
 }
-.mapgrid button {
-  overflow: hidden;
-  padding: 0;
-  text-align: left;
-  background: #1f3237;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.mapgrid button.here {
-  border-color: var(--teal);
-  background: #284c4c;
-}
-.mapgrid button:hover {
-  outline: 1px solid var(--gold);
-  background: #2d4648;
-}
-.mapgrid canvas {
-  display: block;
-  width: 100%;
-  height: 5.2cqw;
-  object-fit: cover;
-}
-.mapdest {
+#overlay.journeyMap header, #overlay.journeyMap footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.3em 0.65em 0.12em;
-  width: 100%;
-  line-height: 1.25;
+  gap: 1cqw;
+  color: #594831;
+  font-size: 1.35cqw;
 }
-.mapdest small {
-  font-size: 0.73em;
-  color: var(--teal);
+#overlay.journeyMap header { padding-bottom: .8cqw; border-bottom: 1px solid #85683b75 }
+#overlay.journeyMap footer { padding-top: .8cqw; border-top: 1px solid #85683b75 }
+#overlay.journeyMap header span { margin-left: auto }
+#overlay.journeyMap footer span { margin-right: auto }
+#overlay.journeyMap :is(h2,h3) {
+  margin: 0;
+  color: #6f2f1c;
+  font: bold 2.65cqw/1.25 "KaiTi", "STKaiti", serif;
+  letter-spacing: .11em;
 }
-.mapdetail {
-  font-size: 0.76em;
-  color: #ccdbcf;
-  padding: 0 0.85em 0.43em;
-  white-space: normal;
-  line-height: 1.45;
+#overlay.journeyMap .panel button {
+  padding: .2em .75em;
+  border: 1px solid #826746;
+  color: #492c22;
+  background: #efe3c7;
 }
+#overlay.journeyMap .panel button:is(:hover,:focus-visible) { outline: .16cqw solid #923722; outline-offset: .15cqw }
+.atlasSpread { display:grid; grid-template-columns: 2.18fr 1fr; gap: 2cqw; padding: 1.45cqw 0 }
+.atlasGrid {
+  display: grid;
+  grid-template-columns: 1fr 2cqw 1fr 2cqw 1fr;
+  grid-template-rows: 7.45cqw 1.62cqw 7.45cqw 1.62cqw 7.45cqw 1.62cqw 7.45cqw;
+}
+.atlasRose {
+  grid-area: 1 / 1 / 4 / 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .35cqw;
+  color: #715b41;
+  font-size: 1.4cqw;
+}
+.atlasRose b { color: #67482e }
+.atlasRose span { border-block: 1px solid #a58f72; padding: .4cqw 0; letter-spacing: .12em }
+.atlasStop { position: relative; min-width: 0 }
+.atlasStop.east::before, .atlasStop.south::after {
+  content: ""; position: absolute; background: #775838aa;
+}
+.atlasStop.east::before { top: 50%; left: 100%; width: 2cqw; height: .21cqw }
+.atlasStop.south::after { top: 100%; left: 50%; height: 1.62cqw; width: .21cqw }
+#overlay.journeyMap .panel button.atlasPlace {
+  position: relative;
+  display: block;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: .12cqw solid #837052;
+  background: #503e28;
+  color: #fff7e0;
+}
+#overlay.journeyMap .atlasPlace canvas { width:100%; height:100%; display:block; object-fit:cover; filter:sepia(.23) saturate(.76) }
+#overlay.journeyMap .atlasPlace b {
+  position:absolute; inset:auto 0 0; text-align:left; padding: 1.4em .55em .35em;
+  font: bold 1.75cqw/1.1 "KaiTi", "STKaiti", serif;
+  background: linear-gradient(transparent,#191f1feb);
+  color: #fff7e0;
+  text-shadow: 0 .1em .2em #1e1b16;
+}
+.atlasPlace i { position:absolute; right:.4cqw; top:.4cqw; padding:.05cqw .35cqw; background:#962e1d; border:1px solid #f2d8ae; font: bold 1.15cqw/1.5 "KaiTi", serif }
+#overlay.journeyMap .atlasPlace.chosen { outline: .21cqw solid #982e1b; outline-offset: .19cqw }
+#overlay.journeyMap .atlasPlace.chosen canvas { filter: none }
+.atlasSpread aside { border-left: 1px solid #795e4390; padding-left: 1.7cqw; font-size: 1.44cqw }
+.atlasSpread aside small { color: #785230; font-size: 1.3cqw }
+#overlay.journeyMap .atlasSpread h3 { margin-top: .6cqw }
+.atlasSpread p { margin: .6cqw 0; line-height: 1.5 }
+.atlasSpread ol { margin: 1cqw 0; padding: 0; list-style: none }
+.atlasSpread li { display:flex; align-items:center; padding: .28cqw 0; line-height:1.6 }
+.atlasSpread li kbd { color: #fff7df; padding:.1em .45em; background: #49645e; margin-right: .8cqw }
+.atlasShop { border-top:1px dashed #76533a6e; padding-top: .65cqw; font-size: 1.31cqw; color:#684a33 }
 .buttons {
   margin-top: 1.2em;
 }
@@ -730,12 +769,6 @@ b {
   #sceneBtns button.edge {
     font-size: 1.42cqw;
   }
-  .mapgrid canvas {
-    height: 5cqw;
-  }
-  .mapdetail {
-    font-size: 0.8em;
-  }
   footer {
     display: none;
   }
@@ -743,15 +776,6 @@ b {
 @media (orientation: portrait) and (max-width: 800px) {
   .eatGrid {
     grid-template-columns: 1fr;
-  }
-  .mapgrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .mapgrid canvas {
-    height: 14cqw;
-  }
-  .mapHead {
-    margin: 0.6em auto;
   }
   .dialog {
     display: block;
@@ -1733,3 +1757,125 @@ b {
   color: #241c16;
   border-color: #6a534088;
 }
+
+/* 三门心诀 — the other half of the sheet is the live adventure renderer. */
+#overlay.schoolMenu {
+  display:block; place-items:start;
+  color:#18352e;
+  font:1.46cqw/1.4 STKaiti,KaiTi,楷体,serif;
+  background:linear-gradient(0deg,#071d1b 0%,#0b2321f7 25%,#0f2825a8 33%,transparent 45%);
+}
+.schoolMenu .schPaper {
+  position:relative;
+  width:46.5%; height:100%; padding:2.35cqw 0 1.6cqw 4cqw;
+  display:grid; grid-template-rows:13% 10% 48% 13% 10% 6%;
+  isolation:isolate;
+}
+.schPaper:before {
+  content:""; position:absolute; z-index:-1; inset:0 -16% 0 0;
+  background:
+    repeating-linear-gradient(99deg,#d9be8212 0 .09cqw,transparent .1cqw .31cqw),
+    radial-gradient(ellipse at 20% 82%,#ebc3813b,transparent 50%),
+    radial-gradient(ellipse at 86% 19%,#f0c69d75,transparent 40%),#fff0d6f7;
+  mask-image:linear-gradient(92deg,#000 65%,#000f 77%,#000e 83%,transparent 99%);
+}
+.schoolMenu :is(h1,h2,p) {margin:0;text-shadow:none}
+.schoolMenu :where(header,nav,footer,.schSub,.schLesson h2) {
+  display:flex; align-items:center; justify-content:space-between;
+}
+.schoolMenu button {
+  font:inherit; border:none; padding:.23em .35em; line-height:1.35;
+  background:none; border-radius:0; color:inherit; box-shadow:none;
+}
+.schoolMenu button:hover,.schoolMenu button:focus-visible {
+  background:#a54e231e; outline:1px solid currentColor; outline-offset:-1px;
+}
+.schPaper header {justify-content:flex-start;gap:1.2cqw;padding-bottom:.7cqw}
+.schPaper h1 {color:#15332b;font-size:4.22cqw;line-height:1.12;letter-spacing:.35cqw}
+.schPaper header i {
+  display:block; background:#a23a23; padding:.24em .14em; font-style:normal;
+  border:1px solid #f8e6c1; outline:.11cqw solid #a23a23; transform:rotate(5deg);
+  writing-mode:vertical-rl; color:#fff1d2; font-size:1.17cqw;
+}
+.schPaper aside {margin-left:auto;letter-spacing:.05em;text-align:right;font-size:1.12cqw;color:#643a23;line-height:1.7}
+.schPaper :is(.schSub,.schGoal,nav) {border-top:1px solid #88502146}
+.schPaper :is(.schSub,footer,.schGoal) {font-size:1.16cqw;color:#583e28}
+.schPaper strong {font-size:1.6cqw;letter-spacing:.04em;color:#982c18}
+.schPaper .schGoal {display:grid;align-items:center; grid-template-columns:1fr auto;align-content:center;gap:.45em 0}
+.schGoal em {font-style:normal;font-size:1.1cqw;color:#9d331b;border:1px solid #a43c2e;padding:.05em .35em}
+.schGoal p {grid-column:1/-1}
+.schPaper nav {font-size:1.45cqw; font-weight:700}
+.schoolMenu kbd {
+  font:inherit;font-weight:bold;line-height:1;display:inline-block;border:.09cqw solid;
+  padding:.08em .21em; border-radius:.24em; margin-right:.45em;color:inherit;
+  box-shadow:0 .11cqw currentColor;
+}
+.schPaper .schOk,.schPaper .schOk:hover,.schPaper .schOk:focus-visible {
+  background:#9f351f; padding:.54em 1em; color:#fff1d0;
+  clip-path:polygon(1% 0,97% 4%,100% 89%,96% 100%,0 96%,2% 48%);
+}
+.schPaper footer button {color:#8e2918;font-weight:bold}
+.schTabs {
+  display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:.2cqw;
+  border-top:1px solid #985d384a;
+}
+.schoolMenu .schTab {
+  color:#583e28;position:relative;font-weight:bold;font-size:1.77cqw;line-height:1;
+  height:73%;display:flex;align-items:center;justify-content:center;gap:.52cqw;
+}
+.schTab i {border:1px solid;padding:.16em .2em;transform:rotate(-4deg);font-size:1.07cqw;font-style:normal}
+.schTab small {font-size:1.05cqw;font-weight:normal}
+.schTab sup {font-size:.87cqw;border:1px solid currentColor;padding:.1em}
+.schTabs .schTab[aria-selected=true] {
+  background:var(--dye);color:#fff1ce;
+  clip-path:polygon(1% 3%,56% 1%,55% 3%,98% 3%,100% 90%,94% 97%,43% 95%,38% 98%,0 95%,1.8% 52%);
+}
+.schTab[aria-selected=true] i {color:#ffe6a4}
+.schChart {position:relative;isolation:isolate;margin:0 -.4cqw .52cqw;animation:scrollOpen .32s ease-out}
+.schChart svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.schoolMenu .schPoint {
+  position:absolute;width:20%;height:16.66667%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:.13cqw;padding:0;color:#dfd9c1;font-size:1.8cqw;
+  letter-spacing:.18em;line-height:1.16;
+}
+.schPoint span {font-weight:bold}
+.schPoint small {letter-spacing:.025em;font-size:1.07cqw}
+.schPoint i {position:absolute;width:3cqw;height:3cqw;transform:translate(-50%,-50%)}
+.schPoint.earned {color:var(--light)}
+.schoolMenu .schPoint.active {
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--aura) 25%,transparent),transparent);
+  color:var(--light);text-shadow:0 0 .7cqw color-mix(in srgb,var(--aura) 65%,transparent);
+}
+.schPoint.active:after,.schPoint.active:before {content:"";position:absolute;width:90%;height:1px;top:-.32cqw;
+  background:linear-gradient(90deg,transparent,var(--light),transparent)}
+.schPoint.active:after {top:auto;bottom:-.32cqw}
+.schPoint:hover {color:#fff4cf}
+.schCount {position:absolute;right:4.2%;bottom:7.5%;color:#f6db9f;font-size:1.18cqw;letter-spacing:.04em}
+@media (prefers-reduced-motion:no-preference) {
+  .meridianFlow {animation:schoolFlow 3s linear infinite}
+  .schPulse {animation:schoolBreathe 2.6s ease-out infinite;transform-origin:0 0}
+  .orbit {animation:schoolOrbit 135s linear infinite;transform-origin:0 0}
+}
+@keyframes schoolFlow {to {stroke-dashoffset:-58.4}}
+@keyframes schoolBreathe {0% {transform:scale(.75);opacity:1} 100% {transform:scale(1.56);opacity:0}}
+@keyframes schoolOrbit {to {transform:rotate(360deg)}}
+@keyframes scrollOpen {from {opacity:.75} to {opacity:1}}
+.schPaper .schSub {font-size:1.1cqw}
+.schoolMenu .schRoutes {border-top:1px solid #88502146;display:grid;padding:.9cqw .3cqw;grid-template-rows:repeat(3,1fr)}
+.schRoutes button {display:flex;align-items:center;text-align:left;gap:1.2cqw;color:#21443d;font-weight:bold;font-size:1.8cqw}
+.schRoutes button.chosen {background:var(--dye);color:#fff1ce}
+.schRoutes i {font-style:normal;border:1px solid;padding:.05em .26em;margin-left:.3em}
+.schRoutes b {color:inherit;font-size:1.15cqw;margin:0 1em 0 auto}
+.schRoutes small {font-weight:400;display:block;font-size:1.24cqw;margin-top:.3em}
+.schYard {position:absolute;top:2.2cqw;right:4cqw;font-size:1.21cqw;padding:.32em 1em;background:#0d2925dd;color:#ffe5a5}
+.schLesson {
+  position:absolute;bottom:1.65cqw;right:4cqw; width:41.6cqw; color:#fff0cd;
+  display:grid;grid-template-rows:30% 18% 32% 20%;height:16.1cqw; align-items:center;
+}
+.schLesson h2 {font-size:2.81cqw;justify-content:flex-start;letter-spacing:.08em}
+.schLesson h2 i {font-size:1.2cqw;font-style:normal;background:#9e3824;margin-right:1.5cqw;padding:.16em .52em}
+.schLesson strong {color:#ffd68a;font-size:1.5cqw}
+.schLesson p {font-size:1.36cqw;line-height:1.5}
+.schLesson footer {font-size:1.2cqw;gap:.8em;border-top:1px solid #dcb9717a;padding-top:.9cqw}
+.schLesson footer span {margin-left:auto;color:#f9d486}
+.schLesson button {padding-left:0}

@@ -118,7 +118,7 @@ function newVisitor(k) {
   }
   if (k === 'lantern') {
     if (flag('lanternDone'))
-      simple(
+      schoolTeacherPoint(1,
         '灯影里的人',
         '“曲小灯和丁九，两个名字。灯亮了，谁也别漏。”',
         btn('再看灯影', 'review:lanternDone') + btn('查看武学', 'load')
@@ -126,7 +126,7 @@ function newVisitor(k) {
     else if (flag('print') && db.scores.includes('stage')) {
       mark('lanternDone');
       grant('wheelFire');
-      afterStory('lanternDone', '学会赤轮穿云腿　·　跳起后 L + K');
+      afterStory('lanternDone', '学会赤轮穿云腿，跳起按 L。再向曲小灯请教翻身的脚步。');
     } else if (!flag('lampAsk')) {
       mark('lampAsk');
       afterStory('lanternStart', '调查晒衣巷印铺，在戏台对出鼓点，再来找曲小灯。');
@@ -154,7 +154,7 @@ function newVisitor(k) {
       mark('riderFriend');
       settle('互换一班', 0, 28, 1);
       boost(5);
-      afterStory('riderFinish', '互换一班　·　轻功 +1、元宝 +1');
+      afterStory('riderFinish', '互换一班　·　轻功 +1、元宝 +16');
     } else if (!flag('riderAsk')) {
       mark('riderAsk');
       afterStory('riderAsk', '亲自送一碗，手机收一份，再见阿旗。');
@@ -287,7 +287,7 @@ function finishTape() {
     settle('九份回单', 0, 72, 2);
     write();
   }
-  afterStory('daylight', '鄂城后记　·　六路剑气已装备，按 I 施展　／　元宝 +2');
+  afterStory('daylight', '鄂城后记　·　六路剑气已装备，长按 L 松手施展　／　元宝 +32');
 }
 function showCrew() {
   panel = 'names';

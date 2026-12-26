@@ -24,22 +24,19 @@ console.log('All vehicles jumped at base stats. All damaged P+foe in collision t
 for (let id = 0; id < 3; id++) {
   reset('noodle');
   startRun(id);
-  if (id === 0) {
-    door('alley');
-    door('red');
-    door('studio');
+  for (const step of streetRoute(zone, jobs[id].zone)) {
+    if (step.key === 'W') door(step.to);
+    else {
+      if (step.key === 'S') player.x = step.x * scene.width;
+      const origin = zone, code = 'Key' + step.key;
+      down[code] = true;
+      for (let frame = 0; frame < 600 && zone === origin; frame++) sim(1 / 60);
+      down[code] = false;
+      releaseStreetKey(code);
+      assert.equal(zone, step.to);
+    }
   }
-  if (id === 1) {
-    door('alley');
-    edge(1);
-    door('wharf');
-    door('staff');
-  }
-  if (id === 2) {
-    edge(1);
-    door('foodlane');
-    door('stage');
-  }
+  door(jobs[id].target);
   console.log('delivery', id, zone, mode, panel, db.times[id], gradeRun(jobs[id], db.times[id]), race, player.hp);
   assert.ok(db.times[id]);
   assert.ok(known(4, moveKeys[4].indexOf('twin')));
@@ -80,8 +77,11 @@ sim(0.75);
 console.log('twin', t.hp, player.qi);
 reset();
 still();
+assert.equal(heldArt(), 'beam');
+assert(known(5,1) && known(5,2));
 t = freshF('stick', 120);
 grant('chord');
+assert.equal(heldArt(), 'chord');
 holdShot(0.3);
 sim(0.95);
 console.log('chord', t.hp, player.qi);
@@ -100,7 +100,10 @@ handle('order:0');
 assert.equal(db.coins, 36);
 assert.equal(db.order.item, 0);
 sim(2);
-door('street');
+down.KeyS = true;
+sim(1.1);
+down.KeyS = false;
+assert.equal(zone, 'street');
 assert.ok(foes.find((f) => f.id === firstID));
 travel('qin');
 sim(10);

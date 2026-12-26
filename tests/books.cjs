@@ -1,14 +1,15 @@
 'use strict';
 require('./browser-core.cjs')(async ({ page, assert, ev, wait, click, press, snap, base }) => {
   await click('begin');
+  await press('e');
   await click('skip');
-  await ev("travel('comic',0,true);slot=0;inventory('book');true");
+  await ev("travel('comic',0,true);slot=2;inventory('book');true");
   await snap('shelf');
   let initial = await ev('JSON.stringify(db)');
-  await click('leaf:3');
+  await click('leaf:5');
   await click('leafHold');
   await snap('flip');
-  assert.ok((await page.locator('.stripinfo').innerText()).includes('买后余 14 金'));
+  assert.ok((await page.locator('.stripinfo').innerText()).includes('买后余 14 元宝'));
   await click('leafCompare');
   await click('leafHold');
   await snap('versus');
@@ -25,31 +26,34 @@ require('./browser-core.cjs')(async ({ page, assert, ev, wait, click, press, sna
   }true`);
   assert.equal(await ev('JSON.stringify(db)'), initial);
   for (const [s, i, n] of [
-    [1, 4, 'crane'],
-    [4, 5, 'mirror'],
-    [3, 2, 'rider'],
-    [5, 5, 'ray'],
-    [6, 1, 'round'],
-    [0, 4, 'staff'],
-    [4, 0, 'dodge']
+    [3, 5, 'crane'],
+    [5, 12, 'mirror'],
+    [4, 4, 'rider'],
+    [5, 10, 'ray'],
+    [2, 0, 'round'],
+    [2, 6, 'staff'],
+    [5, 1, 'dodge']
   ]) {
     await ev(`slot=${s};inventory("book");handle("leaf:${i}");handle("leafHold");true`);
     await snap('flip-' + n);
     await press('Escape');
   }
-  await ev("slot=0;inventory('book');true");
-  await click('leaf:3');
+  await ev("slot=2;inventory('book');true");
+  await click('leaf:5');
   await click('leafLearn');
-  assert.deepEqual(await ev('[db.stat[3],db.extra[3],db.coins,db.slots[0],panel]'), [0, 1, 14, 3, 'book']);
-  await click('leaf:1');
-  assert.ok((await page.locator('.stripinfo').innerText()).includes('还差 4 金'));
+  assert.deepEqual(await ev('[db.stat[3],db.extra[3],db.coins,db.slots[2],panel]'), [0, 1, 14, 5, 'book']);
+  await click('leaf:3');
+  assert.ok((await page.locator('.stripinfo').innerText()).includes('还差 4 元宝'));
   assert.equal(await page.locator('[data-do=leafLearn]').count(), 0);
   await press('Escape');
   await click('leaf:0');
   await click('leafLearn');
-  assert.equal(await ev('db.slots[0]'), 0);
+  assert.equal(await ev('db.slots[2]'), 0);
   await press('Escape');
   await press('m');
+  await press('d');
+  await press('e');
+  await click('slot:2');
   await click('leaf:6');
   await click('leafHold');
   assert.equal(await ev('panel'), 'leaf');

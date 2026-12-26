@@ -1,10 +1,12 @@
-// No additional spendable currencies. "master" measures landed moves, never money paid.
+// Schools are learned independently of their practice totals and of the move library.
 // Keep this module DOM-free apart from level feedback and explicit menu actions.
 function freshGrowth() {
   return {
     schema: 8,
     playhouse: { wok: 0, film: [0, 0, 0, 0], sessions: 0 },
     master: [0, 0, 0],
+    schools: [false, false, false],
+    schoolCleared: [],
     inner: -1,
     topChain: 0,
     combos: 0,
@@ -41,13 +43,31 @@ charms.push(
 const ledgerStats = ['拳法', '腿法', '气劲'];
 const talentNames = ['寸劲', '飞燕', '回澜'];
 const talentDescriptions = [
-  '普拳命中额外回 5 气。命中一次算一次，可叠加旧拳缠。',
-  '普通空中拳脚威力 +20%。追空前两击略微多停留一瞬。',
-  '远程命中后 3 秒内，下一次普通拳脚命中额外回 20 气。'
+  '冲肩接擒，近身重摔。小成可拖人撞墙，大成破墙能震开旁人。',
+  '飞踹挑空，空中追击。小成可换侧踢，大成可接空摔。',
+  '气功命中后三秒内可追掌。小成蓄力叠浪，大成引浪折返。'
 ];
 const masterArts = ['gate', 'swallow', 'returning'];
 const perks = [0, 1, 4];
-const grindSteps = [6, 18, 42];
+const grindSteps = [6, 24];
+function schoolRank(i = db.inner) {
+  if (!Number.isInteger(i) || !db.schools[i]) return -1;
+  return db.master[i] >= grindSteps[1] ? 2 : db.master[i] >= grindSteps[0] ? 1 : 0;
+}
+function schoolEquip(i) {
+  if (!Number.isInteger(i) || schoolRank(i) < 0 || schoolIsTrial()) return false;
+  if (player && db.inner !== i) {
+    player.tideUntil = 0;
+    player.tideFoe = player.yanTarget = player.chase = null;
+  }
+  db.inner = i;
+  return true;
+}
+function schoolLearn(i) {
+  if (![0, 1, 2].includes(i) || schoolIsTrial()) return false;
+  db.schools[i] = true;
+  return schoolEquip(i);
+}
 const charmUps = [
   // index, first actual benefit, second actual benefit
   [2, '受击保护再延长 0.15 秒', '再延长 0.15 秒，合计 1.65 秒'],
@@ -138,8 +158,6 @@ function settle(name, goldPaid = 0, study = 0, seals = 0, quiet = false) {
   const up = db.level - old;
   if (up && player) {
     chime();
-    if (!quiet && db.guidance)
-      flash(player.x, player.y - 155, '升至 ' + db.level + ' 级 · 属性 +' + 3 * up, '#8affe5', 17);
   }
   rememberMoney(name, goldPaid, study, seals);
   if (!quiet && mode === 'play' && !dojo && (goldPaid || study || seals)) incomePulse(goldPaid, study, seals, up);
@@ -174,6 +192,8 @@ function priceLabel(g, m = 0) {
   return need ? need + ' 元宝' : '';
 }
 function heroDefeat(f) {
+  if (f.spar || f.schoolDummy || schoolIsTrial()) return;
+  schoolDefeat(f);
   const boss = f.boss;
   const g =
     (boss ? 30 : f.kind === 'paper' ? 4 : f.kind === 'shade' ? 5 : 6) + (boss || !has(3) ? 0 : 2 + markRank(3));
@@ -192,7 +212,6 @@ function heroDefeat(f) {
   );
   if (!dojo && pay) spawnYuanbao(f.x, f.y, pay, f.boss ? 4 : 2);
   lootFlight(f);
-  if (db.guidance && pay) flash(f.x, f.y - 34, '元宝掉落', gold, 13);
   let health = has(6) ? 3 + 2 * markRank(6) : 0;
   if (has(lensID + 3) && db.lifetime.hero % 5 === 0) {
     health += 12;
@@ -206,50 +225,19 @@ function heroDefeat(f) {
   }
   if (health) player.hp = Math.min(maxHp(), player.hp + health);
 }
-function onMasterHit(a, f) {
-  if (dojo || f.spar || !a || a.practised) return;
+function onMasterHit(a, f, damage) {
+  if (!a || a.demo || !f || f.spar || f.schoolDummy || schoolIsTrial()) return;
+  // applyDamage has already applied the style multiplier, but HP is still
+  // untouched here. Overkill must not decide which style owns a round.
+  const dealt = Math.min(f.hp, damage);
+  if (!(dealt > 0)) return;
+  schoolLessonHit(a, f);
+  schoolRecordHit(a, f, dealt);
+  // A returning lantern only refunds qi after it has actually hit someone.
   a.practised = true;
-  const group = a.ranged ? 2 : a.leg ? 1 : 0;
-  if (db.inner === 2 && a.ranged) player.tideUntil = clock + 3;
-  if (a.normal) {
-    if (db.inner === 0 && !a.leg) gain(5);
-    if (has(lensID + 2)) gain(4 + 2 * markRank(lensID + 2));
-    if (db.inner === 2 && player.tideUntil > clock) {
-      player.tideUntil = 0;
-      gain(20);
-      flash(player.x, player.y - 102, '回澜', jade, 13);
-    }
-  }
-  if (db.master[group] >= 42) return;
-  const n = ++db.master[group],
-    name = ledgerStats[group];
-  if (n === 6) {
-    const equip = db.inner < 0;
-    if (equip) db.inner = group;
-    note(name + '入门　·　' + (equip ? '已运起' : '可切换') + '「' + talentNames[group] + '」　B 查看修行', 3.1);
-    chime();
-  }
-  if (n === 18) {
-    const key = masterArts[group],
-      entry = manuals.find((m) => m[1] === key);
-    // The move enters the library, never replace a favourite move in mid-combo.
-    if (entry) {
-      const s = entry[0],
-        i = moveKeys[s].indexOf(key);
-      if (!known(s, i)) db.known.push(priceKey(s, i));
-      note(name + '小成　·　悟得「' + entry[2] + '」　按 M 在' + books[s][0] + '中装备', 3.8);
-    }
-    settle(name + '小成', 0, 24, 1);
-    chime();
-  }
-  if (n === 42) {
-    note(name + '圆满　·　永久 ' + boost(perks[group]) + '　／　' + settle(name + '圆满', 25, 40, 2), 3.6);
-    chime();
-  }
-  if (grindSteps.includes(n)) write();
 }
 function onChainHit(a, f) {
-  if (dojo || f.spar || !a) return;
+  if (!a || a.demo || f.spar || f.schoolDummy || schoolIsTrial()) return;
   const p = player;
   if (chain === 1) {
     p.links = [];
@@ -270,7 +258,7 @@ function onChainHit(a, f) {
     tone(376, 0.42, 'sine', 0.16, 305);
     tone(721, 0.32, 'triangle', 0.08, 629);
   }
-  flash(p.x, p.y - p.z - 135, level === 1 ? '换招　+4 元宝  +8 气' : '破阵　+8 元宝  +15 气', gold, 14);
+  flash(p.x, p.y - p.z - 135, level === 1 ? '换招　+8 气' : '破阵　+15 气', gold, 14);
   tone(level === 1 ? 659 : 880, 0.39, 'triangle', 0.16, 1318);
   write();
 }
@@ -292,7 +280,6 @@ function visitPayout(dest) {
       const s = firstStamp('visit' + goal, '行遍 ' + goal + ' 街', money, exp, currency);
       if (s) {
         chime();
-        note('走过 ' + goal + ' 条街　·　' + s, 3.1);
       }
     }
   }
@@ -304,31 +291,19 @@ function foodMarks() {
   return s ? '　／　' + s : '';
 }
 function traitDamage(a) {
-  return a && db.inner === 1 && ['airJ', 'airK'].includes(a.kind) ? 1.2 : 1;
+  return a && (a.style ?? db.inner) === 1 && ['airJ', 'airK'].includes(a.kind) ? 1.2 : 1;
 }
 function moneyShortName(n, unit) {
   return (n > 0 ? '+' : '') + n + unit;
 }
 function bookRows() {
   const f = db.lifetime;
-  const sums =
-    '在手 ' +
-    db.coins +
-    ' 元宝 · ' +
-    db.medals +
-    ' 元宝　　累计收入 ' +
-    f.in +
-    ' 元宝，花费 ' +
-    f.out +
-    ' 元宝，接过 ' +
-    f.seal +
-    ' 枚、用去 ' +
-    f.paid +
-    ' 枚';
+  const sums = '在手 ' + db.coins + ' 元宝　　累计收入 ' + (f.in + f.seal * SEAL_YUAN) +
+    ' 元宝，花费 ' + (f.out + f.paid * SEAL_YUAN) + ' 元宝';
   return (
     '<div class="readout">' +
     sums +
-    '</div><div class="account"><div><b>最近收支</b><span>元宝</span><span>经验</span><span>元宝</span><span>余额</span></div>' +
+    '</div><div class="account"><div><b>最近收支</b><span>元宝</span><span>经验</span><span>余额</span></div>' +
     db.cashbook
       .map(
         ([title, g, e, m, bal, n]) =>
@@ -336,7 +311,7 @@ function bookRows() {
           safeText(title) +
           (n > 1 ? ' × ' + n : '') +
           '</b>' +
-          [g, e, m]
+          [g + m * SEAL_YUAN, e]
             .map(
               (v) =>
                 '<span class="' + (v > 0 ? 'mint' : 'gold') + '">' + (v ? moneyShortName(v, '') : '·') + '</span>'

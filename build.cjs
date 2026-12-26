@@ -9,7 +9,7 @@ const dist = process.argv.includes('--workspace') ? path.join(base, '../../outpu
 fs.mkdirSync(dist, { recursive: true });
 const authors = require('./modules.cjs');
 const template = fs.readFileSync(path.join(src, 'page.html'), 'utf8'),
-  style = fs.readFileSync(path.join(src, 'ui.css'), 'utf8');
+  style = ['ui', 'folio', 'street-cinema'].map(name => fs.readFileSync(path.join(src, name + '.css'), 'utf8')).join('\n');
 let program = authors
   .map((f) => '\n// ==== ' + f + '.js ====\n' + fs.readFileSync(path.join(src, f + '.js'), 'utf8'))
   .join('\n');

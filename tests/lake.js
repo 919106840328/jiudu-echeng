@@ -98,7 +98,7 @@ assert.equal(target.hp, 62);
 assert.equal(behind.hp, 115);
 assert.ok(x - player.x > 111);
 assert.ok(player.qi >= 100);
-assert.equal(db.master[1], 1);
+assert.equal(db.master[1], 0, 'mirror contact is not a cleared round');
 assert.equal(db.master[0], 0);
 sim(0.7);
 assert.equal(target.hp, 62);

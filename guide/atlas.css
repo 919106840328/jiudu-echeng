@@ -308,6 +308,22 @@ footer,
   color: var(--text);
   margin: 0 0 22px;
 }
+#styles .step {
+  margin: 12px 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(78, 65, 41, 0.18);
+}
+#styles summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+#styles summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+#styles .step p {
+  margin: 8px 0 0;
+}
 .pageIntro .overline {
   margin-bottom: 0.6em;
 }

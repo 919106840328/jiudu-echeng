@@ -1,43 +1,36 @@
-// Directional movement, combat, NPC routes, save portability. Runs in tests/sim.cjs.
+// Crossings are independent of NPC hot spots. Arrow keys only navigate menus.
 for (const [name, scene0] of Object.entries(world)) {
   for (const [x, label, target] of scene0.doors) {
     if (!Object.hasOwn(world, target)) continue;
-    for (const up of ['KeyW', 'ArrowUp']) {
-      reset(name);
-      still();
-      player.x = Math.round(x * scene.width);
-      player.y = scene.min + 36;
-      lock = 0;
-      key('KeyE');
-      assert.equal(zone, name, 'E must not transport');
-      assert.equal(mode, 'play');
-      down[up] = true;
-      sim(0.53);
-      assert.equal(zone, target, 'W from ' + name + ' to ' + target);
-    }
+    reset(name);
+    still();
+    player.x = Math.round(x * scene.width);
+    player.y = scene.min + 36;
+    lock = 0;
+    key('KeyE');
+    assert.equal(zone, name, 'E must not transport');
+    assert.equal(mode, 'play');
+    down.KeyW = true;
+    sim(0.53);
+    assert.equal(zone, target, 'W from ' + name + ' to ' + target);
   }
-  for (const [k, dir] of [
-    ['KeyA', 0],
-    ['ArrowRight', 1],
-    ['KeyD', 1],
-    ['ArrowLeft', 0]
-  ]) {
+  for (const [dir, k] of ['KeyA', 'KeyD'].entries()) {
     reset(name);
     still();
     lock = 0;
     player.x = dir ? scene.width - 43 : 43;
     down[k] = true;
-    sim(0.2);
-    assert.equal(zone, scene0.edges[dir], name + ' side ' + k);
+    sim(0.32);
+    assert.equal(zone, scene0.edges[dir] || name, name + ' side ' + k);
   }
   reset(name);
   still();
   lock = 0;
   player.y = 472;
-  player.x = scene0.room != null ? 155 : foreground[name][0] * scene.width;
-  down.ArrowDown = true;
+  player.x = scene0.room != null ? 155 : (foreground[name]?.[0] ?? .5) * scene.width;
+  down.KeyS = true;
   sim(0.51);
-  assert.equal(zone, scene0.room != null ? scene0.edges[0] : foreground[name][1], 'down exit ' + name);
+  assert.equal(zone, scene0.host ?? foreground[name]?.[1] ?? name, 'down exit ' + name);
   if (scene0.room == null) {
     reset(name);
     still();
@@ -49,7 +42,16 @@ for (const [name, scene0] of Object.entries(world)) {
     assert.equal(zone, name, 'ordinary dodge stays in zone');
   }
 }
-console.log('No E gate. All W/arrow, A/D and foreground exits work.');
+reset();
+still();
+for (const code of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) {
+  const {x, y} = player;
+  down[code] = true;
+  sim(.33);
+  down[code] = false;
+  assert.deepEqual([player.x, player.y], [x, y]);
+}
+console.log('WASD crossings, interior exits and dead ends OK. No E or arrow travel.');
 reset();
 still();
 let p = player;
@@ -165,7 +167,7 @@ sim(0.15);
 assert.equal(shots.length, 6);
 assert.equal(db.known.includes(priceKey(5, moveKeys[5].indexOf('sixRay'))), false);
 stopDojo();
-assert.equal(equippedIndex(5), 0);
+assert.equal(equippedIndex(5), moveKeys[5].indexOf('beam'));
 assert.equal(JSON.stringify(db.slots), before);
 reset();
 still();

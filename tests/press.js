@@ -43,8 +43,10 @@ delete old.issue;
 delete old.coverArt;
 assert.equal(normalizeSave(old).issue, -1);
 assert.equal(normalizeSave({ ...blank(), coins: 340, medals: 7 }).coins, 340 + 7 * 16);
-assert.equal(pressMoves().length, 9);
-assert(pressMoves().some(([, m]) => m.s === 5 && m.i === 2));
+assert.equal(pressMoves().length, 11);
+for (const id of ['dodge', 'grab', 'beam']) {
+  assert(pressMoves().some(([, m]) => m.s === 5 && m.i === moveKeys[5].indexOf(id)));
+}
 const base = JSON.stringify(db.slots);
 workshopGuide('film');
 handle('pressShop');

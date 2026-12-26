@@ -17,12 +17,14 @@ function tabset(list, id) {
   return '<div class="tabs">' + list.map(([n, v]) => btn(n, v, id === v ? 'chosen' : '')).join('') + '</div>';
 }
 function inventory(which, msg = '') {
+  if (which === 'path') return openSchools();
+  if ((which === 'food' || which === 'bag') && journalUI.meals(which,msg)) return;
   panel = which;
   let s = tabset(
     [
       ['武学', 'load'],
       ['属性', 'stats'],
-      ['修行', 'path'],
+      ['心法 H', 'path'],
       ['饰品', 'charm'],
       ['食物', 'bag'],
       ['练功', 'vhs'],
@@ -46,7 +48,7 @@ function inventory(which, msg = '') {
         ? touchHints
           ? '已开通手机外卖'
           : '已存入手机 · P 可点外卖'
-        : '同招三倒奖 1 元宝，首领奖 2 枚') +
+        : '街斗拾元宝，走访街坊也有酬劳') +
       '</span></div>';
   }
   if (which === 'load' || which === 'book') {
@@ -80,7 +82,7 @@ function inventory(which, msg = '') {
       (slot < 2
         ? '普通拳腿可更换，仍可两拳接腿挑空。'
         : slot === 5
-          ? '开局轻按 L 抓头，按住 0.2 秒用当前气招。学过闪身可按 L + 空格。'
+          ? '轻按 L 抓头，按住 0.2 秒用当前气招。L + 空格闪身。'
           : slot === 4
             ? '跳起后按气。耗 100 气。'
             : '按住气再按拳或腿。耗 100 气，九渡归鹤耗 200。') +
@@ -100,17 +102,17 @@ function inventory(which, msg = '') {
                 : known(slot, i)
                   ? btn('装备', 'equip:' + i)
                   : price === -2
-                    ? '<span class="smallCap">' + manuals.find((m) => m[1] === moveKeys[slot][i])[5] + '</span>'
+                    ? '<span class="smallCap">' + schoolSource(moveKeys[slot][i]) + '</span>'
                     : price < 0
-                      ? btn('录像习得', 'vhs', 'small')
+                      ? btn('二楼借带', 'vhs', 'small')
                       : buy
                         ? btn('学并装备 · ' + price + ' 元宝', 'buy:' + i, 'primary')
-                        : '<span class="note">漫画屋可学</span>';
+                        : '<span class="note">漫画屋 · ' + price + ' 元宝</span>';
           return (
             '<div class="card ' +
             (equipped === i ? 'on' : '') +
             '"><div class="rack">' +
-            btn('翻看', 'leaf:' + i, 'bind leaf', 'aria-label="翻看' + n + '"') +
+            btn('<canvas class="bookPrint" width="150" height="200" data-cover="' + ((slot * 3 + i) % 16) + '"></canvas>', 'leaf:' + i, 'bind leaf', 'aria-label="翻看' + n + '"') +
             '<div><h3>' +
             n +
             '　<span class="smallCap">《' +
@@ -139,36 +141,33 @@ function inventory(which, msg = '') {
     if (which === 'tape')
       s +=
         '<div class="spread"><b>录像厅 · 档案带</b>' + btn('终章试映　·　含剧透', 'studioReel', 'small') + '</div>';
-    s += '<p class="info">阿南把带子倒回第一帧。“师父的拳只录到一半，另一半，得你自己打。”</p><div class="grid one">';
-    s +=
-      tapes
-        .map(([n, task, t, slt, j, a], i) => {
-          let done = known(slt, j),
-            rent = i === 0 ? 0 : 10,
-            got = db.flags.includes('t' + i);
-          return card(
-            n + '　<span class="smallCap">' + db.practice[i] + ' / ' + t + '</span>',
-            task + '。练成 ' + books[slt][2][j][0] + '，' + attrs[a][0] + ' +1。',
-            done
-              ? '<span class="mint">已练成</span>'
-              : db.lesson === i
-                ? '<span class="gold">练习中</span>'
-                : !got && zone !== 'video'
-                  ? '<span class="note">漫画屋二楼借带</span>'
-                  : btn(got ? '继续练习' : rent ? '借带 · ' + rent + ' 元宝' : '免费试练', 'learn:' + i, 'primary'),
-            db.lesson === i,
-            11
-          );
-        })
-        .join('') +
-      '</div><p class="note">一次只练一部，切换保留进度。练成后自动装备对应武功。 ' +
-      money +
-      '</p>';
+    if (which === 'tape') {
+      s += '<p class="info">阿南把带子倒回第一帧。“想学心法，跟着画面试一式。带子另借，拿到街上练。”</p>' +
+        '<div class="row">' + talentNames.map((name, i) => schoolRank(i) < 0 ?
+          btn(name + ' · 免费试一式', 'schoolLesson:' + i, 'primary') :
+          '<span class="mint">' + name + (db.inner === i ? ' · 运功中' : ' · 已入门') + '</span>').join('　') + '</div>';
+    } else if (db.schools.some(learned => !learned)) {
+      s += '<p class="info">过早街右侧漫画屋，沿楼梯上二楼。跟阿南免费试一式，可学其他心法。</p>';
+    }
+    s += '<p class="note">任选首盘免费，其余每盘初借 10 元宝。续练免费，借带不限心法。</p><div class="grid one">';
+    s += tapes.map(([n, task, , slt, j, a], i) => {
+      const done = known(slt, j), got = flag('t' + i), rent = schoolTapeCost(i);
+      const reward = books[slt][2][j][0] + '、' + attrs[a][0] + ' +1';
+      return card(
+        n + '　<span class="smallCap">' + (done ? '已习得' : '实战一次') + '</span>',
+        task + '。' + (done ? '已得' : '练成后得') + reward + '。',
+        done ? '<span class="mint">已练成</span>' :
+          db.lesson === i ? '<span class="gold">练习中</span>' :
+          !got && zone !== 'video' ? '<span class="note">漫画屋二楼借带</span>' :
+          btn(got ? '继续练习' : rent ? '借带 · ' + rent + ' 元宝' : '免费借带', 'learn:' + i, 'primary'),
+        db.lesson === i, 11
+      );
+    }).join('') + '</div><p class="note">一次只练一盘。新招记入武学，原配装不动。木人桩和演武不计进度。 ' +
+      money + '</p>';
   }
   if (which === 'store') s += salePage();
   if (which === 'refine') s += forgePage();
   if (which === 'till') s += shoppingTab() + bookRows();
-  if (which === 'path') s += artPath();
   if (which === 'outfits') s += wardrobePage();
   if (which === 'stamps') s += noticesPage();
   if (which === 'stats') {
@@ -228,72 +227,6 @@ function inventory(which, msg = '') {
         .join('') +
       '</div>';
   }
-  if (which === 'bag' || which === 'food') {
-    const buy = which === 'food';
-    if (buy && zone === 'noodle')
-      s +=
-        '<div class="spread">' +
-        btn('拌一碗 · 掌勺', 'wok', 'primary') +
-        btn('替周姨送面', 'jobs') +
-        btn(db.bento ? '便当还剩 ' + db.bento + ' 次' : '煨汤便当 · 18 元宝', 'bento', '', db.bento ? 'disabled' : '') +
-        '</div><div class="note">便当在接下来 ' +
-        (db.showLevel ? 10 : 8) +
-        ' 次亲手击退敌人时，每次回 4 生命。</div>';
-    if (buy)
-      s +=
-        '<p class="info">' +
-        (zone === 'noodle'
-          ? '周姨　“先拌面，再喝豆浆。点外卖也记得趁热吃！”'
-          : '桂嫂　“铫子里煨了一夜。要是往琴台去，给老许也捎点。”') +
-        '</p>';
-    s +=
-      '<p><b>生命 ' +
-      player.hp +
-      '/' +
-      maxHp() +
-      '　气 ' +
-      player.qi +
-      '/200　元宝 ' +
-      db.coins +
-      '</b></p><div class="grid one">';
-    s +=
-      menuFood
-        .map(([n, cost, h, q], i) => {
-          if (buy && !shopItems[zone].includes(i)) return '';
-          return card(
-            n + '　× ' + db.food[i],
-            (h ? '恢复 ' + effectiveHeal(i) + ' 生命' : '恢复 ' + q + ' 气') +
-              '　' +
-              (db.tasted.includes(i) ? '已尝' : '首尝永久 ' + attrs[foodPoint[i]][0] + ' +1') +
-              (buy ? '' : '　·　' + world[sourceShop(i)].name),
-            '<div class="row">' +
-              (buy ? btn('买入 · ' + cost + ' 元宝', 'get:' + i) : '') +
-              btn('吃喝', 'eat:' + i, 'primary', db.food[i] ? '' : 'disabled') +
-              '</div>',
-            false,
-            i
-          );
-        })
-        .join('') + '</div>';
-    if (buy && zone === 'noodle')
-      s +=
-        '<div class="spread bar"><span class="note">替周姨送面。第一次送达学空中腿法，跑出佳绩再学穿巷步。</span>' +
-        '</div>';
-    if (buy && zone === 'noodle')
-      s +=
-        '<div class="spread bar"><span class="note">给没领到工钱的街坊留一碗面，三碗有回礼。 ' +
-        db.hung +
-        ' / 3</span>' +
-        btn(db.hung >= 3 ? '碗已留好' : '挂一碗 · 5 元宝', 'share', '', db.hung >= 3 ? 'disabled' : '') +
-        '</div>';
-    else if (!buy)
-      s +=
-        '<div class="spread bar"><span class="note">同招击倒至少 3 人，得早点、豆浆和元宝。单招纪录 ' +
-        db.record +
-        ' 人。</span>' +
-        btn('手机点餐', 'phone') +
-        '</div>';
-  }
   if (which === 'quest')
     s +=
       '<div class="spread">' +
@@ -302,7 +235,7 @@ function inventory(which, msg = '') {
       btn('收支簿', 'till') +
       '</div>' +
       journal();
-  if (['till', 'path', 'stats'].includes(which))
+  if (['till', 'stats'].includes(which))
     s +=
       '<div class="spread"><span class="note">' +
       money +
@@ -328,7 +261,6 @@ function inventory(which, msg = '') {
       store: '夜市饰品摊',
       refine: '夜市 · 精修饰品',
       till: '收支簿',
-      path: '江湖修行',
       outfits: '随身配装',
       stamps: '街坊委托'
     }[which] || '随身行囊',
@@ -344,6 +276,13 @@ function inventory(which, msg = '') {
   }
 }
 function inventoryAction(v, i, p) {
+  if (v === 'mentor') return schoolAcceptTeacher(i);
+  if (v === 'schoolLesson') {
+    if (mode === 'menu' && panel === 'tape' && zone === 'video' && !schoolIsTrial() &&
+        Number.isInteger(i) && tapes[i] && schoolRank(i) < 0) openSchoolLesson(i);
+    return;
+  }
+  if ((v === 'buy' || v === 'learn') && schoolIsTrial()) return;
   if (['load', 'stats', 'charm', 'bag', 'quest', 'vhs'].includes(v)) {
     if (v === 'book') slot = 0;
     return inventory(v);
@@ -358,17 +297,7 @@ function inventoryAction(v, i, p) {
     return inventory(panel, '临时试用 ' + books[slot][2][i][0] + '　·　' + books[slot][1]);
   }
   let msg = '';
-  if (v === 'learn' && (zone === 'video' || flag('t' + i)) && !known(tapes[i][3], tapes[i][4])) {
-    let stamp = 't' + i,
-      cost = i && !db.flags.includes(stamp) ? 10 : 0;
-    if (db.coins < cost) msg = '元宝不足。';
-    else {
-      charge('借带 · ' + tapes[i][0], cost);
-      db.lesson = i;
-      if (!db.flags.includes(stamp)) db.flags.push(stamp);
-      msg = tapes[i][6];
-    }
-  }
+  if (v === 'learn') msg = schoolRental(i);
   if (v === 'share' && zone === 'noodle') {
     if (db.hung >= 3) msg = '第三只碗底写着“能等人说完的，才叫知音。”';
     else if (db.coins < 5) msg = '元宝不足。';
@@ -404,6 +333,15 @@ function inventoryAction(v, i, p) {
     db.stat.fill(0);
     msg = '已返还全部属性点。';
   }
+  if (v === 'dine' && panel === 'food' && shopItems[zone]?.includes(i)) {
+    const [name,cost,h,q] = menuFood[i];
+    if (db.tasted.includes(i) && ((h && p.hp >= maxHp()) || (q && p.qi >= 200)))
+      return inventory(panel, '已经吃饱，可打包带走。');
+    if (db.coins < cost) return inventory(panel, '还差 ' + (cost - db.coins) + ' 元宝。');
+    charge(name,cost);
+    db.food[i]++;
+    v = 'eat';
+  }
   if (v === 'get' && panel === 'food' && shopItems[zone]?.includes(i)) {
     let item = menuFood[i];
     if (db.coins >= item[1]) {
@@ -429,6 +367,7 @@ function inventoryAction(v, i, p) {
     }
   }
   if (v === 'buy' || v === 'equip') {
+    if (!books[slot]?.[2][i]) return;
     let [n, cost] = books[slot][2][i];
     let statReward = '';
     if (!known(slot, i) && cost >= 0 && db.coins >= cost && zone === 'comic' && v === 'buy') {
@@ -445,7 +384,7 @@ function inventoryAction(v, i, p) {
         msg = '已装备 ' + n + '　·　' + books[slot][1] + statReward;
       }
       chime();
-    } else msg = cost >= 0 ? shortfall(cost) + '拌面、拼底片或街斗都能赚金。' : '这本需要完成相应的练习。';
+    } else msg = cost >= 0 ? shortfall(cost) + '拌面、拼底片或街斗都能赚元宝。' : '这本需要完成相应的练习。';
   }
   write();
   inventory(panel, msg);

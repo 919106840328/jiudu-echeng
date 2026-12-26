@@ -78,7 +78,22 @@ function migrateLegacy(raw) {
         return { ...b, s: migrateLegacy({ ...raw, slots: b.s, known: raw.known, builds: [] }).slots };
       })
     : raw.builds;
-  return { ...raw, slots: nextSlots, known, coverArt, builds, schema: 8 };
+  // Some revision 6 files predate magazine covers and saved outfits.
+  const mapped = { ...raw, slots: nextSlots, known, schema: 8 };
+  if (Object.hasOwn(raw, 'coverArt')) mapped.coverArt = coverArt;
+  if (Object.hasOwn(raw, 'builds')) mapped.builds = builds;
+  return mapped;
+}
+// Save key and revision stay unchanged. A missing school list identifies
+// legacy hit counters (entry at 6, technique at 18, permanent stat at 42).
+// Translate milestones, never replay rewards or infer techniques from rank.
+function migrateSchoolHits(out) {
+  const hits = out.master;
+  out.schools = hits.map(n => n >= 6);
+  const best = hits.indexOf(Math.max(...hits));
+  if (!out.schools.some(Boolean)) out.schools[best] = true;
+  if (!out.schools[out.inner]) out.inner = best;
+  out.master = hits.map(n => n < 6 ? 0 : n < 18 ? Math.floor((n - 6) / 2) : 6 + Math.floor((n - 18) * 3 / 4));
 }
 function normalizeSave(raw) {
   const fail = () => {
@@ -90,6 +105,7 @@ function normalizeSave(raw) {
     raw = raw.state;
   }
   raw = migrateLegacy(raw);
+  const oldSchools = !Object.hasOwn(raw, 'schools');
   if (
     !Array.isArray(raw.stat) ||
     raw.stat.length !== 6 ||
@@ -148,9 +164,19 @@ function normalizeSave(raw) {
       out.traces = arr(v, 3).map((n) => allow(n, normals));
       continue;
     }
+    if (k === 'schools') {
+      if (arr(v, 3).length !== 3) fail();
+      out.schools = v.map(b => allow(b, [false, true]));
+      continue;
+    }
+    if (k === 'schoolCleared') {
+      out.schoolCleared = [...new Set(arr(v, districts.length).map(place => allow(place, districts)))];
+      continue;
+    }
     if (k === 'master' || k === 'trainingWins' || k === 'styleTrials') {
       if (arr(v, 3).length !== 3) fail();
-      out[k] = v.map((n) => num(n, 0, k === 'master' ? 42 : 9999999));
+      const max = k === 'master' ? (oldSchools ? 42 : 24) : 9999999;
+      out[k] = v.map((n) => num(n, 0, max));
       continue;
     }
     if (k === 'ranks') {
@@ -186,10 +212,10 @@ function normalizeSave(raw) {
       if (arr(v, 3).length !== 3) fail();
       out[k] = v.map((t) => {
         if (t === null) return null;
-        if (!t || arr(t.s, 8).length < 6) fail();
-        const migrated = t.s.length === 8 ? migrateLegacy({ slots: t.s, known: raw.known || [], builds: [] }) : t;
+        if (!t || ![6, 8].includes(arr(t.s, 8).length)) fail();
+        const slots = t.s.length === 8 ? migrateLegacy({ slots: t.s, known: raw.known || [] }).slots : t.s;
         return {
-          s: migrated.s.map((n, j) => num(n, 0, books[j][2].length - 1)),
+          s: slots.map((n, j) => num(n, 0, books[j][2].length - 1)),
           a: [...new Set(arr(t.a, 2).map((n) => num(n, 0, charms.length - 1)))],
           h: num(t.h, -1, 2)
         };
@@ -219,7 +245,7 @@ function normalizeSave(raw) {
             : num(t, 0, 999, true)
           : k === 'slots'
             ? num(t, 0, books[i][2].length - 1)
-            : num(t, 0, k === 'stat' ? 10 : k === 'extra' ? 40 : 9999999)
+            : num(t, 0, k === 'stat' ? 10 : k === 'extra' ? 40 : k === 'practice' ? 5 : 9999999)
       );
       if (vals.length !== n && !['slots', 'food'].includes(k)) fail();
       out[k] = vals.concat(Array(n - vals.length).fill(0));
@@ -254,12 +280,14 @@ function normalizeSave(raw) {
   if (out.feather && !out.owned.includes(4)) out.owned.push(4);
   out.acc = out.acc.filter((i) => out.owned.includes(i));
   out.slots = out.slots.map((i, s) => (books[s][2][i][1] !== 0 && !out.known.includes(priceKey(s, i)) ? 0 : i));
-  if (out.inner >= 0 && out.master[out.inner] < 6) out.inner = -1;
+  if (oldSchools) migrateSchoolHits(out);
+  if (out.master.some((n, i) => n > 0 && !out.schools[i])) fail();
+  if (!out.schools[out.inner]) out.inner = out.schools.indexOf(true);
   for (let t of out.builds)
     if (t) {
       t.a = t.a.filter((n) => out.owned.includes(n));
       t.s = t.s.map((n, j) => (books[j][2][n][1] === 0 || out.known.includes(priceKey(j, n)) ? n : 0));
-      if (t.h >= 0 && out.master[t.h] < 6) t.h = -1;
+      if (!out.schools[t.h]) t.h = out.inner;
     }
   const cover = plateMove(out.coverArt)?.[1];
   if (

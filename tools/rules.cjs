@@ -8,15 +8,15 @@ const table = (head, rows) =>
   [head, head.map(() => '---'), ...rows]
     .map((cells) => '| ' + cells.map((s) => String(s).replaceAll('|', '｜')).join(' | ') + ' |')
     .join('\n');
-const price = (g, m) => [g ? g + ' 金' : '', m ? m + ' 鹤纹' : ''].filter(Boolean).join(' + ');
-const zName = (id) => x.zones.find((z) => z.id === id).name;
+const price = (g, m = 0) => g || m ? g + m * x.yuanPerSeal + ' 元宝' : '';
+const zName = (id) => id ? x.zones.find((z) => z.id === id).name : '—';
 const tables = {
   world: table(
     ['场景', '宽 / 最远 y', '性质', '左行', '右行', '向下', '背景门（按从左到右）'],
     x.zones.map((z) => [
       z.name,
       z.width + ' / ' + z.min,
-      z.road ? '街斗、车流' : z.fight ? '街斗' : z.downX == null ? '内景' : '休憩',
+      z.room ? '内景' : z.road ? '街斗、车流' : z.fight ? '街斗' : '休憩',
       zName(z.left),
       zName(z.right),
       zName(z.down),
@@ -30,7 +30,7 @@ const tables = {
     const set = x.skills.filter((m) => m.s === s);
     const rows = set.map((m) => [
       m.name + (m.selected ? ' ★' : ''),
-      m.price ? '《' + m.title + '》 ' + m.price + ' 金' : m.source,
+      m.price ? '《' + m.title + '》 ' + m.price + ' 元宝' : m.source,
       m.qi ? m.qi + ' 气' : m.sp ? m.sp + ' 气' : '无',
       Math.round(m.windup * 1000) + ' / ' + Math.round(m.duration * 1000),
       m.reach + ' / ' + m.depth,
@@ -43,8 +43,7 @@ const tables = {
       '　' +
       set[0].keys +
       '　｜　' +
-      set.length +
-      ' 选一**\n\n' +
+      (s === 5 ? (set.length - 1) + ' 选一，另有常驻擒首摔' : set.length + ' 选一') + '**\n\n' +
       table(['★ 为默认', '来源', '启动', '起手 / 总长', '距离', '基础', '用途'], rows)
     );
   }).join('\n\n'),
@@ -64,7 +63,7 @@ const tables = {
     ])
   ),
   runs: table(
-    ['去处', '甲 / 乙 / 限时（秒）', '复跑甲 / 乙 / 丙（金）', '建议路线'],
+    ['去处', '甲 / 乙 / 限时（秒）', '复跑甲 / 乙 / 丙（元宝）', '建议路线'],
     x.travelRuns.map((z) => [z.where, [z.s, z.a, z.limit].join(' / '), z.repeatPay.join(' / '), z.route])
   ),
   levels: table(
@@ -72,7 +71,7 @@ const tables = {
     x.levels.map((l) => [l.current, l.cumulative, l.required || '封顶', l.points])
   ),
   food: table(
-    ['店铺', '食物', '金币', '基础生命', '气', '首尝 +1'],
+    ['店铺', '食物', '元宝', '基础生命', '气', '首尝 +1'],
     x.food.map((f) => [f.store, f.name, f.price, f.hp, f.qi, f.first])
   ),
   tapes: table(
@@ -84,17 +83,27 @@ const tables = {
       x.attributes[a][0]
     ])
   ),
-  paths: table(
-    ['路线', '6 招的心法', '效果', '18 招的绝招', '42 招 +1'],
-    x.school.map((m) => [m.path, m.talent, m.effect, x.skills.find((r) => r.key === m.mastery).name, m.perk])
-  ),
+  paths: [
+    table(
+      ['心法', '境界', '修为', '心诀', '连招练习', '实战效果'],
+      x.school.flatMap(s => s.steps.map((step, rank) => [
+        s.talent, step.rank, step.points, step.name, step.keys,
+        step.detail + (rank === s.steps.length - 1 ? '永久' + s.perk + ' +1。' : '')
+      ]))
+    ),
+    '**三位师傅单独传招。任意心法均可请教，无等级和修为要求。**',
+    table(
+      ['授业人', '武学', '地点与前置'],
+      x.teachers.map(t => [t.teacher, x.skills.find(m => m.key === t.id).name, t.route])
+    )
+  ].join('\n\n'),
   charms: table(
     ['名称', '取得', '基础效果', '一级', '二级'],
-    x.accessories.map((a) => [a.name, price(a.gold, a.seals) || a.source, a.description, a.up1 || '—', a.up2 || '—'])
+    x.accessories.map((a) => [a.name, price(a.yuan) || a.source, a.description, a.up1 || '—', a.up2 || '—'])
   ),
   notices: table(
-    ['委托', '目标', '金币', '经验', '鹤纹'],
-    x.rewardTable.map((a) => [a.name, a.task, a.g, a.e, a.m])
+    ['委托', '目标', '元宝', '经验'],
+    x.rewardTable.map((a) => [a.name, a.task, a.yuan, a.e])
   ),
   stage: table(
     ['项目', '价格', '本次经验', '改变'],
@@ -102,11 +111,11 @@ const tables = {
   ),
   plans: table(
     ['预算名', '方向', '按清单购买与精修的顺序', '原价'],
-    x.receipts.map((r) => [r.title, r.stats, r.rows.map((z) => z.name).join(' → '), price(...r.total)])
+    x.receipts.map((r) => [r.title, r.stats, r.rows.map((z) => z.name).join(' → '), price(r.yuan)])
   ),
   balance: table(
-    ['路线', '节点', '击破', '等级', '总经验', '入账', '支出', '余金', '余鹤纹', '戏台'],
-    budget.map((r) => [r.route, r.minute, r.kos, r.level, r.xp, r.earn, r.spend, r.coins, r.medals, r.stage + '/3'])
+    ['路线', '节点', '击破', '等级', '总经验', '入账', '支出', '余元宝', '戏台'],
+    budget.map((r) => [r.route, r.minute, r.kos, r.level, r.xp, r.earn, r.spend, r.coins, r.stage + '/3'])
   )
 };
 const file = path.join(__dirname, '../docs/GDD.md');

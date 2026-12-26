@@ -14,7 +14,26 @@ require('./browser-core.cjs')(async ({ base, assert, page, ev, wait, snap }) => 
   assert.equal(await ev('book.skills.length'), 40);
   assert.equal(await ev('Object.values(docs).length'), 4);
   assert.equal(await ev('book.zones.flatMap(z=>book.zones.map(t=>path(z.id,t.id))).filter(x=>x!==null).length'), 169);
-  assert.equal(await ev('book.zones.flatMap(doors).length'), 61);
+  assert.equal(await ev('book.zones.flatMap(doors).length'), 30);
+  assert(await ev(`book.zones.every(z => doors(z).every(d =>
+    doors(city[d.to]).some(back => back.to === z.id && back.key === ({W:'S',S:'W',A:'D',D:'A'})[d.key])))`));
+  assert.equal(await ev("path('street','red').map(x=>x.key).join('')"), 'WW');
+  assert.equal(await ev("path('market','wharf').map(x=>x.key).join('')"), 'SS');
+  await go('schools');
+  for (const group of ['styles', 'teachers', 'tapes'])
+    assert.equal(await page.locator('#' + group + ' article').count(), 3);
+  assert.match(await text('#styles'), /0 \/ 6 \/ 24/);
+  assert.equal(await page.locator('#styles details').count(), 9);
+  await page.locator('#styles summary').last().click();
+  assert.match(await text('#styles'), /掌风/);
+  assert.match(await text('#teachers'), /开门炮/);
+  await click('plan:2');
+  await wait(100);
+  assert.equal(await ev('purse.pick'), 2);
+  await go('schools');
+  await click('goto:video');
+  await wait(100);
+  assert.match(await text('#path'), /阿南/);
   await go('skills');
   assert.equal(await page.locator('#results article').count(), 40);
   await page.fill('#search', '照影');
@@ -22,6 +41,11 @@ require('./browser-core.cjs')(async ({ base, assert, page, ev, wait, snap }) => 
   await click('unfilter');
   await page.selectOption('#from', 'tape');
   assert.equal(await page.locator('#results article').count(), 3);
+  await click('unfilter');
+  await page.selectOption('#from', 'teacher');
+  assert.equal(await page.locator('#results article').count(), 3);
+  await page.fill('#search', '曲小灯');
+  assert.match(await text('#results'), /燕子翻身剪/);
   await click('unfilter');
   await snap('atlas-skills');
   await go('build');
@@ -38,11 +62,10 @@ require('./browser-core.cjs')(async ({ base, assert, page, ev, wait, snap }) => 
   await snap('atlas-build');
   await go('cash');
   await click('wish:3');
-  assert.match(await text('#owe'), /228 金 \+ 3/);
+  assert.match(await text('#owe'), /322 元宝/);
   await page.locator('[data-buy="1"]').check();
   assert.equal(await ev("document.querySelectorAll('.ticket.have').length"), 2);
-  await page.fill('#gold', '144');
-  await page.fill('#seals', '2');
+  await page.fill('#gold', '176');
   assert.match(await text('#owe'), /够了/);
   await click('clearList');
   await click('wish:1');
@@ -74,6 +97,7 @@ require('./browser-core.cjs')(async ({ base, assert, page, ev, wait, snap }) => 
     await page.setViewportSize({ width, height: 844 });
     for (const section of [
       'home',
+      'schools',
       'skills',
       'build',
       'cash',

@@ -8,7 +8,7 @@ const jobs = [
     s: 7,
     a: 12,
     limit: 23,
-    route: '过早街向左走，或进晒衣巷穿红砖门。黎黄陂路左侧交给邱师傅。',
+    route: '过早街街心按 W 到晒衣巷，松开再按 W 到黎黄陂路，左侧照相馆交面。',
     line: '“照相得等光，面不能等。”　师傅按下快门。洗出来的相片里，你的两只脚都没沾地。'
   },
   {
@@ -19,7 +19,7 @@ const jobs = [
     s: 13,
     a: 21,
     limit: 34,
-    route: '过早街路面写着“往江汉关”，沿字向下走。到江汉关右边坐汉阳渡，走到桥埠左侧货仓。',
+    route: '过早街街心按 S 到江汉关，按 D 走到右侧过街，进汉阳桥埠后在左侧货仓交面。',
     line: '“扛包不靠蛮力，脚下要留活口。”　师傅把筷子往碗沿一搭，示范了两步。'
   },
   {
@@ -30,7 +30,7 @@ const jobs = [
     s: 11,
     a: 18,
     limit: 30,
-    route: '过早街右行至司门口，穿巷进户部巷，在最右边的戏台交面。',
+    route: '过早街按 D 走到最右进入户部巷，右侧戏台交面。',
     line: '“我还没把前奏拉完，你就到了！”　她揭开盖子，芝麻酱还是香的。'
   }
 ];
@@ -53,7 +53,7 @@ function noodlePay(id, seconds) {
 function jobBoard() {
   panel = 'jobs';
   let s =
-    '<p class="info">手提一碗热干面，亲自交给街坊。走出店门开始计时，挨一次打加 1.5 秒。走门洞、乘船、换街都行。地图可查路，快速前往会放弃本单。</p>';
+    '<p class="info">走出店门开始计时，挨一次打加 1.5 秒。按 G 查路，街心用 W / S，街口用 A / D。换街后松开再按，靠近收面人按 E。</p>';
   s +=
     '<div class="grid one">' +
     jobs
@@ -91,16 +91,23 @@ function jobBoard() {
 }
 function runHint() {
   if (!race) return '';
-  let j = jobs[race.id];
-  if (j.zone === zone) return '交给 ' + j.who + (touchHints ? '　·　点一下对方' : '　·　靠近按 E');
-  return (
-    {
-      street: ['← 黎黄陂路 / 进晒衣巷', '路面往江汉关 ↓ 再乘汉阳渡', '司门口 → 户部巷'],
-      alley: ['穿门去黎黄陂路', '江汉关 → 搭驳船', '过早街 → 司门口'],
-      pier: ['黎黄陂路 ←', '坐驳船到汉阳', '过早街 → 司门口'],
-      market: ['← 过早街', '户部巷 → 汉阳', '穿巷去户部巷']
-    }[zone]?.[race.id] || j.where
-  );
+  const j = jobs[race.id];
+  if (j.zone === zone) return '交给 ' + j.who + '　·　靠近按 E';
+  const step = streetRoute(zone, j.zone)[0];
+  return step ? step.where + ' ' + step.key + '　·　' + world[step.to].name : j.where;
+}
+let mapSelection = 'street';
+function streetOutside(place) {
+  while (world[place].host) place = world[place].host;
+  return place;
+}
+function mapDirection(code) {
+  const key = { KeyW: 'W', KeyS: 'S', KeyA: 'A', KeyD: 'D',
+    ArrowUp: 'W', ArrowDown: 'S', ArrowLeft: 'A', ArrowRight: 'D' }[code];
+  if (panel !== 'map' || !key) return false;
+  const next = streetPaths[mapSelection].find(step => step.key === key && districts.includes(step.to));
+  if (next) mapPage(next.to);
+  return true;
 }
 function startRun(i) {
   if (race || !jobs[i]) return;
@@ -141,7 +148,7 @@ function finishRun() {
       ' 元宝' +
       (record ? '　／　提档补发 ' + record + ' 元宝' : '') +
       '　／　' +
-      (round ? '三家送齐！另奖 12 元宝与 16 元宝，已计进本次酬劳。' : '本轮已送 ' + countRoutes() + ' / 3 家。') +
+      (round ? '三家送齐！另奖 28 元宝，已计进本次酬劳。' : '本轮已送 ' + countRoutes() + ' / 3 家。') +
       '</p>';
   if (first) {
     boost(1);
@@ -159,7 +166,7 @@ function finishRun() {
   if (db.times.every(Boolean) && !flag('allMeals')) {
     mark('allMeals');
     settle('三路送达', 0, 0, 2, true);
-    learn.push('三路全通 · 元宝 +2');
+    learn.push('三路全通 · 元宝 +32');
   }
   write();
   chime();
@@ -181,7 +188,7 @@ function finishRun() {
       '<p class="info">' +
       (first ? '腿力 +1。' : '') +
       (learn.some((v) => v.includes('穿巷步')) ? ' 轻功 +1。' : '') +
-      (!known(4, 3) ? '跑出一次甲等，或两条路线都至少乙等，能再学穿巷步。' : '你已经掌握周记的两本秘籍。') +
+      (!known(5, moveKeys[5].indexOf('blink')) ? '跑出一次甲等，或两条路线都至少乙等，能再学穿巷步。' : '你已经掌握周记的两本秘籍。') +
       '</p><div class="row">' +
       btn('回周记再接一单', 'moreRuns') +
       btn('查看武学', 'load') +
@@ -204,7 +211,7 @@ function goTo(k) {
   if (race)
     return simple(
       '面还热着',
-      '快速前往会放弃手里的送面单。步行、穿巷和乘船不受影响。',
+      '快速前往会放弃手里的送面单。步行换街和打开行脚图不受影响。',
       btn('继续送面', 'back', 'primary') + btn('放弃并前往', 'dropGo:' + k)
     );
   travel(k);
@@ -254,6 +261,10 @@ function scoreCard(i, msg = '') {
   s += got
     ? '<div class="row">' + btn('去古琴台', 'go:qin', 'primary') + btn('查看散谱', 'scores') + '</div>'
     : '<div class="row">' + f.options.map((t, j) => btn(t, 'respond:' + j)).join('') + '</div>';
+  if (i === 1 && got && !schoolTeacherKnown(2))
+    s += '<p class="note">把这声船号带到古琴台。听完原带，再找老许学回雁灯。</p>';
+  if (i === 2 && got && !schoolTeacherKnown(1))
+    s += '<p class="note">找齐印铺废样和开锣鼓点，帮曲小灯补灯后，可以请她教燕子翻身剪。</p>';
   if (i === 2 && got)
     s +=
       '<div class="spread bar"><span>街坊们正合力翻修巷口的戏台。</span>' +
@@ -327,6 +338,10 @@ function photographer() {
   return studioScene();
 }
 function streetAction(v, i, s) {
+  if (v === 'mapPick' || (panel === 'map' && v === 'go')) {
+    if (panel === 'map' && districts.includes(s)) mapPage(s);
+    return true;
+  }
   if (v === 'go') {
     goTo(s);
     return true;
@@ -496,7 +511,7 @@ function dojoHit(a, dmg) {
     settle('连云六式', 0, 15, 1);
     write();
     chime();
-    note('连云六式　·　首次连成，元宝 +1', 3);
+    note('连云六式　·　首次连成', 3);
   }
 }
 function dojoTick(dt) {

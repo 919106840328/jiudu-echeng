@@ -7,7 +7,6 @@ const world = {
     min: 314,
     road: true,
     fight: true,
-    edges: ['red', 'market'],
     spawn: 0.5,
     desc: '周记面铺、晒衣巷与翻页漫画屋',
     crates: [
@@ -16,7 +15,6 @@ const world = {
     ],
     doors: [
       [0.234, '周记热干面', 'noodle'],
-      [0.497, '晒衣巷', 'alley'],
       [0.877, '翻页漫画屋', 'comic'],
       [0.68, '阿旗', 'riderTalk', 11]
     ]
@@ -27,7 +25,6 @@ const world = {
     width: 1160,
     min: 329,
     fight: true,
-    edges: ['red', 'pier'],
     spawn: 0.46,
     desc: '旧账印铺、橘猫与木人桩',
     crates: [
@@ -36,8 +33,6 @@ const world = {
     ],
     doors: [
       [0.164, '查印铺', 'print'],
-      [0.308, '穿门 · 黎黄陂路', 'red'],
-      [0.466, '过早街', 'street'],
       [0.675, '墙头橘猫', 'cat'],
       [0.886, '木人桩', 'post']
     ]
@@ -49,15 +44,12 @@ const world = {
     min: 308,
     fight: true,
     road: true,
-    edges: ['red', 'street'],
     spawn: 0.5,
-    desc: '存票、陶二响、小满与轮渡',
+    desc: '存票、陶二响、小满与江堤',
     crates: [[0.076, 346]],
     doors: [
       [0.19, '查票根', 'ticket'],
-      [0.388, '乘车 · 古琴台', 'qin'],
       [0.634, '小满', 'man', 2],
-      [0.9, '驳船 · 汉阳', 'wharf'],
       [0.509, '陶二响', 'watch', 8]
     ]
   },
@@ -66,11 +58,9 @@ const world = {
     mood: '月湖 · 听琴',
     width: 1110,
     min: 318,
-    edges: ['pier', 'wharf'],
     spawn: 0.51,
     desc: '与老许重听录音，湖畔弹琴',
     doors: [
-      [0.119, '江汉关', 'pier'],
       [0.422, '老许', 'xu', 3],
       [0.719, '抚琴 · 听江', 'strings']
     ]
@@ -82,14 +72,11 @@ const world = {
     min: 315,
     road: true,
     fight: true,
-    edges: ['street', 'foodlane'],
     spawn: 0.534,
     desc: '藕汤、蛇山石阶与夜市饰品摊',
     crates: [[0.369, 349]],
     doors: [
       [0.158, '桂嫂藕汤', 'soup'],
-      [0.354, '穿巷 · 户部巷', 'foodlane'],
-      [0.545, '登楼 · 黄鹤楼', 'tower'],
       [0.86, '饰品摊', 'store', 6]
     ]
   },
@@ -98,11 +85,9 @@ const world = {
     mood: '蛇山 · 月夜',
     width: 1120,
     min: 323,
-    edges: ['foodlane', 'market'],
     spawn: 0.44,
     desc: '踏墨寻鹤、合照与画中擂台',
     doors: [
-      [0.105, '下山 · 司门口', 'market'],
       [0.366, '踏墨寻鹤', 'tiles'],
       [0.593, '工友合照', 'photo'],
       [0.825, '画中夜擂', 'seal']
@@ -115,13 +100,11 @@ const world = {
     min: 311,
     fight: true,
     road: true,
-    edges: ['pier', 'street'],
     spawn: 0.52,
     desc: '照相馆、红砖门洞与唱片摊',
     crates: [[0.669, 352]],
     doors: [
       [0.197, '邱师傅的照相馆', 'studio', 10],
-      [0.497, '穿门 · 晒衣巷', 'alley'],
       [0.86, '唱片摊 · 访谱', 'disc']
     ]
   },
@@ -131,7 +114,6 @@ const world = {
     width: 1190,
     min: 302,
     fight: true,
-    edges: ['qin', 'foodlane'],
     spawn: 0.47,
     desc: '货仓学棍，登船寻谱',
     crates: [
@@ -141,9 +123,7 @@ const world = {
     ],
     doors: [
       [0.141, '货仓 · 竹棍', 'staff'],
-      [0.432, '听船号 · 访谱', 'boat'],
-      [0.622, '渡口 · 江汉关', 'pier'],
-      [0.91, '拾级 · 古琴台', 'qin']
+      [0.432, '听船号 · 访谱', 'boat']
     ]
   },
   foodlane: {
@@ -152,13 +132,10 @@ const world = {
     width: 1210,
     min: 320,
     fight: true,
-    edges: ['market', 'tower'],
     spawn: 0.472,
     desc: '蒸笼铺、曲小灯与戏台鼓谱',
     doors: [
       [0.145, '笼屉铺', 'steam'],
-      [0.463, '司门口', 'market'],
-      [0.706, '桥下 · 汉阳', 'wharf'],
       [0.889, '戏台 · 访谱', 'stage'],
       [0.29, '曲小灯', 'lantern', 9]
     ]
@@ -170,9 +147,7 @@ const world = {
     width: 960,
     min: 371,
     spawn: 0.52,
-    edges: ['street', 'street'],
     doors: [
-      [0.157, '回到街上', 'street'],
       [0.418, '看赊账簿', 'ledger'],
       [0.751, '周姨 · 看菜单', 'food', 0]
     ]
@@ -184,9 +159,7 @@ const world = {
     width: 960,
     min: 369,
     spawn: 0.47,
-    edges: ['street', 'street'],
     doors: [
-      [0.088, '回到街上', 'street'],
       [0.343, '阿梨 · 学招', 'book', 1],
       [0.622, '归还铜铃', 'bell'],
       [0.876, '上楼 · 录像厅', 'video']
@@ -199,9 +172,7 @@ const world = {
     width: 960,
     min: 360,
     spawn: 0.36,
-    edges: ['comic', 'comic'],
     doors: [
-      [0.112, '下楼 · 漫画屋', 'comic'],
       [0.524, '阿南 · 借带', 'tape', 4],
       [0.855, '倒带看片尾', 'reel']
     ]
@@ -213,62 +184,103 @@ const world = {
     width: 960,
     min: 355,
     spawn: 0.51,
-    edges: ['market', 'market'],
     doors: [
       [0.299, '桂嫂 · 看菜单', 'food', 5],
-      [0.588, '听一段往事', 'soupStory'],
-      [0.87, '回到夜市', 'market']
+      [0.588, '听一段往事', 'soupStory']
     ]
   }
 };
 const districts = ['street', 'alley', 'red', 'pier', 'wharf', 'qin', 'market', 'foodlane', 'tower'];
 const shopItems = { noodle: [0, 1, 2], soup: [3, 4, 5] };
-// The foreground mouth only takes up a short part of an outdoor crosswalk.
-const foreground = {
-  street: [0.495, 'pier'],
-  alley: [0.466, 'street'],
-  red: [0.498, 'pier'],
-  pier: [0.506, 'street'],
-  wharf: [0.624, 'pier'],
-  qin: [0.495, 'pier'],
-  market: [0.556, 'street'],
-  foodlane: [0.456, 'market'],
-  tower: [0.512, 'market']
-};
+// Streets, threshold markings, the route finder and the map all use this
+// grid. A missing neighbour is a dead end. The four interiors have a
+// separate W doorway on their host and can only be left via S.
+const streetGrid = [
+  [null,  'red',    'tower'],
+  [null,  'alley',  'market'],
+  ['qin', 'street', 'foodlane'],
+  [null,  'pier',   'wharf']
+];
+const streetCenters = { red: 477, tower: 492, alley: 447, market: 523, street: 477, foodlane: 444, pier: 550, wharf: 526 };
+const foreground = {};
+const streetPaths = Object.fromEntries(Object.keys(world).map(id => [id, []]));
+for (const [id, place] of Object.entries(world)) {
+  place.edges = [null, null];
+  for (const [x, , target] of place.doors) {
+    if (!world[target]) continue;
+    world[target].host = id;
+    streetPaths[id].push({ key: 'W', to: target, x, where: x < .5 ? '左侧门' : '右侧门' });
+    streetPaths[target].push({ key: 'S', to: id, x: null, where: target === 'video' ? '下楼' : '出店' });
+  }
+}
+streetGrid.forEach((row, r) => row.forEach((id, col) => {
+  if (!id) return;
+  const place = world[id], center = (streetCenters[id] ?? 480) / 960;
+  const above = streetGrid[r - 1]?.[col], below = streetGrid[r + 1]?.[col];
+  if (above) {
+    place.doors.push([center, world[above].name, above]);
+    place.doors.sort((a, b) => a[0] - b[0]);
+    streetPaths[id].push({ key: 'W', to: above, x: center, where: '街心' });
+  }
+  if (below) {
+    foreground[id] = [center, below];
+    streetPaths[id].push({ key: 'S', to: below, x: center, where: '街心' });
+  }
+  const [left, right] = place.edges = [row[col - 1] ?? null, row[col + 1] ?? null];
+  if (left) streetPaths[id].push({ key: 'A', to: left, x: 0, where: '走到最左' });
+  if (right) streetPaths[id].push({ key: 'D', to: right, x: 1, where: '走到最右' });
+}));
+for (const steps of Object.values(streetPaths))
+  steps.sort((a, b) => 'SWAD'.indexOf(a.key) - 'SWAD'.indexOf(b.key));
+function streetRoute(from, target) {
+  const queue = [[from, []]], seen = new Set([from]);
+  for (const [id, path] of queue) {
+    if (id === target) return path;
+    for (const step of streetPaths[id]) {
+      if (seen.has(step.to)) continue;
+      seen.add(step.to);
+      queue.push([step.to, path.concat(step)]);
+    }
+  }
+  return [];
+}
 function downExit() {
-  if (isRoom()) return scene.edges[0];
+  if (isRoom()) return scene.host;
   const a = foreground[zone];
-  return a && abs(player.x - a[0] * scene.width) < 81 ? a[1] : null;
+  return a && abs(player.x - a[0] * scene.width) < 87 ? a[1] : null;
+}
+function upExit() {
+  // NPCs and stalls can be next to a crossing. E and W have separate
+  // targets, so talking to somebody never steals the route behind them.
+  return doors.find(d => world[d.target] && abs(d.x - player.x) < doorSpan(d))?.target ?? null;
+}
+let streetLatch = '';
+function releaseStreetKey(code) {
+  if (code === 'Key' + streetLatch) streetLatch = '';
 }
 function directionMove(p, dx, dy, dt) {
+  const horizontal = dx < -.35 ? 'A' : dx > .35 ? 'D' : '';
+  const vertical = dy < -.64 ? 'W' : dy > .64 ? 'S' : '';
+  if (streetLatch && horizontal !== streetLatch && vertical !== streetLatch) streetLatch = '';
   if (lock > 0 || walkTo || p.stun > 0 || p.a || p.z > 1 || p.stand) {
     p.held = 0;
     return false;
   }
-  if (dx < -0.35 && p.x <= 29) {
-    travel(scene.edges[0], -1);
-    return true;
-  }
-  if (dx > 0.35 && p.x >= scene.width - 29) {
-    travel(scene.edges[1], 1);
-    return true;
-  }
-  const door = near(),
-    to =
-      dy < -0.64 && p.y <= scene.min + 1 && world[door?.target]
-        ? door.target
-        : dy > 0.64 && p.y >= 501
-          ? downExit()
-          : null;
+  const side = horizontal === 'A' && p.x <= 29 ? -1 : horizontal === 'D' && p.x >= scene.width - 29 ? 1 : 0;
+  const edge = side && horizontal !== streetLatch && scene.edges[side < 0 ? 0 : 1];
+  const to = edge || (vertical === streetLatch ? null :
+    vertical === 'W' && p.y <= scene.min + 3 ? upExit() :
+    vertical === 'S' && p.y >= 490 ? downExit() : null);
   if (!to) {
     p.held = 0;
     return false;
   }
   p.held = p.portal === to ? p.held + dt : dt;
   p.portal = to;
-  if (p.held < (dy > 0 ? 0.18 : 0.1)) return false;
+  if (p.held < (adventureGrip?.school?.state.stride ? .18 : .115)) return false;
   tone(390, 0.13, 'triangle', 0.06, 720);
-  travel(to);
+  travel(to, edge ? side : 0);
+  streetLatch = edge ? horizontal : vertical;
   return true;
 }
 const isRoom = () => scene.room != null;
@@ -286,13 +298,10 @@ function buildDoors() {
   boxes = (scene.crates || []).map(([x, y]) => ({ x: x * scene.width, y }));
 }
 function doorSpan(d) {
-  return zone === 'street' && d.target === 'noodle'
-    ? 137
-    : zone === 'street' && d.target === 'comic'
-      ? 95
-      : zone === 'market' && d.target === 'tower'
-        ? 96
-        : DHOOD + 11;
+  if (!world[d.target]) return DHOOD + 11;
+  if (zone === 'street' && d.target === 'noodle') return 137;
+  if (zone === 'street' && d.target === 'comic') return 95;
+  return 79;
 }
 function near() {
   const p = player;
@@ -308,10 +317,12 @@ function placePlayer(dest, from, edge, reset) {
   buildDoors();
   let x = scene.spawn * scene.width,
     y = scene.min + (isRoom() ? 57 : dest === 'street' ? 89 : 62);
-  let exit = doors.find((h) => h.target === from);
-  if (exit && !reset) {
-    x = exit.x;
-    y = exit.y + 40;
+  if (!reset && !edge) {
+    const back = streetPaths[dest].find(step => step.to === from);
+    if (back?.key === 'W' || back?.key === 'S') {
+      if (back.x != null) x = Math.round(scene.width * back.x);
+      y = back.key === 'S' ? 436 : scene.min + 66;
+    }
   }
   if (edge) {
     x = edge > 0 ? 86 : scene.width - 86;
@@ -332,6 +343,9 @@ function placePlayer(dest, from, edge, reset) {
 }
 function travel(dest, edge = 0, reset = false) {
   if (!Object.hasOwn(world, dest)) return;
+  streetLatch = '';
+  if (typeof streetBattle !== 'undefined') streetBattle.leave();
+  if (typeof schoolReset === 'function') schoolReset();
   adventureGrip?.reset();
   lake = null;
   if (dojo) stopDojo(true);
@@ -390,7 +404,7 @@ function travel(dest, edge = 0, reset = false) {
   if (!db.hintSeen && dest === 'street') {
     db.hintSeen = true;
     note(
-      touchHints ? '点招牌进店，点人物交谈　·　菜单里看地图' : '看招牌靠近门口，向上走进店　·　E 交谈　·　G 看地图',
+      '街心 W / S 换街，店前 W 进门　·　E 交谈　·　G 问路',
       4.1
     );
   } else if (db.guidance && isRoom())
@@ -465,7 +479,8 @@ function summon() {
   if (phase === 'test') {
     if (!alive) {
       if (tSpawn === 2) {
-        spawn('crane', player.x > 540 ? 189 : 871, 388);
+        const guardian = spawn('crane', player.x > 540 ? 189 : 871, 388);
+        if (typeof streetBattle !== 'undefined') streetBattle.enter(guardian);
         phase = 'last';
         note('鹤影现身 · 红圈亮起时轻功跳开');
       } else {
@@ -499,7 +514,8 @@ function summon() {
         ? 30
         : scene.width - 30;
     if (abs(x - player.x) < 230) x = scene.width - x;
-    spawn(kind, clamp(x, 29, scene.width - 29), first ? 365 + i * 38 : rand(scene.min + 10, 485));
+    const member = spawn(kind, clamp(x, 29, scene.width - 29), first ? 365 + i * 38 : rand(scene.min + 10, 485));
+    if (typeof streetBattle !== 'undefined') streetBattle.enlist(member);
   }
   nextSpawn = live + (phase === 'boss' ? 9 : Math.max(3.5, 6.7 - live / 46));
 }

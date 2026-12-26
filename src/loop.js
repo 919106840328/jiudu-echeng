@@ -1,13 +1,15 @@
 function tick(dt) {
   if (mode !== 'play') return;
+  if (typeof streetBattle !== 'undefined' && streetBattle.step(dt)) return;
   clock += dt;
-  score();
+  const practicing = schoolPracticing();
+  if (!practicing) score();
   if (freeze > 0) {
     freeze -= dt;
     return;
   }
   live += dt;
-  tickRun(dt);
+  if (!practicing) tickRun(dt);
   if (dojo) dojoTick(dt);
   shake = Math.max(0, shake - dt * 25);
   chainTime -= dt;
@@ -18,8 +20,8 @@ function tick(dt) {
   p.ranged -= dt;
   if (!dojo) p.qi = Math.min(200, p.qi + dt * blueRegen());
   tickQiHold(p, dt);
-  let dx = +(down.KeyD || down.ArrowRight || false) - +(down.KeyA || down.ArrowLeft || false) + ax,
-    dy = +(down.KeyS || down.ArrowDown || false) - +(down.KeyW || down.ArrowUp || false) + ay;
+  let dx = Number(!!down.KeyD) - Number(!!down.KeyA),
+    dy = Number(!!down.KeyS) - Number(!!down.KeyW);
   lock -= dt;
   fade = Math.max(0, fade - dt);
   if (abs(dx) > 0.1 || abs(dy) > 0.1) walkTo = null;
@@ -53,7 +55,7 @@ function tick(dt) {
   p.x = clamp(p.x, 27, scene.width - 27);
   p.y = clamp(p.y, scene.min, 502);
   adventureGrip?.move(p, grip, beforeX, beforeY, dt);
-  if (!adventureGrip?.grip && !p.toss && directionMove(p, dx, dy, dt)) return;
+  if (!practicing && !adventureGrip?.grip && !p.toss && directionMove(p, dx, dy, dt)) return;
   cam += (clamp(p.x + clamp(dx, -1, 1) * 46 - 480, 0, scene.width - 960) - cam) * (1 - Math.exp(-dt * 6.7));
   camY += ((p.y - 398) * 0.061 - camY) * (1 - Math.exp(-dt * 5.3));
   for (let sh of shots) {
@@ -100,7 +102,7 @@ function tick(dt) {
     if (sh.t <= 0 && !shots.some((x) => x !== sh && x.a === a && x.t > 0)) reward(a);
   }
   shots = shots.filter((s) => s.t > 0);
-  summon();
+  if (!practicing) summon();
   for (let f of foes) {
     enemy(f, p, dt);
     if (mode !== 'play') return;
@@ -113,16 +115,18 @@ function tick(dt) {
         f.y += s * dt * 14;
         f.x += s * dt * 20;
       }
-  featherStep(dt);
+  if (!practicing) featherStep(dt);
   if (mode !== 'play') return;
   if (lake) {
     reflectTick(dt);
     if (mode !== 'play') return;
   }
-  road(dt);
-  if (mode !== 'play') return;
-  deliver(dt);
-  tickDrops(dt);
+  if (!practicing) {
+    road(dt);
+    if (mode !== 'play') return;
+    deliver(dt);
+    tickDrops(dt);
+  } else schoolTrialTick();
   effects = effects.filter((e) => (e.t += dt) < e.life);
   for (let b of bits) {
     b.x += b.vx * dt;
@@ -156,6 +160,13 @@ function frame(t) {
   const delta = then ? Math.min(0.085, (t - then) / 1000) : 0;
   then = t;
   ambient += delta;
+  if (typeof streetCinema !== 'undefined') streetCinema.tick(delta);
+  if (mode === 'menu' && panel === 'folio') journalUI.tick(delta);
+  if (mode === 'menu' && panel === 'school') {
+    schoolDemoFrame(delta);
+    requestAnimationFrame(frame);
+    return;
+  }
   if (mode === 'play') {
     accum += delta;
     while (accum >= 1 / 60 && mode === 'play') {
@@ -170,6 +181,7 @@ function frame(t) {
   if (
     mode === 'play' ||
     mode === 'start' ||
+    mode === 'dialog' ||
     mode === 'mini' ||
     (mode === 'filmstrip' && projection && t - projection.stamp < 195) ||
     frames < 2

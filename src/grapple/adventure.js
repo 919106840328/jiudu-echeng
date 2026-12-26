@@ -8,14 +8,20 @@ const grappleState = {
       y:axis('KeyS','ArrowDown','KeyW','ArrowUp',ay)};
   },
   report(key,name,ms,failed) {
-    if(failed) note(name.startsWith('抓空')?'贴近普通敌人再抓，首领无法被抓。':name,1.25);
+    if(!failed)return;
+    const closed=foes.some(f=>f.rank==='elite'&&!f.dying&&!f.embed&&
+      abs(f.x-player.x)<100&&abs(f.y-player.y)<38&&!adventureGrip.street?.open(f));
+    if(closed&&name.startsWith('抓空'))note('教头架势未破，正踢或避开棍招再按 L。',1.4);
+    else note(name.startsWith('抓空')?'贴近普通敌人再抓，首领无法被抓。':name,1.25);
   },
   reach:data.grab[2],
-  damage:applyDamage,
+  damage(...args){applyDamage(...args);},
   throwDamage:()=>Math.round(data.grab[4]*(1+.06*tune(0))),
   follow(){moves.push({k:'KeyJ',t:clock,qi:false});},
   onDrop(g){moves=moves.filter(m=>m.pair!==g);},
   onCatch(){
+    if(grappleState.grip.f.rank==='elite')grappleState.grip.f.opening=0;
+    if(typeof schoolLessonCatch==='function')schoolLessonCatch(grappleState.grip.f);
     // Convert commands issued within the four-frame startup, in input order.
     const queued=moves;
     moves=[];
@@ -51,7 +57,14 @@ function queueGrip(k,dir=grappleState.vector()){
 }
 function gripKey(k){
   const s=grappleState,p=player;
-  if(s.grip){queueGrip(k);return true;}
+  if(s.grip){
+    if(k==='KeyL' && adventureGrip.school?.enabled()){
+      s.input={start:performance.now(),palm:s.grip,used:false};return true;
+    }
+    if(s.input)s.input.used=true;
+    queueGrip(k);return true;
+  }
+  if(!s.input && adventureGrip.school?.queue(k))return true;
   if(k==='KeyJ'){
     const flying=foes.find(f=>f.flight?.wall && f.flight.d===p.dir);
     if(flying){flying.flight.follow=true;return true;}
@@ -87,6 +100,11 @@ function gripHold(p){
   if(released)s.input=null;
   if(press.used || p.stun>0 || p.z>0 || !p.hp)return;
   const elapsed=performance.now()-press.start;
+  if(press.palm){
+    if(released&&elapsed+1e-6>=200&&s.grip===press.palm)
+      moves.push({k:'palm',t:clock,pair:press.palm,ms:elapsed});
+    return;
+  }
   if(elapsed+1e-6<200){
     if(released)moves=[{k:'grab',t:clock,face:s.vector().x||p.dir}];
     return;
@@ -98,11 +116,20 @@ function gripHold(p){
   if(!qiCost[kind] && kind!=='parry')press.used=true;
   if(p.a?.normal){reward(p.a);p.a=null;}
   startQiKey(kind);
+  if(p.qiHold?.charge&&adventureGrip.school?.enabled())p.qiHold.since=press.start;
 }
 function gripAction(p,m){
-  if(m.pair)return m.pair!==grappleState.grip || gripActA(m);
+  if(m.pair){
+    if(m.pair!==grappleState.grip)return true;
+    if(m.k==='palm')return adventureGrip.school.palmStrike(m.pair,m);
+    const used=gripActA(m);
+    if(used)adventureGrip.school?.afterGrip(m);
+    return used;
+  }
   if(clock-m.t>.295)return true;
   if(p.toss>(action21.toss.end-action21.toss.link)/60+1e-6)return false;
+  const used=adventureGrip.school?.action(p,m);
+  if(used!=null)return used;
   const pin=m.k==='KeyJ' && !m.qi && !p.z && targetA(true);
   if(!pin && m.k!=='grab' && m.k!=='dodge')return null;
   if(p.z || p.stand || !normalOpenA(p.a))return false;
@@ -129,8 +156,10 @@ function gripTick(p,dt){
 function gripMove(p,g,x,y,dt){
   if(p.toss>.10 && p.stun<=0){p.x=x;p.y=y;p.dir=p.turnDir;}
   if(grappleState.grip)dragGrip(p,g,x,y,dt);
+  adventureGrip.school?.advanceStride(x,y,dt);
 }
 function gripInjury(car,from) {
+  adventureGrip.school?.reset(player);
   const foe=foes.find(f=>f.a && abs(f.x-from)<1);
   cue23(car?'slam':foe?.kind==='stick'?'elbow':foe?.kind==='shade'?'kick':'jab',.43,.93);
   if(foe?.kind==='stick')cue23('wood',.21,1.38);
@@ -139,6 +168,7 @@ function gripInjury(car,from) {
   if(player.qiHold)endQiHold();
 }
 function resetGrip(){
+  adventureGrip.school?.reset(player);
   cancelGripInput();
   releaseGripA();
   if(player)player.toss=0;
@@ -152,19 +182,20 @@ function resetGrip(){
   grappleState.pops=[];grappleState.debris=[];grappleState.scars=[];
 }
 function cancelGripInput(){
+  adventureGrip.school?.cancel();
   grappleState.input=null;
   if(player?.qiHold)endQiHold(player);
   quiet23();
 }
 function gripFigure(f){
-  if(f.embed){embeddedA2(f);return true;}
-  if(f.flight&&!f.flight.free)return true;
-  if(f!==player && f.held){
-    const x=proj(f.x,f.y),y=sightY(f.y);
-    rect(x-23,y-121,46,5,'#2b1721');rect(x-22,y-120,44*f.hp/f.max,3,'#f58762');
+  if(f.embed){
+    if(f.rank==='elite'){
+      c.save();craterOriginA2(f.crater);pinnedBody21(f,f.crater);c.restore();
+    }else embeddedA2(f);
     return true;
   }
-  return false;
+  if(f.flight&&!f.flight.free)return true;
+  return f!==player&&!!f.held;
 }
 function gripPose(f,info){
   if(f.flight)flightFigureA2(f);
@@ -178,15 +209,20 @@ function gripOverlay(){
   debrisA2();
   const g=grappleState.grip,p=player;
   const x=proj(p.x,p.y),y=sightY(p.y)-161*depth(p.y);
-  if(g){
+  if(g&&grappleState.input?.palm&&!grappleState.input.used){
+    const t=performance.now()-grappleState.input.start;
+    tagA(x,y,'松手 · 震掌 35 气',gold,164,clamp(t/200,0,1));
+  } else if(g){
     const wall=wallA(p,grappleState.vector());
     tagA(x,y,'抓打 '+g.count+'/3   K 摔'+wall,gold,wall?172:138,clamp(1-g.age/2.4,0,1));
   } else if(grappleState.input && !grappleState.input.used){
     const elapsed=performance.now()-grappleState.input.start;
     const k=heldArt();
     if(elapsed<200)tagA(x,y,'松手抓头',gold,108,elapsed/200);
+    else if(p.qiHold?.charge&&p.qiHold.since!=null&&db.inner===2&&schoolRank()>=1&&['beam','triple'].includes(k))
+      tagA(x,y,elapsed>=500?'松手 · 叠浪':'蓄力 · 叠浪',jade,142,clamp((elapsed-200)/300,0,1));
     else if(p.qiHold?.charge)tagA(x,y,'松手 · '+books[5][2][moveKeys[5].indexOf(k)][0],jade,142,clamp(p.qiHold.t/1.2,0,1));
-  }
+  } else adventureGrip.school?.hint(x,y);
 }
 // Extraction of the old battle engine for standalone studies leaves this null.
 adventureGrip={key:gripKey,hold:gripHold,act:gripAction,tick:gripTick,move:gripMove,

@@ -2,7 +2,7 @@
 function practiceGrip(kind='stick',x=500,y=0,hp=350){
   reset();still();boxes=[];player.dir=x>scene.width/2?-1:1;
   player.x=x;player.y=scene.min+42+y;player.qi=200;
-  db.known.push('5-1','5-4');db.slots[5]=4;
+  assert(known(5,1) && known(5,4));assert.equal(db.slots[5],4);
   return freshF(kind,player.dir*53,hp);
 }
 function tickDraw(n=1){for(let j=0;j<n;j++){sim(1/60);draw();}}
@@ -20,21 +20,27 @@ for(const imported of [false,true]){
   reset();still();boxes=[];player.dir=1;player.x=500;
   if(imported)db=normalizeSave(JSON.parse(exportState()));
   assert.deepEqual(db.known,[]);
-  assert.equal(db.slots[5],0);assert(known(5,2));
+  assert.equal(db.slots[5],4);assert(known(5,1)&&known(5,2)&&known(5,4));
   assert.equal(books[5][2][2][1],0);
   const f=freshF('stick',53,98);
   catchF(f);key('KeyJ');tickDraw(10);assert.equal(f.hp,92);
   key('Space');tickDraw(2);assert(!f.held);
 }
-reset();still();
+reset();still();player.qi=200;
+down.KeyL=true;key('KeyL');tickDraw(11);assert(!player.a&&!player.qiHold);
+tickDraw(1);assert.equal(player.qiHold?.kind,'beam');
+liftL();assert.equal(player.a?.kind,'beam');assert(!grappleState.grip);
+// An old slot-zero save still holds the original parry after the migration.
+reset();still();db.slots[5]=0;db=normalizeSave(JSON.parse(exportState()));
+assert.equal(db.slots[5],0);assert(known(5,1)&&known(5,4));
 down.KeyL=true;key('KeyL');tickDraw(11);assert(!player.a);
 tickDraw(1);assert.equal(player.a?.kind,'parry');
 liftL();assert(!grappleState.grip && !player.qiHold);
 
-reset('comic');still();slot=5;panel='book';db.known.push('5-4');db.slots[5]=4;
+reset('comic');still();slot=5;panel='book';
 const wallet=db.coins;
 inventoryAction('buy',2,player);inventoryAction('buy',2,player);
-assert.equal(db.coins,wallet);assert.deepEqual(db.known,['5-4']);
+assert.equal(db.coins,wallet);assert.deepEqual(db.known,[]);
 assert(known(5,2));assert.equal(db.slots[5],4);
 assert.equal(moveKeys[5][2],'grab');
 assert.equal(normalizeSave(JSON.parse(JSON.stringify(db))).slots[5],4);

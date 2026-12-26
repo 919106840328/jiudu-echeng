@@ -21,6 +21,7 @@ browserQA(async ({ page, ev, click, press, snap, freezeFrame, assert }) => {
   };
   await freezeFrame();
   await click('begin');
+  await press('e');
   await click('skip');
   await step(35);
   await press('b');
@@ -40,7 +41,7 @@ browserQA(async ({ page, ev, click, press, snap, freezeFrame, assert }) => {
   await step(88);
   await at("dojo.lesson==='wind'&&imminentHit(player,foes[0])");
   await snap('wind-cue');
-  await press('u');
+  await press('l');
   await step(13);
   await snap('wind-turn');
   await press('k');
@@ -66,12 +67,26 @@ browserQA(async ({ page, ev, click, press, snap, freezeFrame, assert }) => {
   await snap('toss2');
   await step(29);
   await ev(
-    "db.coins=235;db.medals=8;db.ranks={2:1};db.owned.push(5);db.acc=[0,5];db.master=[19,8,7];db.inner=0;db.level=4;db.stat=[2,1,1,1,2,3];db.extra=[1,0,1,1,2,0];db.points=2;db.tasted=[0,2];db.known.push('6-1','5-4');db.slots[5]=4;true"
+    "db.coins=235;db.medals=8;db.ranks={2:1};db.owned.push(5);db.acc=[0,5];db.schools=[true,true,true];db.master=[19,8,7];db.inner=0;db.level=4;db.stat=[2,1,1,1,2,3];db.extra=[1,0,1,1,2,0];db.points=2;db.tasted=[0,2];db.known.push('0-1','5-4');db.slots[5]=4;true"
   );
   await press('b');
   await snap('growth');
   await click('path');
+  await ev('schoolDemoFrame(0.1)');
   await snap('school');
+  const beforeChart = await ev('exportState()');
+  await press('Tab');
+  await at("schoolHall.form===1 && document.querySelector('[role=tab][aria-selected=true]').id==='school-tab-1'");
+  await press('s');
+  await click('schoolNode:5');
+  await at("schoolHall.rank===2 && db.inner===0");
+  await press('r');
+  await at("schoolPracticing() && db.inner===1 && schoolRank()===2");
+  await step(23);
+  await press('e');
+  await press('Shift+Tab');
+  await at("panel==='school' && schoolHall.form===0");
+  assert.equal(await ev('exportState()'), beforeChart);
   await click('outfits');
   await click('memorize:0');
   await snap('wardrobe');
@@ -101,7 +116,9 @@ browserQA(async ({ page, ev, click, press, snap, freezeFrame, assert }) => {
     await ev(
       "{const k='" + act + "',id=moveKeys.findIndex(row=>row.includes(k));db.slots[id]=moveKeys[id].indexOf(k);true}"
     );
-    if (act === 'sixRay') await press('i');
+    if (act === 'sixRay') {
+      await page.keyboard.down('l'); await page.waitForTimeout(255); await page.keyboard.up('l');
+    }
     else {
       await page.keyboard.down('l');
       await press(act === 'forge' || act === 'gate' ? 'j' : 'k');
@@ -141,7 +158,7 @@ browserQA(async ({ page, ev, click, press, snap, freezeFrame, assert }) => {
   await click('skip');
   await go('qin');
   await ev('player.x=703;player.dir=1;player.y=426;true');
-  await press('u');
+  await page.keyboard.down('l'); await page.waitForTimeout(255); await page.keyboard.up('l');
   await step(14);
   await snap('waterStep');
   console.log('Gamepad-style menus, exact evasion followup and growth screens OK');

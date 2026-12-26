@@ -1,17 +1,29 @@
+// The chapter jacket and silent cuts are part of the sequence. Only spoken lines go into the exported dialogue.
+const openingShots = [
+    {id:'cover',duration:2.45},
+    {id:'walk',duration:3.85,fx:[[.24,'dawn'],...[.5,.87,1.24,1.61,1.98,2.35,2.72,3.09,3.46].map(t=>[t,'step'])]},
+    {id:'driver',who:'沈砚',face:0,text:'下车时，我问司机过早街怎么走。\n他看了我一眼。“你昨天不才问过？”'},
+    {id:'vow',who:'沈砚',face:0,text:'下山第一天。这句开场白，我在车上练了四个钟头。\n咳。路见不平，拔——',fx:[[.65,'bowl']]},
+    {id:'call',who:'周姨',text:'蓝褂子！帮我拦一哈——',fx:[[.05,'bowl'],[1.17,'horn']]},
+    {id:'stop',duration:1.55,fx:[[.01,'horn'],[.33,'step'],[.54,'step'],[.72,'run'],[.88,'step'],[1.08,'skid'],[1.28,'snap']]},
+    {id:'white',who:'沈砚',text:'喇叭一响，后半句没了。水洼里闪过一张白脸。\n我伸手，拦住了跑得最快的那个。'},
+    {id:'palm',who:'沈砚',text:'站住！\n……周姨，给您拦住了！',fx:[[.01,'palm']]},
+    {id:'hero',who:'余小满',face:3,text:'大侠。',fx:[[.55,'bird']]},
+    {id:'shoe',who:'余小满',text:'你踩着我鞋带了。',delay:.67,fx:[[.13,'taut'],[.54,'drip']]},
+    {id:'oops',who:'沈砚',face:1,text:'……对不住！\n头一回行侠，脚比脑子快。',fx:[[.03,'lift']]},
+    {id:'noodle',who:'周姨',text:'红头巾！我叫她拦的是送面的！\n人家少提了一碗，你倒给我拦了个木匠！',fx:[[.08,'bowl'],[1.86,'bowl']]},
+    {id:'extra',who:'周姨',text:'周姨把第二碗面塞进小满手里。\n“两碗的钱，只提一碗走。还有一碗，给你旁边那个苕！”'},
+    {id:'lace',duration:1.3,fx:[[.08,'cloth'],[.45,'wind'],[.99,'paper']]},
+    {id:'gust',duration:3.85,fx:[[.02,'gust'],[.22,'paper'],[.49,'flutter'],[.93,'paper'],[1.47,'flutter'],[2.26,'paper'],[3.22,'wind']]},
+    {id:'nine',who:'余小满',face:4,text:'九张！一张都不能少！\n我们九个搭台子的，工钱全记在上头。',fx:[[.03,'wind']]},
+    {id:'masks',who:'沈砚',face:2,text:'我刚松手，巷子里又探出三张一模一样的白脸。\n小满这回也在往后退。'},
+    {id:'split',who:'余小满',text:'巷子里那几张我去追。\n水洼边那张，劳你帮我压住！',fx:[[.16,'paper']]},
+    {id:'rise',duration:2.88,fx:[[.07,'flutter'],[.9,'drip'],[1.32,'paper'],[1.77,'fold'],[2.22,'mask']]},
+    {id:'legs',who:'沈砚',face:2,text:'这回我听全了，拦纸。\n……周姨，你们这儿的纸还会扎马步？'},
+    {id:'start',duration:1.04,fx:[[.01,'run'],[.47,'fold']]}
+];
 const story = {
-  opening: [
-    [
-      '鄂城 · 过早街',
-      '下山第一天，我把“路见不平”四个字在长途车上背了一路。进鄂城第一件事，是问司机过早街怎么走。他说：“你昨天不才问过？”'
-    ],
-    ['周姨', '“蓝褂子！帮我拦一哈——”　喇叭一响，后半句没了。我在水洼里看见一张白脸，伸手拦住了那个跑得最快的人。'],
-    [
-      '小满',
-      '“大侠，你踩着我鞋带了。”　周姨把第二碗面塞进她手里。“两碗的钱，只提一碗走。还有一碗，给你旁边那个苕！”'
-    ],
-    ['沈砚', '我刚松手，巷子里又探出了三张一模一样的白脸。小满这回也在往后退。'],
-    ['小满', '“是风！拦住那几张纸！我们九个装台人的工钱全记在上头。”　纸片一折，站了起来。']
-  ],
+  opening: openingShots.filter(s => s.text).map(s => [s.who, s.text]),
   ledger: [
     ['周姨', '“都说没见过那九个人。那我这九碗面、九双筷子，还能自己跑到江对岸去？”'],
     ['沈砚', '捞面笊篱底下压了一张复写纸。九碗，卤牛肉只加了一份。写着“给扛灯架的那个，他今天过生”。']
@@ -108,7 +120,9 @@ function visitPoint(k) {
     }
     return afterStory(
       k,
-      db.pages > before
+      k === 'print' && first && !schoolTeacherKnown(0)
+        ? '查过印铺了。到右边木人桩，读一读铁杆教头的留字。'
+        : db.pages > before
         ? '新凭据　' + db.pages + ' / 3　·　按 N 看江城志'
         : first
           ? '这处记载和已找回的凭据对上了。'
@@ -142,10 +156,12 @@ function visitPoint(k) {
     if (!flag('record')) {
       mark('record');
       settle('老许的原带', 0, 16);
-      return afterStory('record', '得到老许的原带　·　带齐三张凭据到江汉关找小满');
+      return afterStory('record', db.scores.includes('boat') && !schoolTeacherKnown(2)
+        ? '原带收好了。再找老许，问问船号的回声。'
+        : '得到老许的原带　·　带齐三张凭据到江汉关找小满');
     }
     let soup = flag('freshSoup') && db.food[5] > 0 && !flag('feed');
-    return simple(
+    return schoolTeacherPoint(2,
       '月湖 · 老许',
       flag('feed')
         ? '“汤喝完了。下回我跟你一道去看桂嫂。”'
@@ -160,7 +176,7 @@ function visitPoint(k) {
       db.reunited = true;
       settle('后半句话', 26, 56, 1);
       chime();
-      return afterStory('done', '第一回 · 后半句话　完成　／　26 元宝、1 元宝　·　去黎黄陂路取底片');
+      return afterStory('done', '第一回 · 后半句话　完成　／　42 元宝　·　去黎黄陂路取底片');
     }
     return simple(
       '小满 · 九个人的名字',
@@ -177,8 +193,8 @@ function visitPoint(k) {
       return;
     }
     if (phase === 'boss')
-      return simple('裁纸客', '金面人就在巷里。可以随时离开，再回来继续交手。', btn('先试招', 'dojo'));
-    return simple(
+      return schoolTeacherPoint(0, '裁纸客', '金面人就在巷里。可以随时离开，再回来继续交手。', btn('先试招', 'dojo'));
+    return schoolTeacherPoint(0,
       '小巷 · 桩前留字',
       '“打够两拳，把脚接上。听得见木头响第三声，才算一整招。”<br>两拳一腿挑空，起跳接两拳一腿。试招内可以另练闪身反击。借桩调息回复一格必杀气，每次进巷限一次。' +
         (db.pages < 3 ? '<br>另有一张戏报，集齐三张凭据会显出裁纸客。' : '<br>金面人就在印铺背后，随时可以约战。'),
@@ -220,6 +236,11 @@ function journal() {
     objective() +
     '</p><div class="grid one">' +
     chapterCards(tag) +
+    schoolTeachers.map((t, i) => card(
+      t.teacher + '　·　' + manuals.find(m => m[1] === t.id)[2],
+      t.route + '。',
+      tag(t.ready() ? '可请教' : '访师', schoolTeacherKnown(i))
+    )).join('') +
     card(
       '九人一台戏　' + db.showLevel + ' / 3',
       '在户部巷戏台对出鼓点，帮街坊挂灯、开锣和复演。最后悟得两格气的九渡归鹤。',
@@ -276,17 +297,17 @@ function journal() {
     card(
       '周记 · 趁热走',
       '进周记看菜单，接送面单。准时得过江双飞腿，任一甲等或两条路线达到乙等可学穿巷步。',
-      tag(db.times.filter(Boolean).length + ' / 3', known(4, 3))
+      tag(db.times.filter(Boolean).length + ' / 3', known(4, moveKeys[4].indexOf('twin')))
     ) +
     card(
       '伯牙与子期　' + db.scores.length + ' / 3',
       '找齐三折琴谱，在古琴台合奏。命中 16 音习得远程秘籍「知音破阵曲」。',
-      btn(known(5, 3) ? '已学 · 查看' : '查散谱', 'scores')
+      btn(known(5, moveKeys[5].indexOf('chord')) ? '已学 · 查看' : '查散谱', 'scores')
     ) +
     (flag('bell') || flag('fullWin')
       ? card('月湖回声', '归还铜铃，完成琴台合奏。在琴桌前多听一拍。', tag('旧镜', flag('mirrorWon')))
       : '') +
-    card('半篙横江', '进汉阳桥埠的货仓，找石师傅学竹棍平刺和劈棍。', tag('访师', known(0, 4))) +
+    card('半篙横江', '进汉阳桥埠的货仓，找石师傅学竹棍平刺和劈棍。', tag('访师', known(2, moveKeys[2].indexOf('staff')))) +
     card(
       '听江　·　' + db.qinBest + ' / 20',
       '古琴台弹琴，奏准 12 音首次永久加 1 点内息。',
@@ -342,6 +363,7 @@ function plotAction(v) {
   }
   if (v === 'challenge' && (zone === 'comic' || zone === 'tower')) {
     travel('tower');
+    schoolReset();
     phase = 'test';
     nextSpawn = 0.88;
     player.hp = maxHp();
@@ -371,6 +393,7 @@ function plotAction(v) {
     return true;
   }
   if (v === 'cutter' && zone === 'alley' && phase !== 'boss' && db.pages >= 3) {
+    schoolReset();
     phase = 'boss';
     spawn('cutter', player.x < 560 ? 887 : 259, 395);
     nextSpawn = live + 8;

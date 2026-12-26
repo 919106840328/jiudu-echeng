@@ -56,8 +56,8 @@ function scenario(lag, kind = 'stick', dy = 0, x = 500, a = {}) {
   player.x = x;
   player.y = 390;
   player.dir = 1;
-  db.slots[5] = moveKeys[5].indexOf('dodge');
-  db.known.push(priceKey(5, db.slots[5]));
+  assert.equal(heldArt(), 'beam');
+  assert(known(5, moveKeys[5].indexOf('dodge')));
   let f = freshF(kind, 55);
   f.y += dy;
   f.a = { wind: 0.65, dur: 1, t: 0.65 - lag, kind: 'kick', ...a };

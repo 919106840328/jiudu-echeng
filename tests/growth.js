@@ -229,10 +229,11 @@ assert.equal(db.master[0], 0);
 stopDojo();
 reset();
 still();
+assert(schoolLearn(1));
 for (let i = 0; i < 4; i++) freshF('stick', 31 + i * 10, 500);
 strike('KeyK', true);
 sim(1);
-assert.equal(db.master[1], 1);
+assert.equal(db.master[1], 0, 'a knockdown alone does not clear a round');
 gather();
 assert.equal(db.record, 4);
 assert.equal(db.medals, 0);
@@ -244,39 +245,42 @@ for (const [index, k] of [
   [1, 'kick'],
   [2, 'orb']
 ]) {
-  for (let i = db.master[index]; i < 42; i++) {
+  assert(schoolLearn(index));
+  for (let i = 0; i < 2; i++) {
     attack(k);
     let a = player.a;
     hurtF(x, 1, a, 0);
     hurtF(x, 1, a, 0);
     player.a = null;
-    assert.equal(db.master[index], i + 1);
-    if (i === 5) {
-      handle('path');
-      handle('breathe:' + index);
-      assert.equal(db.inner, index);
-      resume();
-    }
-    if (i === 17) {
-      let s = [2, 3, 5][index];
-      assert.ok(known(s, moveKeys[s].indexOf(masterArts[index])));
-      assert.equal(db.slots[s], 0);
-    }
+    assert(a.practised);
+    assert.equal(db.master[index], 0);
   }
 }
-assert.deepEqual(db.master, [42, 42, 42]);
-assert.deepEqual(db.extra, [1, 1, 0, 0, 1, 0]);
 assert.ok(db.topChain >= 12);
 assert.equal(db.combos, 2);
-assert.ok(db.coins >= baseCoins + 75);
+assert.equal(db.coins, baseCoins + 12, 'only the six- and twelve-hit chain payouts');
+for (let i = 0; i < 3; i++) {
+  schoolReset();
+  assert(schoolEquip(i));
+  for (let j = 0; j < 18 && db.master[i] < 6; j++) {
+    attack('jab');
+    hurtF(freshF('paper', 51, 1), 10, player.a, 0);
+    player.a = null;
+  }
+  assert.equal(schoolRank(i), 1);
+  assert(!schoolTeacherKnown(i));
+}
+assert.deepEqual(db.extra, [0, 0, 0, 0, 0, 0]);
 handle('stamps');
 handle('stamp:3');
+assert(db.stamps.includes('card3'));
 let balance = db.coins;
 handle('stamp:3');
 assert.equal(balance, db.coins);
+gather();
 ledgerBalances();
 console.log(
-  'Real-hit mastery, chain styles, persistent techniques, caps, dojo isolation, commissions and area payouts OK'
+  'Real-round cultivation, chain styles, teacher separation, dojo isolation, commissions and area payouts OK'
 );
 reset();
 still();

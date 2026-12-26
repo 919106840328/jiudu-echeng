@@ -6,6 +6,8 @@ browserQA(async ({ ev, wait, click, press, snap, freezeFrame, page, out, assert,
   };
   await snap('cover');
   await click('begin');
+  await snap('schools');
+  await press('e');
   await snap('prologue');
   await click('skip');
   await freezeFrame();

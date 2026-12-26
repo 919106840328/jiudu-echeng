@@ -19,6 +19,16 @@
     "quality": 96,
     "visibleMeanAbsoluteError": 2.836
   },
+  "bridge": {
+    "png": "88a8c2a0edc747641dca37969ec52860bf088802e3cf53df66d81578b53af01d",
+    "webp": "7b7ca9c862e1f3c43df752b224bed285a27571b95b9b323c064dffc856711ce3",
+    "pngBytes": 2282930,
+    "webpBytes": 458982,
+    "width": 1536,
+    "height": 1024,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.383
+  },
   "cast": {
     "png": "7805f1134229acd6924e95004058493dc9c31364aaf1ce8cd9ea9d3d724a7af3",
     "webp": "dd09c03ae4851ec6a3d5832c3330620897ee7dd83d26d6ce45ae52a1224759f8",
@@ -39,6 +49,76 @@
     "quality": 96,
     "visibleMeanAbsoluteError": 2.657
   },
+  "cineCover": {
+    "png": "e514dc4de37823313a61107b36d620d4f43c72f70aee044f15dfa3c10586487f",
+    "webp": "c25064976817eb0e3941eb2bbee090bb2e21bd0536e088a396e78cfe0fd16417",
+    "pngBytes": 3214506,
+    "webpBytes": 680616,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 2.637
+  },
+  "cineFaces": {
+    "png": "d50ee45d8b95c92b6e201224b19c31677fea8dc6de9585c5e43a69d98e803a1a",
+    "webp": "b8169fe61df244945bb3833dff6242fe0476cdb4d3d79fda2d30c0bc38bd93a4",
+    "pngBytes": 3296560,
+    "webpBytes": 822632,
+    "width": 1536,
+    "height": 1024,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.841
+  },
+  "cineLocals": {
+    "png": "bd5a10995bff8cda838317525df1077c1e12e02b071773d8199ebc3532b8d951",
+    "webp": "c8ede5870b36e759523e0b894ecc5f741f8353baf9eed7334abdde364cad3c74",
+    "pngBytes": 3126105,
+    "webpBytes": 738294,
+    "width": 1536,
+    "height": 1024,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.85
+  },
+  "cineLogo": {
+    "png": "3c69787e5386744708a73dfc978f074946134234a43df50137976e59f5b55531",
+    "webp": "074b531b4cb775916819673076eccb3b4c4d131c4c37da77dfd9ccdfa14c46ee",
+    "pngBytes": 418921,
+    "webpBytes": 157250,
+    "width": 2172,
+    "height": 724,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 0.073
+  },
+  "cineRiver": {
+    "png": "e20e30b51f8d5de52b49bcdd96811b9c5f487a8bc0d010b2fbc96c54bf77a80c",
+    "webp": "6b4bdc8b43c0b477c195d1f6cdc6c07bd6fc8f132be75b49893919e811c55e3d",
+    "pngBytes": 2915631,
+    "webpBytes": 601248,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 2.311
+  },
+  "cineShots": {
+    "png": "9edf9faf026f5fd923c15196584f4e09cfc7902f2a0bd374d883605b7088d52a",
+    "webp": "ee22a38cd3f35eb95627d00f1e225a40bdbce624308e6c137d5aff88b2235e57",
+    "pngBytes": 3478569,
+    "webpBytes": 753120,
+    "width": 1672,
+    "height": 941,
+    "quality": 94,
+    "visibleMeanAbsoluteError": 2.895
+  },
+  "cineSteps": {
+    "png": "141fd328c7ac21bdb3ca02020f5a0c5189cece49257bf63ec3ce4435bd0f7d16",
+    "webp": "1284ffed9e54f21a066d6cfd211245fbcd1379193784b7100477b5ae2911ec15",
+    "pngBytes": 2461623,
+    "webpBytes": 584080,
+    "width": 1536,
+    "height": 1024,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.59
+  },
   "cover": {
     "png": "fd1dd0047f774aa1a9e8f8adf7a02589d491370be0aeb848bf159a3242bb224f",
     "webp": "6b7806b4aeb94ddb4815380d2fa2daa2a1615696cb7229f457975c18656a6b47",
@@ -48,6 +128,36 @@
     "height": 941,
     "quality": 94,
     "visibleMeanAbsoluteError": 2.98
+  },
+  "covers": {
+    "png": "6f56349377bb05f6898f60900c7deb92e074f2dd16cd785c40e6f7f7c5aebcbf",
+    "webp": "b81f0800348c614ee70655659cf25072da625a83ab433489ce5d9c2518645a53",
+    "pngBytes": 4306737,
+    "webpBytes": 932640,
+    "width": 1086,
+    "height": 1448,
+    "quality": 92,
+    "visibleMeanAbsoluteError": 3.8
+  },
+  "craneArt": {
+    "png": "40b82d8e17707b736abbd2f9d9276ee86684c084b0ca8c5cd252b57295c7f281",
+    "webp": "487fac141efaa2d5091ec688525c9a926ab5474a3fb2a91bfbd18b9a1549a73f",
+    "pngBytes": 2854227,
+    "webpBytes": 457254,
+    "width": 1672,
+    "height": 941,
+    "quality": 92,
+    "visibleMeanAbsoluteError": 2.087
+  },
+  "craneBoss": {
+    "png": "ba1782890982c5c3384e801741bb0b90e9cc8f8725137426c2337420bfac2fc0",
+    "webp": "55a6c2ae880120e7b7f0e580a38c683a3b600b365aaa28b1c9b994c9d5265151",
+    "pngBytes": 2183512,
+    "webpBytes": 685742,
+    "width": 1774,
+    "height": 887,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 3.005
   },
   "dawn": {
     "png": "6d66cb51fe8261cfb16c60324676dfd2932ef99e3cb1efd3270010fe0c171f81",
@@ -59,6 +169,36 @@
     "quality": 94,
     "visibleMeanAbsoluteError": 3.07
   },
+  "dinner": {
+    "png": "f8f6b120e03ce4205ba279acb038c07abe4671ba33a59958ea1773ac7e925999",
+    "webp": "1a491412ee5bcadf47cdb5ad50eb195e42829bd83d7ed95a2f5f864805e503cc",
+    "pngBytes": 2151201,
+    "webpBytes": 601826,
+    "width": 2172,
+    "height": 724,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.552
+  },
+  "dishes": {
+    "png": "ba4c571d46c8f4bdbb86bbcbbb723fdf1e5591a77e3bab86e988319fc7e000dd",
+    "webp": "589a77730c2186abbe01a1360730484446b9ca4c008e05ec09d35f22414101c9",
+    "pngBytes": 2839871,
+    "webpBytes": 777970,
+    "width": 2172,
+    "height": 724,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 1.977
+  },
+  "drag23": {
+    "png": "a748a503be9a0cf3b6bfa2a3afd2e96a79966167f82179ca8a436319f4b6339f",
+    "webp": "6049407cabbc0f8d4ca164796e7e3e179d25da215740dd96545a0fac91fad29a",
+    "pngBytes": 2299628,
+    "webpBytes": 736404,
+    "width": 1448,
+    "height": 1086,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.84
+  },
   "duel": {
     "png": "8a816acd7882e3f447f6bbe9d9b88c7589890294917bca9022e3e1db8cb0b86f",
     "webp": "09c0e0e7c330e1c53840308535504112c838214e348d2f545fd66132567dea4f",
@@ -68,6 +208,16 @@
     "height": 1254,
     "quality": 96,
     "visibleMeanAbsoluteError": 2.817
+  },
+  "elbow23": {
+    "png": "052966ecd39c15b0e1966d4ea5d2225b9b6fe1b8dd8dfbda86306726e7f941f0",
+    "webp": "c958b2f87d614f759651c5f07788fc1989293b92a53aa8a8354ee8dbbb0bd06f",
+    "pngBytes": 2570802,
+    "webpBytes": 580472,
+    "width": 1536,
+    "height": 1024,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.402
   },
   "embers": {
     "png": "724380b63d3497a9b9df92fd2bf7a410176838aacbb23974f6ab5ac15e32c71e",
@@ -89,6 +239,16 @@
     "quality": 94,
     "visibleMeanAbsoluteError": 3.189
   },
+  "friends": {
+    "png": "0bd27e5801fa18a90842a0f159a5174e8b0338df423ba9395953eac020a8c52e",
+    "webp": "c59ecdaac4c8d90bff316cb1e79ea6b422a4e0931be97174e1b9c05bfee599da",
+    "pngBytes": 3530004,
+    "webpBytes": 1002546,
+    "width": 1536,
+    "height": 1024,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 3.184
+  },
   "hero": {
     "png": "e055387aee227d2de794273e7b6f88fbe40ec6919c9eb00058b78bff8729029a",
     "webp": "ad76fd78e808866d9766cf37b46416eb732bf27b6684bad4280de786cf94b083",
@@ -99,6 +259,56 @@
     "quality": 96,
     "visibleMeanAbsoluteError": 2.72
   },
+  "hold23": {
+    "png": "ecba69c096a1249efc0367e76cc6199a577cafb9f2e7f5a3469c72f6eee37818",
+    "webp": "ae2cc12c01defd4cd484861aff4519e2b4db625c8296dadaeb352091a082dd74",
+    "pngBytes": 1904475,
+    "webpBytes": 651208,
+    "width": 1448,
+    "height": 1086,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.746
+  },
+  "hurt23": {
+    "png": "de9f9a39812426adc40a74692620231f509554004bc71a4c55aa93ad6e271f54",
+    "webp": "594545a664a84cbab74ebe955854e5731892bb24f626d5266cc71d625be01b05",
+    "pngBytes": 2428363,
+    "webpBytes": 760136,
+    "width": 1448,
+    "height": 1086,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 3.316
+  },
+  "ironFace": {
+    "png": "fa5438b95c1686cdc902ee67953d8953224cfa217e4334e935e44ed5286c9813",
+    "webp": "8e9ef8776d6c7d0d5ea35ead62a28453064275255e7541a04ff567bb7433b108",
+    "pngBytes": 3336382,
+    "webpBytes": 573736,
+    "width": 1254,
+    "height": 1254,
+    "quality": 92,
+    "visibleMeanAbsoluteError": 2.205
+  },
+  "ironReact": {
+    "png": "1d6562297c054d0f5370adc9adf14efdab365c437eca090cc7a3f1308197529c",
+    "webp": "ec0c06ff30d5dbd3134956711fbd5695907644a6ebecb001407c30962b7c95fe",
+    "pngBytes": 2201803,
+    "webpBytes": 732058,
+    "width": 1774,
+    "height": 887,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.591
+  },
+  "ironTrainer": {
+    "png": "7bf5f107a6e07f37e87ef0c003dd5f2ac1c061e85e6ec4aa93e1bdae72a0d132",
+    "webp": "9d27cf70755ceeb821b29c29034f2949368b5f51871d216632012955fec89508",
+    "pngBytes": 2481829,
+    "webpBytes": 896224,
+    "width": 1448,
+    "height": 1086,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 3.015
+  },
   "items": {
     "png": "478b0d20c702c17c635a7ebbef0507f5970e64a82ebacdf4c30c59f332f15558",
     "webp": "19c71c334b8f9ff3eea0d57d25141c667fb7e33f7914318a5999ade2a672d389",
@@ -108,6 +318,16 @@
     "height": 1086,
     "quality": 96,
     "visibleMeanAbsoluteError": 2.943
+  },
+  "keepers": {
+    "png": "10122661e869d3d5c58eb39d1d2faa7f293c9f6f851bdfbe1d2bde83a3dbad17",
+    "webp": "4e804d913ae569d939bded2cfb4348661149217845751d22324d46ebeaf3cb30",
+    "pngBytes": 3168379,
+    "webpBytes": 760624,
+    "width": 1536,
+    "height": 1024,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.85
   },
   "loopend": {
     "png": "85840ea27fdd1d8dcb0e8cedd7d6998525eca48168dbab86f1ed117d381715ff",
@@ -189,6 +409,16 @@
     "quality": 94,
     "visibleMeanAbsoluteError": 3.506
   },
+  "portrait": {
+    "png": "3d1026b3df4cd310b12a30be4013d96fde6ddf1527e1433331de3818d8b02049",
+    "webp": "a47d28d1e9d507b0646cdaf971f2c7cdac53cacf979eb3a4156cdc5f05245808",
+    "pngBytes": 3056533,
+    "webpBytes": 550422,
+    "width": 1086,
+    "height": 1448,
+    "quality": 92,
+    "visibleMeanAbsoluteError": 2.411
+  },
   "qin": {
     "png": "510290b3d4526c09075214873942a2c861e2442b3e51fca53033a94e5436040d",
     "webp": "d248289899c8fec33b3935fd86c7ba178b4f3d6a00657933a0d6c88287b71c83",
@@ -198,6 +428,26 @@
     "height": 941,
     "quality": 94,
     "visibleMeanAbsoluteError": 2.307
+  },
+  "quiet": {
+    "png": "734cf46e026f897b1c0e3f9b8cae21c745543cbbf1f0d42bbfd4480bfa5793f7",
+    "webp": "16b8a41e53987365c7d02acc048ebe8cf98f0792a60733acadcae75baf37c482",
+    "pngBytes": 3231015,
+    "webpBytes": 787822,
+    "width": 1536,
+    "height": 1024,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.9
+  },
+  "receivers": {
+    "png": "7389a545f548b1fb41bbc47e7aa9ef18087b1aca36d36044c01e8cf7732b18e7",
+    "webp": "13aa806c3c8c7a333382a9d3de2fd9d0d40a159ddb49464dccac58f55a650cc3",
+    "pngBytes": 2129631,
+    "webpBytes": 706708,
+    "width": 1448,
+    "height": 1086,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.57
   },
   "red": {
     "png": "b632b4df1f7bf1f775e448582fce95c4a419da717d0b10237f7fce6a5f7e6292",
@@ -228,6 +478,26 @@
     "height": 941,
     "quality": 94,
     "visibleMeanAbsoluteError": 1.887
+  },
+  "shenyan": {
+    "png": "0a364d814e0a251724293d6b2d76945083784fc17afb993fbbd31c1f27975108",
+    "webp": "19262434cc2be7bdbc5dcec96f194486291e38e94418b4b0311092d701f318b6",
+    "pngBytes": 1797412,
+    "webpBytes": 617284,
+    "width": 1448,
+    "height": 1086,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.805
+  },
+  "sprint": {
+    "png": "2b3d64a7b06278cab29c7765c775d046594f7875dc22241f91a0fa97c17748e2",
+    "webp": "1df5c9ba53ac57b610a45158c8f239e34cbbf190a073a6763f3dc9cad26be7f6",
+    "pngBytes": 1792341,
+    "webpBytes": 610030,
+    "width": 2172,
+    "height": 724,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 2.782
   },
   "street": {
     "png": "e638fe2e7c193672d2f86561f0e761854fb756ef167c967ba9f95835771468c8",
@@ -268,6 +538,16 @@
     "height": 1254,
     "quality": 96,
     "visibleMeanAbsoluteError": 2.084
+  },
+  "walkers": {
+    "png": "3722af7afae2b8f4a33ab9b8e8700d113b4e02f2c85dc6f7f372c080074a1cba",
+    "webp": "c5373ac3cb566112f421a3848af74a2ca907150d6c6b001f1c3e4706ac3de786",
+    "pngBytes": 1667203,
+    "webpBytes": 590254,
+    "width": 1448,
+    "height": 1086,
+    "quality": 95,
+    "visibleMeanAbsoluteError": 3.079
   },
   "wharf": {
     "png": "723b3de8d41522dc28f235a7a299e1bb0050a3035ef6f2853dba6c6fb0f6f7d2",

@@ -3,6 +3,7 @@ const fs = require('node:fs'),
   path = require('node:path');
 require('./browser-core.cjs')(async ({ ev, click, snap, wait, assert, out, page, press }) => {
   await click('begin');
+  await press('e');
   await click('skip');
   await ev(`travel("red",0,true);player.x=335;player.y=390;cam=0;workshopGuide('film');true`);
   await click('pressShop');

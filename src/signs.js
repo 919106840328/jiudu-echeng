@@ -1,28 +1,11 @@
-// Signs occupy world space. Only the background invites travel, with no floating hotspots.
+// Name scenery by target, not by door index: the same street grid that
+// controls travel supplies the labels for every actual crossing.
 const shopSigns = {
-  street: [null, ['晒衣巷', 189, -61, 'vertical'], null],
-  alley: [['恒生印铺', 189, 0, 'wood'], ['黎黄陂路', 226, 0, 'enamel'], ['过早街', 161, 0, 'enamel'], null, null],
-  red: [null, ['晒衣巷', 124, 0, 'lintel'], ['旧唱片', 212, 0, 'wood']],
-  pier: [['存票处', 223, 0, 'wood'], ['琴台线', 255, 0, 'bus'], null, ['汉阳渡', 219, 0, 'post']],
-  wharf: [
-    ['石记货仓', 188, 0, 'wood'],
-    ['听船处', 258, 0, 'post'],
-    ['江汉关', 227, 0, 'post'],
-    ['古琴台', 215, 0, 'post']
-  ],
-  qin: [['江汉关', 229, 0, 'post'], null, ['听江', 246, 37, 'wood']],
-  market: [null, ['户部巷', 183, 0, 'vertical'], ['黄鹤楼', 229, 59, 'post'], null],
-  foodlane: [
-    ['福记蒸笼', 177, 0, 'wood'],
-    ['司门口', 165, 0, 'lintel'],
-    ['汉阳渡', 215, 0, 'vertical'],
-    ['戏台', 170, 0, 'wood']
-  ],
-  tower: [['司门口', 235, 0, 'post'], null, null, ['夜擂', 231, 0, 'post']],
-  noodle: [['出口', 222, 0, 'enamel'], null, null],
-  comic: [['出口', 211, 0, 'enamel'], null, null, ['二楼影厅', 162, 0, 'wood']],
-  soup: [null, null, ['出口', 207, 0, 'enamel']],
-  video: [['下楼', 229, 0, 'enamel'], null, null]
+  print: ['恒生印铺', 189, 0, 'wood'], disc: ['旧唱片', 212, 0, 'wood'],
+  ticket: ['存票处', 223, 0, 'wood'], staff: ['石记货仓', 188, 0, 'wood'],
+  boat: ['听船处', 258, 0, 'post'], strings: ['听江', 246, 37, 'wood'],
+  steam: ['福记蒸笼', 177, 0, 'wood'], stage: ['戏台', 170, 0, 'wood'],
+  seal: ['夜擂', 231, 0, 'post'], video: ['二楼影厅', 162, 0, 'wood']
 };
 function placeLabels() {
   const nodes = $('sceneBtns').children;
@@ -160,35 +143,44 @@ function signProps(d, x, y) {
   }
 }
 function signs() {
-  const props = shopSigns[zone];
-  for (let d of doors) {
-    let x = proj(d.x, d.y),
-      y = sightY(d.y);
+  for (const d of doors) {
+    const x = proj(d.x, d.y), y = sightY(d.y);
     if (x < -120 || x > 1080) continue;
-    const plate = props?.[d.index];
+    const plate = shopSigns[d.target];
     if (plate) {
-      let [str, y0, dx, k] = plate;
-      placard(x + dx, sightY(y0), str, k, y - 8);
+      const [str, y0, dx, kind] = plate;
+      placard(x + dx, sightY(y0), str, kind, y - 8);
+    }
+    if (districts.includes(d.target)) {
+      placard(x, sightY(scene.min - 133), '↑ ' + world[d.target].name, 'enamel', y - 8);
     }
     signProps(d, x, y);
   }
   if (zone === 'red') issueMark();
-  // Worn paint on the road, in perspective at the foot of the crossing.
-  const out = foreground[zone];
-  if (!out) return;
-  let x = proj(scene.width * out[0], 510),
-    y = sightY(516);
-  c.save();
-  c.translate(x, y);
-  c.transform(1.06, 0, 0.09, 0.61, 0, 0);
-  c.globalAlpha = 0.61;
-  c.font = 'bold 20px "Microsoft YaHei",sans-serif';
-  c.textBaseline = 'middle';
-  c.textAlign = 'center';
-  c.fillStyle = '#f1deae';
-  c.fillText('往 ' + world[out[1]].name, 0, 1);
-  for (let k of [-1, 1]) for (let j = 0; j < 2; j++) rect(k * (58 + j * 12) - 3, -13, 6, 27, '#ddcc9d');
-  c.restore();
+  if (schoolPracticing()) return;
+  // The near edge is the way back. Never paint a way through a dead end.
+  for (const step of streetPaths[zone]) {
+    if (step.key === 'W') continue;
+    const front = step.key === 'S';
+    const fromLeft = step.key === 'A';
+    const at = front ? scene.width * (step.x ?? .5) : fromLeft ? 80 : scene.width - 80;
+    const name = world[step.to].name;
+    const label = front ? '↓ ' + name : fromLeft ? '← ' + name : name + ' →';
+    c.save();
+    const atFeet = front && Math.abs(at-player.x)<76 && player.y>438;
+    const labelX = proj(at,498) + (atFeet ? (player.x>=at ? -97 : 97) : 0);
+    c.translate(labelX, sightY(front ? 477 : 465));
+    c.transform(1, 0, .08, .79, 0, 0);
+    c.font = 'bold 18px "KaiTi","STKaiti",serif';
+    c.textBaseline = 'middle';
+    c.textAlign = 'center';
+    c.strokeStyle = '#382617bc';
+    c.lineWidth = 3;
+    c.strokeText(label, 0, 0);
+    c.fillStyle = '#f7e5b6';
+    c.fillText(label, 0, 0);
+    c.restore();
+  }
 }
 function drawCover() {
   c.imageSmoothingEnabled = true;

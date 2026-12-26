@@ -2,9 +2,11 @@
 function targetA(embedded = false) {
   const p = player;
   return foes.filter(f => !f.dying && !f.boss && rowA2(f)!=null && !f.flight && !f.held && !!f.embed === embedded &&
-    (embedded || (f.z < 12 && f.knock <= 0)) &&
+    (embedded || (f.z < 12 && f.knock <= 0 && !(live < f.safeCatch) &&
+      (f.rank !== 'elite' || !adventureGrip?.street || adventureGrip.street.open(f)))) &&
     (f.x-p.x)*p.dir >= (embedded ? -32 : -15) && abs(f.x-p.x) <= (embedded ? 94 : (grappleState.reach ?? 83)) && abs(f.y-p.y) <= (embedded ? 48 : 30))
-    .sort((a,b) => abs(a.x-p.x)+abs(a.y-p.y) - abs(b.x-p.x)-abs(b.y-p.y))[0];
+    .sort((a,b) => (!embedded && (+(b.rank==='elite') - +(a.rank==='elite'))) ||
+      abs(a.x-p.x)+abs(a.y-p.y) - abs(b.x-p.x)-abs(b.y-p.y))[0];
 }
 function releaseGripA() {
   const g = grappleState.grip;

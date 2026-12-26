@@ -322,6 +322,7 @@ function pose(f) {
   return [n >= 16 ? 'tech' : 'hero', n >= 16 ? n - 16 : n, n >= 16 ? 0.392 : 0.417, off, flip];
 }
 function fighterPose(f, poseInfo) {
+  if (adventureGrip?.street?.poseActor(f)) return;
   if (adventureGrip?.pose(f, poseInfo)) return;
   let [atlas, index, size, off, flip] = poseInfo;
   c.save();
@@ -347,19 +348,21 @@ function impact(f, a, d, air) {
               : air
                 ? '#ffeaa1'
                 : '#ffbe65';
+  if (a.yan || a.approach || a.diveThrow) color = ['#ffd092', '#a6f0da', '#abe2ff'][a.style] || color;
+  const contact = a.dropKick ? 39 : a.diveThrow ? 17 : 0;
   effects.push({
     type: 'hit',
     t: 0,
     life: charged ? 0.258 : 0.17,
     x: f.x - 9 * d,
     y: f.y,
-    z: f.z + 58,
+    z: f.z + (contact || 58),
     d,
     heavy: charged,
     color,
     angle: rand(0, 1.3)
   });
-  if (air || charged) effects.push({ type: 'ring', t: 0, life: 0.24, x: f.x, y: f.y, z: f.z + 52, color });
+  if (air || charged) effects.push({ type: 'ring', t: 0, life: 0.24, x: f.x, y: f.y, z: f.z + (contact || 52), color });
   if (air || charged) tone(86, 0.18, 'triangle', 0.29, 29);
   if (a.kind === 'staff') {
     tone(1030, 0.067, 'square', 0.075, 330);
@@ -426,6 +429,27 @@ function shadow(x, y, w, h, alpha = 0.4) {
   ellipse(x, y, w, h, 'rgba(11,15,26,' + alpha + ')');
   ellipse(x, y, w * 0.62, h * 0.63, 'rgba(12,10,22,' + alpha * 0.65 + ')');
 }
+// Scenery only. A passing silhouette never owns a prompt or blocks a crossing.
+function passingNeighbors() {
+  if(!images.walkers || schoolPracticing() || dojo || lake || isRoom() ||
+      !['street','foodlane','market','red','pier','wharf'].includes(zone)) return;
+  if(!rects.walkers) {
+    rects.walkers=[];
+    for(const [top,bottom,pivots] of [[2,358,[202,550,917,1283]],[367,703,[187,551,907,1276]],[719,1079,[188,552,911,1280]]])
+      for(let i=0;i<4;i++)rects.walkers.push([i*362+2,top,i*362+359,bottom,pivots[i]]);
+  }
+  const t=Math.max(0,clock-scene.arrivedAt), span=scene.width+300;
+  const phase=t*53+districts.indexOf(zone)*217, count=Math.floor(phase/span);
+  const dir=count%2? -1 : 1, x=dir===1?phase%span-150:scene.width+150-phase%span;
+  const y=scene.min+6, n=4*((count+districts.indexOf(zone))%3)+Math.floor(phase/15)%4;
+  const [_,top,,bottom]=rects.walkers[n];
+  c.save();
+  c.globalAlpha*=foes.length ? .33 : .76;
+  c.translate(proj(x,y),sightY(y));
+  shadow(0,0,23,4);
+  stamp('walkers',n,90/(bottom-top),dir,6);
+  c.restore();
+}
 function neighbor(h) {
   const idx = h.npc;
   let p = depth(h.y),
@@ -434,29 +458,31 @@ function neighbor(h) {
   c.save();
   c.translate(x, y);
   c.scale(p, p);
+  const busy = (a) => a && (a.a || a.grabbed || a.hit > 0) && abs(a.x - h.x) < 130 && abs(a.y - h.y) < 82;
+  const veil = mode === 'play' && (busy(player) || foes.some(busy)) ? 0.24 : 1;
+  h.inkOpacity = (h.inkOpacity ?? 1) + (veil - (h.inkOpacity ?? 1)) * 0.24;
+  c.globalAlpha *= h.inkOpacity;
   shadow(0, 0, 29, 7);
-  if (idx >= 8) {
-    stamp('cast', idx - 8, 0.131, player.x > h.x ? -1 : 1, 9 + Math.round(Math.sin(ambient * 3) * 5));
-    c.restore();
-    return;
-  }
-  stamp(
-    'neighbors',
-    idx,
-    idx === 7 ? 0.139 : 0.256,
-    player.x > h.x ? -1 : 1,
-    5 + Math.round(Math.sin(ambient * 3) * 3)
-  );
+  const face = h.x < scene.width / 2 ? -1 : 1;
+  if (idx >= 8) stamp('cast', idx - 8, 0.131, face, 9);
+  else stamp('neighbors', idx, idx === 7 ? 0.139 : 0.256, face, 5);
   c.restore();
 }
 function itemIcon(n) {
   return '<canvas width="100" height="100" class="ico" data-ico="' + n + '" aria-hidden="true"></canvas>';
 }
 function paintIcons() {
+  ov.querySelectorAll('canvas[data-cover]').forEach((el) => {
+    journalUI.cover(el.getContext('2d'),Number(el.dataset.cover),0,0,el.width,el.height);
+  });
   ov.querySelectorAll('[data-ico]').forEach((el) => {
     const ct = el.getContext('2d'),
       i = Number(el.dataset.ico),
       [sheet, n] = i >= 20 ? ['charms', i - 20] : ['items', i];
+    if (i < 6 && i >= 0 && images.dishes && images.dinner) {
+      journalUI.dish(ct,i,0,0,el.width,el.height);
+      return;
+    }
     const [x, y, x2, y2] = rects[sheet][n];
     ct.imageSmoothingQuality = 'high';
     ct.drawImage(images[sheet], x, y, x2 - x, y2 - y, 0, 0, el.width, el.height);
@@ -472,6 +498,7 @@ function crate(b) {
   c.restore();
 }
 function fighter(f) {
+  if (adventureGrip?.street?.landing(f)) return;
   if (adventureGrip?.figure(f)) return;
   let h = f === player,
     s = depth(f.y),
@@ -485,7 +512,8 @@ function fighter(f) {
   c.translate(x, y);
   c.scale(s, s);
   if (f.dying) c.globalAlpha = clamp(f.dying * 4.2, 0, 1);
-  if (a && !h && !a.did && (db.guidance || a.ring || a.long)) {
+  if (a && !h && !a.did && !a.form3 && !(adventureGrip?.street && f.kind === 'crane') &&
+    (db.guidance || a.ring || a.long)) {
     let r = clamp(a.t / a.wind, 0, 1);
     if (a.long) {
       const length = a.fan ? 453 : 287;
@@ -506,7 +534,7 @@ function fighter(f) {
   if (h && a?.kind === 'craneKick') craneAura(f, a);
   if (h && f.wind) windGlow(f);
   let poseInfo = pose(f);
-  if (!h && a && !a.did && (!db.guidance || a.practice)) {
+  if (!h && a && !a.form3 && !a.did && (!db.guidance || a.practice)) {
     const q = clamp(a.t / a.wind, 0, 1);
     c.save();
     c.globalAlpha = q * q;
@@ -542,22 +570,15 @@ function fighter(f) {
     ellipse(0, -4, 34, 10, '#72ffe6b8', false, 2.5);
   if (f.spar && !f.z && f.stun <= 0 && chainTime < 0.7)
     word(0, -height - f.z - 16, '陪练 · 棍手', 12, gold, 'center');
-  if (!h && !f.spar && !f.dying && mode !== 'start' && (db.guidance || f.boss || f.hp < f.max)) {
-    let w = f.boss ? 116 : 45,
-      yy = -(height + f.z + 11);
-    rect(-w / 2 - 1, yy - 1, w + 2, 6, '#131520');
-    rect(-w / 2, yy, (w * f.hp) / f.max, 4, f.boss ? gold : '#f17b61');
-    if (f.boss) word(0, yy - 12, f.kind === 'crane' ? '守楼鹤影' : '裁纸客', 13, gold, 'center');
-    if (db.guidance && a && !a.did) word(0, yy - (f.boss ? 32 : 14), '!', 22, '#ffae69', 'center');
-  }
-  if (h && race && mode === 'play') {
+  if (h && race && mode === 'play' && poseInfo[0] !== 'sprint') {
     c.save();
     c.translate(-d * 27, -61 - f.z);
     c.translate(0, 19);
     stamp('items', 7, 0.099, 1, 22);
     c.restore();
   }
-  if (a && !a.fan && a.kind !== 'mirror') actionFx(f, a, h);
+  if (a && !a.form3 && !a.fan && a.kind !== 'mirror' && !a.yan && !a.approach) actionFx(f, a, h);
+  if (h) adventureGrip?.school?.aura(f);
   c.restore();
 }
 function slash(cx, cy, r, from, to, color, width, stretch = 1) {
@@ -629,7 +650,9 @@ function projectile(sh) {
   c.translate(proj(sh.x, sh.y), sightY(sh.y));
   c.scale(depth(sh.y) * sh.d, depth(sh.y));
   c.translate(0, -52 - sh.z);
-  if (k === 'returning') {
+  if (big && sh.a.style === 2 && adventureGrip?.school) {
+    adventureGrip.school.crest(sh);
+  } else if (k === 'returning') {
     const phase = ambient * 16;
     pool(0, 0, 42, '#7bd7bc');
     c.rotate(phase);

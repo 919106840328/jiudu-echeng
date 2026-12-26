@@ -2,15 +2,14 @@
 reset('street');
 sim(2.1);
 assert.ok(foes.length > 1);
-player.x = doors[1].x;
+player.x = doors.find(d => d.target === 'alley').x;
 player.y = scene.min;
 down.KeyW = true;
 sim(0.28);
 assert.equal(zone, 'alley');
 sim(0.5);
-player.x = 28;
-down.KeyA = true;
-sim(0.07);
+down.KeyW = true;
+sim(1.12);
 assert.equal(zone, 'red');
 travel('street');
 assert.ok(foes.length > 0);

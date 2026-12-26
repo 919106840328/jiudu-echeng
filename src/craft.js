@@ -1,74 +1,9 @@
-// One optional style, two charms, eight input slots. No combination needs a new key.
-function artPath() {
-  return (
-    '<div class="spread"><span class="note">同一次出手命中多人只记一次，木人桩不计。只可运起一种心法。</span>' +
-    btn('记下配装', 'outfits', 'small') +
-    '</div>' +
-    '<div class="grid one">' +
-    ledgerStats
-      .map((n, i) => {
-        const value = db.master[i],
-          open = value >= 6,
-          next = grindSteps.find((t) => value < t) || 42;
-        const art = manuals.find((a) => a[1] === masterArts[i]);
-        const action = open
-          ? db.inner === i
-            ? btn('收功', 'breathe:-1', 'chosen')
-            : btn('运起', 'breathe:' + i)
-          : '<span class="note">还差 ' + (6 - value) + ' 次</span>';
-        const follow =
-          value < 6
-            ? '6 次得心法'
-            : value < 18
-              ? '18 次习得 ' + art[2] + '，奖 1 元宝'
-              : value < 42
-                ? '42 次永久 ' + attrs[perks[i]][0] + ' +1'
-                : '修至圆满';
-        return card(
-          n +
-            '　·　' +
-            talentNames[i] +
-            '　<span class="smallCap">' +
-            value +
-            ' / ' +
-            next +
-            '　' +
-            (db.inner === i ? '正在运功' : '') +
-            '</span>',
-          '<div class="progress"><i style="width:' +
-            Math.round((100 * value) / next) +
-            '%"></i></div>' +
-            talentDescriptions[i] +
-            '<br><span class="gold">' +
-            follow +
-            '</span>',
-          action,
-          db.inner === i
-        );
-      })
-      .join('') +
-    '</div>' +
-    '<div class="spread bar"><div class="note">实战最长 ' +
-    db.topChain +
-    ' 连　·　借风 ' +
-    db.precise +
-    ' 次　·　六连换两招，十二连换三招，另奖元宝和气。</div></div>'
-  );
-}
+// The school is independent of the six combat slots and the two accessories.
 function growthAtAGlance() {
   const all = db.visits.filter((x) => districts.includes(x)).length;
-  let todo = db.master
-    .map((v, i) => [grindSteps.find((n) => v < n), v, i])
-    .filter((t) => t[0])
-    .sort((a, b) => a[0] - a[1] - (b[0] - b[1]))[0];
-  let hint = todo
-    ? '再命中 ' +
-      (todo[0] - todo[1]) +
-      ' 招' +
-      ledgerStats[todo[2]] +
-      '，' +
-      (todo[0] === 6 ? '开启「' + talentNames[todo[2]] + '」' : todo[0] === 18 ? '可得新招' : '永久加点')
-    : '三路修行圆满';
+  const rank = schoolRank(), i = db.inner;
+  const hint = rank < 0 ? '尚未运功' : talentNames[i] + ' · ' + branchRanks[rank] +
+    (rank === 2 ? '　已圆满' : '　还差 ' + (grindSteps[rank] - db.master[i]) + ' 点修为');
   return (
     '<div class="statline"><span>游历 ' +
     all +
@@ -77,7 +12,7 @@ function growthAtAGlance() {
     ' / 6　 ·　' +
     hint +
     '</span>' +
-    btn('看修行', 'path', 'small') +
+    btn('心法 H', 'path', 'small') +
     '</div>'
   );
 }
@@ -180,7 +115,7 @@ const notices = [
     24,
     0
   ],
-  ['拳不离手', '三路各命中至少 6 招。', () => db.master.filter((n) => n >= 6).length, 3, 20, 32, 2],
+  ['拳不离手', '三门心法都修至小成。', () => db.master.filter((n) => n >= 6).length, 3, 20, 32, 2],
   ['有来有往', '实战打出一组 6 连，找齐三折琴谱。', () => Number(db.topChain >= 6) + db.scores.length, 4, 22, 45, 1],
   ['街坊擂主', '首次击退裁纸客，并踏平画中夜擂。', () => Number(db.victory) + Number(db.feather), 2, 35, 60, 3],
   ['听见江声', '把九个人的工钱凭据交给小满。', () => Number(db.reunited), 1, 16, 25, 1],
@@ -229,7 +164,7 @@ function noticesPage() {
 function wardrobePage() {
   const present = books.map((b, i) => b[2][db.slots[i]][0]).join(' · ');
   return (
-    '<p class="info">记住八招、两件饰品和心法。加载只换搭配，修炼点不动。</p><div class="note">当前　' +
+    '<p class="info">记住六招、两件饰品和心法。加载只换搭配，修炼点不动。</p><div class="note">当前　' +
     present +
     '</div><div class="grid one">' +
     db.builds
@@ -242,7 +177,7 @@ function wardrobePage() {
             (entry.a.map((v) => charms[v][0]).join('、') || '无饰品')
           : '尚未记录。';
         return card(
-          ['甲卷', '乙卷', '丙卷'][i],
+          '<span class="volumeSeal">' + ['甲','乙','丙'][i] + '</span>' + ['甲卷', '乙卷', '丙卷'][i],
           desc,
           '<div class="row">' +
             (entry ? btn('穿戴', 'outfit:' + i, 'primary') : '') +
@@ -294,12 +229,6 @@ function growthAction(v, i, s) {
     challengePage();
     return true;
   }
-  if (v === 'breathe' && (i === -1 || db.master[i] >= 6)) {
-    db.inner = i;
-    write();
-    inventory('path', i < 0 ? '已收功。' : '已运起 ' + talentNames[i]);
-    return true;
-  }
   if (v === 'brief') {
     db.guidance = !db.guidance;
     write();
@@ -327,7 +256,8 @@ function growthAction(v, i, s) {
     } else if (outfit) {
       db.slots = outfit.s.slice();
       db.acc = outfit.a.slice();
-      db.inner = outfit.h;
+      if (outfit.h >= 0) schoolEquip(outfit.h);
+      else db.inner = -1;
     }
     chime();
     write();

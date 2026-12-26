@@ -218,24 +218,27 @@ function meter(x, y, w, h, t, col) {
   rect(x, y, w * clamp(t, 0, 1), 1.5, '#fffbce55');
 }
 function hud() {
+  if (schoolPracticing()) return schoolTrialHUD();
+  const menu = $('tools').querySelector('[data-do="journal"]');
+  const entering = streetBattle.entrance();
+  if (menu) menu.style.visibility = entering ? 'hidden' : '';
+  if (entering) return;
   let p = player;
-  smallStatus(p);
-  areaTitle();
-  profit();
-  if (chainTime > 0 && chain > 1) {
-    c.save();
-    c.globalAlpha = clamp(chainTime * 3, 0, 1);
-    word(917, 109, chain + ' 连击', 28, chain >= 5 ? '#ffb765' : cream, 'right');
-    c.restore();
-  }
+  const {foe, second} = streetHud.draw();
+  // The menu is HTML over the 960-unit canvas. Move only this button so the
+  // title, school trials and other scenes keep their own layout.
+  if (menu) menu.style.translate = foe ? '0 8.4cqw' : '';
   if (dojo) drawDojo();
   if (db.order) {
     let l =
       menuFood[db.order.item][0] + '　' + (parcel ? '接餐！' : Math.max(0, Math.ceil(db.order.remain)) + ' 秒送到');
-    rect(775, 50, 169, 25, '#0a2728e5');
-    word(934, 63, l, 12, jade, 'right');
+    const x = second ? 387 : 657, y = foe ? 95 : dojo || lake ? 48 : 15;
+    rect(x, y, 146, 25, '#0a2728e5');
+    word(x + 73, y + 13, l, 12, jade, 'center');
   }
   if (race && !dojo) {
+    c.save();
+    if (second) c.translate(-144, db.order ? 50 : 0);
     let j = jobs[race.id],
       t = Math.max(0, j.limit - race.t);
     rect(308, 75, 344, 53, '#0b1724e9');
@@ -249,10 +252,16 @@ function hud() {
       'center'
     );
     word(480, 111, runHint(), 13, cream, 'center');
+    c.restore();
   }
   if (db.guidance && !p.a && p.skill > 0)
     word(proj(p.x, p.y), sightY(p.y) + 20, '气 ' + p.skill.toFixed(1), 12, jade, 'center');
-  drawSeal();
+  if (second) {
+    c.save();
+    c.translate(-407, race && db.order ? 47 : 0);
+    drawSeal();
+    c.restore();
+  } else drawSeal();
   trafficLabel();
   if (lake) drawLake();
   let h = near(),
@@ -264,7 +273,7 @@ function hud() {
         : walkTo
           ? '前往 ' + walkTo.name + '　·　移动可取消'
           : h && !world[h.target]
-            ? (touchHints ? '轻点　' : 'E　') + (race && h.target === jobs[race.id].target ? '交面给 ' : '') + h.name
+            ? 'E　' + (race && h.target === jobs[race.id].target ? '交面给 ' : '') + h.name
             : dojo
               ? touchHints
                 ? '点行囊选武学，右上角换课'
@@ -273,11 +282,11 @@ function hud() {
                 ? ''
                 : h && world[h.target]
                   ? '向上走　·　' + world[h.target].name
-                  : front
+                  : front && world[front]
                     ? '向下走　·　' + world[front].name
-                    : p.x < 86
+                    : p.x < 86 && world[scene.edges?.[0]]
                       ? '向左　·　' + world[scene.edges[0]].name
-                      : p.x > scene.width - 86
+                      : p.x > scene.width - 86 && world[scene.edges?.[1]]
                         ? '向右　·　' + world[scene.edges[1]].name
                         : '';
   const el = $('hint');
@@ -286,6 +295,7 @@ function hud() {
 }
 function draw() {
   c.setTransform(cv.width / 960, 0, 0, cv.height / 540, 0, 0);
+  if (typeof streetCinema !== 'undefined' && streetCinema.draw()) return;
   if (mode === 'start') {
     drawCover();
     return;
@@ -295,19 +305,28 @@ function draw() {
     return;
   }
   c.save();
-  if (mode === 'play') camImpulse();
+  if (mode === 'play' && !schoolTrial?.auto) camImpulse();
   background();
+  if (schoolTrial?.auto) {
+    // Follow the pair inside the right-hand opening of the paper scroll.
+    const x = proj((player.x + foes[0].x) / 2, player.y);
+    c.translate(schoolTrial.inset ? 480 : 714, 316);
+    c.scale(1.38, 1.38);
+    c.translate(-x, -408);
+  }
   if (mode === 'mini') {
     miniDraw();
     c.restore();
     return;
   }
-  if (mode === 'play' || mode === 'dialog' || mode === 'menu') {
+  if (!schoolPracticing() && (mode === 'play' || mode === 'dialog' || mode === 'menu')) {
     signs();
     stageScenery();
+    passingNeighbors();
   }
   if (lake) lakeLight();
   if (vehicle) roadWarning(vehicle);
+  if (!schoolPracticing() && typeof streetBattle !== 'undefined') streetBattle.ground();
   let people = [...foes, player];
   for (let f of people) {
     let x = proj(f.x, f.y),
@@ -326,12 +345,12 @@ function draw() {
   stack.sort((a, b) => a[0] - b[0]);
   for (let [, cb] of stack) cb();
   drawParcel();
-  if (mode === 'play') adventureGrip?.overlay();
+  if (mode === 'play' && !schoolTrial?.auto) adventureGrip?.overlay();
   for (let b of bits) {
     c.globalAlpha = clamp(b.t * 6, 0, 1);
     rect(proj(b.x, b.y + 40), sightY(b.y), b.size, b.size * 0.71, b.color);
   }
-  for (let l of labels) {
+  if (!schoolTrial?.auto) for (let l of labels) {
     c.globalAlpha = clamp(l.t * 3.3, 0, 1);
     word(clamp(proj(l.x, l.y + 95), 35, 924), sightY(l.y), l.s, l.size, l.color, 'center');
   }

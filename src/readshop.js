@@ -39,9 +39,7 @@ function exploreBook(i, from = panel, top = ov.querySelector('.panel')?.scrollTo
     if (from === 'book' && zone === 'comic' && more >= 0)
       action = btn('学并装备 · ' + cost + ' 元宝', 'leafLearn', 'primary');
     if (from !== 'book') detail += '去过早街翻页漫画屋找阿梨。';
-  } else if (cost === -1)
-    detail = '借带 · ' + tapes.find((t) => t[3] === slot && t[4] === i)?.[0] + '。去漫画屋楼上找阿南。';
-  else detail = '秘传 · ' + manuals.find((m) => m[1] === key)?.[5] + '。';
+  } else detail = schoolSource(key) + '。';
   const dmg = (m) => (m.hits ? m.hits + ' 点' : '侧身避让');
   const changes = selected === i ? '当前装备' : btn('对照 · ' + other.name, 'leafCompare', 'small');
   panel = 'leaf';

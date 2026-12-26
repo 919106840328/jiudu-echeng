@@ -44,7 +44,8 @@ csv('moves', x.skills, {
   name: '招式',
   title: '漫画或武学标题',
   source: '取得方式',
-  price: '漫画金币',
+  teacher: '授业人',
+  price: '漫画书价（元宝）',
   bonus: '读书永久加点',
   qi: '发动所需气',
   sp: '消耗灵气',
@@ -55,13 +56,28 @@ csv('moves', x.skills, {
   base: '首段基础值',
   description: '作用'
 });
+csv('schools', x.school.flatMap(s => s.steps.map((step, rank) => ({
+  talent: s.talent,
+  path: s.path,
+  ...step,
+  perk: rank === s.steps.length - 1 ? s.perk : ''
+}))), {
+  talent: '心法',
+  path: '方向',
+  rank: '境界',
+  points: '修为',
+  name: '心诀',
+  summary: '作用',
+  keys: '起手与衔接',
+  detail: '实战说明',
+  perk: '大成永久 +1'
+});
 csv('charms', x.accessories, {
   id: '编号',
   name: '饰品',
   description: '基础效果',
   source: '来源',
-  gold: '金币',
-  seals: '鹤纹币',
+  yuan: '售价（元宝）',
   up1: '精修一级',
   up2: '精修二级'
 });
@@ -69,7 +85,7 @@ csv('food', x.food, {
   id: '编号',
   store: '店家',
   name: '品名',
-  price: '金币',
+  price: '元宝',
   hp: '生命',
   qi: '气',
   first: '首尝加点'
@@ -80,7 +96,7 @@ csv('levels', x.levels, {
   required: '升下一级经验',
   points: '累计可投点数'
 });
-csv('commissions', x.rewardTable, { name: '委托', task: '要求', g: '金币', e: '经验', m: '鹤纹币' });
+csv('commissions', x.rewardTable, { name: '委托', task: '要求', yuan: '元宝', e: '经验' });
 csv(
   'doors',
   x.zones.flatMap((z) => z.doors.map((d) => ({ zone: z.name, ...d }))),
@@ -94,11 +110,10 @@ csv('budget', budget, {
   kos: '亲手击破',
   earn: '总收入',
   spend: '支出',
-  coins: '金币余额',
-  medals: '鹤纹余额',
+  coins: '元宝余额',
   stage: '戏台进度',
   skills: '新增武学',
-  cashGap: '戏台金币缺口'
+  cashGap: '戏台元宝缺口'
 });
 console.log(
   'Catalog ' +

@@ -117,7 +117,10 @@ handle('challenge');
 handle('skip');
 sim(1.5);
 assert.ok(foes.length);
-door('market');
+player.x = foreground.tower[0] * scene.width;
+down.KeyS = true;
+sim(1.1);
+down.KeyS = false;
 assert.equal(zone, 'market');
 console.log('Tower win and abandon OK');
 reset('noodle');
@@ -182,11 +185,20 @@ handle('back');
 travel('street');
 still();
 let t = freshF('stick', 47, 500);
-for (let i = 0; i < 5; i++) {
-  t.x = player.x + 46;
-  strike('KeyJ');
-  sim(0.4);
-}
+// One real clinch into a short punch, without replacing the equipped art.
+const previousPunch = db.slots[2];
+down.KeyL = true;
+heldQi = true;
+key('KeyL');
+sim(0.065);
+down.KeyL = heldQi = false;
+tickQiHold(player, 0);
+sim(0.14);
+assert.equal(grappleState.grip?.f, t);
+strike('KeyJ');
+sim(0.28);
 assert.ok(known(2, 4));
+assert.equal(db.slots[2], previousPunch);
+assert.equal(db.lesson, -1);
 assert.equal(db.extra[0], 1);
 console.log('Growth, quests, phone and reload OK');

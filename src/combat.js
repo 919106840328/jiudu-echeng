@@ -35,6 +35,7 @@ function xp(f) {
   heroDefeat(f);
 }
 function kill(f, byTraffic = false) {
+  if (f.kind === 'crane') effects = effects.filter(e => e.type !== 'feather');
   f.dying = f.boss ? 0.96 : 0.72;
   f.a = null;
   dead++;
@@ -83,7 +84,7 @@ function applyDamage(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
   const airHit = f.z > 8 || up > 300;
   if (a) {
     dmg = Math.round(dmg * traitDamage(a));
-    onMasterHit(a, f);
+    if (dmg > 0 && !f.spar && !f.schoolDummy && !dojo) onMasterHit(a, f, Math.min(dmg, f.hp));
     windImpact(f, a, dx);
   }
   if (a) impact(f, a, dx, airHit);
@@ -115,13 +116,10 @@ function applyDamage(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
   burst(f.x, f.y - 47 - f.z, a?.qi ? '#ffce78' : '#fff1c1', 10);
   tone(a?.qi ? 154 : 128, 0.15, 'triangle', 0.38, 34);
   tone(460, 0.075, 'sawtooth', 0.09, 80);
-  if (a?.ranged && !a.tapePaid && !dojo) {
-    train(2);
-    a.tapePaid = true;
-  }
   if (a) {
     chain = chainTime > 0 ? chain + 1 : 1;
     chainTime = linkTime();
+    if (!dojo && !f.schoolDummy) adventureGrip?.street?.hit();
     onChainHit(a, f);
     shake = Math.max(shake, a.qi ? 5 : 2);
     freeze = Math.max(freeze, a.qi ? 0.065 : 0.03);
@@ -145,10 +143,6 @@ function applyDamage(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
       if (!dojo)
         gain(Math.round((a.leg ? 16 : 12) * (1 + 0.05 * tune(4))) + (!a.leg && has(7) ? 5 + markRank(7) * 2 : 0));
       if (!dojo) gain(9);
-      if (!dojo) {
-        if (['airJ', 'airK'].includes(a.kind)) train(1);
-        else if (!a.leg && abs(f.x - player.x) < 64) train(0);
-      }
     }
     if (!f.hp || (kd && !f.boss)) a.falls.add(f.id);
   }
@@ -283,11 +277,14 @@ function act(k, buffered = false) {
         : p.combo === 1
           ? 'jab2'
           : 'jab';
+    const third = name === 'jab' && p.combo === 2 && adventureGrip?.school?.enabled();
+    if (third) name = 'hammer';
     p.combo = name === 'jab' ? 1 : name === 'jab2' ? 2 : 0;
     p.last = clock;
     if (name === 'jab' && equippedIndex(0) === 1) name = 'hammer';
     if (name === 'kick' && equippedIndex(1) === 1) name = 'backheel';
     attack(name);
+    if (third) p.a.heavyA = true;
   }
   return true;
 }
@@ -315,7 +312,7 @@ function startQiKey(override) {
   if (p.qiHold) return true;
   if (qiCost[kind]) {
     if (p.ranged > 0) return true;
-    if (!dojo && p.qi < qiCost[kind]) {
+    if (!dojo && p.qi < (adventureGrip?.school?.cost(kind) ?? qiCost[kind])) {
       note('气不足 · 普通近战命中会回气，等待也会恢复', 1.35);
       return true;
     }
@@ -344,16 +341,18 @@ function startQiKey(override) {
 function fireCharge(p) {
   const kind = p.qiHold?.kind;
   const held = p.qiHold?.t || 0;
+  const elapsed = p.qiHold?.since != null ? performance.now() - p.qiHold.since : null;
   endQiHold(p);
   if (!kind) return;
-  if (!dojo && p.qi < qiCost[kind]) {
+  if (!dojo && p.qi < (adventureGrip?.school?.cost(kind) ?? qiCost[kind])) {
     note('气不足，这一发没有打出去', 1.2);
     return;
   }
-  if (!dojo) p.qi -= qiCost[kind];
+  if (!dojo) p.qi -= adventureGrip?.school?.cost(kind) ?? qiCost[kind];
   p.ranged = shotCd[kind] || 0.37;
   attack(kind);
   if (player.a) player.a.base = Math.round(player.a.base * (1 + Math.min(1.2, Math.max(0, held - 0.12)) * 0.45));
+  if (elapsed != null) adventureGrip.school.charge(p, elapsed);
   tone(650, 0.32, 'triangle', 0.19, 125);
 }
 function endQiHold(p = player) {
@@ -366,7 +365,7 @@ function endQiHold(p = player) {
 function tickQiHold(p, dt) {
   adventureGrip?.hold(p);
   if (!p?.qiHold) return;
-  if (!dojo) p.qi = Math.max(0, p.qi - QI_DRAIN * dt);
+  if (!dojo && p.qiHold.since == null) p.qi = Math.max(0, p.qi - QI_DRAIN * dt);
   p.qiHold.t += dt;
   const holding = !!(down.KeyL || heldQi);
   if (p.qi <= 0 && !dojo) {
@@ -430,7 +429,7 @@ function attack(kind) {
       !ranged &&
       !normal &&
       !['blink', 'dodge', 'parry', 'riposte', 'grab', 'still', 'mirror'].includes(kind),
-    rate = normal || qi ? speed() : 1;
+    rate = normal || qi ? (adventureGrip?.school?.enabled() ? Math.min(speed(), 1.24) : speed()) : 1;
   if (kind === 'airJ' || kind === 'airK') {
     const prey = foes.find(
       (f) => !f.boss && !f.dying && f.z > 2 && abs(f.y - p.y) < 36 && (f.x - p.x) * p.dir >= 0 && abs(f.x - p.x) < 121
@@ -715,6 +714,7 @@ function physics(f, dt) {
 let lastGround = 0;
 function enemy(f, p, dt) {
   if (adventureGrip && captiveTick(f, p, dt)) return;
+  if (adventureGrip?.street?.think(f, p, dt)) return;
   physics(f, dt);
   const hitWall = f.x < 26 || f.x > scene.width - 26;
   f.x = clamp(f.x, 26, scene.width - 26);
@@ -741,7 +741,7 @@ function enemy(f, p, dt) {
     if (f.dying <= 0) f.gone = true;
     return;
   }
-  if (f.spar || f.stun > 0 || f.z > 0) return;
+  if (f.schoolDummy || f.spar || f.stun > 0 || f.z > 0) return;
   let dx = p.x - f.x,
     dy = p.y - f.y;
   let pole = f.kind === 'stick',

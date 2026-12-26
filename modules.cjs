@@ -21,7 +21,9 @@ module.exports = [
   'menus',
   'progress',
   'economy',
+  'school-growth',
   'craft',
+  'school-teachers',
   'planner',
   'wind',
   'lake',
@@ -38,6 +40,12 @@ module.exports = [
   'grapple/reactions',
   'grapple/hold',
   'grapple/adventure',
+  'school-combat',
+  'street-battle',
+  'street-cinema',
+  'school-chart',
+  'school-hall',
+  'folio',
   'loop',
   'boot'
 ];

@@ -21,10 +21,11 @@ browserQA(async ({ page, base, ev, assert, click, snap, wait, freezeFrame, out }
     await ev('Promise.all(artReady).then(()=>true)');
     const ms = Math.round(performance.now() - t);
     await click('begin');
+    if (await ev("panel==='school'")) await click('schoolOK');
     if (await ev("mode==='dialog'")) await click('skip');
     await freezeFrame();
     const im = await ev('Object.values(images).map(p=>[p.naturalWidth,p.naturalHeight])');
-    assert.equal(im.length, 29);
+    assert.equal(im.length, fs.readdirSync(path.join(base,'art')).filter(n=>n.endsWith('.png')).length);
     assert.ok(im.every((pair) => pair[0] && pair[1]));
     if (i < 2)
       await page.evaluate(async (k) => {
