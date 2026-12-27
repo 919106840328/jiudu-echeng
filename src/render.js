@@ -300,7 +300,7 @@ function hud() {
 }
 function draw() {
   c.setTransform(cv.width / 960, 0, 0, cv.height / 540, 0, 0);
-  if (typeof streetCinema !== 'undefined' && streetCinema.draw()) return;
+  if (!journey93.active && typeof streetCinema !== 'undefined' && streetCinema.draw()) return;
   if (mode === 'start') {
     drawCover();
     return;
@@ -326,9 +326,12 @@ function draw() {
     return;
   }
   if (!schoolPracticing() && (mode === 'play' || mode === 'dialog' || mode === 'menu')) {
+    if (journey93.active) alleyView.air();
+    else {
     signs();
     stageScenery();
     passingNeighbors();
+    }
   }
   if (lake) lakeLight();
   streetScenery.ground();
@@ -336,6 +339,7 @@ function draw() {
   else if (vehicle && (vehicle.speed > 0 || vehicle.type === 0)) roadWarning(vehicle);
   trafficLife.ground();
   if (!schoolPracticing() && typeof streetBattle !== 'undefined') streetBattle.ground();
+  if(native94.enemy()) alley09.fx(false); else flow94.fx(false);
   let people = [...foes, player];
   for (let f of people) {
     let x = proj(f.x, f.y),
@@ -359,7 +363,8 @@ function draw() {
   stack.sort((a, b) => a[0] - b[0]);
   for (let [, cb] of stack) cb();
   adventureGrip?.arts?.layer(true);
-  drawParcel();
+  if(native94.enemy()) alley09.fx(true); else flow94.fx(true);
+  if(!journey93.active) drawParcel();
   if (streetStall.active) stallArt71.effects();
   if (mode === 'play' && !schoolTrial?.auto) adventureGrip?.overlay();
   for (let b of bits) {

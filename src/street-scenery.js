@@ -96,5 +96,5 @@ const streetScenery=(()=>{
     if(dock())streetCargoArt.layer(stack);
     else for(const b of boxes)stack.push([b.y-(player.stand===b?24:0),()=>crate(b)]);
   }
-  return {get state(){return state},active,dock,alley,enter,leave,advance,foe,pitch,arc,pin,snap,ground,layer};
+  return {restore(saved){state=saved},get state(){return state},active,dock,alley,enter,leave,advance,foe,pitch,arc,pin,snap,ground,layer};
 })();

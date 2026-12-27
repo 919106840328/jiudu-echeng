@@ -13,6 +13,7 @@
   color:#37251a;
 }
 #overlay.cineTitle { z-index:3; }
+#overlay.cineTitle[hidden] { display:none; }
 #overlay.cineTitle button,#overlay.cineReel button,#overlay.cineTalk button {
   padding:0;
   border:0;

@@ -342,6 +342,7 @@ function placePlayer(dest, from, edge, reset) {
   camY = 0;
 }
 function travel(dest, edge = 0, reset = false) {
+  native94.reset();
   if (!Object.hasOwn(world, dest)) return;
   streetLatch = '';
   streetScenery.leave();

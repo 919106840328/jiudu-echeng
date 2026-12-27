@@ -48,7 +48,7 @@ function kill(f, byTraffic = false) {
   f.knock = f.dying;
   f.lastBody = true;
   burst(f.x, f.y - 43, '#ffecb7', 18);
-  if (!byTraffic) xp(f);
+  if (!byTraffic && !journey93.active) xp(f);
   if (isTower()) {
     tKills++;
     if (f.kind === 'crane') {
@@ -756,6 +756,7 @@ function enemy(f, p, dt) {
     return;
   }
   if ((f.schoolDummy && !f.artSpar) || f.spar || f.stun > 0 || f.z > 0) return;
+  if (native94.enemy() && !f.boss && f.rank!=='elite' && alleySquad.grunt?.(f,p,dt)) return;
   let dx = p.x - f.x,
     dy = p.y - f.y;
   let pole = f.kind === 'stick',
@@ -764,6 +765,7 @@ function enemy(f, p, dt) {
   if (f.a) {
     let a = f.a;
     a.t += dt;
+    if(a.feet09){alleyFeet.advance(f,a);dx=p.x-f.x;dy=p.y-f.y;}
     if (a.long && a.did && !a.fan && a.t < a.wind + 0.32) {
       f.x = clamp(f.x + f.dir * dt * 730, 33, scene.width - 33);
       if (!a.connected && abs(p.x - f.x) < 75 && abs(dy) < 34 && p.z < 67) {
@@ -802,7 +804,7 @@ function enemy(f, p, dt) {
         return;
       }
       if (bird && !a.ring) {
-        f.x = clamp(f.x + f.dir * Math.min(abs(dx) * 0.76, 105), 30, scene.width - 30);
+        if (!a.feet09) f.x = clamp(f.x + f.dir * Math.min(abs(dx) * 0.76, 105), 30, scene.width - 30);
         burst(f.x, f.y - 48, '#b3eeda', 8);
       }
       if (a.ring) {
@@ -810,9 +812,9 @@ function enemy(f, p, dt) {
         burst(f.x, f.y - 14, '#ffb86e', 27);
         if (abs(dx) < 156 && abs(dy) < 67 && p.z < 38) hurtP(19, f.x, false, f.streetTier);
       } else {
-        if (abs(dx) < range + 14 && abs(dy) < (f.boss ? 40 : 26) && dx * f.dir >= -16 && p.z < 59)
+        if (!a.read && abs(dx) < (a.feet09?.reach??range+14) && abs(dy) < (f.boss ? 40 : 26) && dx * f.dir >= -16 && p.z < 59)
           hurtP(f.boss ? 16 : pole ? 10 : bird ? 9 : 7, f.x, false, f.streetTier);
-        f.x += f.dir * 11;
+        if(!a.read)f.x=clamp(f.x+f.dir*11,26,scene.width-26);
       }
     }
     if (a.t > a.dur) {
@@ -840,7 +842,7 @@ function enemy(f, p, dt) {
     if (f.cd <= 0 && foes.filter((g) => g.a && !g.dying).length < 2) {
       let ring = f.boss && f.focus++ % 2 === 1,
         wind = ring ? 0.83 : f.boss ? 0.53 : pole ? 0.65 : bird ? 0.68 : 0.48;
-      f.a = { t: 0, wind, dur: wind + (f.boss ? 0.52 : 0.32), ring, kind: ring ? 'spin' : pole ? 'kick' : 'jab' };
+      f.a = { t: 0, wind, dur: wind + (f.boss ? 0.52 : 0.32), ring, kind: ring ? 'spin' : pole ? 'kick' : 'jab' }; if(native94.enemy())alleyFeet.plant(f,p);
     }
   } else {
     let v = (f.boss ? 91 : pole ? 59 : bird ? 66 : 74) + Math.min(live * 0.16, 24);

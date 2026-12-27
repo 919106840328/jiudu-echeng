@@ -32,7 +32,10 @@ for (let [s, keys] of moveKeys.entries()) {
       heldQi = false;
       tickQiHold(player, 0);
       assert.equal(player.a?.kind, 'riposte');
-    } else assert.equal(player.a?.kind, k);
+    } else if(k==='hundred')assert(player.a?.flurry);
+    else if(k==='lowSlide')assert(player.a?.slide);
+    else assert.equal(player.a?.kind,k);
+    const started=player.a;
     if (s >= 2 && s <= 4) assert.equal(player.qi, k === 'craneKick' ? 0 : 100);
     if (qiCost[k]) assert.ok(player.qi < prev - 20);
     for (let j = 0; j < 66; j++) {
@@ -45,6 +48,7 @@ for (let [s, keys] of moveKeys.entries()) {
       sim(0.7);
       assert(!grappleState.grip && !t.flight);
     }
+    if(k==='hundred')assert(started.hit.has(t.id)&&started.late.has(t.id),'one J lands twice');
     const dmg = 500 - t.hp;
     results.push(k + ' ' + dmg);
     if (!['dodge', 'blink', 'parry'].includes(k)) assert.ok(dmg > 0, 'did not hit ' + k);

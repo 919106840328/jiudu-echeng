@@ -184,6 +184,8 @@ const blank = () => ({
   points: 3,
   stat: [0, 0, 0, 0, 0, 0],
   known: [],
+  alleyWins: 0,
+  alleyStudy: [0,0,0],
   slots: [0, 0, 0, 0, 0, 4],
   extra: [0, 0, 0, 0, 0, 0],
   tasted: [],
@@ -315,9 +317,14 @@ const mark = (k) => {
   };
 const jumpSpeed = () => 474 * (1 + 0.025 * tune(5)) * (has(0) ? 1.204 : 1);
 function write() {
+  if (journey93.active) return;
   if (typeof schoolPracticing === 'function' && schoolPracticing()) return;
+  persistCharacter(db);
+}
+function persistCharacter(profile) {
   try {
-    localStorage.setItem(storeKey, JSON.stringify(db));
+    native94.link(profile);
+    localStorage.setItem(storeKey, JSON.stringify(profile));
     saved = true;
   } catch (e) {
     saved = false;
@@ -330,6 +337,7 @@ function read() {
       if (!text) continue;
       try {
         db = normalizeSave(JSON.parse(text));
+        native94.link(db);
         if (key !== storeKey && db.seen) mark('legacy');
         return;
       } catch {}

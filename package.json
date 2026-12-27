@@ -12,7 +12,7 @@
     "test": "node tests/run.cjs",
     "catalog": "node tools/catalog.cjs",
     "build:png": "node build.cjs --png",
-    "qa:browser": "node tests/street-play.cjs dist/echeng-v08.html && node tests/street-journal.cjs dist/echeng-v08.html && node tests/unified.cjs dist/echeng-v08.html && node tests/upgrade.cjs dist/echeng-v08.html && node tests/live.cjs dist/echeng-v08.html && node tests/touch.cjs dist/echeng-v08.html && node tests/advanced.cjs dist/echeng-v08.html && node tests/books.cjs dist/echeng-v08.html && node tests/posters.cjs dist/echeng-v08.html && node tests/atlas.cjs",
+    "qa:browser": "node tests/jiudu-play.cjs dist/echeng-v08.html && node tests/arts-play.cjs dist/echeng-v08.html && node tests/street-play.cjs dist/echeng-v08.html && node tests/street-journal.cjs dist/echeng-v08.html && node tests/unified.cjs dist/echeng-v08.html && node tests/upgrade.cjs dist/echeng-v08.html && node tests/live.cjs dist/echeng-v08.html && node tests/touch.cjs dist/echeng-v08.html && node tests/advanced.cjs dist/echeng-v08.html && node tests/books.cjs dist/echeng-v08.html && node tests/posters.cjs dist/echeng-v08.html && node tests/atlas.cjs",
     "guide": "node tools/atlas.cjs"
   }
 }

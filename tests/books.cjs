@@ -18,6 +18,7 @@ require('./browser-core.cjs')(async ({ page, assert, ev, wait, click, press, sna
   await click('leafPrev');
   await press('k');
   assert.equal(await ev('panel'), 'book');
+  assert.equal(await ev('Object.keys(motionData).length'),48);
   await ev(`for(const [k,m] of Object.entries(motionData)){
    slot=m.s;inventory("book");handle("leaf:"+m.i);if(panel!=="leaf")throw Error(k);
    for(const a of ["leafFast","leafHold","leafSlow","leafPrev","leafNext"])handle(a);
@@ -84,5 +85,5 @@ require('./browser-core.cjs')(async ({ page, assert, ev, wait, click, press, sna
   await snap('atlas-forge');
   await page.locator('[data-act="shut"]').click();
   assert.equal(await ev('popup.open'), false);
-  console.log('40 read-only previews, 2000 frames, hot swap, buying, cost and responsive viewports OK');
+  console.log('48 read-only previews, 2400 frames, hot swap, buying, cost and responsive viewports OK');
 });

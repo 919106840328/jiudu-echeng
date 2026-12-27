@@ -211,7 +211,7 @@ function heroPlateH(){
     inkH(-19,8,391,77,'#c22b14');c.restore();
   }
   nameH(103,24,'沈砚');sealH(163,24,'侠');
-  typeH(184,24,'Lv. '+db.level,14,hudGold,'left',digitFont);
+  typeH(184,24,journey93.active?native94.formName():'Lv. '+db.level,14,hudGold,'left',digitFont);
   typeH(324,24,p.hp+' / '+max,14,danger?'#ffa989':hudPaper,'right',digitFont);
   barH(94,40,235,13,p.hp/max,m.ghost/max,'red');
   for(let i=0;i<2;i++){
@@ -287,7 +287,7 @@ function districtH(){
   c.shadowColor='#000';c.shadowBlur=4;c.shadowOffsetY=1;
   typeH(0,23,scene.name,Math.min(25,90/scene.name.length),'#ffe3a8','center',faceFont,false);
   const sub=dojo?'练　功':phase==='last'?'夜　擂':phase==='test'?'第 '+tSpawn+' 阵':schoolRank()>=0?talentNames[db.inner]:'鄂　城';
-  typeH(0,46,sub,12.8,'#fff1c8','center');
+  typeH(0,46,journey93.active?alley09.label():sub,12.8,'#fff1c8','center');
   c.restore();
 }
 function comboH(){

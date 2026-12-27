@@ -139,6 +139,7 @@ function normalizeSave(raw) {
     }
     if (typeof out[k] === 'number') {
       const bound = {
+        alleyWins: [0, 3],
         issue: [-1, 3],
         coverArt: [0, 127],
         repeatMask: [0, 6],
@@ -158,6 +159,11 @@ function normalizeSave(raw) {
         fullBest: [0, 26]
       };
       out[k] = num(v, ...(bound[k] || []));
+      continue;
+    }
+    if (k === 'alleyStudy') {
+      if (arr(v, 3).length !== 3) fail();
+      out[k] = v.map(n => num(n, 0, 3));
       continue;
     }
     if (k === 'traces') {

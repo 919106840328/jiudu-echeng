@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, '..');
 const scripts = [
   'logic',
   'coverage',
+  'jiudu94',
   'grapple',
   'safety',
   'dojo',

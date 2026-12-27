@@ -11,7 +11,7 @@ require('./browser-core.cjs')(async ({ base, assert, page, ev, wait, snap }) => 
   const click = (cmd) => page.locator(`[data-act="${cmd}"]`).first().click(),
     text = (s) => page.locator(s).innerText();
   await snap('atlas-intro');
-  assert.equal(await ev('book.skills.length'), 40);
+  assert.equal(await ev('book.skills.length'), 48);
   assert.equal(await ev('Object.values(docs).length'), 4);
   assert.equal(await ev('book.zones.flatMap(z=>book.zones.map(t=>path(z.id,t.id))).filter(x=>x!==null).length'), 169);
   assert.equal(await ev('book.zones.flatMap(doors).length'), 30);
@@ -39,7 +39,7 @@ require('./browser-core.cjs')(async ({ base, assert, page, ev, wait, snap }) => 
   await wait(100);
   assert.match(await text('#path'), /阿南/);
   await go('skills');
-  assert.equal(await page.locator('#results article').count(), 40);
+  assert.equal(await page.locator('#results article').count(), 48);
   await page.fill('#search', '照影');
   assert.equal(await page.locator('#results article').count(), 1);
   await click('unfilter');
@@ -119,6 +119,6 @@ require('./browser-core.cjs')(async ({ base, assert, page, ev, wait, snap }) => 
     }
   }
   console.log(
-    'Atlas: 169 location pairs, 61 transitions, 40 skills, stats, purchases, all chapters and viewport sizes OK'
+    'Atlas: 169 location pairs, 30 transitions, 48 skills, stats, purchases, all chapters and viewport sizes OK'
   );
 });

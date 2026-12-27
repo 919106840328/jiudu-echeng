@@ -38,6 +38,7 @@ function schoolTeacherKnown(i) {
   return known(s, moveKeys[s].indexOf(t.id));
 }
 function schoolSource(id) {
+  if (native94.source(id)) return native94.source(id);
   const t = schoolTeachers.find(t => t.id === id);
   if (t) return t.route;
   const s = moveKeys.findIndex(row => row.includes(id));

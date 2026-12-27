@@ -668,6 +668,7 @@ function drawEntranceH(t){
   c.restore();
 }
 return {
+  begin3,stepForm3,moveCloser3,busy3,exposeH,teacher3,guardian3,strokes3,state,groundH,raisedStaff,breakStaff,touches3,telegraph3,
   leader,rankNote,enter,enlist,leave,step,think,ground,intercept,landing,entrance,
   poseActor,open:openHoldsH,plume:plumeH,hit(){state.hitAt=clock},
   lastHit:()=>state.hitAt,fill:()=>state.intro&&!softMotion?portionH(state.intro.t,4.16,4.9):1

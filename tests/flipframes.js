@@ -66,7 +66,7 @@ for (const [s, [slotName, keys, rows]] of books.entries())
       } else if (k === 'parry' && t === fire + 18) {
         down.KeyL = false;
         heldQi = false;
-      } else if (t === fire && !qiCost[k]) assert.equal(player.a?.kind, k, k + ' requires a matching input');
+      } else if (t === fire && !qiCost[k]) assert.equal(player.a?.kind, ({hundred:'jab',lowSlide:'kick'})[k]||k, k + ' requires a matching input');
       if (k === 'grab' && t === fire + 8) key('KeyJ');
       if (k === 'grab' && t === fire + 25) key('KeyK');
       sim(1 / 60);
@@ -107,5 +107,5 @@ for (const [s, [slotName, keys, rows]] of books.entries())
       energy: s >= 2 && s <= 4 ? (k === 'craneKick' ? 200 : 100) : qiCost[k] || 0
     };
   }
-assert.equal(Object.keys(motionProof).length, 40);
+assert.equal(Object.keys(motionProof).length, 48);
 console.log(JSON.stringify(motionProof));

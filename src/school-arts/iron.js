@@ -316,7 +316,7 @@ function makeIronArt() {
     a.ironPlanted = true;
     a.again = true;
     a.hit.clear();
-    faults.push({x:p.x,y:p.y,d,a,t:0,len:0,last:-1,done:0,burns:new Map()});
+    faults.push({x:p.x,y:p.y,d,a,t:0,len:0,last:-1,done:0,burns:new Map(),edge09:new WeakMap()});
     mark('silt',p.x+17*d,p.y,-d,0,.46,.91);
     mark('silt',p.x+17*d,p.y,d,0,.42,1.12);
     mark('plant',p.x+17*d,p.y,d,0,.29,1.36);
@@ -370,7 +370,9 @@ function makeIronArt() {
     // Only the leading edge launches. Scorching begins on grounded contact.
     for (const f of foes) {
       const dx = (f.x-x)*d;
-      if (dx<from || dx>r.len || Math.abs(f.y-y)>30 || !ready(f)) continue;
+      const prev09=r.edge09.get(f), on09=ready(f)&&Math.abs(f.y-y)<=30;
+      r.edge09.set(f,on09?dx:undefined);
+      if(!on09||dx<0||dx>r.len||(dx<from&&!(prev09>=from)))continue;
       if (!hit(f,a,52,256,247,true,'sweep')) continue;
       mark('contact',f.x,f.y,d,12,.28,.97);
       mark('dust',f.x,f.y,d,0,.34,1.2);

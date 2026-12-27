@@ -505,7 +505,7 @@ const streetCinema = (() => {
       (db.seen ? btn('重看序章','opener') : '') + btn('玩法与出招','guide') +
       '</nav><div class="cineHelp">' +
       (db.seen ? '上次停留 · ' + world[db.place].name + '　　' : '') +
-      (touchHints ? '轻点开始　·　横屏体验更好' : '<kbd>W</kbd><kbd>S</kbd> 选择　　<kbd>E</kbd> 或回车确认') +
+      (touchHints ? '轻点开始　·　横屏体验更好' : '<kbd>W</kbd><kbd>S</kbd> 选择　　<kbd>E</kbd> 确认　 <kbd>V</kbd> 百家演武') +
       '</div>');
     if (images.cineLogo) $('cineLogo').src = images.cineLogo.src;
   }

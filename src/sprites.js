@@ -324,7 +324,8 @@ function pose(f) {
 function fighterPose(f, poseInfo) {
   if (f.cargo && streetCargoArt.pose(f)) return;
   if (f === player && streetScenery.dock() && streetCarry.follow(f)) return;
-  if (adventureGrip?.street?.poseActor(f)) return;
+  if ((native94.enemy() || (f===player && f.a?.borrow!=null)) && alley09.pose93(f)) return;
+  if (adventureGrip?.street?.poseActor(f) || (f.a?.feet09 && alleyFeet.pose(f))) return;
   if (adventureGrip?.pose(f, poseInfo)) return;
   let [atlas, index, size, off, flip] = poseInfo;
   c.save();
@@ -539,7 +540,7 @@ function fighter(f) {
   // the painted lid when standing atop the taller dock crate.
   if (h && f.stand?.type && streetScenery.dock()) c.translate(0,-25);
   let poseInfo = pose(f);
-  if (!h && a && !a.form3 && !a.did && (!db.guidance || a.practice)) {
+  if (!h && a && !a.feet09 && !a.form3 && !a.did && (!db.guidance || a.practice)) {
     const q = clamp(a.t / a.wind, 0, 1);
     c.save();
     c.globalAlpha = q * q;

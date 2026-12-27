@@ -161,5 +161,7 @@ const streetRack=(()=>{
     }
     c.restore();
   }
-  return {x,y,reset,catchAt,release,snap,tick,draw,over};
+  return {capture:()=>({time,load,velocity,caught,cut,center,tags}),
+    restore(snapshot){({time,load,velocity,caught,cut,center,tags}=snapshot)},
+    x,y,reset,catchAt,release,snap,tick,draw,over};
 })();

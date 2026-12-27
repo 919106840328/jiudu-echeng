@@ -27,16 +27,17 @@ if (typeof require === 'function') {
     handle('back');assert(!owns(t.id));
     at(t.point);handle('mentor:' + i);
     assert.equal(mode, 'dialog');
-    assert(owns(t.id));assert.equal(db.known.length, n + 1);
+    assert(owns(t.id));assert(owns(['uproot','cloudkick','echocharge'][i]));
+    assert.equal(db.known.length, n + 2);
     leaveStory();
     at(t.point);assert.notEqual(panel, 'mentor' + i);
     assert(!schoolAcceptTeacher(i));leaveStory();
-    assert.equal(joint(), before);assert.equal(db.known.length, n + 1);
+    assert.equal(joint(), before);assert.equal(db.known.length, n + 2);
     const saved = normalizeSave(JSON.parse(JSON.stringify(db)));
     assert.deepEqual(saved.known.slice().sort(), db.known.slice().sort());
   }
   reset('alley');still();
-  assert.equal(moveKeys.flat().filter(id=>schoolSource(id)).length,40);
+  assert.equal(moveKeys.flat().filter(id=>schoolSource(id)).length,48);
   for(const t of schoolTeachers){
     assert(!owns(t.id));assert(!t.ready());assert(schoolSource(t.id).includes(world[t.place].name));
   }

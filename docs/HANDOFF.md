@@ -1,5 +1,11 @@
 # 拳过九渡 · 工程移交与继续开发
 
+## v0.8 · 9.4C 交接
+
+当前工作从 4fcd76f 建立 v0.8。入口是 index.html，独立小游用 index.html#jiudu-study 并重新载入。运行顺序在 modules.cjs，src/jiudu/native.js 唯一负责正式冒险的切入、暂停与恢复。正式档修订号 8，新增 alleyWins 和三项 alleyStudy，各为 0 至 3。旧档按 0 初始化。实战与试招共享 flow94、strings94、三门 94 及 C 模块。scrollsC 只向六个表尾追加，禁止重排旧表。周记与师傅的挑战只解锁相应附卷。
+
+从根目录依次运行 node tools/catalog.cjs、node tests/run.cjs --details、node build.cjs、node tools/atlas.cjs。已安装 Playwright 时，用 node tests/jiudu-play.cjs dist/echeng-v08.html 验键盘与截图，另跑 arts-play.cjs 和 street-play.cjs。后续分工见 [开发计划](ROADMAP.md)。
+
 ## 0.8 · 三门绝学
 
 本轮基线为 ink-unified-v0.8 的 e8c3aa8，动作取自三门试手 a6c110。正式程序只读 src/school-arts 内的模块。runtime.js 按角色隔离状态并分发输入与绘制，hall.js 负责 H → V 招谱、装配、试练和演武，iron.js、swallow.js、tide.js 各管一门。ink.js 与 sound.js 复用原战斗资源。独立试映后续微调仍须单独合入。

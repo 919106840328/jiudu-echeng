@@ -128,6 +128,7 @@ function handle(a) {
   inventoryAction(v, i, p);
 }
 document.addEventListener('click', (e) => {
+  if(journey93.active)return;
   const b = e.target.closest('[data-do]');
   if (panel === 'folio' && b && e.target.dataset?.adjust)
     return journalUI.adjust(Number(b.dataset.do.split(':')[1]), Number(e.target.dataset.adjust));
@@ -168,6 +169,7 @@ function key(k) {
     walkTo = null;
     if (adventureGrip.key(k)) return;
     moves.push({ k, t: clock, qi: !!(down.KeyL || heldQi) });
+    if(native94.live() && (k==='KeyJ'||k==='KeyK')) alleyBorrow.tag(k,player,moves.at(-1));
   }
 }
 window.addEventListener('keydown', (e) => {
@@ -182,6 +184,7 @@ window.addEventListener('keydown', (e) => {
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Escape'].includes(k)) e.preventDefault();
   if (e.repeat) return;
   wake();
+  if (native94.key(k,true)) { e.preventDefault(); return; }
   if (mode === 'filmstrip') {
     theatreKey(k);
     return;
@@ -219,17 +222,22 @@ window.addEventListener('keydown', (e) => {
     return;
   }
   if (k.startsWith('Arrow')) return;
+  native94.sync();
+  if (flow94.key(k,true) === true) return;
   adventureGrip?.direction?.(k, true);
   down[k] = true;
   key(k);
 });
 window.addEventListener('keyup', (e) => {
+  if(native94.key(e.code,false))return;
+  flow94.key(e.code,false);
   releaseStreetKey(e.code);
   adventureGrip?.direction?.(e.code, false);
   down[e.code] = false;
   if (e.code === 'KeyL' && mode === 'play') tickQiHold(player, 0);
 });
 function blurPause() {
+  if(journey93.active){native94.blur();return}
   clearKeys();
   if (schoolPracticing()) finishSchoolTrial(false);
   else if (mode === 'play') pause();
@@ -241,6 +249,7 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', write);
 cv.addEventListener('pointerdown', (e) => {
+  if(journey93.active)return;
   let r = cv.getBoundingClientRect(),
     x = ((e.clientX - r.left) / r.width) * 960,
     y = ((e.clientY - r.top) / r.height) * 540;

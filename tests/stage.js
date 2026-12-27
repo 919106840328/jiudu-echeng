@@ -130,7 +130,9 @@ for (let [s, keys] of moveKeys.entries())
     else if (s === 5 && qiCost[name]) holdShot(0.1);
     else if (s === 5) strike('KeyL');
     else strike(s === 1 ? 'KeyK' : 'KeyJ');
-    assert.equal(player.a?.kind, name);
+    if(name==='hundred')assert(player.a?.flurry);
+    else if(name==='lowSlide')assert(player.a?.slide);
+    else assert.equal(player.a?.kind,name);
     sim(0.85);
   }
 assert.deepEqual(db.master, [0, 0, 0]);

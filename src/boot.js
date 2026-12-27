@@ -1,5 +1,15 @@
 Promise.all(artReady)
   .then(() => {
+    alley09.ready = true;
+    if (window.location?.hash === '#jiudu-study') {
+      for (const id of ['overlay','hint','touch','tools','sceneBtns']) {
+        const el = $(id);
+        if (el) el.style.display = 'none';
+      }
+      journey93.start();
+      requestAnimationFrame(frame);
+      return;
+    }
     read();
     if (db.toneDown) softMotion = true;
     title();

@@ -3,14 +3,16 @@ function tick(dt) {
   if (typeof streetBattle !== 'undefined' && streetBattle.step(dt)) return;
   clock += dt;
   const practicing = schoolPracticing();
-  if (!practicing) score();
+  if (!journey93.active) if (!practicing) score();
   if (freeze > 0) {
     freeze -= dt;
     return;
   }
   live += dt;
+  if (!journey93.active) native94.sync();
+  flow94.pre(dt);
   adventureGrip?.arts?.tick(dt);
-  if (!practicing) tickRun(dt);
+  if (!journey93.active) if (!practicing) tickRun(dt);
   if (dojo) dojoTick(dt);
   shake = Math.max(0, shake - dt * 25);
   chainTime -= dt;
@@ -58,7 +60,7 @@ function tick(dt) {
   p.y = clamp(p.y, scene.min, 502);
   adventureGrip?.move(p, grip, beforeX, beforeY, dt);
   if (streetStall.active) streetStall.spacing(p, beforeX);
-  if (!practicing && !adventureGrip?.grip && !p.toss && directionMove(p, dx, dy, dt)) return;
+  if (!journey93.active) if (!practicing && !adventureGrip?.grip && !p.toss && directionMove(p, dx, dy, dt)) return;
   cam += (clamp(p.x + clamp(dx, -1, 1) * 46 - 480, 0, scene.width - 960) - cam) * (1 - Math.exp(-dt * 6.7));
   camY += ((p.y - 398) * 0.061 - camY) * (1 - Math.exp(-dt * 5.3));
   for (let sh of shots) {
@@ -106,7 +108,8 @@ function tick(dt) {
   }
   shots = shots.filter((s) => s.t > 0);
   if (streetStall.active) streetStall.tick(dt);
-  if (!practicing) summon();
+  if (!practicing && !journey93.active) summon();
+  if (native94.enemy()) alley09.beforeEnemies(dt);
   for (let f of foes) {
     if (streetStall.active) streetStall.foeStep(f, p, dt);
     else if (streetScenery.active()) streetScenery.foe(f, p, dt);
@@ -121,7 +124,7 @@ function tick(dt) {
         f.y += s * dt * 14;
         f.x += s * dt * 20;
       }
-  if (!practicing) featherStep(dt);
+  if (!practicing && !journey93.active) featherStep(dt);
   if (mode !== 'play') return;
   if (lake) {
     reflectTick(dt);
@@ -130,10 +133,10 @@ function tick(dt) {
   if (!practicing) {
     streetScenery.advance(dt);
     if (mode !== 'play') return;
-    road(dt);
+    if (!journey93.active) road(dt);
     if (mode !== 'play') return;
-    deliver(dt);
-    tickDrops(dt);
+    if (!journey93.active) deliver(dt);
+    if (!journey93.active) tickDrops(dt);
   } else schoolTrialTick();
   effects = effects.filter((e) => (e.t += dt) < e.life);
   for (let b of bits) {
@@ -163,10 +166,19 @@ function tick(dt) {
       });
     }
   }
+  if (!journey93.active && native94.live()) {
+    flow94.post(dt);
+    if (native94.enemy() || player?.a?.borrow != null) alleyStudy.observe();
+  }
 }
 function frame(t) {
   const delta = then ? Math.min(0.085, (t - then) / 1000) : 0;
   then = t;
+  if (journey93.active) {
+    native94.frame(delta);
+    requestAnimationFrame(frame);
+    return;
+  }
   ambient += delta;
   if (typeof streetCinema !== 'undefined') streetCinema.tick(delta);
   if (mode === 'menu' && panel === 'folio') journalUI.tick(delta);
