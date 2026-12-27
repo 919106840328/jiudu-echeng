@@ -297,7 +297,9 @@ function comboH(){
   c.save();c.globalAlpha=clamp(chainTime*3.3,0,1);
   // Keep the grab instructions legible against the rear left corner.
   const close=proj(player.x,player.y)<260&&player.y<360;
-  c.translate(74,close?125:135);c.rotate(-.097);
+  if(adventureGrip?.arts?.focused()){c.translate(51,195);c.scale(.7,.7)}
+  else c.translate(74,close?125:135);
+  c.rotate(-.097);
   const scale=close?.82+impact*.1:1+impact*.33;
   c.scale(scale,scale);
   inkH(-104,-32,177,73,'#16201cda');

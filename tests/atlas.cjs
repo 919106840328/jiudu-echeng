@@ -23,8 +23,12 @@ require('./browser-core.cjs')(async ({ base, assert, page, ev, wait, snap }) => 
   for (const group of ['styles', 'teachers', 'tapes'])
     assert.equal(await page.locator('#' + group + ' article').count(), 3);
   assert.match(await text('#styles'), /0 \/ 6 \/ 24/);
-  assert.equal(await page.locator('#styles details').count(), 9);
-  await page.locator('#styles summary').last().click();
+  assert.equal(await page.locator('#styles details:not(.variation)').count(), 9);
+  assert.equal(await page.locator('#styles .variation').count(), 3);
+  assert.equal(await page.locator('#styles .variation h3').count(), 6);
+  await page.locator('#styles .variation summary').last().click();
+  assert.match(await text('#styles'), /大江东去/);
+  await page.locator('#styles details:not(.variation) summary').last().click();
   assert.match(await text('#styles'), /掌风/);
   assert.match(await text('#teachers'), /开门炮/);
   await click('plan:2');

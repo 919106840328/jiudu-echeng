@@ -170,6 +170,12 @@ browserQA(async ({ page, wait, ev, click, press, snap, url, freezeFrame, assert,
   await check('db.showLevel===3&&player.qi===200');
   await tick(145);
   await snap('parade');
+  // The slot now carries a school variation. Select the original through
+  // the shipped menu before testing all three beats of the theatre reward.
+  await check("schoolArts.enabled(db.inner,1) && tip.includes(schoolArtBook[db.inner].super)");
+  await press('h'); await press('v'); await press('e');
+  await check("!schoolArts.enabled(db.inner,1) && db.slots[3]===5");
+  await press('k'); await press('k');
   await ev(
     "player.x=496;player.y=430;player.dir=1;cam=131;tipUntil=0;for(let i=0;i<4;i++){let f=spawn(['stick','shade','paper','stick'][i],player.x+74+54*i,411+i*16);f.hp=f.max=176;f.cd=3} ;true"
   );

@@ -1862,6 +1862,9 @@ b {
 @keyframes scrollOpen {from {opacity:.75} to {opacity:1}}
 .schPaper .schSub {font-size:1.1cqw}
 .schoolMenu .schRoutes {border-top:1px solid #88502146;display:grid;padding:.9cqw .3cqw;grid-template-rows:repeat(3,1fr)}
+.schoolMenu .artRoutes {grid-template-rows:repeat(2,1fr);gap:.6cqw;padding:1.75cqw .5cqw}
+.artRoutes button {background:#ae7e3920;border-bottom:1px solid #86581c46;padding:0 1.1cqw}
+.artRoutes button b {margin-left:auto}
 .schRoutes button {display:flex;align-items:center;text-align:left;gap:1.2cqw;color:#21443d;font-weight:bold;font-size:1.8cqw}
 .schRoutes button.chosen {background:var(--dye);color:#fff1ce}
 .schRoutes i {font-style:normal;border:1px solid;padding:.05em .26em;margin-left:.3em}

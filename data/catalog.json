@@ -24,6 +24,14 @@
       false,
       false
     ],
+    "originalArts": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
     "schoolCleared": [],
     "inner": -1,
     "topChain": 0,
@@ -2522,6 +2530,20 @@
         6,
         24
       ],
+      "arts": [
+        {
+          "base": "gate",
+          "name": "隔山叩",
+          "keys": "L＋J　短肘接掌",
+          "desc": "把两人排成一线。肘先敲中，后掌把人送向身后的对手。身后还有人，劲力还能再传一次。"
+        },
+        {
+          "base": "craneKick",
+          "name": "九渡崩山劲",
+          "keys": "L＋K　两格气",
+          "desc": "钉步沉肘后拍地。裂口只打同排着地的敌人，地火留下片刻。"
+        }
+      ],
       "steps": [
         {
           "rank": "入门",
@@ -2559,6 +2581,20 @@
         6,
         24
       ],
+      "arts": [
+        {
+          "base": "forge",
+          "name": "燕停枝",
+          "keys": "L＋J → 松 L → 前＋J → 松前",
+          "desc": "追拳打中时松开前方，收膝停身。再按 J 追人，或按 S＋K 直劈脚下。"
+        },
+        {
+          "base": "craneKick",
+          "name": "白鹤渡江",
+          "keys": "L＋K　两格气",
+          "desc": "向前跃起，借两人的肩头越过包围。跳过第一人后按住 S，可提前落地。"
+        }
+      ],
       "steps": [
         {
           "rank": "入门",
@@ -2595,6 +2631,20 @@
         0,
         6,
         24
+      ],
+      "arts": [
+        {
+          "base": "dodge",
+          "name": "借潮还掌",
+          "keys": "迎拳 L＋空格 → 松 L → J",
+          "desc": "来拳将至时闪到对手背后。衣带一亮就按 J，把人推回水纹。按 K 仍是挑月。"
+        },
+        {
+          "base": "craneKick",
+          "name": "大江东去",
+          "keys": "L＋K　两格气",
+          "desc": "墨浪由近及远卷起低处的敌人。先把人引到身前，留神背后和跃起的对手。"
+        }
       ],
       "steps": [
         {

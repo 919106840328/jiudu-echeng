@@ -78,7 +78,7 @@ function hurtF(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
   }
   const beat = a?.lastBeat;
   applyDamage(f, dmg, a, force, up, kd, dx);
-  if (adventureGrip && a?.lastBeat !== beat) hitSound23(a);
+  if (!a?.schoolArt && adventureGrip && a?.lastBeat !== beat) hitSound23(a);
 }
 function applyDamage(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
   if (f.dying || f.hp <= 0) return;
@@ -116,17 +116,21 @@ function applyDamage(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
     }
   }
   if (streetStall.active) streetStall.hit(f, a, force, up, kd, dx);
-  hitFigures(f, a, dmg);
-  burst(f.x, f.y - 47 - f.z, a?.qi ? '#ffce78' : '#fff1c1', 10);
-  tone(a?.qi ? 154 : 128, 0.15, 'triangle', 0.38, 34);
-  tone(460, 0.075, 'sawtooth', 0.09, 80);
+  if (!a?.schoolArt) {
+    hitFigures(f, a, dmg);
+    burst(f.x, f.y - 47 - f.z, a?.qi ? '#ffce78' : '#fff1c1', 10);
+    tone(a?.qi ? 154 : 128, 0.15, 'triangle', 0.38, 34);
+    tone(460, 0.075, 'sawtooth', 0.09, 80);
+  }
   if (a) {
     chain = chainTime > 0 ? chain + 1 : 1;
     chainTime = linkTime();
     if (!dojo && !f.schoolDummy) adventureGrip?.street?.hit();
     onChainHit(a, f);
-    shake = Math.max(shake, a.qi ? 5 : 2);
-    freeze = Math.max(freeze, a.qi ? 0.065 : 0.03);
+    if (!a.schoolArt) {
+      shake = Math.max(shake, a.qi ? 5 : 2);
+      freeze = Math.max(freeze, a.qi ? 0.065 : 0.03);
+    }
     if (airHit && a.normal && !f.boss) {
       a.linked = true;
       if (a.kind === 'airJ' || a.kind === 'airK') {
@@ -149,6 +153,8 @@ function applyDamage(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
       if (!dojo) gain(9);
     }
     if (!f.hp || (kd && !f.boss)) a.falls.add(f.id);
+    // A wave can reach a third body after the casting animation has ended.
+    if (a.schoolArt && a !== player.a) adventureGrip.arts.settle(a);
   }
   if (!f.hp) {
     if (a) {
@@ -267,7 +273,8 @@ function act(k, buffered = false) {
   if (use && !air && (dojo || p.qi >= need)) {
     let n = equippedIndex(s);
     if (!dojo) p.qi -= qiBill() + need - 100;
-    attack(moveKeys[s][n]);
+    const kind = moveKeys[s][n];
+    if (!adventureGrip?.arts?.start(p,kind)) attack(kind);
     p.combo = 0;
     endQiHold(p);
   } else {
@@ -748,7 +755,7 @@ function enemy(f, p, dt) {
     if (f.dying <= 0) f.gone = true;
     return;
   }
-  if (f.schoolDummy || f.spar || f.stun > 0 || f.z > 0) return;
+  if ((f.schoolDummy && !f.artSpar) || f.spar || f.stun > 0 || f.z > 0) return;
   let dx = p.x - f.x,
     dy = p.y - f.y;
   let pole = f.kind === 'stick',

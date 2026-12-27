@@ -582,7 +582,7 @@ function fighter(f) {
     stamp('items', 7, 0.099, 1, 22);
     c.restore();
   }
-  if (a && !a.form3 && !a.fan && a.kind !== 'mirror' && !a.yan && !a.approach) actionFx(f, a, h);
+  if (a && !a.schoolArt && !a.form3 && !a.fan && a.kind !== 'mirror' && !a.yan && !a.approach) actionFx(f, a, h);
   if (h) adventureGrip?.school?.aura(f);
   c.restore();
 }

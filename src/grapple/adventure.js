@@ -181,6 +181,7 @@ function gripInjury(car,from) {
   if(player.qiHold)endQiHold();
 }
 function resetGrip(){
+  adventureGrip.arts?.reset();
   adventureGrip.school?.reset(player);
   cancelGripInput();
   releaseGripA();
@@ -251,6 +252,8 @@ function gripCue(){
     const name=rack?'断绳':pin.crater?.stall71?'破板':'破墙';
     return [(near?'J ':'靠近按 J ')+name+'重击',pin.pinned/(rack?3.6:5)];
   }
+  if (p.a?.perched) return ['J 续追　·　S＋K 直劈'];
+  if (p.wind?.tideFoot && hasWind(p)) return ['松 L　·　J 还掌　·　K 挑月'];
   return adventureGrip.school?.hint();
 }
 // Extraction of the old battle engine for standalone studies leaves this null.

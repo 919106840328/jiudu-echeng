@@ -54,6 +54,7 @@ function schoolLedger() {
 function schoolSheet(redraw = true) {
   const h = schoolHall, { form: i, rank: r, first, teacher } = h;
   if (redraw) { h.demo = null; h.time = 0; h.paused = false; }
+  if (h.art != null) return artSheet(h);
   const [name, title, keys, desc] = schoolNode(i, r);
   const rank = schoolRank(i), on = db.inner === i, t = schoolRoute(i);
   const tint = ['#a43720', '#106b5f', '#265b84'];
@@ -88,7 +89,7 @@ function schoolSheet(redraw = true) {
     '<nav>' + command('K', '返回', 'Back') + command('J', teacher ? '心法' : '寻师', 'Tab') +
       command('R', teacher ? '试此招' : '试此境', 'Try') + command('E', action, 'OK', 'schOk') + '</nav>' +
     '<footer><span>' + (teacher ? 'A D 换师傅　·　心法升境不送招' : 'Tab 或 A D 换心法　 W S 选穴位') +
-    '</span>' + (first ? '选定后进入过早街' : btn('随身配装 ›', 'outfits')) + '</footer></article>' +
+    '</span>' + command('V','绝学','Arts') + (first ? '选定入城' : btn('配装 ›', 'outfits')) + '</footer></article>' +
     '<section class="schLesson"><h2><i>' + (teacher ? '师承' : branchRanks[r]) + '</i>' +
       (teacher ? '' : talentNames[i] + ' · ') + name +
       '</h2><strong>' + keys + '</strong><p>' + desc + '</p><footer>' +
@@ -97,6 +98,7 @@ function schoolSheet(redraw = true) {
       '</span></footer></section>');
 }
 function schoolBack() {
+  if (schoolHall.art != null) { schoolHall.art=null; return schoolSheet(); }
   const { first, origin, teacher } = schoolHall;
   if (teacher) { schoolHall.teacher = false; return schoolSheet(); }
   schoolHall = null;
@@ -106,6 +108,7 @@ function schoolBack() {
   resume();
 }
 function schoolConfirm() {
+  if (schoolHall.art != null) return artConfirm(schoolHall);
   const { first, form: i, teacher } = schoolHall;
   if (teacher) {
     const t = schoolRoute(i);
@@ -129,10 +132,12 @@ function schoolMenuKey(k) {
   if (['Escape','KeyK','KeyH','KeyM','KeyB'].includes(k)) return schoolBack();
   if (['Enter','KeyE'].includes(k)) return schoolConfirm();
   if (k === 'KeyR') return startSchoolTrial();
-  if (k === 'KeyJ') h.teacher = !h.teacher;
+  if (k === 'KeyV') { h.art=h.art==null?1:null; h.teacher=false; }
+  else if (k === 'KeyJ') { h.teacher=!h.teacher; h.art=null; }
   else if (['KeyW','KeyA','KeyS','KeyD'].includes(k)) {
     const d = ['KeyS','KeyD'].includes(k) ? 1 : 2;
     if (h.teacher || ['KeyA','KeyD'].includes(k)) h.form = (h.form + d) % 3;
+    else if (h.art != null) h.art=1-h.art;
     else h.rank = (h.rank + d) % 3;
   } else if (k === 'Space' || k === 'KeyF') {
     if (k === 'Space') h.paused = !h.paused;
@@ -150,9 +155,10 @@ function schoolActionInput(action) {
   }
   if (mode !== 'menu' || panel !== 'school') return false;
   const [v, s] = action.split(':'), i = Number(s);
-  const hot = {schoolBack:'KeyK',schoolTab:'KeyJ',schoolTry:'KeyR',schoolOK:'KeyE',schoolPause:'Space',
+  const hot = {schoolArts:'KeyV',schoolBack:'KeyK',schoolTab:'KeyJ',schoolTry:'KeyR',schoolOK:'KeyE',schoolPause:'Space',
     schoolSlow:'KeyF',schoolReplay:'KeyU',back:'KeyK'};
   if (hot[v]) schoolMenuKey(hot[v]);
+  else if (v==='schoolArt' && (i===0 || i===1)) { schoolHall.art=i; schoolSheet(); }
   else if (v === 'schoolForm' || v === 'schoolNode') {
     schoolHall.form = v === 'schoolForm' ? i : Math.floor(i / 3);
     if (v === 'schoolNode') schoolHall.rank = i % 3;
@@ -212,7 +218,7 @@ function schoolSetup(trial) {
   race = dojo = lake = pending = courier = parcel = vehicle = walkTo = pulse = sealText = statement = null;
   tipUntil = fade = chain = chainTime = freeze = shake = clock = live = lastGround = ax = ay = lock = 0;
   boxes = []; doors = []; shots = []; drops = []; labels = []; effects = []; bits = []; moves = [];
-  const pos = !teacher && i === 0 && r === 1 ? scene.width - 184 : 505;
+  const pos = trial.art==null && !teacher && i === 0 && r === 1 ? scene.width - 184 : 505;
   player = actor(pos,408);
   player.qi = 200;
   const dummy = (dx, off = 0) => Object.assign(actor(pos+dx,408+off,'paper'),
@@ -220,6 +226,7 @@ function schoolSetup(trial) {
   foes = [dummy(i === 2 ? 120 : 60)];
   if (teacher && i === 1) foes.push(dummy(-68,6));
   if (!teacher && r === 2 && i !== 1) foes.push(dummy(i ? -82 : 220,7));
+  if (trial.art != null) { trial.rush=null; prepareArtPractice(trial,dummy); }
   cam = clamp(pos - 410,0,scene.width - 960);
   camY = 0;
 }
@@ -229,7 +236,7 @@ function openSchoolLesson(form) {
 function startSchoolTrial(choice = schoolHall) {
   const { form, rank, teacher, lesson } = choice;
   const home = schoolCapture();
-  schoolSetup({ form, rank, teacher, lesson, home, auto:false });
+  schoolSetup({ form, rank:choice.art==null?rank:2, teacher, lesson, art:choice.art, home, auto:false });
   show('play','','');
 }
 function restartSchoolTrial() {
@@ -258,6 +265,7 @@ function schoolTrialContact(a, f) {
       [a.beat || a.diveThrow || a.wallRam || a.wallBreak, a.yan || a.airCatch, a.relay][t.form])) t.passed = true;
 }
 function schoolTrialTick() {
+  if (schoolTrial.art != null) artPracticeStep(schoolTrial);
   if (!schoolTrial.auto) {
     player.qi = 200;
     for (const f of foes) f.hp = f.max;
@@ -266,7 +274,9 @@ function schoolTrialTick() {
 function schoolTrialHUD() {
   const { form:i, rank:r, passed, lesson, teacher, auto } = schoolTrial;
   if (auto) return;
-  const info = teacher ? schoolRoute(i) : null;
+  const art = schoolTrial.art == null ? null : schoolArts.entry(i,schoolTrial.art);
+  const info = art ? {name:art.name,key:art.keys} : teacher ? schoolRoute(i) : null;
+  if (art) schoolArts.flourish();
   const title = (lesson ? '阿南 · ' : '琴台 · ') + (info ? info.name : talentNames[i] + '　' + branchBook[i][r][0]);
   rect(0,0,960,81,'#071916de');
   word(32,27,title,21,gold);
@@ -274,12 +284,13 @@ function schoolTrialHUD() {
   word(485,29,'试招　·　无限气　·　不计修为',14,jade);
   if (chainTime > 0 && chain > 1) word(912,116,chain+' 连击',24,cream,'right');
   $('hint').textContent = lesson && passed ? '已得要领　·　E 入门并运起' :
-    clock < tipUntil ? tip : 'R 重来　·　' + (lesson ? '命中后按 E 入门　·　Esc 离开' : 'E 收招返回　·　离场恢复原配装');
+    art ? (art.part ? schoolArtBook[i].super : ['两人排齐再出肘','命中松前收膝　·　S＋K 直劈','闪过来拳，趁衣带亮起按 J'][i]) + '　·　R 重来　 E 收招' : clock < tipUntil ? tip : 'R 重来　·　' + (lesson ? '命中后按 E 入门　·　Esc 离开' : 'E 收招返回　·　离场恢复原配装');
 }
 
 // The preview advances in fixed steps. Recreate held-key times on its own
 // clock so slow motion / pause never change a tap into a charged attack.
 function schoolScript(t) {
+  if (t.art != null) return artScript(t);
   const { form:i, rank:r, teacher, frame:n } = t;
   function press(k, on) {
     k = 'Key' + k;
@@ -320,7 +331,7 @@ function schoolDemoFrame(delta, h = schoolHall, canvas = null) {
   const home = schoolCapture();
   try {
     if (h.demo) schoolRestore(h.demo);
-    else schoolSetup({ form:h.form, rank:h.rank, teacher:h.teacher, auto:true, inset:!!canvas });
+    else schoolSetup({ form:h.form, rank:h.art==null?h.rank:2, teacher:h.teacher, art:h.art, auto:true, inset:!!canvas });
     h.time += delta * (h.slow ? 24 : 60);
     while (h.time >= 1) { schoolScript(schoolTrial); h.time--; }
     draw();
@@ -329,7 +340,7 @@ function schoolDemoFrame(delta, h = schoolHall, canvas = null) {
       const hh=cv.width*canvas.height/canvas.width;
       ct.drawImage(cv,0,(cv.height-hh)*0.76,cv.width,hh,0,0,canvas.width,canvas.height);
     }
-    h.demo = schoolTrial.frame >= (h.teacher ? 144 : h.form === 0 && !h.rank ? 114 : 168) ?
+    h.demo = schoolTrial.frame >= (h.art!=null ? 164 : h.teacher ? 144 : h.form === 0 && !h.rank ? 114 : 168) ?
       null : schoolCapture();
   } finally {
     schoolRestore(home);

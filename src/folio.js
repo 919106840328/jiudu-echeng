@@ -110,9 +110,16 @@ const journalUI = (() => {
       return {id:motionAt(s,i), name:b[2][i][0], keys:['J','K','L + J','L + K','空中 L','长按 L'][s], desc:b[2][i][2]};
     });
     list.push({id:'grab',name:'擒首摔',keys:'轻点 L',desc:grabText});
+    const form=schoolBattle.state.form;
+    if(form>=0) for(const part of [0,1]) {
+      const v=schoolArts.entry(form,part);
+      if(!v.active || v.id==='dodge')continue;
+      Object.assign(list[v.slot], {name:v.name,desc:v.keys+'。'+v.desc,art:part});
+    }
     const m = group(pg,list);
+    pg.art=m.art;
     pg.move = m.id;
-    pg.tip = 'W S 选栏　·　F 慢放　·　H 心法';
+    pg.tip = 'W S 选栏　·　F 慢放　·　H 后按 V 看绝学';
     pg.verb = m.id === 'grab' ? '试练擒摔' : '同栏换招';
     return '<div class="skillLeaf">' +
       regular(list.map(v=>'<b>'+v.keys+'</b><span>'+v.name.replace('八极 · ','')+'</span>'),'movesList') +
@@ -179,8 +186,8 @@ const journalUI = (() => {
     ov.querySelectorAll('[data-ink]').forEach(el=>art(el,el.dataset.ink,el.dataset.idx));
     if(pg.move && document.body) {
       const canvas = ov.querySelector('canvas.strip');
-      if(pg.move==='grab') {
-        const demo = {form:0,rank:2,time:0,slow};
+      if(pg.move==='grab'||pg.art!=null) {
+        const demo = {form:pg.art!=null?db.inner:0,art:pg.art,rank:2,time:0,slow};
         film = {tick:ms=>schoolDemoFrame(ms/1000,demo,canvas),setSlow:on=>demo.slow=on};
       } else {
         film = comicMotion(canvas,pg.move,motionData[pg.move],images,rects,false);

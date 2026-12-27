@@ -164,6 +164,11 @@ function normalizeSave(raw) {
       out.traces = arr(v, 3).map((n) => allow(n, normals));
       continue;
     }
+    if (k === 'originalArts') {
+      if (arr(v, 6).length !== 6) fail();
+      out.originalArts = v.map(b => allow(b, [false, true]));
+      continue;
+    }
     if (k === 'schools') {
       if (arr(v, 3).length !== 3) fail();
       out.schools = v.map(b => allow(b, [false, true]));

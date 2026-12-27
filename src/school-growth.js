@@ -26,7 +26,7 @@ function schoolRecordHit(a, f, dealt) {
   }
   w.contacts.add(f);
   w.damage.set(owner, (w.damage.get(owner) || 0) + dealt);
-  if (a.practised || a.indirect) return;
+  if (a.practised || (a.indirect && !a.schoolArt)) return;
   const label = schoolTechnique(owner, a), moves = w.skills[owner];
   if (label && moves.length < 2 && !moves.includes(label)) moves.push(label);
 }

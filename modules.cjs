@@ -66,6 +66,13 @@ module.exports = [
   'stall/wreck',
   'stall/cab',
   'stall/street-stall',
+  'school-arts/iron',
+  'school-arts/swallow',
+  'school-arts/tide',
+  'school-arts/sound',
+  'school-arts/ink',
+  'school-arts/runtime',
+  'school-arts/hall',
   'loop',
   'boot'
 ];

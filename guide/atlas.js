@@ -75,7 +75,7 @@ function home() {
       '读剧本草案'
     ]
   ];
-  return `<section class="hero"><img src="${art.cover}" alt="鄂城山下，红发带的青年侠客沈砚"><div><div class="overline">鄂 城 篇　　街 坊 版　／　0.7</div><h1>拳过九渡</h1><p>半句话，一碗面，九张脸。<br>摊开这本册子，挑一条路进城。</p><div class="row"><a class="action" href="#schools">三门心诀</a><a class="action" href="#skills">查一招武学</a><a class="action" href="#routes">先认路</a></div></div></section>
+  return `<section class="hero"><img src="${art.cover}" alt="鄂城山下，红发带的青年侠客沈砚"><div><div class="overline">鄂 城 篇　　三 门 绝 学　／　0.8</div><h1>拳过九渡</h1><p>半句话，一碗面，九张脸。<br>摊开这本册子，挑一条路进城。</p><div class="row"><a class="action" href="#schools">三门心诀</a><a class="action" href="#skills">查一招武学</a><a class="action" href="#routes">先认路</a></div></div></section>
  <div class="spread topline"><h2>街坊借你一张桌子</h2><small>试算在本页完成，独立于游戏存档。</small></div><div class="grid">${cards.map(([v, k, t, d, a]) => `<a class="card actionCard" href="#${v}"><span class="overline">${k}</span><h2>${t}</h2><p>${d}</p><b>${a}　→</b></a>`).join('')}</div>`;
 }
 let filter = { s: -1, p: 'all', q: '' };
@@ -92,6 +92,9 @@ function schools() {
       ${s.steps.map((step, rank) => `<details class="step"${rank ? '' : ' open'}>
         <summary>${step.rank} · ${step.name}　${step.points} 修为</summary>
         <p class="accent">${step.keys}</p><p>${step.detail}</p></details>`).join('')}
+      <details class="step variation"><summary>本门派生与绝学</summary>
+      ${s.arts.map(a => `<h3>${a.name}</h3><p class="accent">${a.keys}</p>
+        <p>${a.desc}</p>${btn('查看原式 · '+moves.find(m=>m.key===a.base).name,'show:'+a.base)}`).join('')}</details>
       <p>大成后永久加 1 点${s.perk}。</p>${btn('看推荐配装', 'plan:' + i)}</article>`
   ).join('');
   const lessons = book.teachers.map(t => {
@@ -110,7 +113,7 @@ function schools() {
       <div class="two topline"><section class="paper"><h2>怎样练成一阵</h2>
       <p>同一条街亲手击败三人结一阵，擂台按波次、首领按场结算。每阵基础 1 点，打出本门不同技巧各加 1 点。首次过阵也能补 1 点，合计最多 3 点。</p>
       <p>中途换门时，修为优先记给造成伤害最多的一门。若它已大成，会让给实战用过本门技巧的未满心法。</p></section>
-      <section class="paper"><h2>先试再定</h2><p>按 M 选心法，或直接按 H。A / D 换门，W / S 看各境，R 试招，E 运功，J 寻师，K 返回。试招期间不会改动存档。</p>
+      <section class="paper"><h2>先试再定</h2><p>按 M 选心法，或直接按 H。A / D 换门，W / S 看各境，R 试招，E 运功，J 寻师，K 返回。H 后按 V 看派生与绝学，R 试招不写档。学到原式后按 E 装备，再按 E 可切回原式。三门绝学共用户部巷戏台复演所得的九渡归鹤。</p>
       <div class="row">${btn('去找阿南', 'goto:video')}<a class="action" href="#skills">查武学</a></div></section></div>
       <div class="spread topline"><h2>访师学招</h2><small>跨门可学。与师傅交谈或读留字，按 E 确认请教。</small></div>
       <div class="grid" id="teachers">${lessons}</div>

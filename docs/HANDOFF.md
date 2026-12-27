@@ -1,5 +1,11 @@
 # 拳过九渡 · 工程移交与继续开发
 
+## 0.8 · 三门绝学
+
+本轮基线为 ink-unified-v0.8 的 e8c3aa8，动作取自三门试手 a6c110。正式程序只读 src/school-arts 内的模块。runtime.js 按角色隔离状态并分发输入与绘制，hall.js 负责 H → V 招谱、装配、试练和演武，iron.js、swallow.js、tide.js 各管一门。ink.js 与 sound.js 复用原战斗资源。独立试映后续微调仍须单独合入。
+
+保留修订号 8 与全部武学编号。originalArts 是六个布尔值，依次为寸劲、飞燕、回澜的派生与绝学，true 代表保留原式。随存档保存，切配装不重置。沿用按阵结算，按人物对象隔离试练与街斗，换街丢弃临时特效。逻辑验收用 node tests/school-arts.cjs，浏览器验收用 node tests/arts-play.cjs dist/echeng-v08.html。
+
 ## 0.8 正式冒险 · 街巷互动
 
 分支 `ink-unified-v0.8` 源自 `ink-unified-v0.7` 的 `d7f85bc`。正式冒险只从 `modules.cjs` 装配。试映、临时工作树与临时构建目录均不参与运行。

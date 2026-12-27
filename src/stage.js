@@ -66,7 +66,9 @@ function stageConversation(i) {
     resume();
     if (i === 2) {
       beginParade();
-      note('地腿绝学 · 九渡归鹤　／　蓄满两格气再按 L + K', 4);
+      const variant = adventureGrip?.arts?.enabled(db.inner, 1);
+      const name = variant ? schoolArtBook[db.inner].super : '九渡归鹤';
+      note(name + '　·　两格气 L＋K　·　H 后按 V 换式', 4);
     } else note(i ? '铜锣就位，实战换招六连额外回灵。' : '街灯挂好了，煨汤便当多两次回复。', 3);
   });
 }
@@ -197,7 +199,7 @@ function stageScenery() {
     ])
       ellipse(x, y - 34, size, size, color);
   }
-  if (level === 3 && start >= 0 && start < 4.6 && player.a?.kind !== 'craneKick') {
+  if (level === 3 && start >= 0 && start < 4.6 && player.a?.kind !== 'craneKick' && !player.a?.ultimate) {
     const t = start / 4.6;
     wingStamp((t * 4) % 1, -115 + t * 1170, 227 - 99 * Math.sin(Math.PI * t), 1, 0.389, 0.97);
     for (let i = 0; i < 47; i++) {

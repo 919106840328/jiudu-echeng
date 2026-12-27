@@ -224,6 +224,7 @@ function hud() {
   if (entering) return;
   let p = player;
   const {foe, second} = streetHud.draw();
+  adventureGrip?.arts?.flourish();
   // The menu is HTML over the 960-unit canvas. Move only this button so the
   // title, school trials and other scenes keep their own layout.
   if (menu) menu.style.translate = foe ? '0 8.4cqw' : '';
@@ -313,9 +314,10 @@ function draw() {
   background();
   if (schoolTrial?.auto) {
     // Follow the pair inside the right-hand opening of the paper scroll.
-    const x = proj((player.x + foes[0].x) / 2, player.y);
+    const x = proj(schoolTrial.art!=null ? player.x+(schoolTrial.form===1?52:107) : (player.x + foes[0].x) / 2, player.y);
     c.translate(schoolTrial.inset ? 480 : 714, 316);
-    c.scale(1.38, 1.38);
+    const zoom=schoolTrial.art!=null ? 1.04 : 1.38;
+    c.scale(zoom, zoom);
     c.translate(-x, -408);
   }
   if (mode === 'mini') {
@@ -341,6 +343,8 @@ function draw() {
     shadow(x, sightY(f.y), s * (f.boss ? 44 : 31), s * 8, Math.max(0.19, 0.46 - f.z * 0.0017));
   }
   let stack = people.map((f) => [f.y, () => fighter(f)]);
+  // Washes sit just above the stall sign and under the nearest fighter.
+  if (adventureGrip?.arts) stack.push([scene.min-.5,()=>adventureGrip.arts.layer(false)]);
   streetScenery.layer(stack);
   for (let h of doors) if (h.npc != null && !lake) stack.push([h.y - 2, () => neighbor(h)]);
   if (streetStall.active) streetStall.scenery(stack);
@@ -354,6 +358,7 @@ function draw() {
   addReflection(stack);
   stack.sort((a, b) => a[0] - b[0]);
   for (let [, cb] of stack) cb();
+  adventureGrip?.arts?.layer(true);
   drawParcel();
   if (streetStall.active) stallArt71.effects();
   if (mode === 'play' && !schoolTrial?.auto) adventureGrip?.overlay();

@@ -9,6 +9,7 @@ function tick(dt) {
     return;
   }
   live += dt;
+  adventureGrip?.arts?.tick(dt);
   if (!practicing) tickRun(dt);
   if (dojo) dojoTick(dt);
   shake = Math.max(0, shake - dt * 25);

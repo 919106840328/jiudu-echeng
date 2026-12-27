@@ -1,6 +1,10 @@
 // Combat and skill previews both enter through gripKey / tick. Nothing in
 // this module is saved: the loadout is read when an action actually starts.
 function schoolTechnique(s,a){
+  if(a.schoolArt && a.ultimate)return schoolArtBook[s].super;
+  if(a.tideCounter)return '借潮还掌';
+  if(a.schoolArt && a.kind==='gate')return '隔山叩';
+  if(a.vertical)return '燕停枝';
   if(a.indirect)return '';
   if(s===0){
     if(a.diveThrow||a.wallRam||a.wallBreak||a.thrownId!=null||a.beat)return '擒摔';

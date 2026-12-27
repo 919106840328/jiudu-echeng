@@ -6,6 +6,7 @@ function freshGrowth() {
     playhouse: { wok: 0, film: [0, 0, 0, 0], sessions: 0 },
     master: [0, 0, 0],
     schools: [false, false, false],
+    originalArts: Array(6).fill(false),
     schoolCleared: [],
     inner: -1,
     topChain: 0,

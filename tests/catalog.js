@@ -130,6 +130,10 @@ const catalog = {
     talent: talentNames[i],
     effect: talentDescriptions[i],
     thresholds: branchSteps,
+    arts: [0, 1].map(part => {
+      const {id, name, keys, desc} = schoolArts.entry(i, part);
+      return {base:id, name, keys, desc};
+    }),
     steps: branchBook[i].map(([name, summary, keys, detail], rank) => ({
       rank: branchRanks[rank], points: branchSteps[rank], name, summary, keys, detail
     })),
