@@ -1,5 +1,6 @@
 function handle(a) {
   wake();
+  if(wards08.action(a.split(':')[0]))return;
   if (schoolActionInput(a)) return;
   const [v, s] = a.split(':'),
     i = Number(s),
@@ -155,6 +156,7 @@ function key(k) {
   if (k === 'KeyM') return journalUI.open();
   if (k === 'KeyT' && dojo) return switchLesson();
   if (k === 'KeyR' && dojo) return setPair();
+  if(k==='KeyJ') wards08.invite();
   if (k === 'KeyE') {
     if (lake) {
       handle('leaveMoon');
@@ -175,6 +177,7 @@ function key(k) {
 window.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   const k = e.code;
+  if(!e.repeat && (wards08.input(k)||dualKey08(k))){e.preventDefault();return}
   if (k === 'Tab' && mode === 'menu' && panel === 'school') {
     e.preventDefault();
     if (!e.repeat) schoolMenuKey(e.shiftKey ? 'KeyA' : 'KeyD');

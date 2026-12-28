@@ -101,5 +101,7 @@ module.exports = [
   'jiudu/rackC',
   'jiudu/school94',
   'jiudu/native',
+  'receipts',
+  'wards08',
   'boot'
 ];

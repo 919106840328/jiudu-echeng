@@ -2,6 +2,8 @@
 // Assumptions at checkpoints 5/15/30 min. Each route has fixed *actions*; time is a label.
 const modelRows = [];
 function go(z) {
+  // This full-collection budget assumes players pick up their loot before leaving.
+  gather();
   travel(z);
   still();
 }

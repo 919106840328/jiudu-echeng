@@ -4,17 +4,8 @@ const $ = (s) => document.getElementById(s),
   cv = $('view'),
   c = cv.getContext('2d'),
   ov = $('overlay');
-const images = {},
-  artReady = Object.entries(ASSETS).map(
-    ([name, url]) =>
-      new Promise((ok, no) => {
-        let i = new Image();
-        images[name] = i;
-        i.onload = ok;
-        i.onerror = () => no(new Error(name + '.png'));
-        i.src = url;
-      })
-  );
+const images = {};
+let webReady=true;
 const touchHints = !!window.matchMedia?.('(pointer:coarse)').matches;
 const clamp = (x, a, b) => Math.max(a, Math.min(x, b)),
   rand = (a, b) => a + Math.random() * (b - a),
@@ -317,11 +308,13 @@ const mark = (k) => {
   };
 const jumpSpeed = () => 474 * (1 + 0.025 * tune(5)) * (has(0) ? 1.204 : 1);
 function write() {
+  if (!webReady || wards08.training()) return;
   if (journey93.active) return;
   if (typeof schoolPracticing === 'function' && schoolPracticing()) return;
   persistCharacter(db);
 }
 function persistCharacter(profile) {
+  if(wards08.training())return;
   try {
     native94.link(profile);
     localStorage.setItem(storeKey, JSON.stringify(profile));
@@ -336,7 +329,14 @@ function read() {
       const text = localStorage.getItem(key);
       if (!text) continue;
       try {
-        db = normalizeSave(JSON.parse(text));
+        const inputSave = JSON.parse(text);
+        db = normalizeSave(inputSave);
+        if (key === storeKey && !Object.hasOwn(inputSave, 'schools')) {
+          try {
+            const backupKey = storeKey + '.backup.pre08';
+            if (localStorage.getItem(backupKey) === null) localStorage.setItem(backupKey, text);
+          } catch { console.warn('浏览器未能备份旧存档，请手动导出。'); }
+        }
         native94.link(db);
         if (key !== storeKey && db.seen) mark('legacy');
         return;

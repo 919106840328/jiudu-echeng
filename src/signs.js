@@ -146,7 +146,7 @@ function signs() {
   for (const d of doors) {
     const x = proj(d.x, d.y), y = sightY(d.y);
     if (x < -120 || x > 1080) continue;
-    const plate = shopSigns[d.target];
+    const plate = d.target==='print'&&flag('shopReopened')?null:shopSigns[d.target];
     if (plate) {
       const [str, y0, dx, kind] = plate;
       placard(x + dx, sightY(y0), str, kind, y - 8);
@@ -156,8 +156,9 @@ function signs() {
     }
     signProps(d, x, y);
   }
+  wards08.drawSigns();
   if (zone === 'red') issueMark();
-  if (schoolPracticing()) return;
+  if (wards08.training()||schoolPracticing()) return;
   // The near edge is the way back. Never paint a way through a dead end.
   for (const step of streetPaths[zone]) {
     if (step.key === 'W') continue;

@@ -8,6 +8,8 @@ function tick(dt) {
     freeze -= dt;
     return;
   }
+  if(!practicing&&!journey93.active)wards08.update(dt);
+  if(mode!=='play')return;
   live += dt;
   if (!journey93.active) native94.sync();
   flow94.pre(dt);
@@ -60,7 +62,7 @@ function tick(dt) {
   p.y = clamp(p.y, scene.min, 502);
   adventureGrip?.move(p, grip, beforeX, beforeY, dt);
   if (streetStall.active) streetStall.spacing(p, beforeX);
-  if (!journey93.active) if (!practicing && !adventureGrip?.grip && !p.toss && directionMove(p, dx, dy, dt)) return;
+  if (!journey93.active) if (!wards08.training() && !practicing && !adventureGrip?.grip && !p.toss && directionMove(p, dx, dy, dt)) return;
   cam += (clamp(p.x + clamp(dx, -1, 1) * 46 - 480, 0, scene.width - 960) - cam) * (1 - Math.exp(-dt * 6.7));
   camY += ((p.y - 398) * 0.061 - camY) * (1 - Math.exp(-dt * 5.3));
   for (let sh of shots) {
@@ -133,9 +135,9 @@ function tick(dt) {
   if (!practicing) {
     streetScenery.advance(dt);
     if (mode !== 'play') return;
-    if (!journey93.active) road(dt);
+    if (!journey93.active && !wards08.training()) road(dt);
     if (mode !== 'play') return;
-    if (!journey93.active) deliver(dt);
+    if (!journey93.active && !wards08.training()) deliver(dt);
     if (!journey93.active) tickDrops(dt);
   } else schoolTrialTick();
   effects = effects.filter((e) => (e.t += dt) < e.life);

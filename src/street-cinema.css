@@ -205,3 +205,22 @@ body[data-mode="start"] #tools button:hover,body[data-mode="start"] #tools butto
   #overlay.cineTitle nav button::before {transition:none}
   .cineTalk .cineFace {animation:none!important}
 }
+
+#webBoot{position:absolute;z-index:150;bottom:4%;right:3%;font:600 clamp(12px,1.1vw,18px)/1.6 "KaiTi",serif;letter-spacing:.06em;color:#fff2ce;background:rgba(36,36,30,.89);border:1px solid #c7aa76;padding:.47em 1.1em;box-shadow:0 3px 16px #0003}
+#webBoot i{position:absolute;height:3px;bottom:0;left:0;background:#e6b86e;transition:width .16s}
+#webBoot button{color:#ffedba;background:#812f26;padding:4px 10px;cursor:pointer}#mealMoment{position:absolute;inset:0;z-index:220;display:grid;place-items:center;background:#171007b5;isolation:isolate;touch-action:manipulation;cursor:pointer}
+#mealMoment canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mealMoment span,#mealMoment button{font:600 clamp(12px,1.32vw,22px)/1.5 'STKaiti','KaiTi',serif;color:#fff1cf;letter-spacing:.08em}
+#mealMoment button{position:absolute;bottom:4%;right:9%;padding:.25em .8em;background:#291910db;border:1px solid #cfa976aa;box-shadow:none;cursor:pointer}
+
+#tools [data-do^="drill"]{font-size:clamp(10px,1.4cqw,22px)}
+.dual08{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1cqw;text-align:center}
+.dual08 section{background:#162420;color:#f6e4ba;padding:.6cqw;font:600 1.4cqw/1.45 KaiTi,serif}
+.dual08 canvas{display:block;width:100%;height:auto;margin:.4cqw 0}
+.dualKeys{justify-content:center}
+#dualCount{text-align:center}
+
+.panel .dual08 section .mint{color:#a8f0cc}
+#tools:has([data-do="drillExit"]){top:16.8%;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;gap:.15cqw;padding:.2cqw;background:#142a26ee;border:1px solid #dfbd83}
+#tools [data-do^="drill"]:not([data-do="drillOpen"]){background:#17302b;border:0;color:#fff2cb;box-shadow:none;font:600 1.35cqw/2.1cqw KaiTi,serif;padding:.17cqw .67cqw}
+#tools [data-do^="drill"]:hover,#tools [data-do^="drill"]:focus-visible{background:#83372b}

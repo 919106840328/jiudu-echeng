@@ -276,6 +276,9 @@ function inventory(which, msg = '') {
   }
 }
 function inventoryAction(v, i, p) {
+  if(streetMeal.active())return;
+  let receipt=null,markText='';
+  const fromCounter=v==='dine';
   if (v === 'mentor') return schoolAcceptTeacher(i);
   if (v === 'schoolLesson') {
     if (mode === 'menu' && panel === 'tape' && zone === 'video' && !schoolIsTrial() &&
@@ -348,21 +351,25 @@ function inventoryAction(v, i, p) {
       charge(item[0], item[1]);
       db.food[i]++;
       msg = '已放进行囊 · ' + item[0];
+      receipt={food:i,how:'pack'};
     } else msg = '元宝不够，击败敌人后再来吧。';
   }
   if (v === 'eat' && db.food[i]) {
+    const beforeHp=p.hp,beforeQi=p.qi;
     let [n, , h, q] = menuFood[i],
       first = !db.tasted.includes(i);
     if (!first && ((h && p.hp === maxHp()) || (q && p.qi === 200))) msg = '已经满了，留着下次再用。';
     else {
       if (first) {
         db.tasted.push(i);
-        msg = '第一次吃' + n + ' · 永久 ' + boost(foodPoint[i]) + foodMarks();
+        msg = '第一次吃' + n + ' · 永久 ' + boost(foodPoint[i]) + (markText=foodMarks());
         chime();
       }
       p.hp = Math.min(maxHp(), p.hp + effectiveHeal(i));
       gain(q);
       db.food[i]--;
+      const recovery=p.hp>beforeHp?'生命 +'+Math.round(p.hp-beforeHp):p.qi>beforeQi?'气 +'+Math.round(p.qi-beforeQi):q?'气已充盈':'生命已满';
+      receipt={food:i,how:fromCounter?'here':'bag',fresh:first,bonus:foodPoint[i],recovery,markText};
       if (!first) msg = '吃得好，才有力气赶路。';
     }
   }
@@ -375,6 +382,9 @@ function inventoryAction(v, i, p) {
       db.known.push(priceKey(slot, i));
       let a = bonusBooks[priceKey(slot, i)];
       if (a !== undefined) statReward = ' · 永久 ' + boost(a);
+      receipt={fresh:true,how:'book',plus:statReward.replace(/^\s*·\s*/,''),move:{
+        name:n,title:bookNames[slot][i],cover:(slot*3+i)%16,keys:motionData[motionAt(slot,i)]?.keys||books[slot][1]
+      }};
     }
     if (known(slot, i)) {
       if (slot === 5 && i === gripBook) {
@@ -388,4 +398,5 @@ function inventoryAction(v, i, p) {
   }
   write();
   inventory(panel, msg);
+  if(receipt)streetMeal.play(receipt);
 }

@@ -48,6 +48,8 @@ function kill(f, byTraffic = false) {
   f.knock = f.dying;
   f.lastBody = true;
   burst(f.x, f.y - 43, '#ffecb7', 18);
+  if(wards08.training())return;
+  wards08.downed(f,byTraffic);
   if (!byTraffic && !journey93.active) xp(f);
   if (isTower()) {
     tKills++;

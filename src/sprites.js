@@ -461,10 +461,11 @@ function neighbor(h) {
   c.save();
   c.translate(x, y);
   c.scale(p, p);
-  const busy = (a) => a && (a.a || a.grabbed || a.hit > 0) && abs(a.x - h.x) < 130 && abs(a.y - h.y) < 82;
+  const busy = (a) => a && (a.a || a.grabbed || a.held || a.flight || a.stun>0 || a.hit > 0) && abs(a.x - h.x) < 130 && abs(a.y - h.y) < 82;
   const veil = mode === 'play' && (busy(player) || foes.some(busy)) ? 0.24 : 1;
   h.inkOpacity = (h.inkOpacity ?? 1) + (veil - (h.inkOpacity ?? 1)) * 0.24;
   c.globalAlpha *= h.inkOpacity;
+  if(h.inkOpacity<.95&&!softMotion&&'filter' in c)c.filter='blur('+((1-h.inkOpacity)*1.9).toFixed(1)+'px)';
   shadow(0, 0, 29, 7);
   const face = h.x < scene.width / 2 ? -1 : 1;
   if (idx >= 8) stamp('cast', idx - 8, 0.131, face, 9);

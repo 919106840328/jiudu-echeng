@@ -67,16 +67,11 @@ function leafAction(v, i) {
   if (v === 'leafHold') p.view.freeze();
   else if (v === 'leafFast' || v === 'leafSlow') p.view.setSlow(v === 'leafSlow');
   else if (v === 'leafPrev' || v === 'leafNext') p.view.step(v === 'leafNext' ? 1 : -1);
-  else if (v === 'leafCompare' || v === 'leafSwap') {
-    const origin = p.i;
-    exploreBook(p.other, p.from, p.top);
-    bookStrip.other = origin;
-    if (!ov.querySelector('[data-do="leafCompare"]')) {
-      ov.querySelector('.stripdata').insertAdjacentHTML(
-        'beforeend',
-        ' ' + btn('翻回 · ' + books[slot][2][origin][0], 'leafSwap', 'small')
-      );
-    }
+  else if(v==='syncPause'&&p.dual)p.view.toggle();
+  else if(v==='syncSpeed'&&p.dual)p.view.rate();
+  else if(v==='single08'||(v==='back'&&p.dual))exploreBook(p.i,p.from,p.top);
+  else if (v === 'leafCompare'||v==='leafSwap') {
+    compareLeaf(p);
   } else if (['leafClose', 'back', 'leafLearn'].includes(v)) {
     bookStrip = null;
     panel = p.from;
@@ -90,3 +85,41 @@ function leafAction(v, i) {
   } else return false;
   return true;
 }
+
+// Play both previews against the same 30 fps clock. Hold the shorter move at its last pose.
+function compareLeaf(p){
+  const other=p.other,key=motionAt(slot,p.i),peer=motionAt(slot,other);
+  if(!key||!peer||other===p.i)return;
+  const models=[motionData[key],motionData[peer]];
+  const rows=models.map((m,k)=>'<section><div class="mint">'+(k?'当前装备':'正在翻看')+'　·　'+m.name+'　'+m.keys+'</div><canvas width="672" height="376" id="dual'+k+'"></canvas><div>'+previewLine(m)+'　·　'+m.hits+' 点</div></section>').join('');
+  panel='leaf';
+  modal('同门对照','<div class="dual08">'+rows+'</div><div class="row dualKeys">'+btn('暂停 · 空格','syncPause')+btn('前一帧 J','leafPrev')+btn('后一帧 L','leafNext')+btn('半速 R','syncSpeed')+btn('回到招式','single08','primary')+'</div><div class="note" id="dualCount"></div>','single08','返回');
+  const views=models.map((m,j)=>comicMotion($('dual'+j),j?peer:key,m,images,rects,true));
+  const size=Math.max(...models.map(m=>m.frames.length));
+  let at=0,slow=false,paused=softMotion,n=-1;
+  function seek(i){
+    n=(i+size)%size;
+    views.forEach((v,k)=>v.seek(Math.min(n,models[k].frames.length-1)));
+    $('dualCount').textContent='第 '+(n+1)+' / '+size+' 帧　·　短招在末帧停留，双方共用时间轴';
+  }
+  function controls(){
+    ov.querySelector('[data-do="syncPause"]').textContent=paused?'继续 · 空格':'暂停 · 空格';
+    ov.querySelector('[data-do="syncSpeed"]').textContent=slow?'原速 R':'半速 R';
+  }
+  p.dual=true;
+  p.view={tick(ms){
+    if(paused)return;
+    at=(at+Math.min(90,ms)*.03*(slow?.5:1))%(size+9);
+    const next=Math.min(size-1,Math.floor(at));
+    if(n!==next)seek(next);
+  },step(d){paused=true;seek(n+d);at=n;controls()},
+  toggle(){paused=!paused;controls()},rate(){slow=!slow;controls()}};
+  controls();seek(0);
+}
+function dualKey08(k){
+  if(panel!=='leaf'||!bookStrip?.dual)return false;
+  const cmd={Space:'syncPause',KeyJ:'leafPrev',KeyL:'leafNext',KeyR:'syncSpeed',Escape:'single08',KeyK:'single08'}[k];
+  if(!cmd)return false;
+  leafAction(cmd);return true;
+}
+

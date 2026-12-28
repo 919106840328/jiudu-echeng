@@ -21,7 +21,7 @@ function setupTools() {
   }
   $('tools').innerHTML =
     mode === 'start'
-      ? btn('存档', 'transfer') + btn(sound ? '音效 开' : '音效 关', 'sound') + btn('全屏', 'full')
+      ? btn('街斗试练 T','drillOpen') + btn('存档', 'transfer') + btn(sound ? '音效 开' : '音效 关', 'sound') + btn('全屏', 'full')
       : mode === 'play'
         ? (lake ? btn('收镜', 'leaveMoon') : '') +
           (dojo ? btn(dojo.lesson === 'wind' ? '练六连' : '练闪身', 'lesson') + btn('退出试招', 'leaveDojo') : '') +
@@ -201,6 +201,7 @@ function mapPage(destination = race ? jobs[race.id].zone : streetOutside(zone)) 
   }
 }
 function lose() {
+  if(wards08.training())return wards08.lose();
   schoolReset();
   panel = 'lost';
   modal(
@@ -214,6 +215,7 @@ function lose() {
   );
 }
 function pause() {
+  if(wards08.training())return wards08.pause();
   write();
   panel = 'pause';
   modal(

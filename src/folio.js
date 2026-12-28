@@ -270,6 +270,7 @@ const journalUI = (() => {
     panel=which;
     const {pos,side}=meal;
     const i=list[pos], [name,cost,h,q]=menuFood[i], fresh=!db.tasted.includes(i);
+    streetMeal.warm(i);
     const notes=['碱面烫好，浇一勺芝麻酱，趁热拌开。','边上一圈软，中间薄脆。蘸点汤，香得很。','玻璃瓶上还挂着水珠。喝一口，暑气就散了。','薄薄一层蛋皮，裹着糯米、鲜肉和笋丁。锅底那面最香。','荷叶解开，米粒沾着鸡汁。小心里头那一口热气。','洪湖的藕，煨到筷子一碰就断。先舀一勺汤。'];
     const chef=bag?'':'<div class="chef">'+card(soup?'gui':'zhou',0,318,295)+'<div><h3>'+
       (soup?'桂嫂':'周姨')+'</h3><p>'+(soup?'汤是慢火煨的。':'面要趁热拌。')+'</p></div></div>';

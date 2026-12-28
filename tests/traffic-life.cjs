@@ -85,7 +85,8 @@
   assert.equal(rider.type,3);assert.ok(rider.scoops>=1&&rider.y>428);
   sim(.64);assert.ok(rider.scoops===3&&rider.banked===6&&rider.tossed&&!meal.rest);
   assert.equal(db.coins,wallet+6);assert.equal(db.delivered,0);
-  travel('noodle');assert.equal(db.coins,wallet+6);assert.equal(db.food[1],2);
+  travel('noodle');assert.equal(db.coins,wallet+6);assert.equal(db.food[1],1);
+  travel('foodlane');assert.ok(drops.includes(meal));gather();assert.equal(db.food[1],2);
   gather();assert.equal(db.food[1],2);
   reset('street');still();player.y=335;arrive(3,474,1);vehicle.t=0;
   drops.push({x:244,y:410,rest:true,z:0,kind:'yuan',yuan:3});

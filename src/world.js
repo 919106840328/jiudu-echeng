@@ -360,12 +360,13 @@ function travel(dest, edge = 0, reset = false) {
   }
   if (!reset && player?.a) reward(player.a);
   for (const sh of shots) reward(sh.a);
-  gatherDrops();
+  wards08.leave(reset);
   if (reset) {
     visits = {};
     dead = 0;
   }
   placePlayer(dest, from, edge, reset);
+  wards08.arrive();
   scene.arrivedAt = clock;
   scene.playAt = -20;
   statement = null;
@@ -416,7 +417,7 @@ function travel(dest, edge = 0, reset = false) {
     note(shopItems[zone] ? '靠近掌柜按 E 看菜单，可开通外卖' : '靠近人物或物件按 E　·　向下走出门', 2.5);
   else if (db.guidance && zone === 'qin') note('古琴台　·　湖边的琴桌可以试奏', 2.5);
   else if (db.guidance && zone === 'tower') note('在墨瓦旁练轻功，或挑战画中夜擂', 2.6);
-  else if (db.guidance && zone === 'alley') note('巷子里没有车　·　纸影会从拱门回来', 2.4);
+  else if (db.guidance && zone === 'alley') note(flag('shopReopened')?'印铺已复业　·　拱门右边有战帖':'巷子里没有车　·　纸影会从拱门回来', 2.4);
   visitPayout(dest);
   write();
 }
@@ -435,6 +436,7 @@ function interact(d) {
     finishRun();
     return;
   }
+  if(wards08.printAction(d.target))return;
   if (newVisitor(d.target)) return;
   if (['disc', 'boat', 'stage', 'staff', 'steam', 'studio'].includes(d.target)) return localEvent(d.target);
   if (world[d.target]) {
@@ -478,7 +480,7 @@ function spawn(kind, x, y) {
   return f;
 }
 function summon() {
-  if (dojo) return;
+  if (dojo || wards08.wait()) return;
   if ((!scene.fight && phase !== 'test') || live < nextSpawn) return;
   let alive = foes.filter((f) => !f.dying).length;
   if (phase === 'test') {
@@ -504,7 +506,7 @@ function summon() {
     return;
   }
   let first = !alive && live < 4;
-  let n = first ? (zone === 'street' ? 3 : 2) : Math.min(cap - alive, alive < 2 ? 2 : 1);
+  let n = first ? (zone === 'street' || zone === 'alley' ? 3 : 2) : Math.min(cap - alive, alive < 2 ? 2 : 1);
   for (let i = 0; i < n; i++) {
     let pool =
       zone === 'pier'

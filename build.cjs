@@ -40,10 +40,24 @@ const onlyIndex = process.argv.includes('--quick'),
 const catalog = !fs.existsSync(path.join(cache, 'assets.json')) ? {} : require('./pack/assets.json');
 const digest = (b) => require('node:crypto').createHash('sha256').update(b).digest('hex');
 let packed = 0;
-for (const f of fs.readdirSync(assets).sort())
+for (const key of ['breakfast','supper','noodles']) {
+  const meal=fs.readFileSync(path.join(cache,key+'.webp'));
+  rel[key]='pack/'+key+'.webp';
+  if(!onlyIndex)data[key]='data:image/webp;base64,'+meal.toString('base64');
+}
+const haveArt=fs.existsSync(assets) && !process.argv.includes('--packed');
+if(original&&!haveArt)throw Error('Original PNG build needs art/');
+for (const f of (haveArt ? fs.readdirSync(assets) : Object.keys(catalog).map(k=>k+'.png')).sort())
   if (f.endsWith('.png')) {
     const key = f.slice(0, -4);
-    rel[key] = 'art/' + f;
+    rel[key] = haveArt ? 'art/' + f : 'pack/' + key + '.webp';
+    if (!haveArt) {
+      const b=fs.readFileSync(path.join(cache,key+'.webp'));
+      if(digest(b)!==catalog[key].webp)throw Error('Invalid packed image '+key);
+      if(inkSheets.has(key))paper[key]='data:image/webp;base64,'+b.toString('base64');
+      if(!onlyIndex)data[key]='data:image/webp;base64,'+b.toString('base64');
+      continue;
+    }
     if (onlyIndex && !inkSheets.has(key)) continue;
     const alt = path.join(cache, key + '.webp'),
       meta = catalog[key];
@@ -74,6 +88,22 @@ function make(manifest) {
     .replace('%%PROGRAM%%', () => program);
 }
 fs.writeFileSync(path.join(base, 'index.html'), make(rel));
+if(process.argv.includes('--web')){
+  const dest=path.join(dist,'public');
+  fs.mkdirSync(dest,{recursive:true});
+  const urls={};
+  for(const key of Object.keys(rel)){
+    const b=fs.readFileSync(path.join(cache,key+'.webp'));
+    if(catalog[key]&&digest(b)!==catalog[key].webp)throw Error('Stale atlas '+key);
+    const file=key+'-'+digest(b).slice(0,14)+'.webp';
+    fs.writeFileSync(path.join(dest,file),b);
+    urls[key]='/jiudu-echeng/'+file;
+  }
+  const preload=['cineRiver','cineLogo'].map(k=>'<link rel="preload" as="image" href="'+urls[k]+'" fetchpriority="high">').join('');
+  const page=make(urls).replace('<style>',preload+'<style>');
+  fs.writeFileSync(path.join(dest,'index.html'),page);
+  fs.copyFileSync(path.join(base,'guide.html'),path.join(dest,'guide.html'));
+}
 if (!onlyIndex)
   fs.writeFileSync(path.join(dist, original ? 'echeng-v08-original.html' : 'echeng-v08.html'), make(data));
 console.log(

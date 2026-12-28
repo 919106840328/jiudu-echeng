@@ -191,6 +191,7 @@ function comicMotion(canvas, move, frames, assets, cuts, still = false) {
   draw(still ? first : 0);
   return {
     tick,
+    seek,
     freeze() {
       playing = false;
       seek(first);
