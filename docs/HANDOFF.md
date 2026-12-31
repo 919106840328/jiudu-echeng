@@ -8,7 +8,11 @@ src/motion 下的 forms 管出手、命中、收势，figure 管拳脚分段绘�
 
 按仓库约定运行数据导出、逻辑测试、构建和图鉴。若使用仓库内的图集，可运行 `node build.cjs --packed --web`。键盘实机测试用 `node tests/motion-play.cjs dist/echeng-v08.html`，包括三种投掷与三种心法的连续输入。独立试映的复现步骤见[试映说明](../art-study/street-10b/README.md)。构建后在本地用 tests/wards-browser.cjs 测网页资源。没有线上发布步骤。
 
-[玩法对照与下一轮实验](PLAYABILITY.md)列出尚未实施的方案。先测过早街。保持存档修订号 8、武学编号和原剧情不动。
+## 10C 独立试映
+
+执行 `node art-study/street-10c/build.cjs --offline`，同时生成仓库页和单文件版。用[六组复测](../art-study/street-10c/README.md#怎么复测)核对两套打法、抓投、换线、抢凳、三阵循环及触屏。10B 构建器通过可选入口装载 10C，默认仍构建原来的三街。
+
+[玩法讨论与历史对照](PLAYABILITY.md)保留选题依据。[后续设计初稿](STREET_NEXT.md)从第二阵的三门心法与镜像站位开始，附武评规则与分工。保持存档修订号 8、武学编号和原剧情不动。
 
 ## v0.8 · 9.4C 交接
 

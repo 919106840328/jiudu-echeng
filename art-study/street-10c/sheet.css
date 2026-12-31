@@ -1,0 +1,9 @@
+#overlay.yardPage .ydSheet .ydStages{grid-template-columns:repeat(3,1fr)}
+#overlay.yardPage .ydSheet footer{grid-template-columns:repeat(4,1fr);gap:.44cqw;padding-top:.9cqw;margin-top:1cqw}
+#overlay.yardPage .ydStages b{font-size:1.7cqw}
+.ydSheet .ydStages canvas{object-fit:cover}
+@media (orientation:portrait) and (max-width:800px){
+  #overlay.yardPage .ydSheet footer{grid-template-columns:repeat(2,1fr);gap:1vw}
+  #overlay.yardPage .ydStages b{font-size:3.35vw}
+  #overlay.yardPage .ydSheet .ydStages{gap:1vw}
+}

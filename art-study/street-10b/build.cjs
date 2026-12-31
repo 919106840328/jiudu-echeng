@@ -65,7 +65,11 @@ sub('menus',"btn('回到标题', 'title')","btn('返回过早街', 'yard1')");
 require('./join.cjs')({f,sub,before,after});
 const ink = here('flask.js').replace('const busy=foes.some(hostile)', 'const busy=yard.linked()||foes.some(hostile)');
 const addons=['foley.js','drink-pose.js','drink-ink.js','drink-vessel.js','drink-splash.js','flask.js','ink10.js','crew10.js','streetscape.js','yard.js'];
-let source=pre+modules.filter(k=>k!=='boot').map(k=>'\n// '+k+'\n'+f[k]).join('\n')+'\n'+addons.map(n=>n==='flask.js'?ink:here(n)).join('\n')+'\n'+f.boot;
+// Optional sibling study reuses this exact preview, without patching files on disk.
+const bout=process.argv.includes('--street-10c')?require('../street-10c/assemble.cjs'):null;
+for(const file of addons)f[file.slice(0,-3)]=file==='flask.js'?ink:here(file);
+const extra=bout?bout.compose({f,sub,before,after}):'';
+let source=pre+modules.filter(k=>k!=='boot').map(k=>'\n// '+k+'\n'+f[k]).join('\n')+'\n'+addons.map(n=>f[n.slice(0,-3)]).join('\n')+'\n'+extra+f.boot;
 source=source.replace(/\blocalStorage\b/g,'flaskMemory');
 if(/\blocalStorage\b|\bsessionStorage\b|手机外卖|手机点餐|function orderFood\(/.test(source))throw Error('Unisolated source');
 new vm.Script(source,{filename:'street-preview.js'});
@@ -77,9 +81,9 @@ function build(portable){
     const file='pack/'+key+'.webp';
     assets[key]=portable?'data:image/webp;base64,'+fs.readFileSync(path.join(base,file)).toString('base64'):'../../'+file;
   }
-  assets.jiangHu=portable?'data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'jiang-hu.png')).toString('base64'):'jiang-hu.png';
+  assets.jiangHu=portable?'data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'jiang-hu.png')).toString('base64'):bout?'../street-10b/jiang-hu.png':'jiang-hu.png';
   const result=f.page.replace('%%CSS%%',()=>f.css+'\n'+here('yard.css')).replace('%%ART%%',()=>JSON.stringify(assets)).replace('%%PROGRAM%%',()=>source);
-  const dest=portable?path.join(out,'三街问拳-动作精修试映.html'):path.join(__dirname,'play.html');
+  const dest=portable?path.join(out,bout?bout.offline:'三街问拳-动作精修试映.html'):path.join(bout?bout.dir:__dirname,'play.html');
   fs.writeFileSync(dest,result.replace(/[ \t]+$/gm,''));
   console.log(path.basename(dest),fs.statSync(dest).size,'bytes',Object.keys(assets).length,'images');
 }
