@@ -1,11 +1,11 @@
 // Shared by the adventure and the review room. Inputs and rewards stay with the host.
-function targetA(embedded = false) {
+function targetA(embedded = false,step10=false) {
   const p = player;
   return foes.filter(f => !f.dying && !f.boss && rowA2(f)!=null && !f.flight && !f.held && !!f.embed === embedded &&
     (embedded || (f.z < 12 && f.knock <= 0 && !(live < f.safeCatch) &&
       (f.rank !== 'elite' || !adventureGrip?.street || adventureGrip.street.open(f)))) &&
-    (f.x-p.x)*p.dir >= (embedded ? -32 : -15) && abs(f.x-p.x) <= (embedded ? 94 : (grappleState.reach ?? 83)) &&
-    abs(f.y-p.y) <= (embedded ? (f.crater?.stall71 ? 104 : 48) : 30))
+    (f.x-p.x)*p.dir >= (embedded ? -32 : -15) && abs(f.x-p.x) <= (embedded ? 94 : (grappleState.reach ?? 83)+(step10?3:0)) &&
+    abs(f.y-p.y) <= (embedded ? (f.crater?.stall71 ? 104 : 48) : (step10&&(f.x-p.x)*p.dir>0?31:30)))
     .sort((a,b) => (!embedded && (+(b.rank==='elite') - +(a.rank==='elite'))) ||
       abs(a.x-p.x)+abs(a.y-p.y) - abs(b.x-p.x)-abs(b.y-p.y))[0];
 }
@@ -203,7 +203,7 @@ function combatGrip(p,a,dt) {
       a.tried = true;
       if(streetStall.active)streetStall.reach(p);
       const f = targetA();
-      if(!f&&streetStall.active&&furniture71.take(p))return;
+      if(!f&&!a.foe10&&streetStall.active&&furniture71.take(p))return;
       if (f) {
         Object.assign(f,{a:null,reacting:null,exit21:null,held:true,vx:0,vz:0,z:0,stun:1,knock:0,wallKick:false});
         grappleState.grip = {f,count:0,age:0,beat:0,fromX:f.x,fromY:f.y,travel:0,moving:false,rest:0};

@@ -1,0 +1,72 @@
+#overlay.yardPage{display:grid;place-items:center;background:radial-gradient(ellipse,#09181444 20%,#091319bc 88%);z-index:15;pointer-events:auto;inset:0;position:absolute}
+.ydSheet{position:relative;width:76%;padding:2cqw 3.4cqw 2.15cqw;color:#30271b;background:radial-gradient(ellipse at 90% 0%,#bc995859,transparent 51%),repeating-linear-gradient(91deg,#9f7b4220 0 1px,transparent 1px 4px),#f1e6c9;box-shadow:inset 0 0 4cqw #7241214e,0 1cqw 3cqw #0815158c;text-align:left;font:1.46cqw/1.52 'KaiTi','STKaiti','SimSun',serif;border:2px solid #754126}
+.ydSheet::before{content:'';position:absolute;inset:.6cqw;border:.1cqw solid #8d633b97;pointer-events:none}
+.ydSheet header{position:relative;display:flex;align-items:center;justify-content:space-between;color:#675436;letter-spacing:.22em;font-weight:bold}
+.ydSheet header em{font:700 1.42cqw 'KaiTi',serif;letter-spacing:.14em;color:#9d392a;border:.19cqw double;padding:.14cqw .25cqw .14cqw .44cqw;transform:rotate(5deg)}
+.ydSheet h1{font:900 3.42cqw/1.3 'KaiTi',serif;color:#292619;letter-spacing:.16em;margin:-.08em 0 0}
+.ydSheet p{margin:.4cqw 0;color:#583720;font-size:1.62cqw}
+.ydSheet .ydBody p{font-size:1.45cqw;color:#443423}
+.ydSheet .ydBody b{color:#8c3022}
+.ydSheet .ydStages{display:grid;grid-template-columns:repeat(4,1fr);gap:.7cqw;margin:1.45cqw 0}
+.ydSheet button{border:.12cqw solid #88623f85;box-shadow:none;border-radius:0;background:#ccb88933;color:#32271d;font:bold 1.44cqw/1.32 'KaiTi','STKaiti','SimSun',serif;padding:.69cqw .52cqw;min-width:0;min-height:0;letter-spacing:.01em}
+.ydSheet .ydStages button{padding:.9cqw 0}
+.ydSheet small,.ydSheet b{font-weight:bold}
+.ydSheet small,.ydSheet .ydStages b{display:block;line-height:1.57}
+.ydSheet small{font-size:1.24cqw}
+.ydSheet .ydStages b{font-size:1.85cqw;letter-spacing:.06em}
+.ydSheet button.selected,.ydSheet button.ydBack{color:#ffefc9;border-color:#713221;background:linear-gradient(147deg,#9e3d25,#772c20)}
+.ydSheet button:hover,.ydSheet button:focus-visible{color:#fff4d9;background:#233e3a;border-color:#142722}
+.ydSheet footer{display:grid;grid-template-columns:1.22fr 1fr 1fr .75fr;gap:.65cqw;padding-top:1.45cqw;margin-top:1.38cqw;border-top:1px solid #71451f63}
+.ydEnd{font:1.16cqw/1.45 'Microsoft YaHei',sans-serif;text-align:center;color:#67573b;letter-spacing:.05em;margin-top:1.2cqw}
+#stage[data-yard] #sceneBtns{display:none!important}
+#touch #tKeyI{bottom:22%!important;right:11%!important;background:#934227d6;border:1px solid #ffe3a8;color:#fff2c8}
+#stage[data-yard] #hint{font-weight:bold}
+@media(pointer:coarse){#stage[data-yard] #hint{bottom:1%;font-size:1.24cqw;max-width:54%;white-space:normal;text-align:center}}
+
+.ydSheet .ydStages button b,.ydSheet .ydStages button small{color:inherit;text-shadow:none}
+#stage[data-yard] #tools button{transition:background .15s}
+#stage[data-yard] .ydSheet header em{font-style:normal}
+
+@media (orientation:portrait) and (max-width:800px){#touch #tKeyI{bottom:46%!important;right:17%!important}}
+
+@media (pointer:coarse) and (orientation:landscape) {
+ .ydSheet{width:82%}
+ .ydSheet .ydStages b{font-size:2.08cqw}
+ .ydSheet .ydBody p,.ydSheet button{font-size:1.7cqw}
+ .ydSheet .ydStages small,.ydSheet .ydEnd{font-size:1.5cqw}
+ #stage[data-yard] #hint{font-size:1.52cqw;max-width:55%}
+}
+@media (orientation:portrait) and (max-width:800px){
+ #overlay.yardPage{position:fixed;inset:0;padding:2vw 0;overflow:auto;background:#071519ce}
+ .ydSheet{width:min(92vw,480px);padding:4vw 5vw;font-size:3.4vw;max-height:94dvh;overflow-y:auto}
+ .ydSheet header em{font-size:3vw;border-width:1px}
+ .ydSheet h1{font-size:7.4vw}
+ .ydSheet p,.ydSheet .ydBody p{font-size:3.6vw;margin:1.5vw 0}
+ .ydSheet .ydStages,.ydSheet footer{grid-template-columns:1fr 1fr;gap:2vw;margin:3vw 0}
+ .ydSheet footer{padding-top:3vw}
+ .ydSheet button{font-size:3.8vw;padding:2.2vw}
+ .ydSheet .ydStages b{font-size:4.5vw}
+ .ydSheet .ydStages small,.ydSheet .ydEnd{font-size:3vw}
+ #stage[data-yard] #hint{font-size:2.55cqw;max-width:92%}
+}
+
+
+.ydSheet .ydStages button {overflow:hidden;position:relative;padding-top:1.12cqw;}
+#stage[data-yard] #tools .frost {font-family:'KaiTi','STKaiti',serif;letter-spacing:.08em}
+#stage[data-yard] #hint{font-family:'KaiTi','STKaiti','SimSun',serif;letter-spacing:.04em;}
+.ydSheet .ydBody b{letter-spacing:.05em}
+.ydSheet .ydBody p{line-height:1.38}
+.ydSheet header em{border-radius:.2em}
+.ydSheet .ydStages button.selected::before{content:"";position:absolute;top:.3em;right:.28em;height:.4em;width:.4em;transform:rotate(45deg);background-color:#f3df9d}
+.ydSheet h1{letter-spacing:.1em}
+.ydSheet footer button{letter-spacing:normal}
+.ydSheet button:focus-visible{outline:2px solid #ddb757;outline-offset:-3px}
+
+.ydSheet .ydStages .ydScene{display:block;width:100%;height:4.15cqw;margin:0 auto .4cqw;pointer-events:none}
+.ydSheet .ydStages button.ydStage{padding:0 0 .44cqw}
+.ydSheet .ydStages button.selected::before{border:1px solid #952a1c;box-shadow:0 0 2px #471b12}
+.ydSheet .ydStages{margin:1cqw 0 1.05cqw}
+.ydSheet footer{padding-top:1cqw;margin-top:1cqw}
+.ydSheet .ydEnd{margin-top:.82cqw}
+.ydSheet .ydBody p{margin:.25cqw 0}
+@media (orientation:portrait) and (max-width:800px){.ydSheet .ydStages .ydScene{height:10vw}}

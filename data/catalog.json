@@ -1859,7 +1859,7 @@
     {
       "id": 1,
       "name": "踏云屐",
-      "description": "从上方落到街边木箱可站稳，再跳一次。",
+      "description": "落到竹篓、书捆或货箱上可借力再跳。",
       "source": "初始",
       "equipped": false,
       "gold": 0,

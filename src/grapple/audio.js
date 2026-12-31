@@ -101,6 +101,7 @@ function hitSound23(a){
   else cue23('jab',.53,a.kind==='jab2'?.88:1.08);
 }
 attackSound=function(a,second=false){
+  if(a.normal&&['jab','jab2','hammer','kick','launch'].includes(a.kind)){cue23('swing',a.kind==='hammer'?.19:.105,a.kind==='jab'?1.47:a.leg?.92:1.08);return;}
   swishBase23(a,second);
   if(a.kind==='grab')return; // Grabs and wall finishers share an engine action.
   if(a.kind==='dodge')cue23('cloth',.24,.86);

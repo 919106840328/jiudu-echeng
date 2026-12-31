@@ -41,12 +41,37 @@ browserQA(async ({ page, wait, ev, click, press, snap, url, freezeFrame, assert,
   await press('e');
   await check("panel==='food'&&db.menus.includes('noodle')");
   await fit('food');
+  await snap('street-breakfast');
+  // The festival and meal overlays use their own clock. Step the meal's
+  // animation while the normal gameplay loop stays frozen.
+  await ev('window.requestAnimationFrame=cb=>{window.mealFrame=cb;return 0};true');
   await click('eat:0');
   await check('db.tasted[0]===0&&db.extra[2]===1');
+  await check("streetMeal.active()");
+  await ev(`(()=>{
+    const ctx=document.getElementById('cutIn').getContext('2d');
+    window.plates=[];
+    const draw=ctx.drawImage.bind(ctx);
+    ctx.drawImage=(sheet,x,...args)=>{
+      if(sheet===images.neighborhood)plates.push(x);
+      draw(sheet,x,...args);
+    };
+    for(let i=0;i<=5;i++)mealFrame(1000+100*i);
+  })()`);
+  await snap('street-noodles');
+  await ev('for(let i=6;i<=12;i++)mealFrame(1000+100*i);window.requestAnimationFrame=()=>0;true');
+  const plates=await ev('plates');
+  assert.equal(plates.length,13);
+  assert.equal(new Set(plates).size,3);
+  assert.equal(plates[9],plates[12]);
+  await snap('street-empty-bowl');
+  await press('k');
+  await check("!streetMeal.active() && panel==='food'");
   await click('wok');
   await fit('wok guide');
   await click('kitchen:slow');
   await check("mode==='mini'&&mini.slow");
+  await tick();await snap('street-wok');
   await ev('mini.elapsed=mini.targets[0]*1.48*1.63;mini.last=performance.now();true');
   await press('j');
   await check('mini.grades[0]>=1');
@@ -65,6 +90,8 @@ browserQA(async ({ page, wait, ev, click, press, snap, url, freezeFrame, assert,
   assert.equal(await ev('db.coins'), wallet - 16);
   await check('known(5,3)&&known(5,4)&&db.slots[5]===3');
   await fit('book');
+  await check("streetMeal.active()"); await press('k');
+  await check("!streetMeal.active() && panel==='book'");
   await press('Escape');
   await keyHold('s', 81);
   await tick(27);
@@ -208,6 +235,7 @@ browserQA(async ({ page, wait, ev, click, press, snap, url, freezeFrame, assert,
   await click('title');
   await page.reload();
   await page.locator('[data-do=begin]').waitFor({ timeout: 26000 });
+  await page.waitForFunction(()=>webReady,null,{timeout:30000});
   await check('db.showLevel===3&&db.ranks[3]===1&&db.delivered===1');
   assert.deepEqual(errors, []);
   console.log(

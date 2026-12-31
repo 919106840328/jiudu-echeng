@@ -35,7 +35,7 @@ function placard(x, y, name, kind, foot) {
     w = vertical ? 23 : name.length * fs + 19,
     h = vertical ? name.length * fs + 17 : arch ? 25 : 22;
   const ink = road ? '#dae8db' : '#fed78e',
-    edge = road ? '#a7d1cb' : '#b87d46';
+    edge = road ? '#adab8e' : '#b87d46';
   if (post) {
     rect(-2, 0, 6, foot - y, '#322222');
     rect(-1, 0, 2, foot - y, '#927454');
@@ -55,7 +55,16 @@ function placard(x, y, name, kind, foot) {
   rect(-w / 2 - 2, -h / 2 - 1, w + 6, h + 6, '#20120fb5');
   rect(-w / 2 - 1, -h / 2 - 2, w + 2, h + 4, '#2c211e');
   rect(-w / 2, -h / 2, w, h, edge);
-  rect(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, road ? '#16444b' : vertical ? '#762617' : arch ? '#252825' : '#452b21');
+  rect(-w / 2 + 1, -h / 2 + 1, w - 2, h - 2, road ? '#1c3c3d' : vertical ? '#762617' : arch ? '#252825' : '#452b21');
+  if (road) {
+    // Wear on the sign is fixed in local space, even as the camera pans.
+    for (let j = 1; j <= 37; j++) {
+      const px = (j * 53) % (w - 8) - w / 2 + 3;
+      const py = (j * 71) % (h - 4) - h / 2 + 2;
+      rect(px, py, 1 + j % 4, .8, j % 3 ? '#fff1ba10' : '#2e16184f');
+    }
+    rect(2 - w / 2, 1 - h / 2, w - 4, 1, '#fff0c62b');
+  }
   for (let d of [-1, 1]) {
     rect(d * (w / 2 - 4) - 1, -h / 2 + 3, 2, 2, edge);
     rect(d * (w / 2 - 4) - 1, h / 2 - 5, 2, 2, edge);
@@ -80,25 +89,6 @@ function signProps(d, x, y) {
     ellipse(-10, -46, 3, 3, '#929e8e');
     ellipse(9, -46, 3, 3, '#929e8e');
     line(9, -55, 21, -79, '#aba28e', 1.5);
-    c.restore();
-  } else if (d.target === 'post') {
-    shadow(x, y, 24, 5);
-    c.save();
-    c.translate(x, y);
-    rect(-8, -75, 16, 74, '#59311d');
-    rect(-5, -72, 7, 71, '#ac6635');
-    rect(-5, -72, 2, 71, '#f3bb66');
-    rect(-8, -58, 16, 4, '#ab3724');
-    rect(-8, -32, 16, 3, '#65271d');
-    for (const [v, m] of [
-      [-1, -53],
-      [1, -42],
-      [-1, -18]
-    ]) {
-      line(2, m, 23 * v, m - 8, '#492417', 7);
-      line(2, m - 1, 23 * v, m - 9, '#ce8445', 4);
-    }
-    rect(-15, -4, 30, 5, '#442621');
     c.restore();
   } else if (d.target === 'tiles') {
     for (let i = 0; i < 4; i++) {
@@ -152,7 +142,7 @@ function signs() {
       placard(x + dx, sightY(y0), str, kind, y - 8);
     }
     if (districts.includes(d.target)) {
-      placard(x, sightY(scene.min - 133), '↑ ' + world[d.target].name, 'enamel', y - 8);
+      placard(x, sightY(scene.min - (zone === 'alley' ? 161 : 133)), '↑ ' + world[d.target].name, 'enamel', y - 8);
     }
     signProps(d, x, y);
   }

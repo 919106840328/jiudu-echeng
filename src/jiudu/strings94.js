@@ -38,6 +38,7 @@ const strings94=(()=>{
    // registered light into an early launcher.
    if(!routes.some(([s])=>s.startsWith(word)))word=key;
    if(word.length===1)streetsC.begin(p,a);
+  if(a.flurry||a.slide)a.fist10=null;
    if(word.length===2){
      if(word==='KK'){
        a.link94='KK';a.wind=.078;a.dur=.228;a.reach=92;a.width=34;a.base=12;
@@ -53,6 +54,7 @@ const strings94=(()=>{
    clear();p.combo=0;
    if(id<0)return;
    a.path94=id;
+  if(id>=2)a.fist10=null;
    if(id<2){
      // Preserve the host launcher and flight target so the three schools
      // share the same juggle, wall and counter rules.
@@ -109,7 +111,7 @@ const strings94=(()=>{
        }
      }
    }
-   if(a.t>=a.dur){p.a=null;reward(a)}
+   if(a.t>=a.dur){forms10.end(p,a);p.a=null;reward(a)}
    return true;
  }
  function hit(a,f){
@@ -125,8 +127,8 @@ const strings94=(()=>{
    }else{
      flow94.mark(routes[path][1]);
      const d=sign(f.x-player.x)||a.dir;
-     if(path<2)plume.push({x:player.x,y:player.y,d,id:path,at:live});
-     if(path!==1){
+     if(path<2&&!a.fist10)plume.push({x:player.x,y:player.y,d,id:path,at:live});
+     if(path!==1&&(!a.fist10||path>1)){
        freeze=Math.max(freeze,softMotion?.034:path===2?.082:.065);
        if(!softMotion)kickCam(d,path===2?4:3,.09);
        cue23(path===2?'elbow':path===0?'slam':'kick',.42,path===3?.77:1);
@@ -136,6 +138,7 @@ const strings94=(()=>{
  }
  function pose(f){
    if(streetsC.pose(f))return true;
+  if(f===player&&f.a?.fist10&&(f.a.path94==null||f.a.path94<=1))return false;
    const a=f.a;
    if(f!==player||f.stun>0||!a||f.z>0||(!a.link94&&!(a.path94>=2)))return;
    const u=a.t/a.wind,t=a.t/a.dur,k=u<.47?0:u<.87?1:u<1.6?2:t<.74?3:4;

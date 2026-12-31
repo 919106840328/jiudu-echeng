@@ -1,5 +1,15 @@
 # 拳过九渡 · 街坊版美术记录
 
+## 动作精修 · 武汉街巷
+
+正式冒险和三街试映共用三张本次绘制的原画。图像以 OpenAI ImageGen 生成。热干面近景在项目原图基础上重绘，其余两张为原创透明图集，未引入外部游戏素材。PNG 保留在 art/，发行使用 pack/ 同名 WebP，转换时校验尺寸、色差和逐像素透明度。
+
+- [laneProps.png](art/laneProps.png) 取旧木桌、木椅、长凳、手写黑板、汗衫、蓝布褂和补丁裤。第二行的花碗和斜撑箱是未采用的草图，运行时不取。
+- [neighborhood.png](art/neighborhood.png) 第一排是纸碗上桌、挑面、空碗。第二排供面摊、书铺和晾衣架旁落脚。第三排是码头捆绳木箱、红带食笼、蓝布工具箱。取图边界和投影在 src/stall/art.js。
+- [sesame.png](art/sesame.png) 是周记拌面近景。纸碗、薄红印和拌匀的芝麻酱与菜单一致。右半面桌留给拌面操作。
+
+拳脚绘制以脚底和腰为基准，手臂与桌沿共用抓点。投掷脱手后，飞行物沿用上一帧的位置和角度。近身拳手用铜面青衣，棍手保留斗笠，腿法手用鹤面。击中时的墨痕和短促声响跟随碰撞。君子湖、纸影化墨与新兵种配色保留在独立试映。
+
 9.4C 的八招沿用原图集。贴地铲的前移与攻击低位使用同一时间轴。抱腰、推撞同时驱动双方姿态。飞踢每脚接触各自触发音效，隔岸听雷等第二拍才扩散。拟音沿用 cue23 和本机合成。配装演武直接运行当前选择的招式，静音循环，在手动上场后恢复正常打击声。
 
 三门绝学沿用原动作图集与人物立绘。劲力传导、鹤翼和浪头由 src/school-arts 依照实际落点绘制。音效在本地合成，沿用抓打混音与静音设置。
@@ -91,7 +101,7 @@ A2.3 新增七张抓打透明图集，冒险与独立试映共用，详见[原�
 Use the provided sprite sheet of OUR ORIGINAL fighter as a precise character reference. Make a NEW 4x4 animation sprite sheet of him. Authentic bespoke Chinese arcade pixel art. Transparent alpha channel background, no visible dividers no text no shadows no scenery no effects. Exactly 16 full body sprites, four across and four down, EVENLY SPACED INDIVIDUAL CELLS, square sheet, each sprite fully inside its cell with comfortable transparent margins on all sides, no contact between any head hair or shoes. Character must be identical to reference: a young man with long black ponytail, red headband and long tails, dark red open jacket trimmed gold, white front, green sash, baggy charcoal pants, white leg wraps, black shoes, white wrapped forearms. Stays CONSISTENT SIZE in every cell. All face RIGHT. Side-on arcade brawler sprites, 2D pixel art, crisp clusters, thick black outline, bright highlights. High-quality expressive full body combat poses. No weapons. No magical elements. Each pose includes two clearly distinct legs, two arms and anatomically correct standing feet.
 Top row 4 frames of a fast punching combo LEFT to RIGHT: 1 upright kung fu boxing guard, fists beside cheeks. 2 step in left jab fully extending one clenched fist toward the right. 3 coiled low weight on the back leg winds up a cross punch. 4 right cross punch hard and long with open shouting mouth, front knee bent, back leg stretched.
 Second row: 1 low close stance with braced forearms in front. 2 a strong forward elbow strike toward right, arm bent, showing elbow in front. 3 dip into a forward shoulder press attack toward the right, head tucked both fists pulled back. 4 powerful follow-through of a shoulder charge, still standing, fists together.
-Third row: 1 standing and cocking a knee high. 2 full extension horizontal side kick at waist height RIGHT, supporting leg on the floor. 3 back view of turning while balancing in a crouch on one foot. 4 leaping spinning heel kick with the extended heel turned rightward, back partly to camera. 
+Third row: 1 standing and cocking a knee high. 2 full extension horizontal side kick at waist height RIGHT, supporting leg on the floor. 3 back view of turning while balancing in a crouch on one foot. 4 leaping spinning heel kick with the extended heel turned rightward, back partly to camera.
 Fourth row: 1 in air, body tilted forward punching downward RIGHT, with legs still tucked. 2 leaping knee strike forward. 3 falling back after taking a hard strike, feet up, knocked off balance, strong flinch. 4 landing on the ground on one knee and one hand facing RIGHT. Match the reference drawing style and the size of the heads on every row. Transparent background.
 
 ### charms.png
@@ -117,7 +127,7 @@ Original crisp pixel-art illustration, perfectly SQUARE 1:1, a complete believab
 
 ### dawn.png
 
-Make ONE new cinematic 16:9 widescreen pixel-art story still for our original game. Not a sprite sheet. Use the first reference only as the model sheet for our original young adult martial artist Shen Yan (a young man, long black high ponytail, slim red headband with red tails, vermilion jacket with gold trim, green sash, white hand wraps). Use the second image as the reference for the lighting, setting and authentic pixel-art style of our Wuhan noodle shop. Gorgeous detailed meticulously painted late-1990s 32-bit Chinese pixel artwork, crisp small square pixel clusters, visual-novel cinematic shot. 
+Make ONE new cinematic 16:9 widescreen pixel-art story still for our original game. Not a sprite sheet. Use the first reference only as the model sheet for our original young adult martial artist Shen Yan (a young man, long black high ponytail, slim red headband with red tails, vermilion jacket with gold trim, green sash, white hand wraps). Use the second image as the reference for the lighting, setting and authentic pixel-art style of our Wuhan noodle shop. Gorgeous detailed meticulously painted late-1990s 32-bit Chinese pixel artwork, crisp small square pixel clusters, visual-novel cinematic shot.
 A gentle warm true ending at sunrise, a close over-the-shoulder two-shot from behind the diners sitting NEXT TO each other at a noodle-shop window, looking out toward the morning street and the river and distant arched bridge towers. The martial artist wearing his red jacket sits left of center, his red scarf droops softly down his back; he looks a little to the right, with a small relieved smile in profile, tired and human. On the right side his stage technician friend, an original young adult Chinese woman with a chin-length dark bob in a blue work jacket, quietly sits next to him and offers him an extra pair of wooden chopsticks. A steaming porcelain bowl of Wuhan hot dry noodles in front of each. The window is fogged with condensation except for a single small wiped clear circle of light which reveals a glimpse of a cheerful little ordinary market street outside, green leaves and a distant bridge. Honey light comes through the wet glass. A tiny orange cat perched on the outer windowsill. Mood tender, calm and hopeful. Balanced composition, focus faces upper middle. It is a single cohesive full-bleed illustration, full width. No numbers or readable signs, no UI, text, speech bubbles or borders. Carefully drawn hands.
 
 ### loopend.png

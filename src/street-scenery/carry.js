@@ -102,7 +102,7 @@ const streetCarry=(()=>{
     const x=g.gripX+step.sway+clamp(headX-41,-3,3),y=g.offsetY;
     c.save();c.scale((sign(g.side)||player.dir)*player.dir,1);
     if(!back)body(false,g.slant,step);
-    key22(struggle?'drag23':'hurt23',target,x,y,target[6]);
+    key22(struggle?'drag23':'hurt23',target,x,y,target[6],0,g.f);
     if(back)body(true,g.slant,step);
     const brow=g.f.rank==='elite'?74:g.f.kind==='stick'?65:66;
     if(x<0)c.scale(-1,1);

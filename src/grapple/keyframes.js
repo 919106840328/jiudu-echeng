@@ -24,12 +24,14 @@ const receive22=[
    [625,736,1085,988,856,851],[1097,711,1431,1074,1266,859]]
 ];
 const foeScale22=[[.30,.288,.265,.29],[.306,.30,.282,.305],[.307,.30,.277,.303]];
-function key22(name,key,x,y,s,angle=0) {
+function key22(name,key,x,y,s,angle=0,actor10=null) {
   const [l,t,r,b,ox,oy]=key;
   c.save();
   c.translate(x,y);
   if(angle)c.rotate(angle);
-  c.drawImage(images[name],l,t,r-l,b-t,(l-ox)*s,(t-oy)*s,(r-l)*s,(b-t)*s);
+  const robe=outfit10.render(actor10,name,0,key);
+  if(robe)c.drawImage(robe,(l-ox)*s,(t-oy)*s,(r-l)*s,(b-t)*s);
+  else c.drawImage(images[name],l,t,r-l,b-t,(l-ox)*s,(t-oy)*s,(r-l)*s,(b-t)*s);
   c.restore();
 }
 function hero22(i,x=0,y=0) {
@@ -42,7 +44,7 @@ function link22(i,x=0) {
 }
 function foe22(f,i,x,y,angle=0) {
   const row=rowA2(f);
-  key22('receivers',receive22[row][i],x,y,foeScale22[row][i],angle);
+  key22('receivers',receive22[row][i],x,y,foeScale22[row][i],angle,f);
 }
 // No whole-figure crossfades. A key is held until the next change of
 // silhouette. Only the airborne character follows a continuous arc.

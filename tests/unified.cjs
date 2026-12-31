@@ -54,10 +54,13 @@ require('./browser-core.cjs')(async ({page,assert,ev,press,wait,freezeFrame,snap
   assert.equal(await ev('db.coins'),gold-8);
   await press('e'); assert.equal(await ev('db.coins'),gold-8);
   await press('d'); await press('e'); await check('db.food[0]===2');
+  await check("streetMeal.active()");await press('k');
+  await check("!streetMeal.active() && panel==='food' && db.food[0]===2");
   await press('k'); await check("mode==='play'");
   await press('m'); await fit(); await snap('unified-journal');
   await press('k');
   await page.reload(); await page.locator('[data-do="begin"]').waitFor({timeout:30000});
+  await page.waitForFunction(()=>webReady,null,{timeout:30000});
   await press('e'); await check("mode==='play' && db.stat[0]===1 && db.extra[2]===1 && db.food[0]===2");
   console.log('Unified title, journal, meridians, reversible crossings, food and save reload OK');
 }).catch(e=>{console.error(e);process.exitCode=1});

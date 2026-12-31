@@ -51,6 +51,7 @@ function tick(dt) {
     if (p.a) combat(p, p.a, dt);
     let v = 218 * (1 + 0.05 * tune(5)) * (p.a ? (p.a.normal ? 0.21 : 0) : 1);
     if (p.cargo) v *= streetCargo.walkRate(p.cargo);
+    if(streetStall.active&&streetStall.state.carry)v*=streetStall.state.carry.kind==='table'?.63:.84;
     if (v && (dx || dy)) {
       p.x += (dt * dx * v) / len;
       p.y += (dt * dy * v * 0.72) / len;
@@ -192,7 +193,7 @@ function frame(t) {
   if (mode === 'play') {
     accum += delta;
     while (accum >= 1 / 60 && mode === 'play') {
-      if (!moves.length && player && !adventureGrip?.grip && !player.toss && !player.cargo && !player.a && !down.KeyL && !heldQi && (down.KeyJ || down.KeyK))
+      if (!moves.length && player && !adventureGrip?.grip && !player.toss && !player.cargo && (!player.a || down.KeyJ && forms10.chain(player.a,'KeyJ')) && !down.KeyL && !heldQi && (down.KeyJ || down.KeyK))
         moves.push({ k: down.KeyJ ? 'KeyJ' : 'KeyK', t: clock });
       tick(1 / 60);
       accum -= 1 / 60;

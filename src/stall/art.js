@@ -1,3 +1,46 @@
+// Art registration is independent of hit radii. The tabletop, loose board,
+// flying chair and crate all refer to the very same untouched sprite cells.
+const laneArt=(()=>{
+  const rect={
+    table:[0,86,434,273],timber:[27,163,30,187],chair:[491,23,260,368],bench:[818,161,436,194],
+    menu:[14,423,412,356],
+    shirt:[6,811,367,398],coat:[410,809,435,423],pants:[885,799,364,443]
+  };
+  // The three paper bowls share a lip and base. Never switch back to a
+  // porcelain dish when the eating cut-in settles on its last frame.
+  const streetGoods={
+    full:[15,19,390,390],lift:[414,19,390,390],empty:[835,19,390,390],
+    steamer:[23,454,371,373],books:[427,507,362,304],wash:[825,500,415,308],
+    wood:[6,917,400,274],food:[410,915,409,277],junk:[822,914,428,278]
+  };
+  const atlas=id=>streetGoods[id]?images.neighborhood:images.laneProps;
+  const shade=new Map();
+  function paint(ctx,id,x,y,w,h){
+    const a=atlas(id);
+    if(!a?.width)return;
+    ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';
+    ctx.drawImage(a,...(streetGoods[id]||rect[id]),x,y,w,h);ctx.restore();
+  }
+  // The long morning shadow is cached separately from the opaque sprite.
+  function ground(ctx,id,x,y,w,h,alpha=.29){
+    if(!atlas(id)?.width)return;
+    if(!shade.has(id)){
+      const card=document.createElement('canvas');
+      card.width=216;card.height=188;
+      const b=card.getContext('2d');
+      paint(b,id,0,0,216,188);b.globalCompositeOperation='source-in';
+      b.fillStyle='#211925';b.fillRect(0,0,216,188);shade.set(id,card);
+    }
+    ctx.save();ctx.globalAlpha*=alpha;
+    ctx.translate(x,y);ctx.transform(1,.003,-.57,.117,0,0);
+    ctx.drawImage(shade.get(id),-.5*w,-h,w,h);ctx.restore();
+  }
+  function bowl(ctx,frame,x,y,w,h) {
+    const size=Math.min(w,h);
+    paint(ctx,['full','lift','empty'][frame],x+(w-size)/2,y+(h-size)/2,size,size);
+  }
+  return {paint,ground,bowl};
+})();
 // 周记摊头。物件的落脚点、碎片的纵深和抛起的高度分开计算。
 // The sign, vessels and joinery are painted once on transparent paper.
 // No simulation random numbers, game time or combat state are consumed here.
@@ -67,29 +110,6 @@ const stallArt71 = (() => {
     g.globalAlpha *= alpha;
     g.fillStyle = col; g.fillRect(-1,-1,2,2); g.restore();
   }
-  function nail(x,y,r=1.5) {
-    oval(x,y+.55,r+.7,r+.6,'#281a15');
-    oval(x,y,r,r,grad(x-r,y-r,x,y+r,'#fff2b9','#996132','#4c352a'));
-  }
-
-  // Amber light from the street's upper left. Bevels, split grain and nail holes
-  // are fixed across states, so the wood does not change when the paper tears.
-  function wood(x,y,w,h,lit=1) {
-    const upright = h>w;
-    const col = lit ? ['#d79249','#aa6030','#784128','#8f502a'] : ['#805036','#583226','#452821','#673823'];
-    const shape = [x,y+.55,x+w-.6,y,x+w,y+h-.6,x+.5,y+h];
-    path(shape,grad(x,y,x+(upright?w:0),y+(upright?0:h), ...col),ink,1.3);
-    g.save(); trace(shape); g.clip();
-    for(let i=0;i<w*h/19+4;i++){
-      const u=rand(x,x+w), v=rand(y,y+h), l=rand(.08,.58), k=rand(-.85,.85);
-      const s=i%3===0?'#ffd58a59':'#33161768';
-      if(upright) line(s,rand(.25,.8),u,v,u+k,v+h*l*.6,u,v+h*l);
-      else line(s,rand(.25,.8),u,v,u+w*l*.5,v+k,u+w*l,v);
-    }
-    g.restore();
-    line(lit?edge:'#c18850',.87,x+.65,y+h-2,x+.6,y+.9,x+w-2,y+.65);
-    line('#331b18b8',.85,x+1,y+h-1,x+w-1,y+h-1,x+w-1,y+1);
-  }
   function glyph(text,x,y,size,col,angle=0){
     layer(g,x,y,angle,()=>{
       g.font = 'bold '+size+'px "STKaiti","KaiTi","Kaiti SC","FangSong",serif';
@@ -97,42 +117,7 @@ const stallArt71 = (() => {
       g.fillText(text,0,0);
     });
   }
-  function poster(){
-    const border=[-47,-34,-36,-33,-20,-34,24,-35,30,-34,46,-35,45,-17,46,-3,45,25,
-      41,31,33,30,31,27,30,31,8,32,4,30,-8,32,-24,31,-33,32,-45,29,-46,7,-44,5,-46,1];
-    layer(g,1.6,2.1,0,()=>path(border,'#2a1716b5'));
-    path(border,grad(-30,-32,19,36,'#ffe6ad','#e8c281','#d3a16b'),'#47281d',.85);
-    g.save(); trace(border); g.clip();
-    // An old, two-colour lithograph of the river at daybreak.
-    oval(19,-2,18,18,'#c14929de');
-    for (let i=0;i<9;i++) line('#ffe0a283',rand(.32,1.2),rand(2,28),i*2-3,rand(27,41),i*2-4);
-    path([-46,20,-39,14,-29,16,-17,10,-10,12,0,9,17,15,26,14,38,11,47,13,47,24,-46,24],'#7b766165');
-    path([-48,21,-26,19,-3,22,10,18,25,19,45,14,45,36,-47,36],'#3d4f48c7');
-    for (let i=0;i<32;i++){
-      const x=rand(-46,40),y=rand(19,31);
-      line('#efd19a86',rand(.24,.87),x,y,x+rand(1,12),y-.3);
-    }
-    path([3,22,21,22,25,20,22,24,7,24],ink);
-    path([11,21,15,8,15,21],'#fee0a8',ink,.4);
-    line(ink,.72,15,7,15,22);
-    // Brush lettering on rough paper; the red printer's square is part of the print.
-    glyph('过',-21,-6,43,'#2c251e',-.128);
-    glyph('早',16,-6,42,'#221f1b',.09);
-    line('#963621',.9,-42,-28,-4,-29);
-    line('#963621',.5,-42,-26,-19,-27);
-    path([31,14,41,13,42,24,31,25],'#a33722');
-    glyph('周',36.4,19.7,9,'#ffdc95',-.07);
-    for(let i=0;i<380;i++){
-      g.fillStyle=i%5?'#63341d24':'#ffebbb84';
-      g.fillRect(rand(-46,46),rand(-35,31),rand(.13,1.4),rand(.2,.98));
-    }
-    line('#fce6bb69',1.1,-45,3,1,2,45,1.8);
-    line('#8453304f',.7,-45,3.8,1,3,45,2.6);
-    line('#f9e5bd6e',.9,-2,-34,-1,-2,0,31);
-    g.restore();
-    path([36,30,45,22,45,27,41,32],'#ffe9b0','#986445',.7);
-    nail(-41,-29,1); nail(41,-30,1);
-  }
+
   function crack(pts,w) {
     layer(g,.9,1,0,()=>path(pts,null,'#ffdda2',w+.7));
     path(pts,null,'#291915',w);
@@ -173,66 +158,18 @@ const stallArt71 = (() => {
     line('#b65232',1.5,32,-32,33,-27,34,-28);
   }
   function paintBoard(stage,offset) {
-    for(const s of [-1,1]){
-      wood(s*63-10,-7,20,8,0);
-      wood(s*63-5,-111,11,109,1);
-      line('#412119',3,s*63-6,-95,s*63+6,-95);
-      nail(s*63,-9);
-    }
-    for(let i=0;i<7;i++) wood(-57+i*16.35,-102+rand(-1,1),16.7,90+rand(-1,1),i%3);
-    wood(-70,-107,140,9);
-    wood(-69,-18,138,9,0);
-    wood(-75,-113,150,7);
-    path([-75,-113,-69,-116,68,-116,75,-113], '#efb366', ink,.85);
-    line('#ffe6a2',1.1,-72,-113,-39,-113,-21,-113.6);
-    path([-68,-105,65,-105,67,-89,-62,-94],'#2417156e');
-    for(const s of [-1,1]){
-      for(const y of [-102.5,-14]) nail(s*62,y,1.8);
-      for(let i=0;i<4;i++) line(i%2?'#c98c49':'#ebbf77',1.4,62*s-5,-29+2*i,62*s+6,-30+2*i);
-      path([s*63-5,-7,s*63+6,-7,s*63+6,-3,s*63-5,-3],'#44342d');
-    }
-    layer(g,-6,-56,-.049,poster);
-    layer(g,46,-64,.044,()=>{
-      path([-9,-30,9,-29,8,28,4,24,-9,28], '#541b13', '#402219',1);
-      path([-9,-29,7,-30,6,23,2,21,-9,25],grad(-8,-29,6,24,'#c34220','#862516'));
-      for (let i=0;i<3;i++) glyph('热干面'[i],-1,-17+15*i,14.4,'#ffe4a9');
-      nail(-1,-27,.98);
-    });
-    if(stage){
-      g.save();g.beginPath();g.rect(-69,-107,138,98);g.clip();
-      g.translate(offset,0);fractured(stage);g.restore();
-    }
+    laneArt.paint(g,'menu',-69,-111,139,114);
+    if(!stage)return;
+    // Keep the splinters on the chalk face and out of the empty space below.
+    g.save();g.beginPath();g.rect(-59,-104,108,87);g.clip();
+    g.translate(offset,0);fractured(stage);g.restore();
   }
 
-  function bowl(fullBowl) {
-    const porcelain=grad(-14,-8,14,-2,'#d3d8c7','#fff7d7','#d0d7cb','#6c8185');
-    path([-6,-1,-6,1,6,1,6,-1],'#abc1bd',ink,1);
-    g.beginPath(); g.moveTo(-16,-12); g.bezierCurveTo(-15,-4,-9,0,0,0);
-    g.bezierCurveTo(9,0,15,-4,16,-12); g.closePath();
-    g.fillStyle=porcelain; g.fill(); g.lineWidth=1.35; g.strokeStyle=ink; g.stroke();
-    g.save(); g.clip();
-    oval(0,-11.5,15.4,5,null,blue,1.4);
-    oval(0,-11.5,15,6.45,null,blue,.55);
-    for (let i=-2;i<=2;i++) {
-      const x=i*5.3, y=-3.1-i*i*.88;
-      line(blue,.85,x-2,y-1,x,y+.8,x+2,y-1.25);
-      oval(x,y-1.1,.7,1,blue);
-    }
-    g.restore();
-    oval(0,-12,16,4.8,'#f9f3d7',ink,1.36);
-    oval(0,-12,14,3.8,fullBowl?'#7f3719':'#bac3b2',blue,.92);
-    if(!fullBowl) return;
-    oval(-1,-13.2,11.8,4.2,'#ca721a');
-    for(let i=0;i<27;i++){
-      const x=rand(-9,6), y=rand(-14.8,-9.6)-2*(1-Math.abs(x)/10);
-      g.beginPath();g.moveTo(x-2,y+.4);
-      g.bezierCurveTo(x-.5,y-3.5,x+3,y+2,x+5,y-.6);
-      g.strokeStyle=i%4?'#ffe27f':'#813e10'; g.lineWidth=rand(.44,1.14); g.stroke();
-    }
-    for(let i=0;i<27;i++){
-      const x=rand(-10,10),y=rand(-18,-12)+Math.abs(x)*.23;
-      line(['#41592d','#92b33f','#efe583','#bd3516'][i%4],rand(.85,1.7),x,y,x+rand(.25,1.66),y+rand(-1,1.5));
-    }
+  function paperCup() {
+    // A plain folded paper base, a rolled lip and the faint printed line.
+    path([-13,-13,-9,0,9,0,13,-13],grad(-13,0,13,0,'#be9370','#fff0d6','#dfc6a6','#a28169'),ink,.7);
+    oval(0,-12,13,4,'#b88a68','#f3d7b1',1.15);
+    line('#9b4237a3',.8,-10,-7,0,-5.6,10,-7);
   }
   function chopsticks() {
     for(let i=0;i<9;i++){
@@ -243,7 +180,7 @@ const stallArt71 = (() => {
     }
   }
   function vessel(kind) {
-    if(kind==='bowl'||kind==='noodles') return bowl(kind==='noodles');
+    if(kind==='bowl')return paperCup();
     if(kind==='pot'){
       path([-7,-16,-6,-1,-3,.3,4,.3,6,-1,7,-16],
         grad(-7,-11,7,-11,'#65241b','#d25724','#9f361f','#501d17'),ink,1.2);
@@ -257,74 +194,17 @@ const stallArt71 = (() => {
       for(let i=0;i<13;i++) oval(rand(-7,6),rand(-5.6,-3),.9,.6,i%2?'#eb5726':'#f8b859');
     }
   }
-  function legs(bench) {
-    const half=bench?25:44, h=bench?26:43, wide=bench?6:8;
-    for(const s of [-1,1]){
-      const x=s*half;
-      wood(x-wide/2-s*6,-h-4,wide,h-7,0);
-      line('#371f1b',6,x,-8,x-s*6,-19);
-      line('#a8622b',2,x,-10,x-s*6,-21);
-    }
-    wood(-half,-h+7,half*2,bench?3:5,0);
-    wood(-half,-h*.38,half*2,bench?4:5);
-    for(const s of [-1,1]){
-      const x=s*half;
-      layer(g,x,0,s*.057,()=>{
-        wood(-wide/2,-h,wide,h);
-        nail(-.3,-h+4,1);
-        for(let i=0;i<3;i++)
-          line(i===1?'#f6be65':'#6c3424',1,-wide/2,-7+i*1.5,wide/2,-8+i*1.5);
-        line('#3a2016',1.2,-wide/2,-1,wide/2,-1.1);
-      });
-    }
-    wood(-half-3,-h-1,half*2+6,bench?6:8,0);
-    if(!bench) {
-      line('#e0a766',1,-37,-39,35,-39);
-      line('#5c3320',3,-38,-24,-29,-37,28,-37,39,-24);
-      for(const s of [-1,1]) nail(38*s,-39);
-    }
-  }
-  function slab(bench) {
-    const w=bench?35:57,h=bench?27:44,back=bench?10:17;
-    const top=[-w,-h-5,-w+6,-h-back,w-7,-h-back,w,-h-5];
-    wood(-w,-h-5,w*2,6);
-    path(top,grad(-w,-h-back,w,-h,'#ffca75','#c07635','#9b5026','#ca7737'),ink,1.14);
-    g.save();trace(top);g.clip();
-    if(!bench) {
-      for(const y of [-57,-53]) {
-        line('#5c311c',.96,-w,y,w,y);
-        line('#efae66',.67,-w,y+1,w,y+1);
-      }
-    }
-    for(let i=0;i<w*1.7;i++){
-      const x=rand(-w,w),y=rand(-h-back,-h-5);
-      line(i%3?'#6429145c':'#ffe39e8d',rand(.3,.78),x,y,x+rand(2,23),y+rand(-.64,.64));
-    }
-    g.restore();
-    line('#ffda8c',1.3,-w+6,-h-back+.7,-w+.7,-h-5,w-.6,-h-5);
-    for (const s of [-1,1]){
-      if(bench) nail(s*26,-29,1);
-      else path([s*55,-49,s*50,-49,s*49,-43,s*54,-43],'#4a3d31','#d38d43',.7);
-    }
-  }
-  function stoolBody(){
-    paper('seat',-38,-22,76,46,()=>{
-      g.translate(0,18); legs(true); slab(true);
-    });
-  }
+  function desk(){laneArt.paint(g,'table',-59,-64,118,67)}
+  function stoolBody(){laneArt.paint(g,'bench',-36,-13,72,32)}
   function feast(){
     paper('dishes',-57,-100,114,65,()=>{
-      for(const [name,x,y,w] of [['pot',-39,-56,11],['noodles',-3,-52,20],['sauce',32,-52,13]]){
+      for(const [name,x,y,w] of [['pot',-39,-54,10],['noodles',-6,-51,18],['sauce',28,-52,11]]){
         layer(g,x,y,0,()=>{
-          shadow(3,0,w,3.1,.9);
-          if(name==='pot') chopsticks();
-          vessel(name);
+          shadow(3,0,w,2.3,.72);
+          if(name==='pot')chopsticks();
+          if(name==='noodles')laneArt.bowl(g,0,-14,-26,28,28);
+          else {g.scale(.84,.84);vessel(name)}
         });
-      }
-      for(let i=0;i<2;i++){
-        line('#3a221c',1.75,-2,-61+i*2,27,-67+i*2);
-        line('#ffcb7b',.83,-2,-61.3+i*2,27,-67.3+i*2);
-        line('#a13c20',1.6,21,-66+i*2,27,-67+i*2);
       }
     });
   }
@@ -339,11 +219,14 @@ const stallArt71 = (() => {
   function board(stage=0,contact=boardX){
     const x=proj(boardX,boardY),y=sightY(boardY);
     layer(c,x,y,0,()=>{
-      shadow(8,0,101,10,.82);
-      for(const d of [-1,1]) shadow(63*d,1,19,4,.92);
+      // This board stands near the shopfront, behind the fighting lane.
+      const scale=.87;
+      g.scale(scale,scale);
+      laneArt.ground(g,'menu',-2,1,136,110,.36);shadow(5,0,78,7,.60);
+      for(const d of [-1,1]) shadow(48*d-6,0,15,3,.78);
       const t=time-boardTime;
       const a=quiet()?0:Math.sin(t*60)*Math.pow(cap(1-t/.38),2);
-      const offset=Math.round(contact-boardX);
+      const offset=Math.round((contact-boardX)/scale);
       layer(g,0,0,a*.032,()=>paper('board'+stage+'_'+offset,-80,-120,160,128,()=>paintBoard(stage,offset)));
     });
   }
@@ -362,14 +245,14 @@ const stallArt71 = (() => {
     const q=cap(t/.235),drop=q*q+Math.sin(cap((t-.23)/.16)*PI)*-.053;
     for(const s of [-1,1]) {
       layer(g,s*44,-7,-s*drop*1.28,()=>{
-        layer(g,-4,0,0,()=>paper('leg',-2,-37,12,43,()=>wood(0,-36,8,41,0)));
+        laneArt.paint(g,'timber',-4,-36,8,41);
       });
       const pivot=52*s;
       layer(g,pivot+s*drop*5,-50+drop*23,-s*drop*.39,()=>{
         g.translate(-pivot,50);
         const cut=[s*62,-65,-5,-65,6,-56,-3,-54,4,-51,-7,-48,2,-46,-6,-40,7,-38,-4,-32,s*62,-32];
         g.save(); trace(cut); g.clip();
-        paper('split',-61,-65,122,35,()=>{ wood(-47,-43,94,8,0); slab(false); });
+        desk();
         g.restore();
         line(edge,1.15,1,-60,6,-56,-3,-54,4,-51,-7,-48,2,-46,-4,-42);
       });
@@ -383,13 +266,14 @@ const stallArt71 = (() => {
     const {x:tableX,y:tableY}=table71;
     tableDown=broken;
     layer(c,proj(tableX,tableY),sightY(tableY),0,()=>{
-      shadow(5,-5,79,16,.83);
+      if(!broken)laneArt.ground(g,'table',0,0,118,63,.32);
+      shadow(6,-4,72,14,broken?.46:.69);
       for(const s of [-1,1]) shadow(s*44,.25,10,3,.86);
       if(broken) collapse(quiet()?1:time-tableTime);
       else {
         const t=time-tapTime, a=quiet()?0:Math.sin(t*57)*cap(1-t/.34);
         layer(g,0,0,a*.023,()=>{
-          paper('desk',-60,-66,120,71,()=>{legs(false);slab(false);});
+          desk();
           if(wear)splitGrain('table',wear);
         });
         if(served){
@@ -400,21 +284,8 @@ const stallArt71 = (() => {
     });
   }
 
-  function chair(){
-    paper('chair',-25,-35,50,70,()=>{
-      for(const s of [-1,1]){
-        wood(s*15-2,-30,5,60,s>0);
-        wood(s*18-2,2,5,31,s<0);
-        nail(s*15,-26);
-      }
-      wood(-20,-32,40,9);wood(-17,-18,34,4,0);
-      line('#e1a352',1,-13,-29,11,-29);
-      line('#582f1e',3,-17,20,17,20);
-      path([-17,-6,16,-6,22,2,-22,2],'#e1a65f',ink,1.3);
-      wood(-22,2,44,6);nail(17,5);nail(-17,5);
-      line('#922f21',3,-15,-19,-12,-12,-17,-10);
-    });
-  }
+  function chair(){laneArt.paint(g,'chair',-23,-35,46,69)}
+
   // Draw over the clean paper, never into its shared cache. The second
   // split runs through the rim and exposes a sliver of fresh wood.
   const grain={chair:[5,-6,13],bench:[11,-19,10],table:[6,-61,17],leg:[11,-4,9]};
@@ -441,11 +312,18 @@ const stallArt71 = (() => {
       else if(kind==='bench')stoolBody();
       else if(kind==='table'){
         g.translate(0,30);
-        paper('desk',-60,-66,120,71,()=>{legs(false);slab(false)});
+        desk();
       }else paper('club',-31,-9,62,18,()=>{
-        wood(-28,-4,52,9);nail(-24,0);
-        path([21,-4,30,-7,26,-1,30,3,21,5],'#ffc77a',ink,1);
-        line('#872d1c',3,-18,-4,-16,4);
+        // Let the broken piece keep the grain of the leg it came from.
+        const cut=[-28,-4.3,23,-4,26,-3.3,22,-1.7,28,-.4,23,.8,25,3.6,-27,4.4];
+        g.save();trace(cut);g.closePath();g.clip();
+        layer(g,0,0,PI/2,()=>laneArt.paint(g,'timber',-4.6,-29,9.2,58));
+        path([19,-4,26,-4,28,.1,26,4,21,4,17,2,22,.6,17,-.8,23,-1],'#b68559');
+        line('#e0bb85',.65,14,-2.8,23,-2.5,16,-1.8);
+        g.restore();
+        path(cut.concat(cut.slice(0,2)),null,'#311d18ba',.8);
+        line('#5c2920',1.1,-19,-3.9,-18,4.3);
+        line('#a25c39',.7,-17,-3.9,-16,4.3);
       });
       if(wear)splitGrain(kind,wear);
     });
@@ -456,7 +334,7 @@ const stallArt71 = (() => {
     wood:['#a05b30','#74391d','#bc773a','#e7aa5d'],
     flake:['#f5d18e','#d2af74','#ebc48d','#bc4528'],
     china:['#fff1d0','#e0eee1','#e8e7ce','#6087a1'],
-    food:['#efa642','#ce4c22','#ecc251','#95a33c'],
+    food:['#c78841','#a96930','#dfa355','#b17739'],
     dust:['#dabc93','#ffd795','#fff3c9','#d09757']
   };
   function launch(kind,x,y,z,vx,vy,vz,size,life) {
@@ -494,7 +372,7 @@ const stallArt71 = (() => {
       if(served){
         served=false;
         const t=table71.x,b=table71.y;
-        launch('bowl',t-3,b,58,d*86,67,290,1,2);
+        launch('bowl',t-6,b,58,d*86,57,247,1,2);
         launch('pot',t-39,b,60,-92,24,188,1,2);
         launch('sauce',t+32,b,55,138,53,232,1,2);
         for(let i=0;i<9;i++) launch('stick',t+(i<7?-39:12),b,71,rand(-155,128),rand(14,94),rand(132,305),rand(19,31),4);
@@ -522,16 +400,22 @@ const stallArt71 = (() => {
       p.age+=dt;
       if(p.rest) continue;
       p.a+=p.spin*dt;
-      if(k==='flake'){
+      if(k==='bowl'){
+        p.vx*=Math.exp(-1.46*dt);p.spin*=Math.exp(-.8*dt);
+      }else if(k==='flake'){
         p.vx*=Math.exp(-1.45*dt);
         p.x+=Math.sin(12*p.age+p.spin)*dt*22;
       }
       p.x+=p.vx*dt;p.y+=p.vy*dt;
       p.vz-=(k==='flake'?369:k==='dust'?287:883)*dt; p.z+=p.vz*dt;
       if(p.z<=0&&p.vz<=0){
-        if(k==='sauce'||k==='pot'||k==='bowl'){
+        if(k==='bowl'){
+          p.z=0;p.vz*=-.24;p.vx*=.37;p.vy*=.45;p.spin*=.34;
+          p.rest=p.vz<31;
+          if(p.rest)p.a=Math.sign(p.vx)*1.31;
+        }else if(k==='sauce'||k==='pot'){
           p.age=p.life; wave(p.x,p.y,0,.48);
-          spray(k==='pot'?'wood':'china',p.x,p.y,1,Math.sign(p.vx),k==='bowl'?12:7,132,7.5);
+          spray(k==='pot'?'wood':'china',p.x,p.y,1,Math.sign(p.vx),7,132,7.5);
           spray('dust',p.x,p.y,1,1,4,67,3);
         } else {
           p.z=0;p.vz*=-.29; p.vx*=.48; p.vy*=.38; p.spin*=.56;
@@ -559,7 +443,10 @@ const stallArt71 = (() => {
       paper(k,-18,-21,36,25,()=>vessel(k));
       return;
     }
-    if(k==='food') { oval(0,0,w*.5,.89,col);return; }
+    if(k==='food') {
+      g.beginPath();g.moveTo(-w,0);g.bezierCurveTo(-w*.3,-w,w*.17,w,w,0);
+      g.strokeStyle=col;g.lineWidth=1.12;g.stroke();return;
+    }
     if(k==='wood') {
       path([-.52*w,0,-w*.08,-w*.14,w*.54,-.05*w,.23*w,.02*w,w*.29,.12*w],col,ink,.8);
       line(edge,.7,-.22*w,-.055*w,.34*w,-.078*w);

@@ -54,18 +54,18 @@ function recoilPose21(f,info) {
     const curl=curve21([[0,0.13],[0.25,0.38],[0.61,0.29],[1,0]],q)[0];
     c.translate(0,-f.z-37);c.rotate(curl);
     c.translate(0,37);
-    stamp('duel',row*4,size,1,7);
+    stamp('duel',row*4,size,1,7,f);
   } else if(r.kind==='rise' || r.kind==='sweep') {
     const lift=r.kind==='rise';
     c.translate(0,-f.z-46);c.rotate((lift?-0.42:0.61)*Math.sin(q*Math.PI*0.94));
     c.translate(0,44);
-    stamp('duel',row*4+2,size,1,7);
+    stamp('duel',row*4+2,size,1,7,f);
   } else {
     const arc=r.kind==='kick'?0.33:0.16;
     const bend=curve21([[0,0.35],[0.25,1],[0.6,0.55],[1,0]],q)[0];
     c.translate(0,-f.z-46);
     c.rotate(-bend*arc);c.translate(0,46);
-    stamp('masks',row*4+3,size*0.96,1,7);
+    stamp('masks',row*4+3,size*0.96,1,7,f);
   }
   c.restore();
 }

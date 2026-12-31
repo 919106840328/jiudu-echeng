@@ -1,19 +1,19 @@
 // All carried poses, warnings and loose contents use the same fixed-step clock.
 const streetCargoArt=(()=>{
-  // Wet boards, hemp lashings, the warehouse's vermilion diamond and cap.
-  const ink='#281f22',edge='#f3c585',red='#a33621';
+  // Read cargo from the material and binding at a glance, even mid-throw.
+  const ink='#281f22',edge='#f3c585';
   function board(x,y,w,h,fill){
     rect(x,y,w,h,ink);rect(x+1.5,y+1.5,w-3,h-3,fill);
     line(x+2,y+2,x+w-2,y+2,edge,1);
     line(x+4,y+h*.63,x+w*.66,y+h*.55,'#542f2490',1.2);
   }
-  function rope(x,y,u,v){
-    line(x,y,u,v,ink,5);line(x,y,u,v,'#c38b4c',3.3);line(x-1,y,u-1,v,edge,1);
-  }
-  function seal(type){
-    c.save();c.rotate(-.05);poly([0,-15,15,0,0,15,-15,0],ink);
-    poly([0,-14,14,0,0,14,-14,0],type==='junk'?'#204874':type==='food'?red:'#725138');
-    streetHud.typeH(0,0,type==='food'?'食':type==='junk'?'杂':'石',14,'#ffe8b4','center');c.restore();
+  // Use slices of this very lid and its sides for the impact. A woven
+  // food carrier leaves wicker and red ties, not a pile of red signs.
+  function piece(b,left,top,w,h,x,y,angle) {
+    c.save();c.translate(x,y);c.rotate(angle);
+    c.beginPath();c.rect(-w/2,-h/2,w,h);c.clip();
+    laneArt.paint(c,b.type,-left-w/2,-top-h/2,92,67);
+    c.restore();
   }
   function draw(b){
     c.save();c.translate(proj(b.x,b.y),sightY(b.y));
@@ -24,7 +24,7 @@ const streetCargoArt=(()=>{
       line(trail,y,0,y,'#14313673',3);
       line(trail,y-1,0,y-1,'#c7e9dc99',.95);
     }
-    if(!b.flight)shadow(0,0,53,9,.48);
+    if(!b.flight){if(!b.broken)laneArt.ground(c,b.type,0,0,92,66,.26);shadow(0,0,50,8,.45)}
     if(b.broken){
       const t=clamp((live-b.hitAt)/.63,0,1);
       if(t<1&&!softMotion){
@@ -32,12 +32,12 @@ const streetCargoArt=(()=>{
         ellipse(0,0,45+55*t,9+12*t,'#c0f1f0',false,2);c.restore();
       }
       c.translate(0,-b.splitZ*(1-easeA2(t*2.7)));
-      board(-37,-6,72,8,'#945334');
+      piece(b,13,54,66,11,0,-5,-.035);
       for(const d of [-1,1]){
         c.save();c.translate(d*(16+t*26)+b.dir*11*t,-22+21*t-37*4*t*(1-t));
-        c.rotate(d*(.27+t*2.7));board(-25,-7,50,13,'#ae6940');c.restore();
+        piece(b,d<0?8:35,d<0?21:39,48,13,0,0,d*(.27+t*2.7));c.restore();
       }
-      c.translate(-6,-3-62*4*t*(1-t));c.scale(1,1-.6*t);c.rotate(-t*3.4);seal(b.type);
+      piece(b,22,4,47,12,-6,-3-62*4*t*(1-t),-t*3.22);
       c.restore();return;
     }
     if(b.flight){
@@ -50,33 +50,7 @@ const streetCargoArt=(()=>{
     c.rotate(b.d*strain*.023);paint(b);c.restore();
   }
   function paint(b){
-    poly([-43,-56,-28,-68,43,-68,43,-10,29,1,-43,1],ink);
-    poly([30,-54,41,-64,41,-11,30,-2],'#6c4031');
-    poly([-39,-56,-27,-66,40,-66,28,-56],'#deb17a');
-    for(let i=0;i<4;i++){
-      board(-42,-55+i*13,72,15,['#b86a3b','#99512b','#b87342','#98502b'][i]);
-      line(30,-54+i*13,41,-64+i*13,ink,1.6);
-    }
-    for(const u of [-36,22]){
-      board(u-4,-55,9,55,'#895130');
-      for(const v of [-50,-6])ellipse(u,v,1.5,1.5,ink);
-    }
-    for(const x of [-26,13]){
-      rope(x,-1,x,-55);rope(x,-55,x+13,-66);
-    }
-    rope(-41,-29,29,-29);rope(29,-29,42,-39);
-    if(b.type==='food'){
-      poly([-39,-49,21,-57,30,-40,-34,-31],'#882316');
-      line(-37,-46,20,-54,'#ffb569',1.8);
-      line(-33,-34,27,-42,'#e78a46',1.4);
-      rect(-13,-55,14,54,red);
-    }else if(b.type==='junk'){
-      poly([-43,-56,-28,-68,43,-68,43,-39,28,-27,12,-42,0,-34,-17,-43,-43,-28],'#163453');
-      poly([-42,-55,-28,-65,39,-65,27,-53,7,-46,-22,-48],'#4682a7');
-      line(-40,-34,-18,-46,'#a6d9d9',2);line(13,-46,27,-32,'#a6d9d9',2);
-      rope(-25,-55,-25,-29);rope(14,-55,14,-29);
-    }
-    c.save();c.translate(-6,-29);seal(b.type);c.restore();
+    laneArt.paint(c,b.type,-46,-65,92,67);
   }
 
   // Frames are registered to the grappling hand in hold23. Grip the top
@@ -85,8 +59,68 @@ const streetCargoArt=(()=>{
   const shoulder=[[0,66,17,0],[3,61,23,-.07],[5,46,57,-.06],[7,32,89,.03],
     [9,5,106,.02],[10,0,107,0],[12,17,100,0]];
   const slam=[[0,66,17,0],[.28,56,24,-.1],[.63,31,76,-.07],[.83,27,83,0],[1,30,58,.04]];
+
+  function sideBox(f,b,a,end){
+    const scale=depth(f.y),pace=.5+(b?.travel||0)/76,beat=(live-(b?.at??live))*60;
+    const tilt=(b?.moving&&!softMotion)?Math.sin(pace*TAU)*.035:0;
+    const lower=a?.started&&a.kind==='lower', swing=end||a?.started&&!lower;
+    const q=end?1:a?.started?clamp((live-a.at)/a.wind,0,1):0;
+    const phase=lower?1-q:clamp(beat/17,0,1),lift=easeA2((phase-.39)/.61);
+    const hand=easeA2(phase/.4),cradle=lower?lift:1;
+    const hit=end?.smash||a?.kind==='smash',d=end?.dir||f.dir;
+    let x=64,y=-16,z=tilt,lean=.073,dip=4,move=-1,effort=.05,nx=-36,ny=-51,grasp=1;
+    const angle=Math.sin(Math.PI*lift),fwd=(p,u,v)=>mix(p,u,easeA2(v));
+    if(swing){
+      const [bx,by,r,torso,seat,hip,wx,wy,flare]=curve21(hit?
+        [[0,64,-16,0,.073,4,-1,-36,-51,0],[.23,60,-18,-.097,.14,10,-3,-35,-47,-.1],
+         [.61,52,-55,-.17,-.14,1,-6,-33,-36,-.2],[.8,51,-69,-.01,-.04,0,-1,-31,-28,.27],
+         [1,30,-58,0,.29,8,8,-15,-20,1]]:
+        [[0,64,-16,0,.073,4,-1,-36,-51,0],[.22,58,-19,-.064,.16,10,-2,-35,-45,-.18],
+         [.49,53,-56,.035,.04,3,-5,-32,-22,0],[.69,38,-86,-.075,-.21,0,-8,-23,-8,.32],
+         [.81,13,-110,-.065,-.22,2,-7,-13,-2,.45],[1,17,-110,0,.135,8,2,-14,-2,1]],q);
+      [x,y,z,lean,dip,move,nx,ny,effort]=[bx,by,r,torso,seat,hip,wx,wy,flare];
+    }else if(phase<1){
+      const start=lower?57:(proj(b.x,b.y)-proj(f.x,f.y))*d/scale;
+      const base=lower?0:(b.y-f.y)/scale;
+      x=mix(start,x,lift);y=mix(base,y,lift)-5*angle;
+      z-=.109*angle;
+      nx=mix(clamp(26-start,-37,20),-36,lift);
+      ny=mix(-46,-51,lift);
+      const stretch=hand*(1-lift);
+      lean=.07*lift+(.29+clamp((base+7)/90,0,.28))*stretch;
+      dip=4*lift+(12+clamp(base*.48,-7,14))*stretch;
+      move=4*stretch-lift;grasp=hand;
+    }
+    const size=b?mix(depth(b.y)/scale,1,lift):1;
+    const pin=(u,v)=>[x+(u*Math.cos(z)-v*Math.sin(z))*size,y+(v*Math.cos(z)+u*Math.sin(z))*size];
+    const grip=pin(nx,ny),other=pin(Math.min(nx+18,29),ny-3);
+    let arm=[mix(-9,grip[0],grasp),mix(-54,grip[1],grasp)],support=[mix(24,other[0],grasp),mix(-66,other[1],grasp)];
+    if(end){
+      const age=live-end.at,w=easeA2((age-.022)/.169);
+      const drive=Math.sin(w*Math.PI);
+      move=mix(move,0,w);dip=mix(dip,0,w)+drive*4;lean=mix(lean,0,w)+drive*.17;
+      arm=[mix(arm[0],-9,w)+24*drive,mix(arm[1],-54,w)-drive*2];
+      support=[mix(support[0],24,w)+22*drive,mix(support[1],-66,w)-drive*3];
+      grasp=w;effort=1-w;
+    }
+    const state={hand:arm,support,shift:move,sink:dip,angle:z,lean,effort,grasp,visible:false,
+      pace,walk:b?.moving&&!swing?1:0};
+    const render=()=>{
+      c.save();c.translate(x,y);c.rotate(z);c.scale(size*d,size);paint(b);c.restore();
+    };
+    const behind=b&&b.y<f.y-12&&lift<.6;
+    if(behind){c.save();c.scale(d,1);render();c.restore()}
+    furniture71.furnish10.paint(f,{dir:d},{kind:'box'},state,b&&!behind?render:null);
+    return true;
+  }
+  function follow10(f){
+    const e=f.afterBox10;
+    if(!e||f!==player||live-e.at>.19||f.a||f.cargo||f.z>0||f.stun>0||adventureGrip.grip||f.dir!==e.dir)return false;
+    return sideBox(f,null,null,e);
+  }
   function pose(f){
     const b=f.cargo,a=b.action,hero=f===player;
+  if(hero&&!b.faceY&&!(a?.started&&a.dy)&&(b.side??f.dir)*f.dir>.8)return sideBox(f,b,a);
     const acting=a?.started,lowering=acting&&a.kind==='lower';
     const q=acting?clamp((live-a.at)/a.wind,0,1):0;
     const span=hero?streetCargo.liftTime*60:22;
@@ -218,5 +252,5 @@ const streetCargoArt=(()=>{
     for(const b of boxes)if(!b.carrier)stack.push([b.y+(b.flight?3:player.stand===b?-24:0),()=>draw(b)]);
     for(const o of streetScenery.state.supplies)if(!o.taken)stack.push([o.y+3,()=>meal(o)]);
   }
-  return {draw,pose,ground,layer};
+  return {draw,pose,ground,layer,follow10};
 })();

@@ -1,5 +1,5 @@
 
-const bootSheets=Object.keys(ASSETS).filter(k=>!['breakfast','noodles','supper'].includes(k));
+const bootSheets=Object.keys(ASSETS).filter(k=>!['breakfast','supper'].includes(k));
 webReady=false;
 let webQueued = '', webCount = 0;
 const webStudy = location.hash === '#jiudu-study';
@@ -67,7 +67,7 @@ window.addEventListener('click',webSelect,true);
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   }
   if(!webStudy) {
-    streetMeal.warm(0);
+    streetMeal.warm(1);
     streetMeal.warm(3);
   }
   const street=['cineCover','cineSteps','cineShots','cineFaces','street','hero','motion','boxing','tech','foodlane','walkers','traffic'];
@@ -99,5 +99,3 @@ window.addEventListener('click',webSelect,true);
   webBadge.append(retry);
   console.error(err);
 });
-
-

@@ -101,7 +101,7 @@ function clinch23(g) {
   if(g.pivot)return streetCarry.pair(g);
   if(g.beat>0 && g.count===2) return knee22(g,stepTime21(g));
   const {frame,offset,target,headX,struggle,n}=clinchPose23(g);
-  key22(struggle?'drag23':'hurt23',target,headX,0,target[6]);
+  key22(struggle?'drag23':'hurt23',target,headX,0,target[6],0,g.f);
   paintHold23(frame,offset);
   if(g.beat && g.count===3 && n>=5 && n<=9 && !softMotion){
     c.save();c.globalAlpha=.72*clamp((10-n)/4,0,1);

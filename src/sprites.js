@@ -195,14 +195,15 @@ function drawPortrait(el, index) {
   }
   ct.drawImage(images[which], center - side / 2, y, side, side, 0, 0, 200, 200);
 }
-function stamp(sheet, i, scale = 1, mirror = 1, base = 0) {
-  const [x, y, b, t, anchor = (x + b) / 2] = rects[sheet][i];
+function stamp(sheet, i, scale = 1, mirror = 1, base = 0, actor10 = null) {
+const garment10=outfit10.render(actor10||outfit10.actor,sheet,i);
+    const [x, y, b, t, anchor = (x + b) / 2] = rects[sheet][i];
   c.save();
   c.scale(mirror, 1);
   c.drawImage(
-    images[sheet],
-    x,
-    y,
+    garment10||images[sheet],
+    garment10?0:x,
+    garment10?0:y,
     b - x,
     t - y,
     Math.round((x - anchor) * scale),
@@ -322,6 +323,8 @@ function pose(f) {
   return [n >= 16 ? 'tech' : 'hero', n >= 16 ? n - 16 : n, n >= 16 ? 0.392 : 0.417, off, flip];
 }
 function fighterPose(f, poseInfo) {
+  if (forms10.figure(f)) return;
+  if(f===player&&streetCargoArt.follow10(f))return;
   if (f.cargo && streetCargoArt.pose(f)) return;
   if (f === player && streetScenery.dock() && streetCarry.follow(f)) return;
   if ((native94.enemy() || (f===player && f.a?.borrow!=null)) && alley09.pose93(f)) return;
@@ -330,10 +333,11 @@ function fighterPose(f, poseInfo) {
   let [atlas, index, size, off, flip] = poseInfo;
   c.save();
   c.translate(0, off - f.z);
-  stamp(atlas, index, size, f.dir * flip, 7);
+  stamp(atlas, index, size, f.dir * flip, 7, f);
   c.restore();
 }
 function impact(f, a, d, air) {
+  if(a?.fist10)return forms10.beat(f,a,d,air);
   strikeFeedback(f, a, d, air);
   let q = a.qi || a.kind === 'staff',
     charged = q || a.kind === 'chord' || a.kind === 'beam';
@@ -380,6 +384,7 @@ function impact(f, a, d, air) {
   }
 }
 function drawFx(e) {
+  if(e.type==='touch10')return forms10.flecks(e);
   if (e.type === 'loot') return drawLoot(e);
   const t = e.t / e.life;
   c.save();
@@ -496,12 +501,21 @@ function crate(b) {
   c.save();
   c.translate(proj(b.x, b.y), sightY(b.y));
   c.scale(depth(b.y), depth(b.y));
-  shadow(0, 0, 34, 9);
-  stamp('items', 6, 0.152, 1, 31);
+  // Everyday step-ups belong to the shop behind them. Only dock freight
+  // can be carried. Each top surface stays at the cloud clogs' 34-unit step.
+  const id=b.prop||'wood', w={steamer:46,books:51,wash:59,wood:60}[id];
+  const h=id==='steamer'?43:40;
+  laneArt.ground(c,id,0,0,w,h,.24);
+  shadow(1,0,w*.56,6,.41);
+  laneArt.paint(c,id,-w*.5,-h+1,w,h);
 
   c.restore();
 }
 function fighter(f) {
+  const old=outfit10.actor;
+  try{outfit10.actor=f;return costumed10(f)}finally{outfit10.actor=old}
+}
+function costumed10(f) {
   if (adventureGrip?.street?.landing(f)) return;
   if (adventureGrip?.figure(f)) return;
   let h = f === player,
@@ -569,7 +583,7 @@ function fighter(f) {
   if (f.glow > 0) {
     c.save();
     c.globalCompositeOperation = 'lighter';
-    c.globalAlpha = 0.48;
+    c.globalAlpha = f.flare10 && live-f.flare10.at<.138 ? .15 : .48;
     fighterPose(f, poseInfo);
     c.restore();
   }
@@ -584,7 +598,7 @@ function fighter(f) {
     stamp('items', 7, 0.099, 1, 22);
     c.restore();
   }
-  if (a && !a.schoolArt && !a.form3 && !a.fan && a.kind !== 'mirror' && !a.yan && !a.approach) actionFx(f, a, h);
+  if (a && !a.fist10 && !a.schoolArt && !a.form3 && !a.fan && a.kind !== 'mirror' && !a.yan && !a.approach) actionFx(f, a, h);
   if (h) adventureGrip?.school?.aura(f);
   c.restore();
 }

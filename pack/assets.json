@@ -329,6 +329,16 @@
     "quality": 95,
     "visibleMeanAbsoluteError": 2.85
   },
+  "laneProps": {
+    "png": "07a5d7577172e2ed260b17390bde5c5d1469e1fcd145b948eb5fa9a76c9cadf2",
+    "webp": "d4a23763cd13e09a90a24a66214b4b0fbbb89c109f00bcc354241091de39b892",
+    "pngBytes": 2017156,
+    "webpBytes": 701572,
+    "width": 1254,
+    "height": 1254,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.179
+  },
   "loopend": {
     "png": "85840ea27fdd1d8dcb0e8cedd7d6998525eca48168dbab86f1ed117d381715ff",
     "webp": "d75f8b184415f9b833c9ea94674bdca34ac82b2e694ee6ede100d2eb00e41155",
@@ -378,6 +388,16 @@
     "height": 1254,
     "quality": 94,
     "visibleMeanAbsoluteError": 3.103
+  },
+  "neighborhood": {
+    "png": "95f9359c14e7330cb12fab363be1c0ea3bf14051cc5ab3bcf5d63477f569832c",
+    "webp": "dceef23cfc28d24e4bcc9a34262b30af8f9f2c94f88ad13fd15650fa4fab1ba3",
+    "pngBytes": 2303674,
+    "webpBytes": 698232,
+    "width": 1254,
+    "height": 1254,
+    "quality": 96,
+    "visibleMeanAbsoluteError": 2.039
   },
   "neighbors": {
     "png": "b7e3065abf845e890c95c41314171fd1857b6e627ecc5bf24a51f266346e0adc",
@@ -470,14 +490,14 @@
     "visibleMeanAbsoluteError": 2.965
   },
   "sesame": {
-    "png": "8b6a86b5ef764b872ddd4034bdd7c4eee8e5db85323f23282208181bac2695b9",
-    "webp": "e66d27fd9ec86f009b40760f9b1a83b5711f535cb720c152b5470e98150f95ed",
-    "pngBytes": 2322788,
-    "webpBytes": 455732,
-    "width": 1672,
+    "png": "95a276ab571692e6b599a3e182e72b6e8317de65aac4dcf629a21f33c1b8b19b",
+    "webp": "d001e79af2681b70921d4f2905daa33c4640cbba98a5d69f9fdbbe6762de7c65",
+    "pngBytes": 2187599,
+    "webpBytes": 401212,
+    "width": 1671,
     "height": 941,
     "quality": 94,
-    "visibleMeanAbsoluteError": 1.887
+    "visibleMeanAbsoluteError": 1.645
   },
   "shenyan": {
     "png": "0a364d814e0a251724293d6b2d76945083784fc17afb993fbbd31c1f27975108",

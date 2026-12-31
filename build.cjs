@@ -40,7 +40,7 @@ const onlyIndex = process.argv.includes('--quick'),
 const catalog = !fs.existsSync(path.join(cache, 'assets.json')) ? {} : require('./pack/assets.json');
 const digest = (b) => require('node:crypto').createHash('sha256').update(b).digest('hex');
 let packed = 0;
-for (const key of ['breakfast','supper','noodles']) {
+for (const key of ['breakfast','supper']) {
   const meal=fs.readFileSync(path.join(cache,key+'.webp'));
   rel[key]='pack/'+key+'.webp';
   if(!onlyIndex)data[key]='data:image/webp;base64,'+meal.toString('base64');
@@ -85,7 +85,9 @@ function make(manifest) {
       '%%ART%%',
       () => JSON.stringify(manifest) + (manifest === rel ? ';\nconst printFallback=' + JSON.stringify(paper) : '')
     )
-    .replace('%%PROGRAM%%', () => program);
+    .replace('%%PROGRAM%%', () => program)
+    // Browser script text uses LF. Make hosted CSP hashes portable across Git checkouts.
+    .replace(/\r\n?/g, '\n');
 }
 fs.writeFileSync(path.join(base, 'index.html'), make(rel));
 if(process.argv.includes('--web')){

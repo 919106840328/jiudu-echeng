@@ -1,0 +1,24 @@
+const probe=require('./probe.cjs');
+probe(async({ev,assert,key,down,up,advance,snap})=>{
+ const sim=n=>ev('(()=>{for(let i=0;i<'+n+';i++){tick(1/60);if(i%5===0)draw()}draw()})()');
+ const box=()=>ev('({p:[player.x,player.y,player.dir],cargo:player.cargo?.type,post:player.afterBox10,boxes:boxes.map(b=>[Math.round(b.x),b.y,b.flight?.kind,b.flight?.z,b.broken]),carry:!!player.cargo,toss:player.toss,anim:player.a?.kind})');
+ const hold=async(k,n)=>{await down(k);await sim(n);await up(k)};
+ const load=async()=>{await key('3');await sim(8);await hold('a',12);await key('l')};
+ await key('m');await key('t');await key('e');await load();
+ console.log('loaded',await box());
+ await key('k');await sim(7);await snap('boxL');assert((await box()).carry);
+ await sim(10);await snap('boxM');await sim(8);await snap('boxH');await sim(4);await snap('boxK');console.log('flight',await box());
+ await sim(6);await snap('boxX');assert(!(await box()).carry);
+ await sim(39);assert(!(await box()).anim);
+ await load();await sim(20);await hold('w',12);await key('k');await sim(12);await snap('boxW');await sim(31);assert(!(await box()).carry);
+ await load();await key('j');await sim(26);await snap('boxJ');await sim(44);assert(!(await box()).carry);
+ await load();await sim(28);await key('Space');await sim(30);assert(!(await box()).carry);
+ await key('m');await key('t');await key('e');
+ await key('1');await sim(10);await key('f');await advance(55);await key('l');await key('k');await advance(30);await snap('slowChair');assert(await ev('yard.slow&&!!streetStall.state.carry'));await key('f');
+ await key('1');await sim(8);await key('j');await key('j');await sim(8);assert(await ev('player.a?.fist10&&!player.a.fist10.sounded&&!effects.some(v=>v.type==="touch10")'));
+ await key('1');await sim(8);await key('j');await sim(77);await key('j');await sim(10);await key('j');await sim(9);await key('k');await sim(14);await snap('launch');
+ console.log('JJK',await ev('[player.a?.kind,player.a?.path94,player.a?.fist10?.n,foes[0]?.z,foes[0]?.hp]'));
+ assert(await ev('player.a?.path94===1 && foes[0].z>1'));
+ await key('1');await advance(4);await snap('welcome');await key('m');await snap('manual');
+ console.log('PASS held crates, immediate K, depth, slam and drop, slow motion, misses, JJK launch');
+},{w:1104,h:621,offline:process.argv.includes('--offline')}).catch(e=>{console.error(e);process.exitCode=1});

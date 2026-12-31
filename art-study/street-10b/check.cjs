@@ -1,0 +1,80 @@
+'use strict';
+const probe=require('./probe.cjs');
+const active=process.argv.includes('--offline');
+const mobile=process.argv.includes('--mobile');
+async function check(){
+ await probe(async({ev,advance,assert,key,snap,page,down,up,report})=>{
+   const sim=n=>ev('(()=>{for(let i=0;i<'+n+';i++)tick(1/60);draw()})()');
+   const go=async(n)=>{await key(String(n));await sim(5)};
+   const ok=async(title,expr)=>{if(!await ev('!!('+expr+')'))throw Error(title+' '+expr+' FAILED '+JSON.stringify(await report())+' '+JSON.stringify(await ev('[yard.stage,yard.round,live,foes.map(f=>[f.role10,f.a?.id10,f.a?.ink10,f.master10])]')));console.log('PASS',title)};
+   const held=async(k,n)=>{await down(k);await sim(n);await up(k)};
+   const combo=async(k)=>{await down('l');await key(k);await up('l')};
+   if(mobile){
+     await page.locator('#tKeyI').tap();await sim(49);await ok('mobile drink','flask.visual.doses===1');
+     await page.locator('#tKeyJ').tap();await sim(66);await ok('mobile fight','yard.stage==="fight"');
+     await page.locator('[data-do=yardBook]').tap();await snap('mobile-book');
+     await page.locator('[data-do=yard2]').tap();await sim(6);await ok('mobile menu route','zone==="alley"&&mode==="play"');
+     return;
+   }
+   await ok('opening','yard.no===1&&mode==="play"&&foes.length===0&&schoolRank()===2');
+   await key('i');await sim(50);await key('i');await sim(29);
+   await snap('deep');await ok('two drinks','flask.visual.doses===0&&flask.visual.form===2&&flask.visual.debt===100');
+   await sim(25);await key('m');const old=await ev('live');await sim(240);assert.equal(await ev('live'),old);
+   await ok('pause','panel==="gourdBook"');await key('e');await sim(681);await ok('out-of-combat refill','flask.visual.doses===2&&flask.visual.debt===0');
+   await go(1);await key('i');await sim(224);await key('i');await sim(25);await ok('second pose','flask.visual.form===1');
+   await go(1);await key('i');await sim(55);await held('w',85);await ok('up to alley and carry gourd','yard.no===2&&flask.visual.doses===1');
+   await held('w',100);await ok('up to bridge','yard.no===3');
+   await held('s',104);await ok('back from bridge','yard.no===2');
+   await held('s',105);await ok('back to starting street','yard.no===1');
+   await go(2);await key('j');await sim(14);await snap('scroll');await sim(34);
+   await ok('ink unselectable in transit','foes.some(yard.submerged)&&!targetA()');
+   const first=await ev('foes[0].a.x');await snap('puddle');
+   await held('w',15);await sim(16);await snap('rise');
+   await sim(23);await ok('ink miss by lane dodge','player.hp===66&&Math.abs(foes[0].x-'+first+')<1.1');
+   await go(2);await key('j');await sim(68);await key('l');await sim(14);
+   await ok('ink can be caught when rising','adventureGrip.grip?.f?.role10==="ink"');await snap('caught');
+   await key('j');await sim(30);await key('k');await sim(58);
+   await ok('ink grapple released','!adventureGrip.grip');
+   await go(1);await key('j');await sim(76);await key('l');await sim(16);
+   await ok('front grab','adventureGrip.grip?.f.role10==="boxer"');
+   await sim(40);await ok('first beat protected','!!adventureGrip.grip&&!foes[1].a');
+   await sim(41);await snap('help');
+   console.log('rescue check',await ev('[!!adventureGrip.grip,foes[1]?.a?.id10,foes[1]?.crew10?.post]'));
+   await sim(80);await ok('rescue hit','player.hp<66&&!adventureGrip.grip');
+   await go(4);await key('j');await sim(6);
+   await ev('foes[0].x=player.x+54;foes[0].y=player.y;foes[0].cd=.62;');
+   await key('j');await sim(12);await key('j');await sim(34);
+   console.log('counterpose',await ev('JSON.stringify([foes[0].a?.answer10,foes[0].master10?.lastCast,foes[0].master10?.plan,player.a?.kind])'));
+   await snap('counter');await sim(44);await ok('teaching counter','foes[0].master10?.casts>0');
+   await go(4);await key('j');await sim(8);
+   await ev('foes[0].x=player.x+60;foes[0].y=player.y;foes[0].cd=2');
+   await key('k');await sim(25);
+   await ok('K opens guard','foes[0].opening>live');await snap('open');
+   await held('d',10);await key('l');await sim(16);await ok('L takes exposed master','adventureGrip.grip?.f.role10==="master"');
+   for(let i=0;i<3;i++){
+     await go(1);if(i>0)await key('h');await sim(10);
+     await ok('school '+i,'db.inner==='+i+'&&schoolRank()===2');
+     await key('i');await sim(53);await key('j');await sim(79);await combo('k');await sim(14);
+     await ok('ultimate '+i,'player.a?.schoolArt&&player.a?.ultimate');
+     await sim(25);await snap('form'+i);await sim(97);
+     await ok('real contact sobers '+i,'flask.visual.debt<50&&player.qi<200');
+   }
+   await go(3);await key('j');
+   console.log('rollover',await ev('(()=>{const t=[];for(let n=1;n<=12;n++){if(yard.stage!=="fight"||yard.round!==n)throw Error("stranded at "+n+" "+yard.stage);const alive=foes.filter(f=>!f.dying);if((n%5===0)!==alive.some(f=>f.role10==="master"))throw Error("rotation "+n);t.push(alive.map(f=>f.role10));for(const f of alive)applyDamage(f,1000,null,65);for(let i=0;i<225;i++)tick(1/60);draw()}return t})()'));
+   await ok('survive 12 rotations','yard.wins===12&&yard.round===13&&yard.stage==="fight"');
+   await ev('foes.forEach(f=>applyDamage(f,1000,null,23))');await sim(3);await key('e');await sim(265);await ok('break on first recovery frame','yard.stage==="rest"&&foes.length===0');
+   await key('e');await sim(8);await ok('opt back in','yard.stage==="fight"&&yard.round===14');
+   await go(1);await key('j');await held('a',166);await ok('exit past left edge','yard.stage==="rest"&&foes.length===0');
+   await go(1);await key('m');await key('t');await key('e');await key('j');await sim(6);
+   await ok('manual setting','!yard.auto && yard.stage==="fight"');
+   await ev('foes.forEach(f=>applyDamage(f,1000,null,44))');await sim(244);
+   await ok('manual break','yard.stage==="rest"&&yard.round===2');
+   await ev('arrive(3,player.y,1);vehicle.t=.15;vehicle.x=player.x-vehicle.w/2-6;nextCar=live+.2');await sim(610);
+   await ok('no traffic damage or new vehicle in break','player.hp===66&&!vehicle');
+   await key('m');await key('t');await key('e');await key('j');await sim(9);
+   await ok('resume auto','yard.auto&&yard.stage==="fight"&&yard.round===2');
+   await go(4);await key('j');await sim(1400);await ok('KO in preview only','player.hp===0&&panel==="gourdBook"');
+   await key('r');await sim(3);await ok('retry','player.hp>0&&yard.no===4&&yard.stage==="wait"&&foes.length===0');
+ },{offline:active,touch:mobile,w:mobile?844:1100,h:mobile?390:619,soft:mobile});
+}
+check().catch(e=>{console.error(e);process.exitCode=1});

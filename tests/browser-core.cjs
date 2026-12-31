@@ -40,6 +40,8 @@ module.exports = async function browserQA(cb, options = {}) {
     page.setDefaultTimeout(6500);
     await page.goto(url);
     await page.locator('[data-do="begin"]').waitFor({ timeout: 30000 });
+    // First paint only loads the title. Do not freeze the boot loader.
+    await page.waitForFunction(() => typeof webReady !== 'undefined' && webReady, null, {timeout:30000});
     const freezeFrame = async () => {
       await ev('window.requestAnimationFrame=()=>0');
       await wait(155);

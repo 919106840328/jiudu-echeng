@@ -4,7 +4,7 @@ const streetCargo=(()=>{
   const state=()=>streetScenery.state;
   const loose=b=>!b.broken&&!b.carrier&&!b.flight;
   const distance=(f,b)=>Math.hypot(f.x-b.x,(f.y-b.y)*1.4);
-  const liftTime=12/60,raidTime=22/60,lowerTime=16/60;
+  const liftTime=17/60,raidTime=22/60,lowerTime=16/60;
   const toss=action21.toss;
   const walkRate=b=>b.action||live+1e-6<b.at+liftTime?0:.62;
   const pickable=(f,dir=f.dir)=>boxes.filter(b=>loose(b)&&(b.x-f.x)*dir>=-12&&abs(f.x-b.x)<=78&&abs(f.y-b.y)<=36)
@@ -74,6 +74,7 @@ const streetCargo=(()=>{
   }
   function launch(f){
     const a=f.cargo.action,d=a.dir;
+  if(f===player&&!a.dy&&!f.cargo.faceY)f.afterBox10={at:live,dir:d,smash:a.kind==='smash'};
     const b=release(f);
     const shot=b.flight={dir:d,by:f.id,tier:f.streetTier||0,kind:a.kind,age:0,z:58,hit:new Set(),falls:new Set(),indirect:true};
     if(f===player){
@@ -104,7 +105,7 @@ const streetCargo=(()=>{
       launch21(b,a);
       t=a.q;
       // The bottom clears the palms and settles onto the same flight arc.
-      a.z=b.z+36*(1-t)**4;
+      a.z=b.z+(a.dy?36:46)*(1-t)**4;
     }else{
       a.age+=dt;
       t=clamp(a.age/(smash?.13:.69),0,1);

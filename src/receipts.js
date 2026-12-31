@@ -59,7 +59,12 @@ const streetMeal = (() => {
       const i=info.food%3,f=t<.3?0:t<.81?1:2;
       const pic=info.food<3?images.breakfast:images.supper;
       const hop=Math.sin(clamp(t/.81,0,1)*Math.PI)*8;
-      if(info.food===0&&t<1.07)p.drawImage(images.noodles,f*724+4,3,711,707,150-(1-k)*40,83+hop,582,582);
+      if(info.food===0){
+        const x=200-(1-k)*40;
+        p.save();p.shadowColor='#54250d56';p.shadowOffsetX=6;p.shadowOffsetY=12;p.shadowBlur=16;
+        laneArt.bowl(p,f,x,110+hop,472,472);
+        p.restore();
+      }
       else p.drawImage(pic,418*f+3,418*i+5,411,407,150-(1-k)*40,83+hop,582,582);
     }
     p.restore();
@@ -82,7 +87,7 @@ const streetMeal = (() => {
   }
 
   const pending=new Map();
-  const sheets=i=>i===0?['breakfast','noodles']:i<3?['breakfast']:['supper'];
+  const sheets=i=>i===0?[]:i<3?['breakfast']:['supper'];
   function load(key){
     if(images[key])return Promise.resolve(true);
     if(!pending.has(key)){
@@ -156,4 +161,3 @@ const streetMeal = (() => {
   }
   return {warm,play,active:()=>!!current};
 })();
-

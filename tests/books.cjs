@@ -11,9 +11,12 @@ require('./browser-core.cjs')(async ({ page, assert, ev, wait, click, press, sna
   await snap('flip');
   assert.ok((await page.locator('.stripinfo').innerText()).includes('买后余 14 元宝'));
   await click('leafCompare');
-  await click('leafHold');
+  assert(await ev('bookStrip.dual'));
+  await click('syncPause');
   await snap('versus');
-  await click('leafSwap');
+  await press('l');await press('j');await click('syncSpeed');
+  await click('single08');
+  assert(await ev("panel==='leaf'&&!bookStrip.dual"));
   await click('leafNext');
   await click('leafPrev');
   await press('k');
@@ -43,6 +46,8 @@ require('./browser-core.cjs')(async ({ page, assert, ev, wait, click, press, sna
   await click('leaf:5');
   await click('leafLearn');
   assert.deepEqual(await ev('[db.stat[3],db.extra[3],db.coins,db.slots[2],panel]'), [0, 1, 14, 5, 'book']);
+  assert(await ev('streetMeal.active()'));await press('k');
+  assert(await ev("!streetMeal.active()&&panel==='book'"));
   await click('leaf:3');
   assert.ok((await page.locator('.stripinfo').innerText()).includes('还差 4 元宝'));
   assert.equal(await page.locator('[data-do=leafLearn]').count(), 0);

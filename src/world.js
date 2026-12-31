@@ -10,8 +10,8 @@ const world = {
     spawn: 0.5,
     desc: '周记面铺、晒衣巷与翻页漫画屋',
     crates: [
-      [0.102, 354],
-      [0.742, 348]
+      [0.128, 335, 'steamer'],
+      [0.811, 325, 'books']
     ],
     doors: [
       [0.234, '周记热干面', 'noodle'],
@@ -28,8 +28,8 @@ const world = {
     spawn: 0.46,
     desc: '旧账印铺、橘猫与木人桩',
     crates: [
-      [0.312, 380],
-      [0.792, 409]
+      [0.222, 347, 'books'],
+      [0.689, 356, 'wash']
     ],
     doors: [
       [0.164, '查印铺', 'print'],
@@ -74,7 +74,7 @@ const world = {
     fight: true,
     spawn: 0.534,
     desc: '藕汤、蛇山石阶与夜市饰品摊',
-    crates: [[0.369, 349]],
+    crates: [[0.369, 349, 'steamer']],
     doors: [
       [0.158, '桂嫂藕汤', 'soup'],
       [0.86, '饰品摊', 'store', 6]
@@ -102,7 +102,7 @@ const world = {
     road: true,
     spawn: 0.52,
     desc: '照相馆、红砖门洞与唱片摊',
-    crates: [[0.669, 352]],
+    crates: [[0.669, 352, 'books']],
     doors: [
       [0.197, '邱师傅的照相馆', 'studio', 10],
       [0.86, '唱片摊 · 访谱', 'disc']
@@ -295,7 +295,7 @@ function buildDoors() {
     npc,
     index
   }));
-  boxes = (scene.crates || []).map(([x, y]) => ({ x: x * scene.width, y }));
+  boxes = (scene.crates || []).map(([x, y, prop = 'wood']) => ({ x: x * scene.width, y, prop }));
 }
 function doorSpan(d) {
   if (!world[d.target]) return DHOOD + 11;

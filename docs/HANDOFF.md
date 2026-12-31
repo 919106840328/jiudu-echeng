@@ -1,5 +1,15 @@
 # 拳过九渡 · 工程移交与继续开发
 
+## v0.8 动作精修
+
+src/motion 下的 forms 管出手、命中、收势，figure 管拳脚分段绘制，costumes 管衣料与面具。src/stall/furniture.js 管松手、转身和接触点，src/street-scenery/cargo-art.js 管货箱，src/street-battle.js 管原生教头。src/grapple/adventure.js 区分提前按下的投掷与脱手后接拳。
+
+周记热干面统一走 src/stall/art.js 的 laneArt.bowl，src/folio.js 和 src/receipts.js 分别画菜单与食用三帧。小灶用 art/sesame.png。src/world.js 的落脚物第三列是外观，桥埠用货物类型决定取图。测试 `node tests/live.cjs dist/echeng-v08.html` 覆盖点单、挑面、吃完和拌面。另用 `node tests/street-play.cjs dist/echeng-v08.html` 查看晾绳、教头、货箱和桌椅。
+
+按仓库约定运行数据导出、逻辑测试、构建和图鉴。若使用仓库内的图集，可运行 `node build.cjs --packed --web`。键盘实机测试用 `node tests/motion-play.cjs dist/echeng-v08.html`，包括三种投掷与三种心法的连续输入。独立试映的复现步骤见[试映说明](../art-study/street-10b/README.md)。构建后在本地用 tests/wards-browser.cjs 测网页资源。没有线上发布步骤。
+
+[玩法对照与下一轮实验](PLAYABILITY.md)列出尚未实施的方案。先测过早街。保持存档修订号 8、武学编号和原剧情不动。
+
 ## v0.8 · 9.4C 交接
 
 当前工作从 4fcd76f 建立 v0.8。入口是 index.html，独立小游用 index.html#jiudu-study 并重新载入。运行顺序在 modules.cjs，src/jiudu/native.js 唯一负责正式冒险的切入、暂停与恢复。正式档修订号 8，新增 alleyWins 和三项 alleyStudy，各为 0 至 3。旧档按 0 初始化。实战与试招共享 flow94、strings94、三门 94 及 C 模块。scrollsC 只向六个表尾追加，禁止重排旧表。周记与师傅的挑战只解锁相应附卷。

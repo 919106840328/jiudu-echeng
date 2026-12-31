@@ -25,6 +25,7 @@ function rankNote(f){
   if(f.flight)return '摔出';
   if(f.embed)return '嵌墙 · 可补击';
   if(openHoldsH(f))return f.exposedBy.slice(0,2)+' · L 可擒';
+  if(master10.is(f)&&f.a?.answer10)return master10.note(f.a);
   if(raisedStaff(f))return f.a?'反手 · 铁闩':'架棍 · K 破势';
   if(!f.boss&&(f.z>2||f.knock>0))return f.z>2?'浮空':'倒地';
   if(!f.boss&&f.stun>0)return '受击';
@@ -47,14 +48,14 @@ function exposeH(f,why,extra=0){
   cue23('wood',.36,1.53);
   tone(1160,.16,'sine',.085,524);
 }
-function blockContact(f,a){
+function blockContact(f,a,braced10=false){
   const d=f.dir;
   cue23('wood',.51,1.27);tone(467,.105,'triangle',.19,157);
   freeze=Math.max(.052,freeze);
   kickCam(d,2.5,.082);
   player.vx=d*118;player.combo=0;
   burst(f.x+31*d,f.y-62,'#ffdb99',9,91);
-  if(!raisedStaff(f)){
+  if(!braced10&&!raisedStaff(f)){
     f.a=f.reacting=null;
     f.stun=0;f.vx=0;f.cover=live+.26;f.reply=true;f.strings=0;
     f.cd=0;state.nextTell=Math.max(state.nextTell,live+.75);
@@ -76,6 +77,9 @@ hurtF=function(f,dmg,a,force,up,kd,d=player.dir){
     if(!raisedStaff(f))f.roll=null;
     return blockContact(f,a);
   }
+  if(standing&&!open&&front&&master10.is(f)&&master10.brace(f,a)){
+    a.braked=true;return blockContact(f,a,true);
+  }
   if(standing&&!open&&front&&fist){
     if(live-f.lastFist>guardRule.reset)f.strings=0;
     f.lastFist=live;
@@ -86,8 +90,15 @@ hurtF=function(f,dmg,a,force,up,kd,d=player.dir){
     directContact(f,dmg,a,320,226,true,d);
     f.opening=0;f.roll={left:.24,dir:f.y<409?1:-1};return;
   }
+  const brace10=standing&&open&&master10.is(f)&&a.style===0&&a.rank>=1&&
+    a.rush==='shoulder'&&f.master10?.plan==='rush'?[f.stun,f.cd]:null;
   directContact(f,dmg,a,force,up,kd,d);
   if(f.hp>=hp||!f.hp||f.embed)return;
+  if(brace10){
+    // Repeated shoulders still deal their entire hit. Keep the full existing
+    // punish window and ordinary hitstun, but don't reapply the school bonus.
+    f.stun=Math.max(brace10[0],.27);f.cd=Math.max(brace10[1],.33);
+  }
   if(!open)f.roll=null;
   const shoulder=a.style===0&&a.rush==='shoulder',elbow=a.style===0&&a.kind==='elbow';
   if(standing&&(kick||shoulder||elbow||a.counter&&a.kind==='jab'||open&&a.kind==='hammer')){
@@ -208,6 +219,7 @@ function teacher3(f,p,dt){
   if(f.stun>0||f.knock>0||f.z>0)return;
   if(f.a)return stepForm3(f,p,dt);
   if(openHoldsH(f)||f.recover3>live)return;
+  if(master10.is(f)&&master10.tryCast(f,p,false))return;
   const id=['anvil','ram','wheel'][f.turn3%3],m=strokes3[id];
   const range=m.reach+m.step-10;
   if(!busy3()&&f.cd<=0&&abs(p.x-f.x)<range&&abs(p.y-f.y)<Math.min(20,m.lane)){
@@ -247,6 +259,123 @@ function guardian3(f,p,dt){
   state.nextTell=live+.54;
 
 }
+// 铁杆教头 · 识起手。Runs inside streetBattle, using its native forms,
+// pose atlas, ground tell, wind-read hit test, damage and missed-form opening.
+const master10=(()=>{
+  const is=f=>f.rank==='elite'&&!native94.enemy()&&f.kind==='stick'&&!f.boss&&!f.spar&&!f.schoolDummy;
+  const book={
+    fist:{id:'wheel',wind:.51,range:117,lane:33,remember:1.22,ttl:1.12,note:'截拳 · 跳避',color:'#ffe49c',pitch:1.33},
+    rush:{id:'ram',wind:.64,range:181,lane:27,remember:4.7,ttl:2.9,note:'架冲 · 换线',color:'#a0eadb',pitch:.77},
+    jump:{id:'anvil',wind:.445,range:118,lane:26,remember:2.84,ttl:.82,note:'封空 · 换线',color:'#e0f6ff',pitch:1.56},
+    grab:{id:'wheel',wind:.5,range:108,lane:34,remember:1.65,ttl:1.2,note:'防擒 · 双扫',color:'#ffab70',pitch:1.04}
+  };
+  function watch(f,p){
+    const s=f.master10??={last:'',at:-10,count:0,plan:'',ready:0,until:0,cool:0,
+      hand:null,air:false,casts:0,blocks:0};
+    if(s.last&&live-s.at>book[s.last].remember){s.last='';s.count=0;}
+    if(s.plan&&live>=s.until)s.plan='';
+    const a=p.a;
+    // One take-off per landing. Never count a launch, a vault from a
+    // grounded rush or the second aerial attack of the same jump.
+    if(p.z<=1&&!p.stand)s.air=false;
+    const airborne=!s.air&&p.z>=10&&p.vz>170&&!p.stand;
+    if(p.z>=10||p.stand)s.air=true;
+    if(!a)s.hand=null;
+    const started=a&&s.hand!==a&&a.t>=.047;
+    if(started)s.hand=a;
+    if(!started&&!airborne)return;
+    if(p.hp<=0||p.stun>0||p.toss>0||adventureGrip.grip||abs(p.y-f.y)>42||abs(p.x-f.x)>245)return;
+    let kind='';
+    if(airborne&&!a?.rush&&!a?.qi&&!a?.counter)kind='jump';
+    else if(started&&!a.counter&&!a.indirect&&!a.fromAir&&a.borrow==null&&p.z<2){
+      if(a.rush==='shoulder')kind='rush';
+      else if(a.kind==='grab'&&!a.finish&&!a.prop71)kind='grab';
+      else if(a.normal&&!a.rush&&['jab','jab2','hammer'].includes(a.kind))kind='fist';
+      else if(a.normal||a.rush||a.qi){s.last='';s.count=0;}
+    }
+    if(!kind)return;
+    const m=book[kind],dx=p.x-f.x;
+    if(abs(dx)>m.range+(kind==='rush'?58:kind==='jump'?120:9)||
+       (kind!=='jump'&&dx*(a.dir||p.dir)>12))return;
+    // A feint can earn the same reply as a hit. Two separate, visible
+    // starts are required. A queued read cannot be rewritten by a third.
+    if(s.plan||live<s.cool)return;
+    s.count=s.last===kind?s.count+1:1;s.last=kind;s.at=live;
+    if(s.count<2)return;
+    s.plan=kind;s.ready=live+.105;s.until=live+m.ttl;
+    s.last='';s.count=0;
+  }
+  function tryCast(f,p,reply){
+    const s=f.master10,k=s?.plan;
+    // Hold neutral for the last part of a familiar jump. A single jump can
+    // bait this hesitation, but on its own can never call the high strike.
+    if(!k&&s?.last==='jump'&&!reply&&f.cd<=0&&live-s.at>.39&&live-s.at<1.13&&
+       abs(p.x-f.x)<=118&&abs(p.y-f.y)<=26)return true;
+    if(!k||f.dying||f.a||f.roll||f.stun>0||f.recover3>live||!groundH(f)||openHoldsH(f))return false;
+    if(reply&&k!=='fist')return false;
+    // Draw the guard during the last quarter second of cooldown. The ram
+    // hits well after it, and never starts inside a punishable opening.
+    if(!reply&&(f.cd>(k==='rush'?.26:0)||busy3()))return false;
+    const m=book[k];
+    if(abs(p.x-f.x)>m.range||abs(p.y-f.y)>m.lane||p.stun>0||p.hp<=0)return false;
+    if(live<s.ready)return !reply;
+    const facing=f.dir;
+    begin3(f,p,m.id);
+    const a=f.a;
+    // Preserve the facing of a guard that was already on screen. The
+    // native step, aim, and collision run unmodified after commitment.
+    if(reply){
+      a.dir=f.dir=facing;
+      a.to=safeX3(a.from+facing*clamp((p.x-a.from)*facing-47,0,a.move.step));
+    }
+    const move=a.move={...a.move,wind:m.wind};
+    if(k==='fist'){move.second=0;a.reply=true;}
+    if(k==='grab')move.second=.56;
+    a.answer10=k;a.wind=move.wind;a.dur=a.wind+move.active+(move.second||0);
+    s.plan='';s.casts++;s.cool=live+a.dur+1.02;
+    s.lastCast=k;
+    state.nextTell=Math.max(state.nextTell,live+a.dur);
+    cue23('wood',.29,m.pitch,.077);
+    if(k==='grab')cue23('wood',.22,1.31,.163);
+    if(k==='jump')cue23('cloth',.26,1.21,.136);
+    return true;
+  }
+  function brace(f,incoming){
+    const a=f.a;
+    if(a?.answer10!=='rush'||incoming.rush!=='shoulder'||a.braced10||a.read||
+       a.t<.115||a.t>=a.wind||incoming.dir!==-a.dir||abs(player.y-a.row)>a.move.lane)return false;
+    a.braced10=true;f.master10.blocks++;
+    return true;
+  }
+  function note(a){
+    if(a.beat)return '回棍 · 换线';
+    if(a.read)return '借风看破';
+    return book[a.answer10].note;
+  }
+  function ink(a,frame){
+    if(a.t>=a.wind-.06||a.read)return;
+    const k=a.answer10,m=book[k],left=a.wind-a.t;
+    const at=frame===2?[33,-53]:frame===4?[-54,-112]:frame===6?[44,-58]:
+      frame===9?[89,-18]:frame===10?[-51,-98]:[-59,-70];
+    const q=clamp((a.t-(a.beat?a.move.wind+a.move.active:0))/.14,0,1);
+    c.save();
+    c.translate(...at);
+    c.globalAlpha=(softMotion?.76:.52+.38*q)*clamp((left-.06)/.043,0,1);
+    c.rotate(k==='jump'?-1.15:k==='rush'?-1.48:k==='grab'?.29:-.17);
+    const span=softMotion?24:10+15*q+4*clamp(1-left/.13,0,1);
+    for(let n=0;n<(k==='grab'?2:1);n++){
+      const h=n*8;
+      poly([-span,h+2,-4,h-3,span,h-2,5,h+1,-8,h+3],m.color);
+      line(-span*.74,h+3,span*.58,h+1,'#fff2c8',1.15);
+    }
+    if(k==='rush'&&a.t>=.115&&!a.braced10){
+      c.strokeStyle=m.color;c.lineWidth=2.15;c.beginPath();c.arc(-21,0,28,-1.02,.95);c.stroke();
+    }
+    c.restore();
+  }
+  return {is,watch,tryCast,brace,note,ink};
+})();
+
 const ordinaryTeacher=teacher3;
 teacher3=function(f,p,dt){
   if(f.roll&&f.knock<=0&&!f.a&&!f.reply){
@@ -261,6 +390,7 @@ teacher3=function(f,p,dt){
   // Commit to the opponent's last position once. Stepping behind or changing
   // lanes during this wind-up makes him whiff and gives the usual opening.
   f.reply=false;
+  if(master10.is(f)&&master10.tryCast(f,p,true))return;
   const direction=f.dir;
   begin3(f,p,'ram');
   const a=f.a;
@@ -271,7 +401,7 @@ teacher3=function(f,p,dt){
 };
 function think(f,p,dt){
   if(f.dying||f.spar||f.schoolDummy||dojo||(f.a&&!f.a.form3))return false;
-  if(f.rank==='elite'){teacher3(f,p,dt);return true}
+  if(f.rank==='elite'){if(master10.is(f))master10.watch(f,p);teacher3(f,p,dt);return true}
   if(f.kind==='crane'){
     f.turn3??=0;guardian3(f,p,dt);return true;
   }
@@ -330,7 +460,7 @@ foe22=function(f,i,x,y,angle=0){
   if(f.rank!=='elite')return oldReceive3(f,i,x,y,angle);
   sheet3('react',fallen3,i,x,y,angle);
 };
-key22=function(name,k,x,y,s,angle){
+key22=function(name,k,x,y,s,angle,actor10){
   if(grappleState.grip?.f.rank==='elite'&&(name==='hurt23'||name==='drag23')){
     const walking=name==='drag23';
     const variant=(walking?drag23:hurt23).indexOf(k)%4;
@@ -338,7 +468,7 @@ key22=function(name,k,x,y,s,angle){
     const anchor=i===0?86:undefined;
     sheet3('react',fallen3,i,x,y,0,anchor);return;
   }
-  sourceKey3(name,k,x,y,s,angle);
+  sourceKey3(name,k,x,y,s,angle,actor10);
 };
 function ironPose3(f){
   if(raisedStaff(f)&&!f.a){
@@ -380,6 +510,7 @@ function ironPose3(f){
     else frame=a.t<.14?2:edge<-.05?8:9;
   }
   sheet3('trainer',iron3,frame);
+  if(a.answer10&&master10.is(f))master10.ink(a,frame);
   if(edge<-.025){
     const pos={2:[33,-53],4:[-54,-112],6:[44,-58],8:[-59,-70],10:[-51,-98],9:[89,-18]}[frame];
     if(pos){c.save();c.globalAlpha=.35+.6*clamp(a.t/a.wind,0,1);

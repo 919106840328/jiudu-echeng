@@ -65,8 +65,10 @@ if(typeof require==='function'){
   tap('J');frames(12);assert(player.a?.blocked&&f.reply);
   assert.equal(f.hp,hp);assert.equal(chain,1);
   assert(Math.abs(player.qi-qi-(live-start)*blueRegen())<.01);
-  frames(17);assert.equal(f.a?.id,'ram');
-  press('KeyS');frames(35);release('KeyS');frames(14);
+  // Two committed jabs now draw the low double sweep instead of the generic ram.
+  frames(17);assert.equal(f.a?.id,'wheel');assert.equal(f.a.answer10,'fist');
+  const answer=f.a,row=answer.row;press('KeyS');frames(35);release('KeyS');
+  assert.equal(answer.row,row);frames(14);
   assert(streetBattle.open(f));assert.equal(player.hp,maxHp());
 
   for(const [i,id] of ['anvil','ram','wheel'].entries()){

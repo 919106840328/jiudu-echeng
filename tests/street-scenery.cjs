@@ -28,6 +28,8 @@ if(typeof require==='function'){
   function stand(x,y,d=1){Object.assign(player,{x,y,dir:d})}
   function wood(i=0){
     const b=boxes[i];stand(b.x-57,b.y);tap('L');frames(13);
+    assert(b.gripped);assert.equal(streetCargo.walkRate(b),0);
+    frames(5);assert(streetCargo.walkRate(b)>0);
     assert.equal(player.cargo,b);assert(b.gripped);return b;
   }
   for(const school of [0,1,2]){

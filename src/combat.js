@@ -80,7 +80,7 @@ function hurtF(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
   }
   const beat = a?.lastBeat;
   applyDamage(f, dmg, a, force, up, kd, dx);
-  if (!a?.schoolArt && adventureGrip && a?.lastBeat !== beat) hitSound23(a);
+  if (!a?.schoolArt && !a?.fist10 && adventureGrip && a?.lastBeat !== beat) hitSound23(a);
 }
 function applyDamage(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
   if (f.dying || f.hp <= 0) return;
@@ -120,16 +120,18 @@ function applyDamage(f, dmg, a, force, up = 0, kd = false, dx = player.dir) {
   if (streetStall.active) streetStall.hit(f, a, force, up, kd, dx);
   if (!a?.schoolArt) {
     hitFigures(f, a, dmg);
-    burst(f.x, f.y - 47 - f.z, a?.qi ? '#ffce78' : '#fff1c1', 10);
-    tone(a?.qi ? 154 : 128, 0.15, 'triangle', 0.38, 34);
-    tone(460, 0.075, 'sawtooth', 0.09, 80);
+    if (!a?.fist10) {
+      burst(f.x, f.y - 47 - f.z, a?.qi ? '#ffce78' : '#fff1c1', 10);
+      tone(a?.qi ? 154 : 128, 0.15, 'triangle', 0.38, 34);
+      tone(460, 0.075, 'sawtooth', 0.09, 80);
+    }
   }
   if (a) {
     chain = chainTime > 0 ? chain + 1 : 1;
     chainTime = linkTime();
     if (!dojo && !f.schoolDummy) adventureGrip?.street?.hit();
     onChainHit(a, f);
-    if (!a.schoolArt) {
+    if (!a.schoolArt && !a.fist10) {
       shake = Math.max(shake, a.qi ? 5 : 2);
       freeze = Math.max(freeze, a.qi ? 0.065 : 0.03);
     }
@@ -240,6 +242,7 @@ function act(k, buffered = false) {
   let can = hitCancel || (a && a.normal && (a.t >= a.wind + 0.046 || (a.hit.size && a.t >= a.wind + 0.022)));
   if (a && !can && !(a.kind === 'forge' && a.hit.size && a.t * a.rate > 0.205 && air && ['KeyJ', 'KeyK'].includes(k)))
     return false;
+  if(a?.fist10&&!hitCancel&&!buffered&&!down.KeyL&&['KeyJ','KeyK'].includes(k)&&a.t<a.wind+(a.fist10.n===2?.106:a.fist10.sounded?.057:.071))return false;
   if (p.wind) p.wind = null;
   if (a?.kind === 'forge') reward(a);
   if (can && a) reward(a);
@@ -301,6 +304,7 @@ function act(k, buffered = false) {
     if (name === 'kick' && equippedIndex(1) === 1) name = 'backheel';
     attack(name);
     if (third) p.a.heavyA = true;
+  forms10.take(p,p.a,a);
   }
   return true;
 }
@@ -647,7 +651,8 @@ function combat(p, a, dt) {
     }
   }
   if (t >= a.dur) {
-    if (k !== 'wave' && !a.ranged) reward(a);
+    forms10.end(p,a);
+  if (k !== 'wave' && !a.ranged) reward(a);
     p.a = null;
   }
 }
@@ -694,7 +699,7 @@ function physics(f, dt) {
           f.vz = 0;
           f.airUsed = false;
           gain(10);
-          note('踏云屐 · 登箱借力  +10 气，可再跳', 1.1);
+          note('踏云屐 · 借力  +10 气，可再跳', 1.1);
           break;
         }
     }

@@ -79,7 +79,7 @@ function gripKey(k){
   if(k==='KeyL'){
     if(!usesGripControls() || p.z>0 || p.stand || lake)return false;
     if(!s.input && p.hp && p.stun<=0) s.input={start:performance.now(),used:false,
-      face:s.vector().x,front71:streetStall.active&&targetA()};
+      face:s.vector().x,front71:streetStall.active&&targetA(false,true),seat10:streetStall.active&&furniture71.nearby()};
     return true;
   }
   if(s.input && !s.input.used){
@@ -116,7 +116,8 @@ function gripHold(p){
   if(elapsed+1e-6<200){
     if(released){
       const dock=streetScenery.dock(),face=s.vector().x||(dock&&press.face)||p.dir;
-      if(!dock||!streetCargo.tryLift(p,face))moves=[{k:'grab',t:clock,face,front71:press.front71}];
+      if(streetStall.active&&press.seat10&&!press.front71&&!p.a&&!(p.toss>0)&&!moves.length&&!targetA(false,true)&&furniture71.take(p,press.seat10))return;
+  if(!dock||!streetCargo.tryLift(p,face))moves=[{k:'grab',t:clock,face,front71:press.front71,seat10:press.seat10}];
     }
     return;
   }
@@ -130,6 +131,15 @@ function gripHold(p){
   if(p.qiHold?.charge&&adventureGrip.school?.enabled())p.qiHold.since=press.start;
 }
 function gripAction(p,m){
+
+  if(streetStall.active&&p.a?.prop71==='throw'&&m.k==='KeyJ'&&!m.qi&&!m.pair){
+    const a=p.a;
+    if(!a.sent&&a.wind-a.t>.104)return true;
+    if(m.prop71)delete m.prop71;
+    m.t=clock;
+    if(!a.sent||a.t-a.wind<(a.o.kind==='table'?.171:.145))return false;
+    p.a=null;
+  }
   if(streetStall.active&&(streetStall.state.carry||m.prop71))return furniture71.act(p,m);
   if(m.pair){
     if(m.pair!==grappleState.grip)return true;
@@ -155,7 +165,9 @@ function gripAction(p,m){
   }
   p.dir=pin?sign(pin.x-p.x)||p.dir:m.face;
   if(streetStall.active&&!pin)streetStall.faceGrab(p,m);
+  if(streetStall.active&&!pin&&!m.front71&&m.seat10&&!targetA(false,true)&&furniture71.take(p,m.seat10))return true;
   attack('grab');
+  if(streetStall.active&&m.front71)p.a.foe10=true;
   if(pin)Object.assign(p.a,{finish:pin,wind:action21.finish.contact/60,
     dur:action21.finish.end/60,fromX:p.x,fromY:p.y});
   else cue23('swing',.13,1.31);
